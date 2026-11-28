@@ -5,7 +5,8 @@
 // ledger correction of that run and regenerated recovery inventory (run ledger-correction-20261110); SORS rights
 // registry update and inventory regeneration (run rights-update-20261111); 2026-11-14: Serbia SORS refresh
 // (run serbia-20261114); 2026-11-15: first ingestion of the Serbian Ministry of Finance bulletin (run serbia-mfin-20261115);
-// 2026-11-16: single-vintage Eurostat reference layer for the vintage-held indicators (run single-vintage-reference-20261116).
+// 2026-11-16: single-vintage Eurostat reference layer for the vintage-held indicators (run single-vintage-reference-20261116);
+// 2026-11-28: first ingestion of the Eurostat FDI layer (run eurostat-fdi-20261128).
 // Later runs supersede shared files (coverage audit, ledger). No general data exemption:
 // only the listed files of each run, at their exact hashes, and only for runs recorded in the refresh ledger.
 export const DATA_REFRESH_FILE = 'docs/legal-security/data_refresh_amendments.json';
@@ -261,13 +262,37 @@ export const DATA_REFRESH_RUNS = {
       'src/data/historical/annual_single_vintage_reference.json',
     ],
   },
+  'eurostat-fdi-20261128': {
+    approved_on: '2026-11-28', unit: 'eurostat-fdi',
+    // Owner approval 2026-11-28 ("Proceed every step you listed", covering docs/research-fdi/admission_proposal.json): first
+    // ingestion of the Eurostat FDI layer (BPM6 2013+, BPM5/BD3 2008–2012 reference) from the staged, hash-checked
+    // responses. Creates the files below, each listed exactly in NEW_PATH_SCOPE; observations.json is not touched.
+    allow_new_paths: true,
+    verification: 'eurostat-fdi: data-refresh:apply store validators, offline rebuild and integrity check (build-fdi-store.mjs --check) against the approved raw hashes',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/fdi/fdi_manifest.json',
+      'src/data/fdi/fdi_observations.json',
+      'src/data/fdi/raw/bmd3_flow.json',
+      'src/data/fdi/raw/bmd3_pos.json',
+      'src/data/fdi/raw/flow_activity.json',
+      'src/data/fdi/raw/flow_aggregate.json',
+      'src/data/fdi/raw/flow_partner.json',
+      'src/data/fdi/raw/indicators.json',
+      'src/data/fdi/raw/pos_activity.json',
+      'src/data/fdi/raw/pos_aggregate.json',
+      'src/data/fdi/raw/pos_partner.json',
+    ],
+  },
 };
 // A run may add new files only if it declares allow_new_paths, and only within these descriptive locations., and only within these descriptive locations.
 export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|regional)\/full\/[^/*?[\]{}]+\.(json|csv)$/, /^src\/data\/data-coverage\/historical_recovery_inventory\.json$/, /^public\/research-data\/historical_recovery_inventory\.json$/,
   // serbia-mfin-20261115 (owner decision D, 2026-11-15): exactly the Ministry of Finance store, its raw transcription and its export.
   /^src\/data\/serbia\/serbia_public_finance_mfin\.json$/, /^src\/data\/serbia\/raw\/mfin_bilten_2026_08_table1\.extract\.json$/, /^public\/research-data\/serbia\/serbia_public_finance_mfin\.json$/,
   // single-vintage-reference-20261116 (owner decision 2026-11-16): exactly the reference store and its public copy.
-  /^src\/data\/historical\/annual_single_vintage_reference\.json$/, /^public\/research-data\/annual_single_vintage_reference\.json$/];
+  /^src\/data\/historical\/annual_single_vintage_reference\.json$/, /^public\/research-data\/annual_single_vintage_reference\.json$/,
+  // eurostat-fdi-20261128 (owner approval 2026-11-28): exactly the FDI store, its manifest and the nine archived responses.
+  /^src\/data\/fdi\/fdi_(observations|manifest)\.json$/, /^src\/data\/fdi\/raw\/(pos|flow)_(aggregate|partner|activity)\.json$/, /^src\/data\/fdi\/raw\/(indicators|bmd3_pos|bmd3_flow)\.json$/];
 export const newPathAllowed = (runId, file) => Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
 const flags = ['formal_model_input_change_allowed', 'frozen_snapshot_change_allowed', 'political_data_change_allowed', 'model_change_allowed', 'research_gate_change_allowed', 'release_version_change_allowed'];
 export function approvedDataRefreshFiles(records) {

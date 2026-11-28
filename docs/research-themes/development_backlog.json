@@ -16,10 +16,10 @@
       "id": "B",
       "issue": "Inconsistent availability across country-indicator combinations",
       "owner": "Claude (data)",
-      "status": "open",
+      "status": "partially_addressed",
       "this_iteration": "coverage_matrix in src/lib/research-themes/thematic_index.json records, per country and theme, admitted versus defined indicators and the missing ones; Serbia EU funding is not_applicable rather than zero.",
-      "next": "Owner decision on the eurostat-fdi refresh unit; then the energy-mix and gas-dependency items stay open.",
-      "iteration_2026_11_28": "FDI positions, outward flows, instrument, SPE, partner (immediate/ultimate) and activity FDI acquired from Eurostat (bop_fdi6_pos/flow/ind, BPM5 *_r2) and STAGED in docs/research-fdi/ (40,351 records, not admitted). Admission awaits the owner decision in docs/research-fdi/admission_proposal.json."
+      "next": "UI integration (Codex) and public export; energy-mix and gas-dependency items stay open.",
+      "iteration_2026_11_28": "FDI positions, outward flows, instrument, SPE, partner (immediate/ultimate) and activity FDI acquired from Eurostat (bop_fdi6_pos/flow/ind, BPM5 *_r2) and STAGED in docs/research-fdi/ (40,351 records, not admitted). Admission awaits the owner decision in docs/research-fdi/admission_proposal.json. ADMITTED the same day after the owner's approval: src/data/fdi/ via refresh unit eurostat-fdi (run eurostat-fdi-20261128)."
     },
     {
       "id": "C",
@@ -35,8 +35,8 @@
       "owner": "Claude (data)",
       "status": "partially_addressed",
       "this_iteration": "89 of 578 event records reviewed (88 of the 146 verified energy, industrial-policy, FDI, EU-funds and China events, plus one regional-type event); classes A 2, B 25, C 12, D 29, E 21. 489 records remain unreviewed and must show 'not yet reviewed'.",
-      "next": "Owner-approved exact-hash amendment to merge the staged reviews; then macro, fiscal and regional events (431).",
-      "iteration_2026_11_28": "Reconciled against the event store: 578 records, 89 reviewed, 489 unreviewed; 58 thematic-type events remained (energy 28, industrial_policy 20, EU_funds 6, China 4; FDI 0). All 58 reviewed and STAGED in docs/research-themes/staged/event_reviews_2026-11-28.json (B 2, C 3, D 41, E 12), validated with the existing builder. After an owner-approved merge: 147 reviewed, 431 unreviewed."
+      "next": "Macro, fiscal and regional events (431).",
+      "iteration_2026_11_28": "Reconciled against the event store: 578 records, 89 reviewed, 489 unreviewed; 58 thematic-type events remained (energy 28, industrial_policy 20, EU_funds 6, China 4; FDI 0). All 58 reviewed and STAGED in docs/research-themes/staged/event_reviews_2026-11-28.json (B 2, C 3, D 41, E 12), validated with the existing builder. After an owner-approved merge: 147 reviewed, 431 unreviewed. MERGED the same day after the owner's approval (amendment fdi-core-research-2026-11-28): 147 reviewed, 431 unreviewed."
     },
     {
       "id": "E",
@@ -139,7 +139,7 @@
       "issue": "Canonical fdi_inflow label and vintage: asset/liability liabilities (not directional); 16 cells revised since admission, 9 pending cells now published",
       "owner": "Owner decision / Codex (label)",
       "status": "open",
-      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). Owner approved the display relabel on 2026-11-28; it cannot go through the dictionary (regenerates src/data/indicators/indicators.json), so it is handed to Codex as a display override (docs/research-fdi/codex_handoff.md §3).",
       "next": "Display relabel (Codex) and owner decision on the 2026-11-11 vintage hold."
     }
   ],

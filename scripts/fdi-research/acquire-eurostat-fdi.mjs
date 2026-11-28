@@ -182,7 +182,29 @@ export function coverage(records) {
     published: g.values.length, withheld: g.withheld.sort(), provisional: g.provisional.sort() })).sort((a, b) => (a.family + a.country < b.family + b.country ? -1 : 1));
 }
 
-function write(p, content) {
+/** One request per dataflow and per query (ec.europa.eu only); writes the raw responses under rawDir and returns the manifest. */
+export async function fetchRaw(rawDir, note = "Eurostat responses retrieved for the staged FDI research layer; one request per query. Not admitted.") {
+  const manifest = { schema_version: "atlas-fdi-raw-manifest-v1", note, tables: {}, queries: {} };
+  for (const t of TABLES) {
+    const xml = (await fetchText(dataflowUrl(t))).toString("utf8");
+    manifest.tables[t] = { dataflow_url: dataflowUrl(t), retrieved_at: new Date().toISOString(), dataflow_sha256: sha(Buffer.from(xml)),
+      name: (xml.match(/<c:Name xml:lang="en">([^<]*)<\/c:Name>/) ?? [])[1] ?? null, created: ann(xml, "CREATED"), update_data: ann(xml, "UPDATE_DATA"),
+      update_structure: ann(xml, "UPDATE_STRUCTURE"), oldest: ann(xml, "OBS_PERIOD_OVERALL_OLDEST"), latest: ann(xml, "OBS_PERIOD_OVERALL_LATEST"),
+      doi: (xml.match(/10\.2908\/[A-Z0-9_]+/) ?? [])[0] ?? null };
+  }
+  for (const q of QUERIES) {
+    const url = queryUrl(q);
+    const buf = await fetchText(url);
+    const raw = `${rawDir}/${q.id}.json`;
+    write(raw, buf);
+    const doc = JSON.parse(buf.toString("utf8"));
+    manifest.queries[q.id] = { table: q.table, url, retrieved_at: new Date().toISOString(), raw_file: raw, sha256: sha(buf), bytes: buf.length, updated: doc.updated ?? null };
+    console.log(`fetched ${q.id}: ${buf.length} bytes`);
+  }
+  return manifest;
+}
+
+export function write(p, content) {
   fs.mkdirSync(path.dirname(rel(p)), { recursive: true });
   fs.writeFileSync(rel(p), content);
 }
@@ -191,23 +213,7 @@ async function main() {
   const manifestPath = `${RAW}/manifest.json`;
   let manifest;
   if (!offline) {
-    manifest = { schema_version: "atlas-fdi-raw-manifest-v1", note: "Eurostat responses retrieved for the staged FDI research layer; one request per query. Not admitted.", tables: {}, queries: {} };
-    for (const t of TABLES) {
-      const xml = (await fetchText(dataflowUrl(t))).toString("utf8");
-      manifest.tables[t] = { dataflow_url: dataflowUrl(t), retrieved_at: new Date().toISOString(), dataflow_sha256: sha(Buffer.from(xml)),
-        name: (xml.match(/<c:Name xml:lang="en">([^<]*)<\/c:Name>/) ?? [])[1] ?? null, created: ann(xml, "CREATED"), update_data: ann(xml, "UPDATE_DATA"),
-        update_structure: ann(xml, "UPDATE_STRUCTURE"), oldest: ann(xml, "OBS_PERIOD_OVERALL_OLDEST"), latest: ann(xml, "OBS_PERIOD_OVERALL_LATEST"),
-        doi: (xml.match(/10\.2908\/[A-Z0-9_]+/) ?? [])[0] ?? null };
-    }
-    for (const q of QUERIES) {
-      const url = queryUrl(q);
-      const buf = await fetchText(url);
-      const raw = `${RAW}/${q.id}.json`;
-      write(raw, buf);
-      const doc = JSON.parse(buf.toString("utf8"));
-      manifest.queries[q.id] = { table: q.table, url, retrieved_at: new Date().toISOString(), raw_file: raw, sha256: sha(buf), bytes: buf.length, updated: doc.updated ?? null };
-      console.log(`fetched ${q.id}: ${buf.length} bytes`);
-    }
+    manifest = await fetchRaw(RAW);
     write(manifestPath, JSON.stringify(manifest, null, 1) + "\n");
   } else {
     manifest = JSON.parse(fs.readFileSync(rel(manifestPath), "utf8"));

@@ -7,10 +7,11 @@ Scope: the ten Atlas countries (DE, AT, PL, CZ, SK, HU, SI, HR, RO, RS).
 
 | Item | Status |
 |---|---|
-| Eurostat FDI data (9 queries, 5 tables) | **Staged, not admitted.** Raw responses archived here; nothing under `src/data/**` or `public/research-data/**` changed. Admission needs the owner decision in `admission_proposal.json`. |
-| Descriptive results (`results/`) | Implemented and reproducible from the staged layer (`--check` modes). Research outputs, not platform data. |
-| 58 thematic event reviews | **Staged, not merged** (`docs/research-themes/staged/`). Validated with the existing builder; the merge touches two hash-pinned files and needs an owner-approved amendment. |
-| Serbia national FDI (NBS) | **Blocked**: `www.nbs.rs` is manual-reading only with an unresolved robots answer; not read. |
+| Eurostat FDI data (9 queries, 5 tables) | **Admitted 2026-11-28** (owner: "Proceed every step you listed") as `src/data/fdi/` through the new refresh unit `eurostat-fdi`. The run is `eurostat-fdi-20261128`: offline, byte-identical to the staged responses, ledger entry 10, exact-hash record in `docs/legal-security/data_refresh_amendments.json`. It has no public export yet (Codex, with the UI). |
+| Descriptive results (`results/`) | Implemented and reproducible (`--check` modes). These are research outputs. |
+| 58 thematic event reviews | **Merged 2026-11-28** into `src/lib/research-themes/event_mappings.json` (amendment `fdi-core-research-2026-11-28`). 147 of 578 events are now reviewed. |
+| `fdi_inflow` display relabel | **Not applied here.** The dictionary route regenerates `src/data/indicators/indicators.json`, which UI amendments may never cover. The display-layer change is frontend work, specified in `codex_handoff.md`. |
+| Serbia national FDI (NBS) | **Blocked**: `www.nbs.rs` is manual-reading only, with an unresolved robots answer; not read. |
 | Econometric work | None activated. Frozen VAR, LP, Panel LP and formal samples are untouched. |
 
 ## 1. Research questions this layer can now address
@@ -139,7 +140,7 @@ See `gaps_and_future_research.md`. The main items are:
 
 ## 8. Next core research task (recommendation)
 
-Owner decision on `admission_proposal.json`: admit the staged `bpm6_fdi` core series as a new descriptive refresh unit. Then, with the merged event reviews, review the 431 remaining macro, fiscal and regional events in the same way. The highest-value data addition after admission is Eurostat **inward FATS** (`fats_g1a_08` 2008–2020 and `fats_activ` from 2021: foreign-controlled enterprises, employment and value added by NACE; not yet checked for coverage or rights). It measures the real activity of foreign affiliates and would answer questions FDI positions cannot.
+Admission and the review merge are done. Next, review the 431 remaining macro, fiscal and regional events in the same way. The highest-value data addition after admission is Eurostat **inward FATS** (`fats_g1a_08` 2008–2020 and `fats_activ` from 2021: foreign-controlled enterprises, employment and value added by NACE; not yet checked for coverage or rights). It measures the real activity of foreign affiliates and would answer questions FDI positions cannot.
 
 ## Reproduce
 
@@ -151,4 +152,7 @@ node scripts/fdi-research/analyze-fdi.mjs --check
 ```
 ```bash
 node scripts/research-themes/validate-staged-reviews.mjs
+```
+```bash
+node scripts/fdi-research/build-fdi-store.mjs --check
 ```

@@ -4,7 +4,7 @@
  "inputs": {
   "src/lib/research-themes/meta.json": "2baff09dc84f64878d59b15c76b989b10322152e4eef763b1394e195a366bb4d",
   "src/lib/research-themes/themes.json": "289fed7e8b5fde3f6dda7fae14e6fe371e932d64e7fc44ba05ef930a29346499",
-  "src/lib/research-themes/event_mappings.json": "c95e715498035ae5cbf2cb598d4d29ff8db043d458a52ddc9802487889f01f51",
+  "src/lib/research-themes/event_mappings.json": "79e8ff3353aadcafb5a499b19e473e20e5acea926a59d31fe13d2b69de810203",
   "src/lib/research-themes/investment_records.json": "85299e47d7f00b22066320b0ae5d1d2637102ae52c381e0a23d7121326663b36",
   "src/lib/research-themes/eu_funding.json": "ed9eb42259af3e35376801970d657bf7bf4b4a285d767ecc9737b47aad515a00",
   "src/lib/research-themes/cases.json": "2d983a2d2ee9539021c759d87335e6db69a7a7227dd0cb271382afbe4fb208f4",
@@ -28,20 +28,20 @@
  },
  "stats": {
   "themes": 4,
-  "mapped_events": 89,
-  "indicator_rows": 73,
+  "mapped_events": 147,
+  "indicator_rows": 79,
   "by_classification": {
    "A": 2,
-   "B": 25,
-   "C": 12,
-   "D": 29,
-   "E": 21
+   "B": 27,
+   "C": 15,
+   "D": 70,
+   "E": 33
   },
   "by_theme": {
-   "industrial_policy_strategic_investment": 20,
-   "fdi_production_networks": 17,
-   "energy_dependency_transition": 42,
-   "eu_funding_development": 21
+   "industrial_policy_strategic_investment": 41,
+   "fdi_production_networks": 24,
+   "energy_dependency_transition": 70,
+   "eu_funding_development": 28
   },
   "investment_records": 7,
   "funding_records": 27,
@@ -10251,6 +10251,1451 @@
     "zh": "部长关于争取收回约 100 亿欧元欧盟复苏资金的表态，来源为非特定的栏目页面。"
    },
    "indicators": []
+  },
+  {
+   "event_id": "de-2026-08-25-vw-china-strategy",
+   "date": "2026-08-25",
+   "country": "germany",
+   "event_type": "China",
+   "source_name": "Tagesschau",
+   "source_url": "https://www.tagesschau.de/wirtschaft/unternehmen/vw-china-136.html",
+   "theme_ids": [
+    "industrial_policy_strategic_investment",
+    "fdi_production_networks"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A regional government's suggestion that Volkswagen use China-developed models or methods in German plants; a proposal, not a company decision, and no held indicator measures transfers of product development.",
+    "zh": "德国地方政府建议大众把在中国开发的车型或方法用于德国工厂；这是建议而非企业决定，没有已持有指标衡量产品开发的转移。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hr-2026-09-04-beijing-zagreb-flight",
+   "date": "2026-09-04",
+   "country": "croatia",
+   "event_type": "China",
+   "source_name": "HRT",
+   "source_url": "https://glashrvatske.hrt.hr/en/economy/the-first-flight-from-beijing-arrives-in-zagreb-12891440",
+   "theme_ids": [
+    "fdi_production_networks"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The first Air China flight Beijing–Bucharest–Zagreb (three a week planned); air passenger traffic by route is not held, and the record does not treat the route as trade or investment.",
+    "zh": "中国国际航空北京经布加勒斯特至萨格勒布首航（计划每周三班）；Atlas 未持有按航线划分的航空客运数据，记录也不把航线视为贸易或投资。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hr-2026-10-17-predsjednik-vlade-s-kineskim-ministrom-vanjskih-poslova-vrlo-dobri-odnosi-hrvatske-i-kine-47446",
+   "date": "2026-10-17",
+   "country": "croatia",
+   "event_type": "China",
+   "source_name": "Vlada Republike Hrvatske",
+   "source_url": "https://vlada.gov.hr/predsjednik-vlade-s-kineskim-ministrom-vanjskih-poslova-vrlo-dobri-odnosi-hrvatske-i-kine/47446",
+   "theme_ids": [
+    "fdi_production_networks"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Talks between the Croatian prime minister and China's foreign minister on economic relations; the government page reports no agreement or decision.",
+    "zh": "克罗地亚总理与中国外长就经济关系会谈；政府网站未报道协议或决定。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "sk-2026-11-10-foreign-minister-holds-talks-in-china",
+   "date": "2026-11-10",
+   "country": "slovakia",
+   "event_type": "China",
+   "source_name": "Radio Slovakia International",
+   "source_url": "https://enrsi.stvr.sk/articles/news/468096/foreign-minister-holds-talks-in-china",
+   "theme_ids": [
+    "fdi_production_networks"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Talks between Slovakia's and China's foreign ministers on trade, market access and technology cooperation; no agreement was reported, and trade by partner country is not held.",
+    "zh": "斯洛伐克与中国外长就贸易、市场准入和技术合作会谈；未报道签署协议，Atlas 未持有按伙伴国划分的贸易数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-08-20-emergency-medical-rrf",
+   "date": "2026-08-20",
+   "country": "slovenia",
+   "event_type": "EU_funds",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-08-20-european-recovery-and-resilience-funds-together-towards-the-goal-more-accessible-emergency-medical-assistance/",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A government account of recovery-fund projects for emergency medical access; the record gives no amount or funding stage, and no held indicator measures health-service access.",
+    "zh": "政府介绍复苏基金支持的急救可及性项目；记录未给出金额或资金阶段，也没有已持有指标衡量医疗服务可及性。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-08-20-pnrr-pay-talks",
+   "date": "2026-08-20",
+   "country": "romania",
+   "event_type": "EU_funds",
+   "source_name": "Radio Romania International",
+   "source_url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/august-20-2026-id1050105.html",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Consultations on a unified public-sector pay law, a recovery-plan milestone reported as linked to about €800 million; no agreement was reached, and a milestone is not a payment.",
+    "zh": "就统一公共部门工资法进行磋商，据报道该复苏计划里程碑关系到约 8 亿欧元；未达成一致，里程碑不是付款。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-08-24-public-pay-law",
+   "date": "2026-08-24",
+   "country": "romania",
+   "event_type": "EU_funds",
+   "source_name": "Radio Romania International",
+   "source_url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/august-24-2026-update-id1053421.html",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The unified public-pay law was still under party discussion before an 31 August deadline (about €770 million reported at stake); no decision is recorded.",
+    "zh": "统一公共部门工资法在 8 月 31 日期限前仍由政党讨论（据报道涉及约 7.7 亿欧元）；未记录任何决定。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-08-27-safe-allocation",
+   "date": "2026-08-27",
+   "country": "romania",
+   "event_type": "EU_funds",
+   "source_name": "Radio Romania International",
+   "source_url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/august-27-2026-update-id1054439.html",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "C",
+   "reason_code": null,
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The government allocated €16.6 billion of SAFE defence-loan funds (defence ministry almost €10 billion, transport ministry over €4 billion); an allocation is neither borrowing drawn nor expenditure.",
+    "zh": "政府分配 166 亿欧元 SAFE 国防贷款资金（国防部近 100 亿欧元，交通部逾 40 亿欧元）；分配既不是已提取的借款，也不是支出。"
+   },
+   "indicators": [
+    {
+     "indicator_id": "government_expenditure_gdp",
+     "layers": [
+      {
+       "layer": "canonical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat gov_10a_main",
+       "unit": "% GDP",
+       "definition": "无",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=en&freq=A&unit=PC_GDP&sector=S13&na_item=TE&geo=PL&sinceTimePeriod=2021&untilTimePeriod=2021",
+       "coverage": {
+        "first": "2021",
+        "last": "2025",
+        "count": 5
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:government_expenditure_gdp"
+      },
+      {
+       "layer": "historical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat gov_10a_main",
+       "unit": "% GDP",
+       "definition": "General government total expenditure, % of GDP (ESA 2010)",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?format=JSON&lang=en&unit=PC_GDP&sector=S13&na_item=TR&na_item=TE&geo=AT&geo=DE&geo=SK&geo=SI&geo=CZ&geo=HU&geo=PL&geo=RO&geo=HR&geo=RS",
+       "coverage": {
+        "first": "1995",
+        "last": "2020",
+        "count": 26
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:government_expenditure_gdp"
+      }
+     ],
+     "relationship": "C",
+     "connection": {
+      "en": "If the allocated funds are spent by government units, the spending enters general government expenditure in the year it is recorded; the 2026 annual figure is not published and the national total cannot isolate this programme.",
+      "zh": "若分配的资金由政府单位支出，将在记录年度计入一般政府支出；2026 年年度数据尚未发布，全国总量也无法分离该项目。"
+     },
+     "limitations": [
+      "announcement_not_realised",
+      "annual_not_yet",
+      "aggregate_not_isolable"
+     ],
+     "pending": false,
+     "geo": "romania"
+    }
+   ]
+  },
+  {
+   "event_id": "si-2026-08-31-flood-safety-rrf",
+   "date": "2026-08-31",
+   "country": "slovenia",
+   "event_type": "EU_funds",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-08-31-european-recovery-and-resilience-funds-together-towards-the-goal-better-flood-safety/",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A government account of recovery-fund flood-protection projects; no amount or stage is recorded and no held indicator measures flood safety.",
+    "zh": "政府介绍复苏基金支持的防洪项目；未记录金额或阶段，也没有已持有指标衡量防洪安全。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-09-04-eu-budget-costa",
+   "date": "2026-09-04",
+   "country": "slovenia",
+   "event_type": "EU_funds",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-09-04-slovenia-calls-for-a-balanced-european-budget-that-will-address-common-challenges/",
+   "theme_ids": [
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Slovenia's position on the next multiannual financial framework in talks with the European Council President.",
+    "zh": "斯洛文尼亚在与欧洲理事会主席会谈中表达对下一期多年财政框架的立场。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-08-14-electricity-saving-call",
+   "date": "2026-08-14",
+   "country": "romania",
+   "event_type": "energy",
+   "source_name": "The Guardian / agencies",
+   "source_url": "https://www.lemonde.fr/en/environment/article/2026/08/14/romania-urges-households-and-businesses-to-save-electricity-after-its-only-nuclear-power-plant-shuts-down-over-low-danube-water-levels_6756485_114.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A government call on households and businesses to save electricity after the Cernavodă shutdown; electricity consumption and generation are not held.",
+    "zh": "切尔纳沃德核电停运后政府呼吁家庭和企业节约用电；Atlas 未持有电力消费和发电数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-08-14-moldova-power-effects",
+   "date": "2026-08-14",
+   "country": "romania",
+   "event_type": "energy",
+   "source_name": "The Guardian / agencies",
+   "source_url": "https://www.theguardian.com/world/2026/aug/14/romania-nuclear-plant-shut-down-cernavoda-danube-river-water-drought",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Effects of the Cernavodă outage on Moldova's power supply arrangements; cross-border electricity flows are not held, and Moldova is outside the Atlas scope.",
+    "zh": "切尔纳沃德停运对摩尔多瓦电力供应安排的影响；Atlas 未持有跨境电力流量数据，摩尔多瓦也不在研究范围内。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-08-15-paks-second-barge-plan",
+   "date": "2026-08-15",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "The Budapest Times",
+   "source_url": "https://www.budapesttimes.hu/category/hungary/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "source_insufficient",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Preparations for a second stage of barge works to keep Paks cooling water available; the record cites a general category page, so the specific report cannot be identified.",
+    "zh": "为保障帕克什核电站冷却水而准备第二阶段驳船工程；记录引用的是栏目页，无法确认具体报道。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-08-16-paks-barge-operation",
+   "date": "2026-08-16",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "The Budapest Times",
+   "source_url": "https://www.budapesttimes.hu/category/hungary/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "source_insufficient",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Temporary barge works near Paks to maintain cooling conditions; the record cites a general category page, and nuclear output is not held.",
+    "zh": "在帕克什附近实施临时驳船工程以维持冷却条件；记录引用的是栏目页，Atlas 也未持有核电产量数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-08-19-gas-storage",
+   "date": "2026-08-19",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "tagesschau.de",
+   "source_url": "https://www.tagesschau.de/archiv/allemeldungen",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Public discussion of German gas storage levels before winter; gas storage is not held and gas import dependency is pending (the record cites a general archive page).",
+    "zh": "入冬前德国储气水平的公开讨论；Atlas 未持有储气数据，天然气进口依赖度仍待接入（记录引用的是新闻总档案页）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-08-19-fuel-prices",
+   "date": "2026-08-19",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "tagesschau.de",
+   "source_url": "https://www.tagesschau.de/archiv/allemeldungen",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "B",
+   "reason_code": null,
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A report linking low Rhine water and oil prices to higher German pump prices; consumer energy prices are the relevant held measure as context (the record cites a general archive page).",
+    "zh": "报道把莱茵河低水位和油价与德国加油站价格上升联系起来；居民能源价格是可作背景的已持有指标（记录引用的是新闻总档案页）。"
+   },
+   "indicators": [
+    {
+     "indicator_id": "hicp_energy_annual_rate",
+     "layers": [
+      {
+       "layer": "macro_driver_monthly",
+       "frequency": "monthly",
+       "transformation": "yoy_rate",
+       "dataset": "Eurostat prc_hicp_minr ECOICOP-2 NRG",
+       "unit": "%",
+       "definition": "prc_hicp_minr:NRG:RCH_A",
+       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
+       "coverage": {
+        "first": "2015-01",
+        "last": "2026-07",
+        "count": 139
+       },
+       "observations_after_event": 0,
+       "explorer_key": "macro:hicp_energy_annual_rate:yoy_rate"
+      }
+     ],
+     "transformation": "yoy_rate",
+     "relationship": "B",
+     "connection": {
+      "en": "HICP energy covers fuels for transport together with household energy; it describes the price environment, and the two named factors cannot be separated from taxes and wholesale markets.",
+      "zh": "HICP 能源同时涵盖交通燃料和家庭能源；它描述价格环境，报道所指两项因素无法与税费和批发市场分开。"
+     },
+     "limitations": [
+      "prices_multi_cause",
+      "monthly_not_yet",
+      "descriptive_only"
+     ],
+     "pending": false,
+     "geo": "germany"
+    }
+   ]
+  },
+  {
+   "event_id": "de-2026-08-20-climate-policy",
+   "date": "2026-08-20",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "tagesschau.de",
+   "source_url": "https://www.tagesschau.de/inland/innenpolitik/klimapolitik-bundesregierung-partzsch-100.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "An interview on federal climate-policy constraints and priorities; no new law or measure is recorded.",
+    "zh": "关于联邦气候政策约束和重点的访谈；未记录新的法律或措施。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "sk-2026-08-24-jess-share-valuation",
+   "date": "2026-08-24",
+   "country": "slovakia",
+   "event_type": "energy",
+   "source_name": "TASR",
+   "source_url": "https://etasr.sk/article/23640188",
+   "theme_ids": [
+    "energy_dependency_transition",
+    "fdi_production_networks"
+   ],
+   "classification": "C",
+   "reason_code": null,
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Slovakia will have a second consultancy review the €189 million valuation of ČEZ's stake in the nuclear joint venture JESS; if a Slovak buyer later acquires the stake, a Czech direct investment would be withdrawn, but no transaction is recorded.",
+    "zh": "斯洛伐克将请另一家咨询机构复核捷克电力公司所持 JESS 核能合资公司股份的 1.89 亿欧元估值；若日后由斯洛伐克买方收购该股份，将构成捷克直接投资的撤出，但尚无交易记录。"
+   },
+   "indicators": [
+    {
+     "indicator_id": "fdi_inflow",
+     "layers": [
+      {
+       "layer": "canonical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat bop_fdi6_flow",
+       "unit": "百万欧元",
+       "definition": "BPM6 直接投资负债流入；负值表示净减少，不直接解释为依赖高低。",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?lang=en&freq=A&currency=MIO_EUR&nace_r2=FDI&stk_flow=LIAB&entity=TOTAL&fdi_item=DI__D__F&partner=WRL_REST&geo=PL&sinceTimePeriod=2021&untilTimePeriod=2021",
+       "coverage": {
+        "first": "2021",
+        "last": "2024",
+        "count": 4
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:fdi_inflow"
+      },
+      {
+       "layer": "historical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat bop_fdi6_flow",
+       "unit": "百万欧元",
+       "definition": "Direct investment liabilities, net incurrence, million EUR (BPM6/BMD4, Eurostat bop_fdi6_flow)",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&stk_flow=LIAB&entity=TOTAL&fdi_item=DI__D__F&partner=WRL_REST&geo=AT&geo=DE&geo=SK&geo=SI&geo=CZ&geo=HU&geo=PL&geo=RO&geo=HR&geo=RS",
+       "coverage": null,
+       "observations_after_event": 0,
+       "explorer_key": "annual:fdi_inflow"
+      }
+     ],
+     "relationship": "C",
+     "connection": {
+      "en": "A purchase of a non-resident's equity in a resident enterprise by a resident would be recorded as a reduction of direct-investment liabilities (a negative inward flow) in the year of the transaction; only a valuation review exists, and the national total cannot isolate one transaction.",
+      "zh": "若居民购入非居民在居民企业中的股权，将在交易年度记为直接投资负债减少（负的流入）；目前只有估值复核，全国总量也无法分离单笔交易。"
+     },
+     "limitations": [
+      "announcement_not_realised",
+      "aggregate_not_isolable",
+      "fdi_entity_total"
+     ],
+     "pending": false,
+     "geo": "slovakia"
+    }
+   ]
+  },
+  {
+   "event_id": "ro-2026-08-24-hydrogen-law",
+   "date": "2026-08-24",
+   "country": "romania",
+   "event_type": "energy",
+   "source_name": "Radio Romania International",
+   "source_url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/august-24-2026-update-id1053421.html",
+   "theme_ids": [
+    "energy_dependency_transition",
+    "eu_funding_development"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The Senate fast-tracked a hydrogen law, a recovery-plan milestone reported as linked to a €2.84 billion payment request; the law was not yet adopted, a request is not a payment, and no held indicator measures hydrogen.",
+    "zh": "参议院加快审议氢能法，据报道这一复苏计划里程碑关系到 28.4 亿欧元付款申请；该法尚未通过，申请不是付款，也没有已持有指标衡量氢能。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-08-24-climate-roadmap-talks",
+   "date": "2026-08-24",
+   "country": "austria",
+   "event_type": "energy",
+   "source_name": "ORF",
+   "source_url": "https://orf.at/stories/3440034/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The finance minister expects difficult negotiations on a climate roadmap due by end-2027; the roadmap does not yet exist.",
+    "zh": "财政部长预计 2027 年底前制定气候路线图的谈判将很艰难；路线图尚不存在。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-08-27-parliament-paks-debate",
+   "date": "2026-08-27",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "Index",
+   "source_url": "https://index.hu/belfold/2026/08/27/paks-lelegeztetogep-botrany-es-rekord-szomegvonas-a-parlamentben/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A parliamentary debate on water-level risks at Paks, drought measures and a procurement dispute; statements are attributed and no measure is recorded.",
+    "zh": "议会就帕克什水位风险、抗旱措施和一项采购争议进行辩论；发言按归属记录，未记录任何措施。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-08-29-tiszalok-hydropower-stop",
+   "date": "2026-08-29",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "Index",
+   "source_url": "https://index.hu/belfold/2026/08/29/tisza-alacsony-vizallas-tiszalok-vizeromu-energiaellatas-paks-atomeromu-szakacs-peter-lajos",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The Tiszalök hydropower plant stopped because of low river levels; authorities said regional supply was secured and generation is a secondary function. Electricity generation is not held.",
+    "zh": "蒂萨洛克水电站因河流水位过低停运；有关部门表示区域供电有保障，发电是次要功能。Atlas 未持有发电数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-08-29-fuel-price-brake",
+   "date": "2026-08-29",
+   "country": "austria",
+   "event_type": "energy",
+   "source_name": "ORF",
+   "source_url": "https://orf.at/stories/3440568/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The trade-union federation asked for an extension of the expiring fuel-price measure; a request, not a decision (the later adoption is reviewed separately).",
+    "zh": "工会联合会要求延长即将到期的燃油价格措施；这是诉求而非决定（后续通过的措施另行审核）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-09-02-emissions-rise",
+   "date": "2026-09-02",
+   "country": "austria",
+   "event_type": "energy",
+   "source_name": "ORF",
+   "source_url": "https://orf.at/stories/3440995/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The Environment Agency's preliminary estimate of a 0.7% rise in 2025 greenhouse-gas emissions (about 67 Mt CO2e); greenhouse-gas emissions are not held.",
+    "zh": "环境署初步估算 2025 年温室气体排放增加 0.7%（约 6700 万吨二氧化碳当量）；Atlas 未持有温室气体排放数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-09-03-energy-policy",
+   "date": "2026-09-03",
+   "country": "slovenia",
+   "event_type": "energy",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-09-03-9th-regular-session-of-the-government-of-the-republic-of-slovenia/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The government set long-term energy-policy priorities (security of supply, price competitiveness, system stability, domestic production); priorities are not measures (the excise proposal is reviewed separately).",
+    "zh": "政府提出长期能源政策重点（供应安全、价格竞争力、系统稳定、国内生产）；重点不是措施（消费税提案另行审核）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "pl-2026-09-04-sewage-water-power-plants",
+   "date": "2026-09-04",
+   "country": "poland",
+   "event_type": "energy",
+   "source_name": "Notes from Poland",
+   "source_url": "https://notesfrompoland.com/2026/09/04/poland-to-begin-using-sewage-water-to-cool-power-plants/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Plans to cool power plants with treated wastewater; no held indicator measures cooling-water use.",
+    "zh": "计划用处理后的污水冷却电厂；没有已持有指标衡量冷却用水。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-09-05-grid-sabotage",
+   "date": "2026-09-05",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "Tagesschau",
+   "source_url": "https://www.tagesschau.de/inland/fahndung-sabotage-stromnetz-100.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Police investigated attempted sabotage near substations in three states; no supply loss is recorded and no held indicator measures grid security.",
+    "zh": "警方调查三个州变电设施附近的未遂破坏；未记录供电损失，也没有已持有指标衡量电网安全。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-09-08-strom-sabotage-polizei-nimmt-verdaechtigen-fest-100",
+   "date": "2026-09-08",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "ZDFheute",
+   "source_url": "https://www.zdfheute.de/politik/deutschland/strom-sabotage-polizei-nimmt-verdaechtigen-fest-100.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "An arrest in the grid-sabotage investigation; a criminal procedure has no quantity measured by a held indicator.",
+    "zh": "电网破坏调查中有人被捕；刑事程序没有可由已持有指标衡量的数量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-09-09-magyar-austria-has-filed-a-complaint-against-hungary-in-brussels-over-the-construction-of-the-w",
+   "date": "2026-09-09",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "Telex",
+   "source_url": "https://telex.hu/english/2026/09/09/magyar-austria-has-filed-a-complaint-against-hungary-in-brussels-over-the-construction-of-the-weir-at-paks",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Conflicting statements on whether Austria complained to Brussels about a Danube weir near Paks; only the public statements are recorded.",
+    "zh": "关于奥地利是否就帕克什附近多瑙河拦河堰向布鲁塞尔投诉的说法相互矛盾；只记录公开表态。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "ro-2026-09-10-law-on-hydroelectric-power-plants-in-protected-areas-id1058063",
+   "date": "2026-09-10",
+   "country": "romania",
+   "event_type": "energy",
+   "source_name": "Radio Romania International",
+   "source_url": "https://www.rri.ro/en/news-and-current-affairs/today-in-the-news/law-on-hydroelectric-power-plants-in-protected-areas-id1058063.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A law signed by the president allowing boundary exceptions in protected areas for hydropower projects started before 29 June 2007; hydropower capacity and generation are not held.",
+    "zh": "总统签署法律，允许 2007 年 6 月 29 日前启动的水电项目在保护区边界上例外处理；Atlas 未持有水电装机和发电数据。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "pl-2026-09-11-poland-and-other-v4-countries-will-block-eu-measures-that-raise-energy-costs-warns-tusk",
+   "date": "2026-09-11",
+   "country": "poland",
+   "event_type": "energy",
+   "source_name": "Notes from Poland",
+   "source_url": "https://notesfrompoland.com/2026/09/11/poland-and-other-v4-countries-will-block-eu-measures-that-raise-energy-costs-warns-tusk/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The prime minister's stated intention to oppose EU climate measures that raise energy costs; a position, not a decision.",
+    "zh": "总理表示将反对推高能源成本的欧盟气候措施；这是立场而非决定。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "rs-2026-09-24-nis-asks-ofac-to-extend-license",
+   "date": "2026-09-24",
+   "country": "serbia",
+   "event_type": "energy",
+   "source_name": "N1",
+   "source_url": "https://n1info.rs/english/news/nis-asks-ofac-to-extend-license/",
+   "theme_ids": [
+    "energy_dependency_transition",
+    "fdi_production_networks"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "NIS applied to the US Treasury (OFAC) to extend its temporary operating licence; an application is not a decision (the extension is reviewed separately).",
+    "zh": "NIS 向美国财政部外国资产控制办公室申请延长临时运营许可；申请不是决定（延期另行审核）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "rs-2026-09-24-vucic-expresses-hope-for-a-new-gas-deal-with-russia",
+   "date": "2026-09-24",
+   "country": "serbia",
+   "event_type": "energy",
+   "source_name": "N1",
+   "source_url": "https://n1info.rs/english/news/vucic-expresses-hope-for-a-new-gas-deal-with-russia/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The president's stated hope for a new gas agreement with Russia; no agreement is recorded (the later extension statement is reviewed separately).",
+    "zh": "总统表示希望与俄罗斯达成新的天然气协议；未记录协议（其后的延期表态另行审核）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "rs-2026-09-30-ofac-extends-nis-operating-license",
+   "date": "2026-09-30",
+   "country": "serbia",
+   "event_type": "energy",
+   "source_name": "N1",
+   "source_url": "https://n1info.rs/english/news/ofac-extends-nis-operating-license/",
+   "theme_ids": [
+    "energy_dependency_transition",
+    "fdi_production_networks"
+   ],
+   "classification": "B",
+   "reason_code": null,
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "OFAC extended NIS's operating licence by one month, keeping the Pančevo refinery running while the sale of the Russian-held stake was negotiated; import dependency is background, and the stake sale is a direct-investment research topic only.",
+    "zh": "外国资产控制办公室将 NIS 运营许可延长一个月，潘切沃炼油厂继续运行，俄方股权出售仍在谈判；进口依赖度只是背景，股权出售仅是直接投资研究课题。"
+   },
+   "indicators": [
+    {
+     "indicator_id": "energy_import_dependency",
+     "layers": [
+      {
+       "layer": "canonical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat nrg_ind_id",
+       "unit": "%",
+       "definition": "无",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=en&freq=A&unit=PC&siec=TOTAL&geo=PL&sinceTimePeriod=2021&untilTimePeriod=2021",
+       "coverage": {
+        "first": "2021",
+        "last": "2024",
+        "count": 4
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:energy_import_dependency"
+      },
+      {
+       "layer": "historical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat nrg_ind_id",
+       "unit": "%",
+       "definition": "Energy import dependency, all products, % (Eurostat nrg_ind_id, current energy-balance methodology for the whole series)",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?format=JSON&lang=en&unit=PC&siec=TOTAL&geo=AT&geo=DE&geo=SK&geo=SI&geo=CZ&geo=HU&geo=PL&geo=RO&geo=HR&geo=RS",
+       "coverage": {
+        "first": "1999",
+        "last": "2020",
+        "count": 22
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:energy_import_dependency"
+      }
+     ],
+     "relationship": "B",
+     "connection": {
+      "en": "The refinery processes imported crude; import dependency describes Serbia's reliance on imported energy around the licence decisions.",
+      "zh": "炼油厂加工进口原油；进口依赖度描述许可决定前后塞尔维亚对进口能源的依赖。"
+     },
+     "limitations": [
+      "dependency_no_supplier",
+      "descriptive_only"
+     ],
+     "pending": false,
+     "geo": "serbia"
+    },
+    {
+     "indicator_id": "fdi_inflow",
+     "layers": [
+      {
+       "layer": "canonical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat bop_fdi6_flow",
+       "unit": "百万欧元",
+       "definition": "BPM6 直接投资负债流入；负值表示净减少，不直接解释为依赖高低。",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?lang=en&freq=A&currency=MIO_EUR&nace_r2=FDI&stk_flow=LIAB&entity=TOTAL&fdi_item=DI__D__F&partner=WRL_REST&geo=PL&sinceTimePeriod=2021&untilTimePeriod=2021",
+       "coverage": {
+        "first": "2021",
+        "last": "2024",
+        "count": 4
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:fdi_inflow"
+      },
+      {
+       "layer": "historical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat bop_fdi6_flow",
+       "unit": "百万欧元",
+       "definition": "Direct investment liabilities, net incurrence, million EUR (BPM6/BMD4, Eurostat bop_fdi6_flow)",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&stk_flow=LIAB&entity=TOTAL&fdi_item=DI__D__F&partner=WRL_REST&geo=AT&geo=DE&geo=SK&geo=SI&geo=CZ&geo=HU&geo=PL&geo=RO&geo=HR&geo=RS",
+       "coverage": {
+        "first": "2013",
+        "last": "2020",
+        "count": 8
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:fdi_inflow"
+      }
+     ],
+     "relationship": "C",
+     "connection": {
+      "en": "A sale of the Russian-held stake to another non-resident would change the direct investor; a sale to a resident would reduce direct-investment liabilities. No transaction, price or buyer is recorded.",
+      "zh": "俄方股权若出售给其他非居民，将改变直接投资者；若出售给居民，将减少直接投资负债。目前没有交易、价格或买方记录。"
+     },
+     "limitations": [
+      "announcement_not_realised",
+      "aggregate_not_isolable",
+      "fdi_entity_total"
+     ],
+     "pending": false,
+     "geo": "serbia"
+    }
+   ]
+  },
+  {
+   "event_id": "hu-2026-10-07-member-of-group-that-planted-explosives-near-gas-pipeline-between-serbia-and-hungary-the-week-b",
+   "date": "2026-10-07",
+   "country": "hungary",
+   "event_type": "energy",
+   "source_name": "Telex",
+   "source_url": "https://telex.hu/english/2026/10/07/member-of-group-that-planted-explosives-near-gas-pipeline-between-serbia-and-hungary-the-week-before-elections-convicted",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A court in Subotica sentenced one defendant under a plea agreement in the pipeline-explosives case; a criminal judgment has no quantity measured by a held indicator.",
+    "zh": "苏博蒂察法院依据认罪协议判处管道爆炸物案一名被告；刑事判决没有可由已持有指标衡量的数量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "sk-2026-10-13-fico-sufficient-electricity-supply-at-affordable-price-foundation-of-stability",
+   "date": "2026-10-13",
+   "country": "slovakia",
+   "event_type": "energy",
+   "source_name": "TASR",
+   "source_url": "https://newsnow.tasr.sk/fico-sufficient-electricity-supply-at-affordable-price-foundation-of-stability/",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The prime minister's statement on affordable electricity, describing Mochovce unit 4 grid connection as planned that day; the connection itself is reviewed separately.",
+    "zh": "总理就可负担电力发表讲话，称莫霍夫采 4 号机组计划当日并网；并网本身另行审核。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hr-2026-11-05-predsjednik-vlade-s-povjerenikom-jorgensenom-o-energetskoj-sigurnosti",
+   "date": "2026-11-05",
+   "country": "croatia",
+   "event_type": "energy",
+   "source_name": "Vlada Republike Hrvatske",
+   "source_url": "https://vlada.gov.hr/predsjednik-vlade-s-povjerenikom-jorgensenom-o-energetskoj-sigurnosti-i-priustivom-stanovanju/47561",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Talks with the EU energy commissioner on energy security, prices and housing; the government page reports no agreement, and the price caps mentioned are reviewed as separate events.",
+    "zh": "与欧盟能源委员就能源安全、价格和住房会谈；政府网站未报道协议，提及的限价措施作为单独事件审核。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-11-08-cop31-startet-kanzler-fehlt-bei-weltklimakonferenz",
+   "date": "2026-11-08",
+   "country": "germany",
+   "event_type": "energy",
+   "source_name": "ZDFheute",
+   "source_url": "https://www.zdfheute.de/politik/deutschland/merz-weltklimakonferenz-absage-100.html",
+   "theme_ids": [
+    "energy_dependency_transition"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "COP31 opened without the German chancellor; the reported climate-finance figures (€4.7 billion of a €6 billion annual pledge) are not measured by any held indicator.",
+    "zh": "COP31 开幕，德国总理未出席；报道的气候融资数字（每年 60 亿欧元承诺中的 47 亿欧元）不在任何已持有指标中。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-08-14-roundwood-purchases",
+   "date": "2026-08-14",
+   "country": "slovenia",
+   "event_type": "industrial_policy",
+   "source_name": "Statistical Office of the Republic of Slovenia",
+   "source_url": "https://www.stat.si/StatWeb/en/Home/Index",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A monthly statistical release on roundwood purchases; forestry purchases are not held (the record cites the statistical office's home page).",
+    "zh": "原木采购月度统计发布；Atlas 未持有林业采购数据（记录引用的是统计局主页）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-08-14-used-vehicle-registrations",
+   "date": "2026-08-14",
+   "country": "austria",
+   "event_type": "industrial_policy",
+   "source_name": "Statistics Austria",
+   "source_url": "https://www.statistik.at/en/medien/release-calendar",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A release on used-vehicle registrations for January–July; vehicle registrations are not held (the record cites the release calendar).",
+    "zh": "1–7 月二手车登记数据发布；Atlas 未持有车辆登记数据（记录引用的是发布日历）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "cz-2026-08-17-government-agenda",
+   "date": "2026-08-17",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "捷克政府",
+   "source_url": "https://vlada.gov.cz/cz/media-centrum/ocekavane-udalosti/17--srpna-2026-schuze-vlady-cr-228329/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A cabinet agenda listing consumer protection, high-speed-rail spatial planning, digital innovation hubs and municipal finance monitoring; agenda items are not adopted measures and none has a quantity measured by a held indicator.",
+    "zh": "内阁议程列有消费者保护、高速铁路空间规划、数字创新中心和地方财政监测；议程项目不是已通过的措施，也没有可由已持有指标衡量的数量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "cz-2026-08-17-digital-consumer-law",
+   "date": "2026-08-17",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "捷克政府",
+   "source_url": "https://vlada.gov.cz/cz/media-centrum/ocekavane-udalosti/17--srpna-2026-schuze-vlady-cr-228329/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A draft amendment on consumer protection in digital transactions on the cabinet agenda; no held indicator measures it.",
+    "zh": "内阁议程中的数字交易消费者保护修法草案；没有已持有指标衡量该事项。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "cz-2026-08-17-digital-innovation-centres",
+   "date": "2026-08-17",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "捷克政府",
+   "source_url": "https://vlada.gov.cz/cz/media-centrum/ocekavane-udalosti/17--srpna-2026-schuze-vlady-cr-228329/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Support for European digital innovation hubs on the cabinet agenda; no amount or disbursement is recorded and no held indicator measures it.",
+    "zh": "内阁议程中的欧洲数字创新中心支持方案；未记录金额或拨付，也没有已持有指标衡量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "cz-2026-08-17-cybersecurity-strategy",
+   "date": "2026-08-17",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "捷克政府",
+   "source_url": "https://vlada.gov.cz/cz/media-centrum/ocekavane-udalosti/17--srpna-2026-schuze-vlady-cr-228329/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Tasks under the national cybersecurity strategy on the cabinet agenda; no held indicator measures them.",
+    "zh": "内阁议程中的国家网络安全战略任务；没有已持有指标衡量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "rs-2026-08-18-bakery-inspections",
+   "date": "2026-08-18",
+   "country": "serbia",
+   "event_type": "industrial_policy",
+   "source_name": "塞尔维亚政府",
+   "source_url": "https://www.srbija.gov.rs/index.php/en",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Market inspections in the bakery sector; enforcement actions have no quantity measured by a held indicator (the record cites the government home page).",
+    "zh": "烘焙行业市场检查；执法行动没有可由已持有指标衡量的数量（记录引用的是政府主页）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-08-18-vehicle-stock",
+   "date": "2026-08-18",
+   "country": "austria",
+   "event_type": "industrial_policy",
+   "source_name": "Statistics Austria",
+   "source_url": "https://www.statistik.at/en/medien/release-calendar",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "E",
+   "reason_code": "indicator_not_held",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A release on the motor-vehicle stock at end-July; vehicle stocks are not held (the record cites the release calendar).",
+    "zh": "截至 7 月底机动车保有量发布；Atlas 未持有车辆保有量数据（记录引用的是发布日历）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-08-24-agriculture-policy",
+   "date": "2026-08-24",
+   "country": "slovenia",
+   "event_type": "industrial_policy",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-08-24-prime-minister-janez-jansa-visits-the-international-fair-of-agriculture-and-food/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The prime minister's commitment at an agricultural fair to reduce administrative burdens; a commitment, not a measure.",
+    "zh": "总理在农业博览会上承诺减少行政障碍；这是承诺而非措施。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-08-26-public-consultation-ai",
+   "date": "2026-08-26",
+   "country": "hungary",
+   "event_type": "industrial_policy",
+   "source_name": "Index",
+   "source_url": "https://index.hu/belfold/2026/08/26/ai-summit-nemzeti-konzultacio-mesterseges-intelligencia-kozhang-tarsadalmi-egyeztetes-aisummit2026/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Expert discussion of AI use in a party's public-consultation platform; a political-process question with no quantity measured by a held indicator.",
+    "zh": "专家讨论某政党公众咨询平台中的人工智能使用；这是政治程序问题，没有可由已持有指标衡量的数量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "sk-2026-08-27-zvs-supply-chain-allegation",
+   "date": "2026-08-27",
+   "country": "slovakia",
+   "event_type": "industrial_policy",
+   "source_name": "TASR",
+   "source_url": "https://etasr.sk/article/23648256",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Opposition MPs alleged that the partly state-owned ZVS Holding loses profit through supply-chain arrangements and called for a review; an allegation, not an audit finding.",
+    "zh": "反对党议员指称部分国有的 ZVS Holding 通过供应链安排损失利润并要求审查；这是指控而非审计结论。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "cz-2026-08-29-military-crisis-system",
+   "date": "2026-08-29",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "Radio Prague International",
+   "source_url": "https://english.radio.cz/czech-military-developing-new-crisis-information-system-8895969",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The army is developing a crisis information system; no amount is recorded and no held indicator measures it.",
+    "zh": "军队正在开发危机信息系统；未记录金额，也没有已持有指标衡量。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "si-2026-09-02-economy-environment",
+   "date": "2026-09-02",
+   "country": "slovenia",
+   "event_type": "industrial_policy",
+   "source_name": "GOV.SI",
+   "source_url": "https://www.gov.si/en/news/2026-09-02-prime-minister-janez-jansa-the-government-takes-the-economy-seriously-and-is-committed-to-creating-a-stable-environment-for-development/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The prime minister's commitment to a stable business environment at a crafts and small-business forum; a statement, not a measure.",
+    "zh": "总理在手工业和小企业论坛上承诺稳定的营商环境；这是表态而非措施。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "at-2026-09-03-ai-public-administration",
+   "date": "2026-09-03",
+   "country": "austria",
+   "event_type": "industrial_policy",
+   "source_name": "ORF",
+   "source_url": "https://orf.at/stories/3440894/",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A bill to allow digital assistants and some automated administrative decisions, still in parliament; no held indicator measures public-administration automation.",
+    "zh": "允许数字助手和部分自动化行政决定的法案仍在议会审议；没有已持有指标衡量公共管理自动化。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-09-04-vw-site-protection",
+   "date": "2026-09-04",
+   "country": "germany",
+   "event_type": "industrial_policy",
+   "source_name": "Tagesschau",
+   "source_url": "https://www.tagesschau.de/inland/innenpolitik/vw-sparmassnahmen-politische-reaktionen-100.html",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The federal labour minister asked Volkswagen to keep four German plants; a government position, not a company decision (the savings plan is reviewed separately).",
+    "zh": "联邦劳工部长要求大众保留四家德国工厂；这是政府立场而非企业决定（节支计划另行审核）。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-09-04-auto-industry-support-poll",
+   "date": "2026-09-04",
+   "country": "germany",
+   "event_type": "industrial_policy",
+   "source_name": "Tagesschau",
+   "source_url": "https://www.tagesschau.de/inland/deutschlandtrend/deutschlandtrend-september-automobilindustrie-102.html",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "position_statement_only",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A survey in which most respondents supported state aid for the car industry; opinions are not a policy measure.",
+    "zh": "调查显示多数受访者支持国家援助汽车产业；民意不是政策措施。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "de-2026-09-05-berlin-cyber-data",
+   "date": "2026-09-05",
+   "country": "germany",
+   "event_type": "industrial_policy",
+   "source_name": "Tagesschau",
+   "source_url": "https://www.tagesschau.de/inland/regional/berlin/hackergruppe-berlin-daten-veroeffentlichung-100.html",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "Data stolen from Berlin's administration were published after a cyberattack; no held indicator measures it.",
+    "zh": "柏林行政系统遭网络攻击后被窃数据被公开；没有已持有指标衡量该事项。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hr-2026-10-16-nacionalnim-planom-zelimo-ubrzati-primjenu-umjetne-inteligencije-u-gospodarstvu-javnom-sektoru-i-drustvu-47444",
+   "date": "2026-10-16",
+   "country": "croatia",
+   "event_type": "industrial_policy",
+   "source_name": "Vlada Republike Hrvatske",
+   "source_url": "https://vlada.gov.hr/nacionalnim-planom-zelimo-ubrzati-primjenu-umjetne-inteligencije-u-gospodarstvu-javnom-sektoru-i-drustvu/47444",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "official_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "A draft national AI plan to 2032 with planned investment of €932.1 million (first action plan €382.1 million) put to public consultation; a planned amount is not expenditure and no held indicator measures AI investment.",
+    "zh": "提交公众咨询的 2032 年人工智能国家计划草案，计划投资 9.321 亿欧元（第一期行动计划 3.821 亿欧元）；计划金额不是支出，也没有已持有指标衡量人工智能投资。"
+   },
+   "indicators": []
+  },
+  {
+   "event_id": "hu-2026-11-09-egyiptom-vasut-mav-vitezy-david-dunakeszi",
+   "date": "2026-11-09",
+   "country": "hungary",
+   "event_type": "industrial_policy",
+   "source_name": "Telex",
+   "source_url": "https://telex.hu/gazdasag/2026/11/09/egyiptom-vasut-mav-vitezy-david-sziszi-dunakeszi",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "C",
+   "reason_code": null,
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The government plans to settle a 2018 railcar contract with Egypt: 44 cars to be remanufactured at Dunakeszi for delivery by October 2027, with an Eximbank loan of about €1 billion reportedly extended; terms are unpublished, and an export credit is not direct investment.",
+    "zh": "政府计划了结 2018 年对埃及铁路车辆合同：杜瑙凯西工厂再制造 44 节车厢，2027 年 10 月前交付，据报道进出口银行约 10 亿欧元贷款延期；条款未公开，出口信贷不是直接投资。"
+   },
+   "indicators": [
+    {
+     "indicator_id": "exports_goods_services",
+     "layers": [
+      {
+       "layer": "canonical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat nama_10_gdp",
+       "unit": "百万欧元",
+       "definition": "无",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&freq=A&unit=CP_MEUR&na_item=P6&geo=PL&sinceTimePeriod=2021&untilTimePeriod=2021",
+       "coverage": {
+        "first": "2021",
+        "last": "2025",
+        "count": 5
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:exports_goods_services"
+      },
+      {
+       "layer": "historical_annual",
+       "frequency": "annual",
+       "transformation": null,
+       "dataset": "Eurostat nama_10_gdp",
+       "unit": "百万欧元",
+       "definition": "Exports of goods and services, current prices, million EUR (ESA 2010)",
+       "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=en&unit=CP_MEUR&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P6&na_item=P7&geo=AT&geo=DE&geo=SK&geo=SI&geo=CZ&geo=HU&geo=PL&geo=RO&geo=HR&geo=RS",
+       "coverage": {
+        "first": "1995",
+        "last": "2020",
+        "count": 26
+       },
+       "observations_after_event": 0,
+       "explorer_key": "annual:exports_goods_services"
+      }
+     ],
+     "relationship": "C",
+     "connection": {
+      "en": "Deliveries of the remaining cars would be recorded as goods exports when ownership passes, possibly in 2027; the contract value and delivery dates are not confirmed, and a national total cannot isolate one contract.",
+      "zh": "其余车厢交付时，在所有权转移时计入货物出口，可能在 2027 年；合同金额和交付日期未经确认，全国总量也无法分离单一合同。"
+     },
+     "limitations": [
+      "announcement_not_realised",
+      "aggregate_not_isolable",
+      "annual_not_yet",
+      "partner_not_held"
+     ],
+     "pending": false,
+     "geo": "hungary"
+    }
+   ]
+  },
+  {
+   "event_id": "cz-2026-11-09-czech-government-approves-creation-artificial-intelligence-council",
+   "date": "2026-11-09",
+   "country": "czechia",
+   "event_type": "industrial_policy",
+   "source_name": "Radio Prague International",
+   "source_url": "https://english.radio.cz/czech-government-approves-creation-artificial-intelligence-council-8902181",
+   "theme_ids": [
+    "industrial_policy_strategic_investment"
+   ],
+   "classification": "D",
+   "reason_code": "no_quantitative_channel",
+   "evidence_status": "media_record_admitted",
+   "extends_event_analysis": false,
+   "summary": {
+    "en": "The government created an AI council chaired by the prime minister and approved a regulatory bill still before parliament; no held indicator measures AI policy.",
+    "zh": "政府设立由总理主持的人工智能委员会并通过仍待议会审议的监管法案；没有已持有指标衡量人工智能政策。"
+   },
+   "indicators": []
   }
  ],
  "coverage_matrix": [
@@ -10319,7 +11764,7 @@
     "A": 1,
     "B": 0,
     "C": 1,
-    "D": 2,
+    "D": 4,
     "E": 1
    },
    "investment_records": 0,
@@ -10374,8 +11819,8 @@
    "events_mapped": {
     "A": 0,
     "B": 1,
-    "C": 1,
-    "D": 1,
+    "C": 2,
+    "D": 2,
     "E": 1
    },
    "investment_records": 3,
@@ -10427,8 +11872,8 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 0,
-    "E": 3
+    "D": 3,
+    "E": 6
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -10481,7 +11926,7 @@
     "A": 0,
     "B": 1,
     "C": 0,
-    "D": 2,
+    "D": 8,
     "E": 0
    },
    "investment_records": 0,
@@ -10588,7 +12033,7 @@
     "A": 0,
     "B": 1,
     "C": 0,
-    "D": 0,
+    "D": 1,
     "E": 1
    },
    "investment_records": 1,
@@ -10613,8 +12058,8 @@
    "events_mapped": {
     "A": 0,
     "B": 1,
-    "C": 0,
-    "D": 0,
+    "C": 1,
+    "D": 1,
     "E": 0
    },
    "investment_records": 1,
@@ -10637,8 +12082,8 @@
    "events_mapped": {
     "A": 0,
     "B": 1,
-    "C": 1,
-    "D": 2,
+    "C": 2,
+    "D": 3,
     "E": 0
    },
    "investment_records": 0,
@@ -10692,7 +12137,7 @@
     "A": 0,
     "B": 2,
     "C": 0,
-    "D": 0,
+    "D": 4,
     "E": 2
    },
    "investment_records": 0,
@@ -10718,7 +12163,7 @@
     "A": 0,
     "B": 1,
     "C": 0,
-    "D": 1,
+    "D": 2,
     "E": 0
    },
    "investment_records": 0,
@@ -10740,10 +12185,10 @@
    "case_ids": [],
    "events_mapped": {
     "A": 0,
-    "B": 1,
+    "B": 2,
     "C": 0,
-    "D": 0,
-    "E": 3
+    "D": 4,
+    "E": 4
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -10844,8 +12289,8 @@
     "A": 0,
     "B": 4,
     "C": 1,
-    "D": 1,
-    "E": 0
+    "D": 2,
+    "E": 3
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -10871,8 +12316,8 @@
    "events_mapped": {
     "A": 0,
     "B": 0,
-    "C": 1,
-    "D": 1,
+    "C": 2,
+    "D": 4,
     "E": 2
    },
    "investment_records": 0,
@@ -10887,7 +12332,7 @@
    "country": "slovenia",
    "theme_id": "industrial_policy_strategic_investment",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
     "admitted": 4,
     "defined": 4
@@ -10898,8 +12343,8 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 0,
-    "E": 0
+    "D": 2,
+    "E": 1
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -10948,7 +12393,7 @@
     "A": 0,
     "B": 0,
     "C": 1,
-    "D": 1,
+    "D": 2,
     "E": 0
    },
    "investment_records": 0,
@@ -10976,7 +12421,7 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 2,
+    "D": 5,
     "E": 1
    },
    "investment_records": 0,
@@ -11004,7 +12449,7 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 1,
+    "D": 2,
     "E": 0
    },
    "investment_records": 3,
@@ -11030,9 +12475,9 @@
    ],
    "events_mapped": {
     "A": 0,
-    "B": 0,
+    "B": 1,
     "C": 0,
-    "D": 1,
+    "D": 2,
     "E": 0
    },
    "investment_records": 3,
@@ -11054,9 +12499,9 @@
    "case_ids": [],
    "events_mapped": {
     "A": 0,
-    "B": 3,
+    "B": 4,
     "C": 0,
-    "D": 1,
+    "D": 3,
     "E": 1
    },
    "investment_records": 0,
@@ -11103,7 +12548,7 @@
    "country": "austria",
    "theme_id": "industrial_policy_strategic_investment",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
     "admitted": 4,
     "defined": 4
@@ -11114,8 +12559,8 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 3,
-    "E": 0
+    "D": 4,
+    "E": 2
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -11164,8 +12609,8 @@
     "A": 0,
     "B": 3,
     "C": 0,
-    "D": 1,
-    "E": 0
+    "D": 3,
+    "E": 1
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -11205,7 +12650,7 @@
    "country": "croatia",
    "theme_id": "industrial_policy_strategic_investment",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
     "admitted": 4,
     "defined": 4
@@ -11216,7 +12661,7 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 0,
+    "D": 1,
     "E": 0
    },
    "investment_records": 0,
@@ -11231,7 +12676,7 @@
    "country": "croatia",
    "theme_id": "fdi_production_networks",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
     "admitted": 6,
     "defined": 6
@@ -11242,8 +12687,8 @@
     "A": 0,
     "B": 0,
     "C": 0,
-    "D": 0,
-    "E": 0
+    "D": 1,
+    "E": 1
    },
    "investment_records": 0,
    "funding_records": 0,
@@ -11266,7 +12711,7 @@
     "A": 0,
     "B": 2,
     "C": 0,
-    "D": 0,
+    "D": 1,
     "E": 1
    },
    "investment_records": 0,

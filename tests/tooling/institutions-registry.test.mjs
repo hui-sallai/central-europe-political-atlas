@@ -177,6 +177,9 @@ test("preservation: election stores and economic data are unchanged by this iter
   const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex");
   // Germany 1990–1998 (owner answer "Additive exception", 2026-11-23): the Germany stores and exports at the exact hashes of the extension record.
   for (const r of read("docs/legal-security/germany_extension_records.json").records.filter((r) => r.status === "owner_approved")) for (const f of r.files) admitted.set(f.path, f.sha256);
-  const unexplained = changed.filter((f) => !(/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)));
+  // Eurostat FDI layer (owner approval 2026-11-28, run eurostat-fdi-20261128): its new store, manifest, raw responses and the
+  // refresh ledger at the exact hashes of the data-refresh record.
+  const refreshed = new Map(read("docs/legal-security/data_refresh_amendments.json").refreshes.filter((r) => r.status === "owner_approved" && r.run_id === "eurostat-fdi-20261128").flatMap((r) => r.files.map((f) => [f.path, f.sha256])));
+  const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

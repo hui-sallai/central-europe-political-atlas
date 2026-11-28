@@ -14,12 +14,20 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const STAGED = 'docs/research-themes/staged/event_reviews_2026-11-28.json';
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const staged = read(STAGED);
+const errors = [];
 const mappings = read('src/lib/research-themes/event_mappings.json');
 const events = read('public/research-data/events.json').records;
 
-const errors = [];
 const THEMATIC = ['energy', 'industrial_policy', 'FDI', 'China', 'EU_funds'];
-const reviewed = new Set(mappings.records.map((m) => m.event_id));
+// After the owner-approved merge (2026-11-28) the staged records are in event_mappings.json; compare against the rest.
+const stagedIds = new Set(staged.records.map((r) => r.event_id));
+const strip = (r) => { const m = { ...r }; delete m.review; return m; };
+for (const m of mappings.records.filter((x) => stagedIds.has(x.event_id))) {
+  const s = staged.records.find((r) => r.event_id === m.event_id);
+  if (JSON.stringify(Object.entries(strip(s)).sort()) !== JSON.stringify(Object.entries(m).sort())) errors.push(`${m.event_id}: merged record differs from the staged review`);
+}
+const base = mappings.records.filter((m) => !stagedIds.has(m.event_id));
+const reviewed = new Set(base.map((m) => m.event_id));
 const expected = events.filter((e) => e.data_status === 'verified' && THEMATIC.includes(e.event_type) && !reviewed.has(e.event_id)).map((e) => e.event_id).sort();
 const got = staged.records.map((r) => r.event_id).sort();
 if (JSON.stringify(expected) !== JSON.stringify(got)) errors.push(`staged set differs from the unreviewed thematic events: missing ${expected.filter((x) => !got.includes(x)).join(', ') || '—'}; extra ${got.filter((x) => !expected.includes(x)).join(', ') || '—'}`);
@@ -27,7 +35,7 @@ for (const r of staged.records) {
   for (const k of ['context', 'mechanism', 'horizon', 'alternatives']) if (!r.review?.[k]) errors.push(`${r.event_id}: review.${k} missing`);
   for (const phrase of ['led to', 'resulted in', 'boosted', 'drove up', 'thanks to', 'impact of the plant', 'caused by the']) if (JSON.stringify(r).includes(phrase)) errors.push(`${r.event_id}: causal phrase "${phrase}"`);
 }
-const merged = { ...mappings, records: [...mappings.records, ...staged.records.map((r) => { const m = { ...r }; delete m.review; return m; })] };
+const merged = { ...mappings, records: [...base, ...staged.records.map(strip)] };
 const result = build({ 'event_mappings.json': merged });
 errors.push(...result.errors);
 

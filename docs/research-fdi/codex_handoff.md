@@ -2,10 +2,12 @@
 
 This handoff is for the Data Explorer, the country research pages and the existing FDI thematic workspace (`fdi_production_networks`). It does not propose new report systems, document managers or standalone workspaces.
 
-## 0. Preconditions
+## 0. Preconditions (state 2026-11-28)
 
-1. The owner approves `admission_proposal.json`. Until then, nothing here may read `docs/research-fdi/` from runtime code: it is staged research output, not platform data.
-2. After approval, the admitted store is `src/data/fdi/fdi_observations.json`, written by the refresh unit `eurostat-fdi`. UI code reads it via a new read-only accessor in `src/lib/` (display-only, like `thematicResearch.ts`).
+1. **Admitted.** `src/data/fdi/fdi_observations.json` (with `fdi_manifest.json` and `raw/`) was written by the refresh unit `eurostat-fdi`, run `eurostat-fdi-20261128`. Runtime code must never read `docs/research-fdi/`.
+2. UI code reads the store through a new read-only accessor in `src/lib/` (display-only, like `thematicResearch.ts`). A public export (`public/research-data/fdi_*.json`) is not yet produced: add it to `scripts/export-research-data.mjs` together with the UI. A new public path needs its own exact-hash record.
+3. The store is self-describing. Records carry codes (`stk_flow`, `fdi_item`, `post`, `indic_bp`, `counterp`, `entity`, `nace_r2`, `partner`), and `code_semantics` and `queries` in the header give presentation, direction, instrument, framework and layer. Series selections are listed in `docs/research-fdi/results/series_catalogue.json`.
+4. The 58 event reviews are merged into `event_mappings.json` (147 reviewed events).
 
 ## 1. Canonical identifiers (from `results/series_catalogue.json`)
 
@@ -44,8 +46,13 @@ This handoff is for the Data Explorer, the country research pages and the existi
 - Keep `fdi_inflow` rows as they are, and add the directional series as a separate layer.
 - Event chronologies (after the staged reviews are merged) show class labels A–E as today. Announcements, permits, loans and acquisitions are never plotted as FDI values.
 
-**Label correction (display only, no data change)**
-- `fdi_inflow` "FDI 流入" → "直接投资负债净发生额（资产/负债原则）/ Direct investment liabilities, net incurrence (asset/liability principle)".
+**Label correction (display only, no data change). Owner-approved 2026-11-28; left to Codex**
+- Do **not** edit `src/lib/indicatorDictionary.ts`. `scripts/export-research-data.mjs` regenerates `src/data/indicators/indicators.json` and five public files from it, and the checkpoint never allows a UI amendment to cover `src/data/`.
+- Instead, add a display override, `fdi_inflow` → "FDI 流入（负债口径）" / "FDI inflow (liabilities basis)", where labels are rendered: `DataExplorerV11.indicatorName` and the `labelZh`/`labelEn` of `src/lib/extendedData.ts`. Add a tooltip: "Eurostat bop_fdi6_flow 中居民直接投资企业的负债净发生额（资产/负债原则），不是方向原则下的净流入".
+- Both files are frozen in the checkpoint baseline, so they need their own exact-hash UI amendment.
+
+**Refresh history panel**
+- `src/lib/refreshProvenance.ts` derives frequency from the store path. For run `eurostat-fdi-20261128` (`src/data/fdi/…`) it shows "not recorded". Map store kind `fdi` to "annual" (frozen file; same amendment rule).
 
 ## 4. Unsupported functionality (must not be built)
 

@@ -78,6 +78,19 @@ export const UNITS = {
     validators: ["node scripts/historical-annual/build-single-vintage-reference.mjs --check", "pnpm historical-annual:validate"],
     note: "Offline only (archived extracts). Descriptive reference; the 2026-11-11 vintage hold on the spliced series stays in force.",
   },
+  // Owner approval 2026-11-28 ("Proceed every step you listed", docs/research-fdi/admission_proposal.json): Eurostat FDI
+  // positions, flows and ratios as a new descriptive store; the first ingestion seeds the approved staged bytes offline.
+  "eurostat-fdi": {
+    label: "Eurostat FDI positions, flows and ratios (BPM6 2013+; BPM5/BD3 2008–2012 reference layer, never spliced)",
+    family: "Eurostat",
+    command: ["node", "scripts/fdi-research/build-fdi-store.mjs"],
+    offline: { flag: "--offline" },
+    stores: [{ path: "src/data/fdi/fdi_observations.json", kind: "fdi" }],
+    writeSet: ["src/data/fdi/fdi_observations.json", "src/data/fdi/fdi_manifest.json", "src/data/fdi/raw/"],
+    modelLinked: [],
+    validators: ["node scripts/fdi-research/build-fdi-store.mjs --check", "pnpm data-coverage:validate"],
+    note: "Descriptive only; observations.json fdi_inflow and the single-vintage layer are not touched (vintage hold of 2026-11-11 stays).",
+  },
   "annual-history": {
     label: "Eurostat annual descriptive history (2000 → first stored year) + source-ahead check of observations.json",
     family: "Eurostat",
@@ -122,12 +135,13 @@ export const UNITS = {
 // all-descriptive, as a revision audit).
 export const MODES = {
   monthly: ["eurostat-high-frequency", "macro-drivers", "serbia-sors"],
-  annual: ["annual-history", "single-vintage-reference"],
+  annual: ["annual-history", "single-vintage-reference", "eurostat-fdi"],
   regional: ["regional-history"],
   serbia: ["serbia-sors"],
   "serbia-mfin": ["serbia-mfin"],
   "single-vintage-reference": ["single-vintage-reference"],
-  "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "monthly-history", "regional-history"],
+  "eurostat-fdi": ["eurostat-fdi"],
+  "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
 };
 
 // Never touched by a data refresh (release metadata stays under the current platform version).

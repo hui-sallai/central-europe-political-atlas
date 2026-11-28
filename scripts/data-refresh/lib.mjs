@@ -87,6 +87,16 @@ export const ADAPTERS = {
     period: r.period, value: r.value, unit: r.unit, definition: JSON.stringify([r.value_status, doc.comparability ?? null]), territory: r.territory_code,
     comparability: r.value_status, cross_country: r.cross_country_comparable,
   })),
+  // eurostat-fdi (owner approval 2026-11-28): one series = one query selection for one country; the period is the last id part.
+  fdi: (doc) => doc.records.map((r) => {
+    const q = doc.queries?.[r.query_id] ?? {};
+    const parts = r.id.split(":");
+    return {
+      key: r.id, series: `fdi:${[parts[0], parts[1], ...parts.slice(3)].join(":")}`, country: r.country_slug, indicator: [r.query_id, r.stk_flow ?? r.post ?? r.indic_bp, r.fdi_item ?? null, r.entity ?? null, r.counterp ?? null, r.nace_r2 ?? null, r.partner].filter(Boolean).join(":"),
+      dataset: q.table ?? null, source: "eurostat", period: r.period, value: r.value, unit: r.unit, definition: JSON.stringify([q.table ?? null, q.framework ?? null, q.layer ?? null]),
+      territory: r.country_slug, comparability: q.framework ?? null, cross_country: null,
+    };
+  }),
   single_vintage: (doc) => doc.records.map((r) => ({
     key: r.id, series: `vintage:${r.country_slug}:${r.indicator}`, country: r.country_slug, indicator: r.indicator, dataset: r.source_dataset, source: r.source,
     period: String(r.year), value: r.value, unit: r.unit, definition: r.definition, territory: r.country_slug, comparability: r.comparability_status, cross_country: null,

@@ -1,6 +1,7 @@
 {
  "schema_version": "atlas-thematic-research-v1-staged-reviews",
- "status": "staged_not_merged",
+ "status": "merged_2026-11-28",
+ "merged": "Merged into src/lib/research-themes/event_mappings.json after the owner's approval of 2026-11-28 (\"Proceed every step you listed\"); exact-hash amendment fdi-core-research-2026-11-28 in docs/legal-security/ui_governance_amendments.json. The review notes below stay here; the builder does not read them.",
  "created_on": "2026-11-28",
  "scope": "The 58 verified energy, industrial-policy, EU-funds and China events that the 2026-11-17 thematic layer left unreviewed (all 10 FDI-type events were already reviewed).",
  "method": "Each record uses the existing event_mappings.json schema, the A–E relationship types and reason codes in src/lib/research-themes/meta.json, and the limitation library, without change. Evidence is restated from the admitted event record (no source page was re-read in this iteration); evidence_status follows the record's source: government and statistical-office pages → official_record_admitted, news media and public broadcasters → media_record_admitted. The extra `review` object holds the research notes required by the 2026-11-28 brief (context, mechanism, horizon, alternatives); the thematic builder ignores it.",

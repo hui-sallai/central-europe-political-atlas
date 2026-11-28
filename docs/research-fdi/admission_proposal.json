@@ -1,6 +1,6 @@
 {
  "schema_version": "atlas-fdi-admission-proposal-v1",
- "status": "awaiting_owner_decision",
+ "status": "approved_and_applied",
  "created_on": "2026-11-28",
  "summary": "Admit the staged Eurostat FDI layer as a new descriptive store through a new official-data-refresh unit. Nothing is written until the owner approves this exact scope; then the normal plan → owner confirmation → apply sequence runs.",
  "why_owner_approval": [
@@ -12,13 +12,33 @@
   "id": "eurostat-fdi",
   "label": "Eurostat FDI positions, flows and ratios (BPM6 2013+, BPM5/BD3 2008–2012 reference layer)",
   "family": "Eurostat",
-  "command": ["node", "scripts/fdi-research/acquire-eurostat-fdi.mjs", "--target", "src/data/fdi"],
-  "offline": {"flag": "--offline"},
-  "stores": [{"path": "src/data/fdi/fdi_observations.json", "kind": "fdi"}],
-  "writeSet": ["src/data/fdi/fdi_observations.json", "src/data/fdi/fdi_manifest.json", "src/data/fdi/raw/"],
+  "command": [
+   "node",
+   "scripts/fdi-research/build-fdi-store.mjs"
+  ],
+  "offline": {
+   "flag": "--offline"
+  },
+  "stores": [
+   {
+    "path": "src/data/fdi/fdi_observations.json",
+    "kind": "fdi"
+   }
+  ],
+  "writeSet": [
+   "src/data/fdi/fdi_observations.json",
+   "src/data/fdi/fdi_manifest.json",
+   "src/data/fdi/raw/"
+  ],
   "modelLinked": [],
-  "validators": ["node scripts/fdi-research/acquire-eurostat-fdi.mjs --check", "pnpm data-coverage:validate"],
-  "modes": ["annual", "all-descriptive"],
+  "validators": [
+   "node scripts/fdi-research/build-fdi-store.mjs --check",
+   "pnpm data-coverage:validate"
+  ],
+  "modes": [
+   "annual",
+   "all-descriptive"
+  ],
   "implementation_note": "The current script writes to docs/research-fdi/ and .tmp-fdi/. The --target switch, a store-size reduction (core series only, or a compact columnar format), a data-refresh store kind 'fdi' and a validator in scripts/validation/ are the bounded implementation work after approval."
  },
  "admission_scope": {
@@ -57,5 +77,14 @@
  "separate_decision_requested": {
   "event_reviews": "Merge docs/research-themes/staged/event_reviews_2026-11-28.json into src/lib/research-themes/event_mappings.json and rebuild thematic_index.json; needs a new exact-hash amendment in docs/legal-security/ui_governance_amendments.json (both files are pinned by thematic-research-layer-2026-11-17 and later amendments).",
   "fdi_inflow_label": "Relabel the admitted fdi_inflow in display text as 'direct investment liabilities (asset/liability principle)' and not as directional net FDI inflow; display-only, the data stay unchanged."
+ },
+ "decision": {
+  "approved_on": "2026-11-28",
+  "approved_by": "owner chat instruction \"Proceed every step you listed\"",
+  "run_id": "eurostat-fdi-20261128",
+  "ledger_plan_sha256": "a7747c13490654f7d6ec5016da8d342dd6dce4d44b553de479ab526494731836",
+  "implementation": "unit command is scripts/fdi-research/build-fdi-store.mjs (not acquire-eurostat-fdi.mjs --target as first proposed); store kind 'fdi' added to scripts/data-refresh/lib.mjs; offline first ingestion seeded the approved raw bytes; public export deferred to the UI integration.",
+  "event_reviews": "merged (amendment fdi-core-research-2026-11-28)",
+  "fdi_inflow_label": "not applied: the dictionary route rewrites src/data/indicators/indicators.json, which a UI amendment can never cover; display-layer change handed to Codex"
  }
 }
