@@ -1,0 +1,503 @@
+{
+ "generated_from": {
+  "raw_manifest": "docs/research-fdi/raw/manifest.json",
+  "tables": {
+   "bop_fdi6_pos": {
+    "update_data": "2026-11-18T23:00:00+0100",
+    "doi": "10.2908/BOP_FDI6_POS"
+   },
+   "bop_fdi6_flow": {
+    "update_data": "2026-11-18T23:00:00+0100",
+    "doi": "10.2908/BOP_FDI6_FLOW"
+   },
+   "bop_fdi6_ind": {
+    "update_data": "2026-11-18T23:00:00+0100",
+    "doi": "10.2908/BOP_FDI6_IND"
+   },
+   "bop_fdi_pos_r2": {
+    "update_data": "2015-07-16T23:00:00+0200",
+    "doi": "10.2908/BOP_FDI_POS_R2"
+   },
+   "bop_fdi_flow_r2": {
+    "update_data": "2015-07-16T23:00:00+0200",
+    "doi": "10.2908/BOP_FDI_FLOW_R2"
+   }
+  }
+ },
+ "latest_inward_position_pct_gdp": {
+  "germany": {
+   "year": "2025",
+   "value": 27.5
+  },
+  "austria": {
+   "year": "2025",
+   "value": 40.5
+  },
+  "poland": {
+   "year": "2025",
+   "value": 38.9
+  },
+  "czechia": {
+   "year": "2025",
+   "value": 66.6
+  },
+  "slovakia": {
+   "year": "2025",
+   "value": 47.2
+  },
+  "hungary": {
+   "year": "2025",
+   "value": 89.4
+  },
+  "slovenia": {
+   "year": "2025",
+   "value": 33.8
+  },
+  "croatia": {
+   "year": "2025",
+   "value": 72.3
+  },
+  "romania": {
+   "year": "2025",
+   "value": 35.2
+  },
+  "serbia": {
+   "year": "2025",
+   "value": 69.8
+  }
+ },
+ "latest_inward_position_pct_gdp_excluding_spe": {
+  "germany": {
+   "year": "2025",
+   "value": 26.6
+  },
+  "austria": {
+   "year": "2025",
+   "value": 40.1
+  },
+  "poland": {
+   "year": "2025",
+   "value": 38.8
+  },
+  "czechia": {
+   "year": "2025",
+   "value": 66.6
+  },
+  "slovakia": {
+   "year": "2025",
+   "value": 47.2
+  },
+  "hungary": {
+   "year": "2025",
+   "value": 53.1
+  },
+  "slovenia": {
+   "year": "2025",
+   "value": 33.8
+  },
+  "croatia": {
+   "year": "2025",
+   "value": 72.3
+  },
+  "romania": {
+   "year": "2020",
+   "value": 41.2
+  },
+  "serbia": {
+   "year": "2025",
+   "value": 69.8
+  }
+ },
+ "latest_outward_position_pct_gdp": {
+  "germany": {
+   "year": "2025",
+   "value": 46.7
+  },
+  "austria": {
+   "year": "2025",
+   "value": 57.5
+  },
+  "poland": {
+   "year": "2025",
+   "value": 4.2
+  },
+  "czechia": {
+   "year": "2025",
+   "value": 23
+  },
+  "slovakia": {
+   "year": "2025",
+   "value": 3.9
+  },
+  "hungary": {
+   "year": "2025",
+   "value": 59.7
+  },
+  "slovenia": {
+   "year": "2025",
+   "value": 16.7
+  },
+  "croatia": {
+   "year": "2025",
+   "value": 11.5
+  },
+  "romania": {
+   "year": "2025",
+   "value": 2.5
+  },
+  "serbia": {
+   "year": "2025",
+   "value": 7.2
+  }
+ },
+ "years_with_negative_directional_inward_flow": {
+  "germany": [
+   "2014"
+  ],
+  "austria": [
+   "2013",
+   "2015",
+   "2016",
+   "2025"
+  ],
+  "poland": [],
+  "czechia": [],
+  "slovakia": [
+   "2013",
+   "2014",
+   "2020"
+  ],
+  "hungary": [
+   "2013",
+   "2015",
+   "2018",
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "slovenia": [
+   "2013"
+  ],
+  "croatia": [],
+  "romania": [],
+  "serbia": []
+ },
+ "identity_checks": {
+  "checked": 1570,
+  "consistent_within_1m_eur": 1568,
+  "mismatches": [
+   {
+    "query": "flow_aggregate",
+    "country": "serbia",
+    "year": "2015",
+    "fdi_item": "DO__D__F",
+    "entity": "TOTAL",
+    "net": 309,
+    "liabilities": -2,
+    "assets": 310
+   },
+   {
+    "query": "flow_aggregate",
+    "country": "serbia",
+    "year": "2015",
+    "fdi_item": "DO__D__FL",
+    "entity": "TOTAL",
+    "net": 38,
+    "liabilities": -2,
+    "assets": 40
+   }
+  ]
+ },
+ "reconciliation_counts": {
+  "canonical_annual:equal": 21,
+  "canonical_annual:revised_since_admission": 16,
+  "canonical_annual:staged_value_where_admitted_is_null": 9,
+  "canonical_annual:both_unavailable": 4,
+  "single_vintage_reference:equal": 119
+ },
+ "common_periods": {
+  "fdi_inward_position": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_outward_position": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_inward_flow": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2024",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_outward_flow": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2025"
+   ]
+  },
+  "fdi_inward_position_equity": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2018",
+    "2019",
+    "2020",
+    "2021"
+   ]
+  },
+  "fdi_inward_position_debt": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ]
+  },
+  "fdi_inward_flow_equity_ex_re": {
+   "all_ten": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ]
+  },
+  "fdi_inward_flow_reinvested_earnings": {
+   "all_ten": [
+    "2022"
+   ],
+   "eu_nine": [
+    "2022"
+   ]
+  },
+  "fdi_inward_flow_debt": {
+   "all_ten": [
+    "2022"
+   ],
+   "eu_nine": [
+    "2022"
+   ]
+  },
+  "fdi_dire_liabilities_flow": {
+   "all_ten": [
+    "2015",
+    "2016",
+    "2022"
+   ],
+   "eu_nine": [
+    "2015",
+    "2016",
+    "2022"
+   ]
+  },
+  "fdi_dire_liabilities_position": {
+   "all_ten": [
+    "2025"
+   ],
+   "eu_nine": [
+    "2025"
+   ]
+  },
+  "fdi_dia_assets_position": {
+   "all_ten": [
+    "2015",
+    "2025"
+   ],
+   "eu_nine": [
+    "2015",
+    "2022",
+    "2025"
+   ]
+  },
+  "fdi_dire_liabilities_position_spe": {
+   "all_ten": [],
+   "eu_nine": []
+  },
+  "fdi_inward_position_pct_gdp": {
+   "all_ten": [
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_outward_position_pct_gdp": {
+   "all_ten": [
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_inward_flow_pct_gdp": {
+   "all_ten": [
+    "2022",
+    "2024",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_outward_flow_pct_gdp": {
+   "all_ten": [
+    "2022",
+    "2025"
+   ],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2022",
+    "2025"
+   ]
+  },
+  "fdi_inward_position_pct_gdp_nspe": {
+   "all_ten": [],
+   "eu_nine": [
+    "2013",
+    "2014",
+    "2015",
+    "2016"
+   ]
+  },
+  "fdi_inward_rate_of_return": {
+   "all_ten": [
+    "2025"
+   ],
+   "eu_nine": [
+    "2014",
+    "2015",
+    "2016",
+    "2024",
+    "2025"
+   ]
+  },
+  "fdi_inward_position_bmd3": {
+   "all_ten": [],
+   "eu_nine": [
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ]
+  },
+  "fdi_outward_position_bmd3": {
+   "all_ten": [],
+   "eu_nine": [
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ]
+  },
+  "fdi_inward_flow_bmd3": {
+   "all_ten": [],
+   "eu_nine": [
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ]
+  },
+  "fdi_outward_flow_bmd3": {
+   "all_ten": [],
+   "eu_nine": [
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ]
+  }
+ }
+}

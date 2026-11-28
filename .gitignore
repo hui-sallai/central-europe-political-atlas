@@ -22,6 +22,7 @@ launch-dev.mjs
 dev-server*.log
 .tmp-comtrade/
 .tmp-eurostat/
+.tmp-fdi/
 .tmp-macro-drivers/
 .tmp-ecb-v16/
 .tmp-jk-author-v162/
