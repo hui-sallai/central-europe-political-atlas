@@ -98,8 +98,8 @@ export const extendedIndicators: ExtendedIndicator[] = indicatorDictionaryRecord
 
   return [{
     id: indicator.indicatorId,
-    labelZh: indicator.nameZh,
-    labelEn: indicator.nameEn,
+    labelZh: indicator.indicatorId === "fdi_inflow" ? "FDI 流入（负债口径）" : indicator.nameZh,
+    labelEn: indicator.indicatorId === "fdi_inflow" ? "FDI inflow (liabilities basis)" : indicator.nameEn,
     category: indicator.category,
     unit: indicator.unit,
     frequency: indicator.frequency,

@@ -1,0 +1,107 @@
+{
+  "status": "pending_owner_approval",
+  "baseline": "e3d5da237deaa691c8542843be90a69e1a5e8cf8",
+  "scope": "Display the admitted annual Eurostat FDI store in the existing Data Explorer, country profiles and FDI workspace, and publish its exact byte mirror.",
+  "admitted_run": "eurostat-fdi-20261128",
+  "presentation": {
+    "register": "docs/legal-security/ui_governance_amendments.json",
+    "amendment_id": "codex-fdi-integration-2026-11-28",
+    "baseline": "e3d5da237deaa691c8542843be90a69e1a5e8cf8",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "unique_paths_before": 268,
+    "unique_paths_after_approval": 273,
+    "files": [
+      {
+        "path": "src/components/CountryFdiStructure.tsx",
+        "sha256": "5317e998eb59ef54fdb4b06b68cc93977f7d383874310a9a9cb5eb7069d63c40",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/CountryResearchProfile.tsx",
+        "sha256": "2b1c560dbaa7692eee8138a76b74b2ff26df65368785d71dfa2fdcef5e12feb3",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "74cb0924ec1a18e179b036b1aecb59c8d9222b622f194b3c3ef0bf46034fa01e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/FdiExplorer.tsx",
+        "sha256": "397046b5ad36d4880187eadcb298e8d61275c038c3f3edff520b220899fa59ba",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/FdiThematicCoverage.tsx",
+        "sha256": "cee6f9d024ce48416c8bbb4a2f48c350ec55cc89ca00540b9490bae27f34cc49",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicEvidence.tsx",
+        "sha256": "526c19b7b7a74e994cce50c9e2c2659a8a68146df4b2a3018b682536956fb9cc",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "0c9fd6c33186a3f990eeb2a300e98d51e699a5928b8c396074d16c9e1396d4f1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/extendedData.ts",
+        "sha256": "ab5139ab0d034b0737967857a23f2e368dbcaacadb0604ea984f6dd070b16809",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fdiResearch.ts",
+        "sha256": "efd8d4a8de17d533bfa091936275fec1b8e208518dfa9c3f89ef16af36871ab0",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/refreshProvenance.ts",
+        "sha256": "922e9e657ced5e6c26e77d6d5fffc3f1de44b338ffaa46d756e7ef3222e77507",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/research-themes/thematic_index.json",
+        "sha256": "f25fb31aa5ee8f359384c751760b1cdf6ff1fca943adcc89052273b9eca76b59",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/research-themes/themes.json",
+        "sha256": "fe883d728e099df740058f68619ce2162040b3e13c8145133e94c879286395dd",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "public_mirror": {
+    "register": "docs/legal-security/export_mirror_sync_records.json",
+    "sync_id": "eurostat-fdi-admitted-mirror-2026-11-28",
+    "verification": "research-export:check",
+    "canonical_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_version_change_allowed": false,
+    "new_research_decision": false,
+    "canonical_path": "src/data/fdi/fdi_observations.json",
+    "files": [
+      {
+        "path": "public/research-data/fdi_observations.json",
+        "sha256": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c"
+      }
+    ],
+    "unique_paths_before": 42,
+    "unique_paths_after_approval": 43
+  },
+  "export_script_pin": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "run_id": "eurostat-fdi-20261128",
+    "path": "scripts/export-research-data.mjs",
+    "sha256": "8187e0a525048ddb6910bc48a8fd90009ce76cb7dd5c82ae7110247f64f3f0af",
+    "reason": "Emit the byte-identical admitted mirror and preserve the pre-existing derived-metric export labels."
+  },
+  "registration_note": "After owner approval, apply the exact presentation amendment, mirror sync and export-script pin through the existing registers and update their approved unique-path count assertions. The existing source admission and all model restrictions retain their original scope."
+}

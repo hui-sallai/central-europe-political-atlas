@@ -7,6 +7,7 @@ import {useLocale} from '@/i18n/LocaleProvider';
 import {InstitutionalProfile} from "./InstitutionComparison";
 import {ResearchTimeSeriesChart} from './ResearchTimeSeriesChart';
 import {CountryModelSnapshot} from './CountryModelSnapshot';
+import {CountryFdiStructure} from "./CountryFdiStructure";
 import {CountryObservationValue} from './CountryObservationValue';
 import {SerbiaPublicFinancePanel} from './SerbiaPublicFinancePanel';
 import {researchWorkspaces} from "@/content/researchWorkspaces";
@@ -28,7 +29,7 @@ export function CountryResearchProfile({country,electionHistory,electionDates,th
  const series=observations.filter(r=>r.indicator===indicator).sort((a,b)=>a.year-b.year);
  const name=en?country.nameEn:country.nameZh;
  const dataHref = prefix+'/data/?'+new URLSearchParams({compare_countries:comparisonSlugs.join(','),comparison_indicator:'annual:'+indicator});
- const sections=[['overview','概览','Overview'],['economy','经济发展','Economic history'],['institutions','政治制度','Institutions'],['elections','历届选举','Elections'],['regions','区域地理','Geography'],['research','研究与模型','Research & models'],['events','相关事件','Events'],['sources','来源与下载','Sources and downloads']];
+ const sections=[['overview','概览','Overview'],['economy','经济发展','Economic history'],['fdi-structure','外国直接投资','Foreign direct investment'],['institutions','政治制度','Institutions'],['elections','历届选举','Elections'],['regions','区域地理','Geography'],['research','研究与模型','Research & models'],['events','相关事件','Events'],['sources','来源与下载','Sources and downloads']];
  const matchingWorkspaces=researchWorkspaces.filter(w=>w.indicatorIds.some(id=>observations.some(r=>r.indicator===id&&r.value!==null&&r.status!=='pending')));
  return <section className="mt-7" data-country-profile>
   <nav className="flex flex-wrap gap-x-5 gap-y-3 border-y border-[var(--line)] py-3 text-sm" aria-label={t('档案章节','Profile sections')}>{sections.map(([id,zh,english])=><a key={id} className="underline" href={'#'+id}>{t(zh,english)}</a>)}</nav>
@@ -39,7 +40,7 @@ export function CountryResearchProfile({country,electionHistory,electionDates,th
   <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(indicators).map(([id,label])=><article key={id} className="editorial-panel p-4"><h3 className="font-semibold">{en?label[1]:label[0]}</h3><CountryObservationValue compact country={country.slug} indicator={id} series={observations.filter(r=>r.indicator===id)} locale={locale}/></article>)}</div>
   <section id="economy" className="mt-7 scroll-mt-28 editorial-panel p-4"><h2 className="text-xl font-semibold">{t('历史趋势','Historical trends')}</h2><label className="mt-3 block max-w-md">{t('指标','Indicator')}<select className="field-control mt-2" value={indicator} onChange={e=>{const known=Object.keys(indicators).find(id=>id===e.target.value);if(known){setIndicator(known);const url=new URL(location.href);url.searchParams.set('indicator',known);history.replaceState(null,'',url);}}}>{Object.entries(indicators).map(([id,label])=><option value={id} key={id}>{en?label[1]:label[0]}</option>)}</select></label><ResearchTimeSeriesChart interactive title={`${name} · ${indicators[indicator][en?1:0]}`} xKind="number" xLabel={t('年份','Year')} yLabel={en?englishUnit(series[0]?.unit??''):series[0]?.unit??''} series={[{id:indicator,label:name,color:'var(--chart-accent)',points:series.map(r=>({x:r.year,y:r.status==='pending'||r.applicability_status==='not_applicable'?null:r.value,unit:en?englishUnit(r.unit):r.unit,source:r.source_name,sourceUrl:r.source_url,status:r.status}))}]}/><Link href={`${prefix}/data/?country=${country.slug}&indicator=${indicator}&history=1`} className="text-sm underline">{t('查看完整已准入历史与比较时期','Inspect full admitted history and comparison periods')}</Link>
    <div className="mt-4 flex flex-wrap gap-3 text-sm">{[
-     ['fdi_inflow','外商直接投资','Foreign direct investment'],['energy_import_dependency','能源进口依赖','Energy import dependency'],
+     ['fdi_inflow','FDI 流入（负债口径）','FDI inflow (liabilities basis)'],['energy_import_dependency','能源进口依赖','Energy import dependency'],
      ['industrial_production_index','工业生产','Industrial production'],['policy_rate','货币政策','Monetary policy']
    ].map(([id,zh,english])=>{
      const monthly=id==='industrial_production_index'||id==='policy_rate';
@@ -55,6 +56,7 @@ export function CountryResearchProfile({country,electionHistory,electionDates,th
     {comparisonSlugs.length>1 ? <Link className="cta-dark rounded px-3 py-2" href={dataHref}>{t('比较所选指标','Compare selected indicator')}</Link> : <Link className="research-tab" data-economy-selected-handoff href={dataHref}>{t('在数据浏览器打开当前指标','Open selected indicator in Data Explorer')}</Link>}
    </div>
 </section>
+  <CountryFdiStructure key={country.slug} country={country.slug} locale={locale}/>
   <div className="mt-7 grid items-start gap-5 lg:grid-cols-2">
    <section id="institutions" className="editorial-panel p-5 scroll-mt-28"><h2 className="text-xl font-semibold">{t('政治制度','Political institutions')}</h2><InstitutionalProfile country={country} history={electionDates}/><Link className="mt-3 inline-block underline" href={prefix+'/politics/?'+new URLSearchParams({institution_countries:comparisonSlugs.join(',')})+'#institutions'}>{t('比较各国政治制度','Compare political institutions')}</Link></section>
    <section id="elections" className="editorial-panel p-5 scroll-mt-28"><h2 className="text-xl font-semibold">{t('议会选举与历史','Parliamentary election history')}</h2><div className="mt-3">{electionHistory}</div></section>

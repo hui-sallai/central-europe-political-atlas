@@ -170,8 +170,8 @@
         "zh": "外商直接投资与生产网络"
       },
       "description": {
-        "en": "Balance-of-payments direct-investment flows and the trade and manufacturing series that describe production networks, read alongside documented acquisitions, licences and investment projects without merging project amounts into the official flows.",
-        "zh": "国际收支直接投资流量以及描述生产网络的贸易与制造业序列，与有记录的收购、许可和投资项目对照阅读，但不把项目金额并入官方流量。"
+        "en": "Compare inward and outward direct investment, its financing instruments and the economies and industries represented in published statistics. Dated project and policy records provide context for the production networks involved.",
+        "zh": "比较直接投资的流入与流出、融资工具，以及已公布统计涵盖的经济体和行业。可查阅有日期的项目与政策记录，了解相关生产网络的背景。"
       },
       "countries": [
         "poland",
@@ -270,20 +270,20 @@
       "pending_indicators": [],
       "not_held": [
         {
-          "en": "FDI inward or outward stocks (positions)",
-          "zh": "外商直接投资存量（头寸），包括流入和流出"
+          "en": "The admitted partner extracts cover selected counterpart economies and overlapping regional groups.",
+          "zh": "准入的伙伴明细仅覆盖选定的经济体和可能重叠的区域组合。"
         },
         {
-          "en": "FDI outward flows",
-          "zh": "对外直接投资流量"
+          "en": "Ultimate-investor coverage is limited to five reporting countries and varies by cell and year.",
+          "zh": "最终投资经济体明细只覆盖五个报告国，具体取决于年份和单元格。"
         },
         {
-          "en": "FDI by partner country or by industry",
-          "zh": "按伙伴国或行业划分的外商直接投资"
+          "en": "The industry extract covers selected resident activities, including subtotals.",
+          "zh": "行业明细仅覆盖选定的居民经济活动，其中包含小计。"
         },
         {
-          "en": "FDI excluding special-purpose entities",
-          "zh": "剔除特殊目的实体的外商直接投资"
+          "en": "The Serbian national central-bank series is outside this release. Serbia’s figures here come from Eurostat.",
+          "zh": "本次收录的塞尔维亚数据来自欧盟统计局；塞尔维亚央行的国家序列未纳入。"
         }
       ],
       "event_types": [
@@ -307,16 +307,16 @@
       ],
       "limitations": [
         {
-          "en": "The FDI series covers all resident entities, including special-purpose entities, so large swings can reflect financial restructuring rather than new production capacity.",
-          "zh": "FDI 序列覆盖全部常住实体，包括特殊目的实体，因此大幅波动可能反映财务重组，而不是新增产能。"
+          "en": "All-entity totals include special-purpose entities. Use the separately published excluding-SPE ratio where available. Financial restructuring can change FDI without adding production capacity.",
+          "zh": "全部实体口径包含特殊目的实体（SPE）。如有公布，可对照剔除 SPE 的比率。财务重组也会改变 FDI，而未必新增产能。"
         },
         {
-          "en": "No partner or industry breakdown is held, so a flow cannot be attributed to an investor country or sector.",
-          "zh": "未持有按伙伴国或行业的细分，因此无法把流量归于某一投资来源国或行业。"
+          "en": "Only admitted statistical observations supply the investment values. Announcements, permits, subsidies, loans and acquisitions document events with their own dates and evidence classifications.",
+          "zh": "投资数值仅取自准入的统计观测。公告、许可、补贴、贷款和收购各有记录日期和证据分类，仅提供事件背景。"
         },
         {
-          "en": "The canonical (2021 onwards) and historical (before 2021) layers come from different data releases and are never spliced; FDI history before 2021 is held only for Romania, Serbia and Slovakia.",
-          "zh": "规范层（2021 年起）与历史层（2021 年前）来自不同的数据发布版本，从不拼接；2021 年前的 FDI 历史只持有罗马尼亚、塞尔维亚和斯洛伐克的数据。"
+          "en": "The 2008–2012 reference observations use BPM5/BD3. Read them separately from the BPM6/BD4 series starting in 2013 and from earlier Atlas release vintages.",
+          "zh": "2008–2012 年参照数据采用 BPM5/BD3。2013 年起的 BPM6/BD4 数据和 Atlas 早先发布版本须分别阅读。"
         }
       ],
       "case_ids": [
