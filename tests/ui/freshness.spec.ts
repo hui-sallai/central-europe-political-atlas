@@ -109,7 +109,10 @@ for (const locale of ["zh-CN", "en"] as const) for (const colorScheme of ["light
     await page.emulateMedia({ colorScheme });
     await page.goto(`${locale === "en" ? "/en" : ""}/countries/hungary/?compare=romania`, { waitUntil: "networkidle" });
     await page.getByRole("link",{name:locale==="en"?"Economic data and country comparison":"经济数据与国家比较",exact:true}).click();const panel=page.locator('[data-national-comparison]');await expect(panel.locator('fieldset input:checked')).toHaveCount(2);await expect(panel.getByRole('checkbox',{name:locale==='en'?'Hungary':'匈牙利',exact:true})).toBeChecked();await expect(panel.getByRole('checkbox',{name:locale==='en'?'Romania':'罗马尼亚',exact:true})).toBeChecked();
-    const mode=panel.getByLabel(locale==='en'?'Comparison frame':'比较口径',{exact:true});await expect(mode).toHaveValue('harmonized');const before=await panel.locator('table').first().innerText();await mode.selectOption('side_by_side');await expect(panel).toContainText(locale==='en'?'not necessarily statistically comparable':'不代表统计可比');await mode.selectOption('harmonized');expect(await panel.locator('table').first().innerText()).toBe(before);
+    const mode=panel.getByLabel(locale==='en'?'Comparison frame':'比较口径',{exact:true});await expect(mode).toHaveValue('harmonized');
+    // Country selections restore before the shared coverage inventory. Compare the populated table in both modes.
+    await expect(panel.locator('[data-comparison-value]')).toHaveText([/\d/, /\d/]);
+    const before=await panel.locator('table').first().innerText();await mode.selectOption('side_by_side');await expect(panel).toContainText(locale==='en'?'not necessarily statistically comparable':'不代表统计可比');await mode.selectOption('harmonized');expect(await panel.locator('table').first().innerText()).toBe(before);
 
   });
 }

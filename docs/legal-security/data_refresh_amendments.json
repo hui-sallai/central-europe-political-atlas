@@ -956,7 +956,14 @@
           "path": "src/data/fdi/raw/pos_partner.json",
           "sha256": "245a8a2356707b31af9481a337744766c90fb62b8794b1d4166064724ff8609a"
         }
-      ]
+      ],
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "8187e0a525048ddb6910bc48a8fd90009ce76cb7dd5c82ae7110247f64f3f0af",
+        "reason": "Emit the byte-identical admitted mirror and preserve the pre-existing derived-metric export labels.",
+        "approved_on": "2026-11-30",
+        "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30."
+      }
     }
   ]
 }
