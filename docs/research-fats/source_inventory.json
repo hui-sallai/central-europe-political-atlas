@@ -1,0 +1,297 @@
+{
+ "schema_version": "atlas-fats-source-inventory-v1",
+ "created_on": "2026-11-30",
+ "rule": "Discovery from the Eurostat catalogue (catalogue/toc, archived extract) and SDMX dataflow and content-constraint metadata (archived under raw/). Only ec.europa.eu was contacted; one request per dataflow, constraint and query.",
+ "backlog_identifiers_checked": {
+  "fats_g1a_08": "current historical dataset (2008–2020, last data update 2023-11-03); no further reference years",
+  "fats_activ": "current EBS dataset (2021+), successor for reference years from 2021; companion fats_ctrl carries the detailed country-of-control list",
+  "egi_em1 / egi_va1": "current; derived shares 2008–2023 (no Serbia)"
+ },
+ "acquired": [
+  {
+   "id": "fats_activ",
+   "institution": "Eurostat",
+   "title": "Foreign controlled EU enterprises by NACE Rev. 2 activity and country of control (from 2021 onwards)",
+   "doi": "10.2908/FATS_ACTIV",
+   "layer": "ifats_ebs",
+   "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+   "reference_periods": "2021–2024",
+   "update_data": "2026-10-08T11:00:00+0200",
+   "atlas_countries_not_covered": [],
+   "status": "acquired_staged",
+   "queries": [
+    "activ_aggregate",
+    "activ_controlling"
+   ],
+   "records": 182516,
+   "use": "core research layer"
+  },
+  {
+   "id": "fats_ctrl",
+   "institution": "Eurostat",
+   "title": "Foreign controlled EU enterprises by detailed breakdown of countries of control (from 2021 onwards)",
+   "doi": "10.2908/FATS_CTRL",
+   "layer": "ifats_ebs",
+   "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+   "reference_periods": "2021–2024",
+   "update_data": "2026-10-08T11:00:00+0200",
+   "atlas_countries_not_covered": [],
+   "status": "acquired_staged",
+   "queries": [
+    "ctrl_detail"
+   ],
+   "records": 39488,
+   "use": "core research layer"
+  },
+  {
+   "id": "fats_g1a_08",
+   "institution": "Eurostat",
+   "title": "Foreign control of enterprises by economic activity and a selection of controlling countries (2008-2020)",
+   "doi": "10.2908/FATS_G1A_08",
+   "layer": "ifats_fats",
+   "framework": "FATS Regulation (EC) No 716/2007",
+   "reference_periods": "2008–2020",
+   "update_data": "2023-11-03T23:00:00+0100",
+   "atlas_countries_not_covered": [
+    "RS"
+   ],
+   "status": "acquired_staged",
+   "queries": [
+    "g1a08_totals_a",
+    "g1a08_totals_b",
+    "g1a08_groups",
+    "g1a08_controlling_a",
+    "g1a08_controlling_b"
+   ],
+   "records": 294517,
+   "use": "core research layer"
+  },
+  {
+   "id": "fats_g1b_08",
+   "institution": "Eurostat",
+   "title": "Foreign control of enterprises by controlling countries (2008-2020)",
+   "doi": "10.2908/FATS_G1B_08",
+   "layer": "ifats_fats",
+   "framework": "FATS Regulation (EC) No 716/2007",
+   "reference_periods": "2008–2020",
+   "update_data": "2023-11-03T23:00:00+0100",
+   "atlas_countries_not_covered": [
+    "RS"
+   ],
+   "status": "acquired_staged",
+   "queries": [
+    "g1b08_detail"
+   ],
+   "records": 106750,
+   "use": "core research layer"
+  },
+  {
+   "id": "fats_g1a_03",
+   "institution": "Eurostat",
+   "title": "Foreign control of enterprises by economic activity and a selection of controlling countries (2003-2007)",
+   "doi": "10.2908/FATS_G1A_03",
+   "layer": "ifats_pre2008",
+   "framework": "pre-regulation FATS data collection",
+   "reference_periods": "2003–2007",
+   "update_data": "2011-10-19T11:00:00+0200",
+   "atlas_countries_not_covered": [
+    "HR",
+    "RS"
+   ],
+   "status": "acquired_staged",
+   "queries": [
+    "g1a03_aggregate"
+   ],
+   "records": 25831,
+   "use": "reference layer"
+  },
+  {
+   "id": "egi_em1",
+   "institution": "Eurostat",
+   "title": "Employment in Foreign Controlled Enterprises",
+   "doi": "10.2908/EGI_EM1",
+   "layer": "egi_ratio",
+   "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+   "reference_periods": "2008–2023",
+   "update_data": "2026-05-28T23:00:00+0200",
+   "atlas_countries_not_covered": [
+    "RS"
+   ],
+   "status": "acquired_staged",
+   "queries": [
+    "egi_employment"
+   ],
+   "records": 275,
+   "use": "Eurostat-published shares"
+  },
+  {
+   "id": "egi_va1",
+   "institution": "Eurostat",
+   "title": "Value Added in Foreign Controlled Enterprises",
+   "doi": "10.2908/EGI_VA1",
+   "layer": "egi_ratio",
+   "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+   "reference_periods": "2008–2023",
+   "update_data": "2026-05-28T23:00:00+0200",
+   "atlas_countries_not_covered": [
+    "RS"
+   ],
+   "status": "acquired_staged",
+   "queries": [
+    "egi_value_added"
+   ],
+   "records": 275,
+   "use": "Eurostat-published shares"
+  },
+  {
+   "id": "sbs_ovw_act",
+   "institution": "Eurostat",
+   "title": "Enterprises by detailed NACE Rev. 2 activity and special aggregates",
+   "doi": "10.2908/SBS_OVW_ACT",
+   "layer": "sbs_ebs",
+   "framework": "SBS under EBS Regulation (EU) 2019/2152",
+   "reference_periods": "2021–2024",
+   "update_data": "2026-09-30T11:00:00+0200",
+   "atlas_countries_not_covered": [],
+   "status": "acquired_staged",
+   "queries": [
+    "sbs_ebs_totals"
+   ],
+   "records": 10504,
+   "use": "population check only"
+  },
+  {
+   "id": "sbs_na_sca_r2",
+   "institution": "Eurostat",
+   "title": "Annual enterprise statistics for special aggregates of NACE Rev.2 activities (2005-2020)",
+   "doi": "10.2908/SBS_NA_SCA_R2",
+   "layer": "sbs_hist",
+   "framework": "SBS Regulation (EC) No 295/2008 (historical)",
+   "reference_periods": "2005–2020",
+   "update_data": "2024-03-01T23:00:00+0100",
+   "atlas_countries_not_covered": [],
+   "status": "acquired_staged",
+   "queries": [
+    "sbs_hist_totals"
+   ],
+   "records": 42808,
+   "use": "population check only"
+  }
+ ],
+ "identified_not_acquired": [
+  {
+   "id": "fats_g1b_03",
+   "title": "Foreign control of enterprises by controlling countries (2003-2007)",
+   "status": "identified_not_acquired",
+   "reason": "NACE Rev. 1.1 reference period; fats_g1a_03 covers the totals; no Croatia or Serbia"
+  },
+  {
+   "id": "fats_activ_rd / fats_ctrl_rd / fats_g1a_rd / fats_g1b_rd / egi_rd1",
+   "title": "R&D expenditure and personnel in foreign-controlled enterprises",
+   "status": "identified_not_acquired",
+   "reason": "biennial, sections B–F only; candidate for the upgrading questions (gaps FATS-6)"
+  },
+  {
+   "id": "egi_em2",
+   "title": "Employment in foreign affiliates of domestic enterprises (outward)",
+   "status": "identified_not_acquired",
+   "reason": "outward FATS; out of scope for inward control"
+  },
+  {
+   "id": "fats_out_activ / fats_out_part / fats_out_dom / fats_out2_r2",
+   "title": "Outward FATS",
+   "status": "identified_not_acquired",
+   "reason": "outward direction; Atlas countries as controllers abroad (future)"
+  },
+  {
+   "id": "egr_mne / egr_mne_n2sc / egr_mne_empw",
+   "title": "Multinational enterprise groups by controlling country (EuroGroups Register) — statistics under development",
+   "status": "identified_not_acquired",
+   "reason": "experimental statistics; group-level, not enterprise-level"
+  },
+  {
+   "id": "iss_11actrl / iss_11aestemp / iss_11adevemp",
+   "title": "International sourcing survey 2011 (foreign affiliates by business function)",
+   "status": "identified_not_acquired",
+   "reason": "one-off survey year 2011"
+  },
+  {
+   "id": "sbs_sc_ovw / sbs_sc_sca_r2",
+   "title": "SBS by size class",
+   "status": "identified_not_acquired",
+   "reason": "would test the Poland population restriction by size class; not needed for the population check"
+  },
+  {
+   "id": "national inward FATS (Destatis, Statistik Austria, GUS, CZSO, ŠÚ SR, KSH, SURS, DZS, INS, RZS/SORS)",
+   "title": "National releases on foreign-controlled enterprises",
+   "status": "not_investigated",
+   "reason": "hosts other than ec.europa.eu would need owner host decisions; Eurostat covers all ten countries for 2021+"
+  }
+ ],
+ "existing_atlas_layers_checked": {
+  "src/data/fdi/fdi_observations.json": "admitted FDI positions/flows/ratios incl. activity (NACE) and partner (IMM/ULT) breakdowns — read only, unchanged",
+  "src/data/observations/observations.json: manufacturing_share_gdp": "national-accounts manufacturing GVA / GDP (nama_10_a10) — a different concept and denominator; not used as a FATS denominator",
+  "observations.json: automotive_export_share, germany_export_dependence": "trade-based indicators; context only",
+  "enterprise, employment by control, SBS": "not held anywhere in the Atlas before this iteration (git grep fats_/sbs_/foreign-controlled: only FDI backlog references)"
+ },
+ "literature": [
+  {
+   "ref": "Nölke & Vliegenthart (2009), World Politics 61(4): 670–702",
+   "url": "https://muse.jhu.edu/article/316716",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Bohle & Greskovits (2012), Capitalist Diversity on Europe's Periphery, Cornell UP",
+   "url": "https://muse.jhu.edu/book/68294",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Ban & Adăscăliței (2020), The FDI-led Growth Regimes of the East-Central and the South-East European Periphery, CBDS Working Paper 2020/2",
+   "url": "https://research-api.cbs.dk/ws/portalfiles/portal/61037562/cornel_ban_et_al_CBDS_working_paper_2020_2.pdf",
+   "verified": "2026-11-30 web search (working paper; a later book-chapter version was not confirmed and is not cited)"
+  },
+  {
+   "ref": "Gereffi, Humphrey & Sturgeon (2005), Review of International Political Economy 12(1): 78–104",
+   "doi": "10.1080/09692290500049805",
+   "verified": "2026-11-30 web search"
+  },
+  {
+   "ref": "Pavlínek (2017), Dependent Growth, Springer",
+   "doi": "10.1007/978-3-319-53955-3",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Pavlínek (2018), Economic Geography 94(2): 141–165",
+   "doi": "10.1080/00130095.2017.1393313",
+   "verified": "2026-11-30 web search"
+  },
+  {
+   "ref": "Dunning & Lundan (2008), Multinational Enterprises and the Global Economy, 2nd ed., Edward Elgar",
+   "url": "https://e-elgar.com/shop/multinational-enterprises-and-the-global-economy-second-edition",
+   "verified": "2026-11-30 web search"
+  },
+  {
+   "ref": "Drahokoupil (2009), Globalization and the State in Central and Eastern Europe, Routledge",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Medve-Bálint (2014), JCMS 52(1): 35–51",
+   "doi": "10.1111/jcms.12077",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Damgaard, Elkjaer & Johannesen (2019), IMF WP 19/274",
+   "verified": "FDI iteration 2026-11-28"
+  },
+  {
+   "ref": "Eurostat, FATS Recommendations Manual, 2012 edition (archived); European business statistics compilers' manual for foreign affiliate statistics, 2024 edition (KS-GQ-23-018)",
+   "url": "https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/w/ks-gq-23-018",
+   "verified": "2026-11-30 web search (product page; manual not read)"
+  },
+  {
+   "ref": "OECD (2005), Measuring Globalisation: OECD Handbook on Economic Globalisation Indicators",
+   "doi": "10.1787/9789264108103-en",
+   "verified": "2026-11-30 web search"
+  }
+ ]
+}

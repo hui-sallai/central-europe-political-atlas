@@ -1,0 +1,143 @@
+"title"	"code"	"type"	"last update of data"	"last table structure change"	"data start"	"data end"	"values"
+"Annual detailed enterprise statistics for construction (NACE Rev. 2, F) (2005-2020)"	"sbs_na_con_r2"	"dataset"	"01.03.2024"	"23.09.2023"	"2005"	"2020"	681218
+"Annual detailed enterprise statistics for industry (NACE Rev. 2, B-E) (2005-2020)"	"sbs_na_ind_r2"	"dataset"	"01.03.2024"	"23.09.2023"	"2005"	"2020"	6418988
+"Annual detailed enterprise statistics for services (NACE Rev. 2 H-N and S95) (2005-2020)"	"sbs_na_1a_se_r2"	"dataset"	"01.03.2024"	"23.09.2023"	"2005"	"2020"	3081722
+"Annual detailed enterprise statistics for trade (NACE Rev. 2 G) (2005-2020)"	"sbs_na_dt_r2"	"dataset"	"01.03.2024"	"15.03.2023"	"2005"	"2020"	1742771
+"Annual detailed enterprise statistics on construction (NACE Rev. 1.1, F) (1995-2008)"	"sbs_na_4a_co"	"dataset"	"26.09.2016"	"08.02.2021"	"1995"	"2008"	342611
+"Annual detailed enterprise statistics on electricity, gas and water supply (NACE Rev. 1.1, E) (1995-2008)"	"sbs_na_2a_el"	"dataset"	"26.10.2016"	"08.02.2021"	"1995"	"2008"	139517
+"Annual detailed enterprise statistics on manufacturing subsections DA-DE and total manufacturing (NACE Rev. 1.1, D) (1995-2008)"	"sbs_na_2a_dade"	"dataset"	"26.10.2016"	"08.02.2021"	"1995"	"2008"	2052290
+"Annual detailed enterprise statistics on manufacturing, subsections DF-DN and total (NACE Rev. 1.1, D) (1995-2008)"	"sbs_na_2a_dfdn"	"dataset"	"26.10.2016"	"08.02.2021"	"1995"	"2008"	3534347
+"Annual detailed enterprise statistics on mining and quarrying (NACE Rev. 1.1, C) (1995-2008)"	"sbs_na_2a_mi"	"dataset"	"26.10.2016"	"08.02.2021"	"1995"	"2008"	371329
+"Annual detailed enterprise statistics on services (NACE Rev. 1.1 H-K) (1995-2007)"	"sbs_na_1a_se"	"dataset"	"06.10.2016"	"07.06.2024"	"1995"	"2008"	425004
+"Annual detailed enterprise statistics on trade (NACE Rev. 1.1 G) (1990-2008)"	"sbs_na_3b_tr"	"dataset"	"06.10.2016"	"23.09.2023"	"1990"	"2008"	1220509
+"Annual enterprise statistics (1985-2012)"	"sbs_ins_5a"	"dataset"	"14.01.2015"	"21.12.2023"	"1985"	"2012"	158709
+"Annual enterprise statistics (1999-2012)"	"sbs_cre_tent"	"dataset"	"04.09.2014"	"21.12.2023"	"1999"	"2012"	30483
+"Annual enterprise statistics according to the country of residence of the parent enterprise (1995-2012)"	"sbs_ins_5c"	"dataset"	"14.01.2015"	"21.12.2023"	"1995"	"2012"	15403
+"Annual enterprise statistics by geographical breakdown (1995-2003)"	"sbs_ins_5fco96"	"dataset"	"27.03.2009"	"28.03.2025"	"1995"	"2003"	6602
+"Annual enterprise statistics by geographical breakdown (2001-2005)"	"sbs_cre_6g_01"	"dataset"	"26.06.2009"	"03.01.2024"	"2001"	"2005"	23272
+"Annual enterprise statistics by geographical breakdown (2004-2007)"	"sbs_ins_5fco04"	"dataset"	"07.10.2010"	"28.03.2025"	"2004"	"2007"	19064
+"Annual enterprise statistics by geographical breakdown and products (1995-2003)"	"sbs_ins_5ffp96"	"dataset"	"27.03.2009"	"28.03.2025"	"1995"	"2003"	62528
+"Annual enterprise statistics by geographical breakdown and products (2004-2007)"	"sbs_ins_5ffp04"	"dataset"	"06.08.2010"	"28.03.2025"	"2004"	"2007"	125267
+"Annual enterprise statistics by legal status (1995-2012)"	"sbs_ins_5b"	"dataset"	"14.01.2015"	"14.10.2024"	"1995"	"2012"	19870
+"Annual enterprise statistics by product (1995-2007)"	"sbs_ins_5e"	"dataset"	"17.02.2012"	"14.10.2024"	"1995"	"2007"	40774
+"Annual enterprise statistics by product (2002-2007)"	"sbs_cre_prod"	"dataset"	"14.07.2010"	"21.12.2023"	"2002"	"2007"	13227
+"Annual enterprise statistics by size class for special aggregates of NACE Rev.2 activities (2005-2020)"	"sbs_sc_sca_r2"	"dataset"	"01.03.2024"	"21.12.2023"	"2005"	"2020"	2237236
+"Annual enterprise statistics by size class of gross premium written (1995-2012)"	"sbs_ins_5d1"	"dataset"	"14.01.2015"	"21.12.2023"	"1995"	"2012"	7095
+"Annual enterprise statistics by size class of technical provisions (1995-2012)"	"sbs_ins_5d2"	"dataset"	"14.01.2015"	"21.12.2023"	"1995"	"2012"	2645
+"Annual enterprise statistics by type of ownership in industry and construction (NACE Rev. 1.1, C-F) (1995-2001)"	"sbs_na_2c_own"	"dataset"	"27.03.2009"	"08.02.2021"	"1995"	"2001"	217043
+"Annual enterprise statistics for special aggregates of NACE Rev.2 activities (2005-2020)"	"sbs_na_sca_r2"	"dataset"	"01.03.2024"	"21.12.2023"	"2005"	"2020"	1149716
+"Autonomous pension funds - all indicators (1997-2012)"	"sbs_pen_7a"	"dataset"	"23.07.2014"	"21.12.2023"	"1997"	"2012"	14354
+"Autonomous pension funds - geographical breakdown (1997-2012)"	"sbs_pen_7d"	"dataset"	"15.07.2014"	"21.12.2023"	"1997"	"2012"	3015
+"Autonomous pension funds - number of enterprises by size class of investments (1997-2012)"	"sbs_pen_7b1"	"dataset"	"02.12.2014"	"21.12.2023"	"1997"	"2012"	1408
+"Autonomous pension funds - number of enterprises by size class of members (1997-2012)"	"sbs_pen_7b2"	"dataset"	"15.07.2014"	"21.12.2023"	"1997"	"2012"	1727
+"Autonomous pension funds - total investments by currencies (2003-2012)"	"sbs_pen_7c"	"dataset"	"15.07.2014"	"21.12.2023"	"2003"	"2012"	465
+"Business written by EEA branches (1997-2001)"	"sbs_cre_gbeea"	"dataset"	"24.10.2017"	"03.01.2024"	"1997"	"2001"	6207
+"Business written in non-EEA countries (1997-2001)"	"sbs_cre_gbneea"	"dataset"	"25.10.2017"	"03.01.2024"	"1997"	"2001"	323
+"Commissions payable by product (1997-2001)"	"sbs_cre_pcpay"	"dataset"	"25.10.2017"	"03.01.2024"	"1997"	"2001"	692
+"Commissions receivable by product (1997-2001)"	"sbs_cre_pcrec"	"dataset"	"25.10.2017"	"03.01.2024"	"1997"	"2001"	706
+"Concentration of multinational enterprise groups by NACE Rev. 2 activity - statistics under development"	"egr_conc"	"dataset"	"20.04.2026"	"20.04.2026"	"2018"	"2024"	257
+"Construction by employment size class (NACE Rev. 1.1, F) (1995-2001)"	"sbs_sc_4d_co95"	"dataset"	"24.05.2016"	"21.12.2023"	"1995"	"2001"	200899
+"Construction by employment size class (NACE Rev. 1.1, F) (2002-2007)"	"sbs_sc_4d_co02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	224345
+"Construction by employment size class (NACE Rev. 2, F) (2005-2020)"	"sbs_sc_con_r2"	"dataset"	"01.03.2024"	"21.12.2023"	"2005"	"2020"	842766
+"Control of foreign affiliates and estimated employment by business function, country location of affiliates and economic activity"	"iss_11aestemp"	"dataset"	"23.09.2013"	"18.09.2026"	"2011"	"2011"	14867
+"Development of employment in foreign affiliates by business function and economic activity (2009-2011)"	"iss_11adevemp"	"dataset"	"18.10.2013"	"18.09.2026"	"2011"	"2011"	2050
+"Distributive trades by employment size class (NACE Rev. 1, G) (1995-2007)"	"sbs_sc_3ce_tr95"	"dataset"	"24.05.2016"	"21.12.2023"	"1995"	"2007"	239006
+"Distributive trades by employment size class (NACE Rev. 1.1, G) (2002-2007)"	"sbs_sc_3ce_tr02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	237710
+"Distributive trades by employment size class (NACE Rev. 2, G) (2005-2020)"	"sbs_sc_dt_r2"	"dataset"	"01.03.2024"	"21.12.2023"	"2005"	"2020"	490982
+"Distributive trades by size class of turnover (NACE Rev. 1.1, G) (1995-2007)"	"sbs_sc_3ctrn_tr"	"dataset"	"20.08.2012"	"21.12.2023"	"1995"	"2007"	373414
+"Distributive trades by size class of turnover (NACE Rev. 2, G) (2008-2018)"	"sbs_sctrn_dt_r2"	"dataset"	"08.03.2021"	"21.12.2023"	"2008"	"2018"	431073
+"Economic variables being part of Annex1 to Council Regulation 58/97 (1992-2001)"	"sbs_cre_tannex1"	"dataset"	"25.10.2017"	"21.12.2023"	"1992"	"2001"	4827
+"Electricity, gas and water by employment size class (NACE Rev. 1.1, E) (1995-2001)"	"sbs_sc_2d_el95"	"dataset"	"24.05.2016"	"21.12.2023"	"1995"	"2001"	192682
+"Electricity, gas and water by employment size class (NACE Rev. 1.1, E) (2002-2007)"	"sbs_sc_2d_el02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	216092
+"Employment in Foreign Affiliates of Domestic Enterprises"	"egi_em2"	"dataset"	"28.05.2026"	"03.08.2026"	"2010"	"2023"	687
+"Employment in Foreign Controlled Enterprises"	"egi_em1"	"dataset"	"28.05.2026"	"17.09.2026"	"2008"	"2023"	856
+"Enterprise statistics by size class and NACE Rev. 2 activity (from 2021 onwards)"	"sbs_sc_ovw"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	4373287
+"Enterprises by NUTS 2 region and NACE Rev.2 activity"	"sbs_r_nuts2021"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	829977
+"Enterprises by control of foreign affiliates and economic activity"	"iss_11actrl"	"dataset"	"23.09.2013"	"03.01.2024"	"2011"	"2011"	750
+"Enterprises by detailed NACE Rev. 2 activity and special aggregates"	"sbs_ovw_act"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	4413331
+"Enterprises by extended size classes (including Small Mid Caps) and NACE Rev. 2 activity"	"sbs_ovw_smc"	"dataset"	"30.09.2026"	"30.09.2026"	"2023"	"2024"	22335
+"Enterprises in NACE Rev.2 Sections B to G (except G45, G47) - net turnover from selected activities"	"sbs_part_xrtvc"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	14440
+"Enterprises in business services - net turnover by kind of product (CPA 2.1)"	"sbs_part_bsprd"	"dataset"	"30.09.2026"	"31.08.2026"	"2021"	"2024"	9811
+"Enterprises in business services - net turnover by residence of client"	"sbs_part_bscl"	"dataset"	"30.09.2026"	"31.08.2026"	"2021"	"2024"	4169
+"Enterprises in construction (NACE Rev.2, F) - net turnover"	"sbs_part_con"	"dataset"	"31.08.2026"	"13.10.2025"	"2023"	"2023"	512
+"Enterprises in retail trade (NACE Rev.2, G47) - net turnover"	"sbs_part_rt"	"dataset"	"18.11.2025"	"18.09.2024"	"2022"	"2022"	78
+"Enterprises in wholesale trade, repair of vehicles and motorcycles (NACE Rev.2, G) - changes in stocks"	"sbs_part_wtstck"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	985
+"Enterprises in wholesale trade, repair of vehicles and motorcycles (NACE Rev.2, G) by size class of turnover"	"sbs_part_wtsct"	"dataset"	"30.09.2026"	"30.09.2026"	"2021"	"2024"	170983
+"Enterprises sourcing abroad"	"egi_so1"	"dataset"	"28.05.2026"	"03.08.2026"	"2007"	"2023"	257
+"Enterprises with members in other EEA countries (1988-2000)"	"sbs_pen_enteea"	"dataset"	"27.03.2009"	"03.01.2024"	"1998"	"2000"	101
+"Environmental protection expenditure by environmental domains (NACE Rev. 1.1, C-E) (2001-2007)"	"sbs_env_2b_02"	"dataset"	"20.08.2012"	"21.12.2023"	"2001"	"2007"	65533
+"Environmental protection expenditure by environmental domains (NACE Rev. 2, B-E) (2008-2015)"	"sbs_env_dom_r2"	"dataset"	"08.03.2021"	"21.12.2023"	"2008"	"2018"	73405
+"Environmental protection expenditure by size class (NACE Rev. 1.1, C-E) (2001-2007)"	"sbs_env_2o_sc01"	"dataset"	"20.08.2012"	"21.12.2023"	"2001"	"2007"	60650
+"Environmental protection expenditure by size class (NACE Rev. 2, B-E) (2008-2018)"	"sbs_env_sc_r2"	"dataset"	"08.03.2021"	"21.12.2023"	"2008"	"2018"	56730
+"Environmental protection expenditure in industry (NACE Rev. 1.1, C-E) (1995-2001)"	"sbs_env_2b_95"	"dataset"	"27.03.2009"	"21.12.2023"	"1995"	"2001"	3075
+"Export to import ratio"	"egi_tr1"	"dataset"	"28.05.2026"	"28.05.2026"	"2007"	"2025"	731
+"Financial subsidiaries in other countries (1997-2001)"	"sbs_cre_gfinsub"	"dataset"	"27.03.2009"	"03.01.2024"	"1997"	"2001"	2434
+"Foreign affiliates of the EU enterprises by NACE Rev. 2 activity and country of the affiliates (from 2021 onwards)"	"fats_out_activ"	"dataset"	"16.11.2026"	"16.11.2026"	"2021"	"2024"	1444900
+"Foreign affiliates of the EU enterprises by detailed breakdown of country of the affiliates (from 2021 onwards)"	"fats_out_part"	"dataset"	"16.11.2026"	"16.11.2026"	"2021"	"2024"	112897
+"Foreign control of enterprises - research and development characteristics by economic activity (NACE Rev. 2, B-F) and a selection of controlling countries (2009-2019)"	"fats_g1a_rd"	"dataset"	"13.12.2023"	"12.04.2024"	"2009"	"2019"	549546
+"Foreign control of enterprises by controlling countries (2003-2007)"	"fats_g1b_03"	"dataset"	"08.07.2011"	"26.11.2026"	"2003"	"2007"	215041
+"Foreign control of enterprises by controlling countries (2008-2020)"	"fats_g1b_08"	"dataset"	"03.11.2023"	"26.11.2026"	"2008"	"2020"	994283
+"Foreign control of enterprises by economic activity and a selection of controlling countries (2003-2007)"	"fats_g1a_03"	"dataset"	"19.10.2011"	"14.10.2024"	"2003"	"2007"	4692635
+"Foreign control of enterprises by economic activity and a selection of controlling countries (2008-2020)"	"fats_g1a_08"	"dataset"	"03.11.2023"	"12.04.2024"	"2008"	"2020"	24409916
+"Foreign control of enterprises: research and development characteristics by controlling countries (2011-2019)"	"fats_g1b_rd"	"dataset"	"13.12.2023"	"26.11.2026"	"2011"	"2019"	45563
+"Foreign controlled EU enterprises by NACE Rev. 2 activity and country of control (from 2021 onwards)"	"fats_activ"	"dataset"	"08.10.2026"	"08.10.2026"	"2021"	"2024"	3036122
+"Foreign controlled EU enterprises by detailed breakdown of countries of control (from 2021 onwards)"	"fats_ctrl"	"dataset"	"08.10.2026"	"26.11.2026"	"2021"	"2024"	342313
+"Foreign controlling EU enterprises and domestic affiliates by NACE Rev. 2 activity (from 2021 onwards)"	"fats_out_dom"	"dataset"	"16.11.2026"	"16.11.2026"	"2021"	"2024"	13618
+"Industry by employment size class (NACE Rev. 2, B-E) (2005-2020)"	"sbs_sc_ind_r2"	"dataset"	"01.03.2024"	"21.12.2023"	"2005"	"2020"	7231781
+"Interests payable and similar charges by product (1997-2001)"	"sbs_cre_pintpay"	"dataset"	"25.10.2017"	"03.01.2024"	"1997"	"2001"	328
+"Interests receivable and similar income by product (1997-2001)"	"sbs_cre_pintrex"	"dataset"	"25.10.2017"	"03.01.2024"	"1997"	"2001"	391
+"Intermediate goods trade"	"egi_tr2"	"dataset"	"14.04.2026"	"14.04.2026"	"2017"	"2025"	1512
+"Intermediate services trade"	"egi_tr4"	"dataset"	"21.05.2026"	"21.05.2026"	"2010"	"2025"	448
+"Intra-mural Business Enterprise R&D Expenditures in Foreign Controlled Enterprises"	"egi_rd1"	"dataset"	"28.05.2026"	"03.08.2026"	"2009"	"2023"	136
+"Investment, expenditure and purchases of enterprises by NACE Rev. 2 activity"	"sbs_ovw_iep"	"dataset"	"05.10.2026"	"30.09.2026"	"2021"	"2024"	33278
+"Long time series covering enterprises with 20 persons employed and more, main indicators (NACE Rev. 1.1, C-F) (1985-2008)"	"sbs_na_indc_lgt"	"dataset"	"24.05.2016"	"08.02.2021"	"1985"	"2002"	925916
+"Manufacturing subsections DF-DN and total (NACE Rev. 1.1, D) by employment size class (2002-2007)"	"sbs_sc_2d_dfdn02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	3945468
+"Manufacturing, subsections DA-DE and total (NACE Rev. 1.1, D) by employment size class (1995-2001)"	"sbs_sc_2d_dade95"	"dataset"	"24.05.2016"	"21.12.2023"	"1995"	"2001"	1903899
+"Manufacturing, subsections DA-DE and total (NACE Rev. 1.1, D) by employment size class (from 2002 onwards)"	"sbs_sc_2d_dade02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	1957715
+"Manufacturing, subsections DF-DN and total (NACE Rev. 1.1, D) by employment size class (1995-1997)"	"sbs_sc_2d_dfdn95"	"dataset"	"27.03.2009"	"21.12.2023"	"1995"	"1997"	1153450
+"Manufacturing, subsections DF-DN and total (NACE Rev. 1.1, D) by employment size class (1998-2001)"	"sbs_sc_2d_dfdn98"	"dataset"	"24.05.2016"	"21.12.2023"	"1998"	"2001"	2694046
+"Mining and quarrying by employment size class (NACE Rev. 1.1, C) (1995-2001)"	"sbs_sc_2d_mi95"	"dataset"	"24.05.2016"	"21.12.2023"	"1995"	"2001"	597135
+"Mining and quarrying by employment size class (NACE Rev. 1.1, C) (2002-2007)"	"sbs_sc_2d_mi02"	"dataset"	"24.05.2016"	"21.12.2023"	"2002"	"2007"	324567
+"Multi yearly statistics by NUTS 2 region (NUTS 2006) (1999-2004)"	"sbs_r_3f_my"	"dataset"	"10.09.2009"	"08.02.2021"	"1999"	"2004"	8059
+"Multi-yearly enterprise statistics - intangible investment and subcontracting (NACE Rev. 1.1, C-F) (1997-2007)"	"sbs_is_2j_intan"	"dataset"	"20.08.2012"	"08.02.2021"	"1997"	"2007"	66234
+"Multi-yearly enterprise statistics - purchases of energy products (NACE Rev. 1.1, C, D, F) (1997-2001)"	"sbs_pu_2l_97"	"dataset"	"27.03.2009"	"08.02.2021"	"1997"	"2001"	77962
+"Multi-yearly enterprise statistics - purchases of energy products (NACE Rev. 1.1, C, D, F) (1999-2007)"	"sbs_pu_4l_02"	"dataset"	"20.08.2012"	"08.02.2021"	"1999"	"2007"	61689
+"Multi-yearly enterprise statistics - subcontracting by size class (NACE Rev. 1.1, C-F) (1999-2001)"	"sbs_is_2k_sub99"	"dataset"	"27.03.2009"	"21.12.2023"	"1999"	"2001"	4452
+"Multi-yearly enterprise statistics - subcontracting by size class (NACE Rev. 1.1, C-F) (2002-2007)"	"sbs_is_2k_sub02"	"dataset"	"20.08.2012"	"21.12.2023"	"2002"	"2007"	28501
+"Multi-yearly enterprise statistics - subcontracting by size class for construction (NACE Rev. 2, F) (2008-2020)"	"sbs_is_sc_r2"	"dataset"	"27.10.2022"	"23.09.2023"	"2008"	"2020"	17623
+"Multi-yearly enterprise statistics - subcontracting for industry and construction (NACE Rev. 2, B-F) (2008-2020)"	"sbs_is_subc_r2"	"dataset"	"01.03.2024"	"23.09.2023"	"2008"	"2020"	48828
+"Multiannual enterprise statistics - intangible investment statistics for industry and construction (NACE Rev. 2, B-F) (2009-2018)"	"sbs_is_inv_r2"	"dataset"	"27.10.2022"	"21.12.2023"	"2009"	"2018"	66885
+"Multiannual enterprises statistics on environmental protection expenditure by environmental domains for industry (NACE Rev. 2 B-E) (2010-2016)"	"sbs_mlenv_dom_r2"	"dataset"	"02.09.2019"	"21.12.2023"	"2010"	"2016"	10339
+"Multiannual enterprises statistics on environmental protection expenditure by size class for industry (NACE Rev. 2 B-E) (2010-2016)"	"sbs_mlenv_sc_r2"	"dataset"	"02.09.2019"	"21.12.2023"	"2010"	"2016"	8151
+"Multiannual statistics for distributive trades (NACE Rev. 2, G) by NUTS 2 region (2009-2014)"	"sbs_r_3k_my_r2"	"dataset"	"24.05.2019"	"10.01.2024"	"2009"	"2014"	26211
+"Multinational enterprise groups employment by controlling country group size class, NACE Rev. 2 activity and country of work - statistics under development"	"egr_mne_empw"	"dataset"	"20.04.2026"	"20.04.2026"	"2018"	"2024"	3458
+"Multinational enterprise groups in EU-EFTA countries by controlling country - statistics under development"	"egr_mne"	"dataset"	"20.04.2026"	"21.10.2026"	"2018"	"2024"	266
+"Multinational enterprise groups in EU-EFTA countries by controlling country, size class and NACE Rev. 2 activity - statistics under development"	"egr_mne_n2sc"	"dataset"	"20.04.2026"	"20.04.2026"	"2018"	"2024"	2248
+"Non-autonomous pension funds (1997-2007)"	"sbs_pen_7e"	"dataset"	"24.03.2010"	"21.12.2023"	"1997"	"2007"	438
+"Number of EEA branches (1997-2001)"	"sbs_cre_geea"	"dataset"	"27.03.2009"	"03.01.2024"	"1997"	"2001"	4653
+"Number of accounts linked to CPA categories (1997-2001)"	"sbs_cre_pacc"	"dataset"	"27.03.2009"	"03.01.2024"	"1997"	"2001"	83
+"Number of branches in non-EEA countries (1997-2001)"	"sbs_cre_gneea"	"dataset"	"27.03.2009"	"03.01.2024"	"1997"	"2001"	893
+"Number of enterprises and balance sheet total by legal status (1997-2012)"	"sbs_cre_elegsta"	"dataset"	"04.09.2014"	"14.10.2024"	"1997"	"2012"	8268
+"Number of enterprises and balance sheet total by residence of the parent enterprise (1997-2012)"	"sbs_cre_eres"	"dataset"	"04.09.2014"	"07.06.2024"	"1997"	"2012"	5283
+"Number of enterprises and persons employed by category of credit institutions (1997-2012)"	"sbs_cre_icat"	"dataset"	"04.09.2014"	"07.06.2024"	"1997"	"2012"	6823
+"Number of enterprises by size class of balance sheet total (1997-2012)"	"sbs_cre_esc"	"dataset"	"04.09.2014"	"21.12.2023"	"1997"	"2012"	5147
+"Number of loans and advances to customers linked to CPA categories (1997-2001)"	"sbs_cre_ploans"	"dataset"	"19.02.2010"	"03.01.2024"	"1997"	"2001"	197
+"Number of local units, persons employed and wages and salaries by NUTS 2 region (1997-2007)"	"sbs_cre_rreg"	"dataset"	"06.10.2010"	"07.06.2024"	"1997"	"2007"	3796
+"Outward FATS (2004-2006)"	"fats_out1"	"dataset"	"05.04.2011"	"14.10.2024"	"2004"	"2006"	81033
+"Outward FATS - additional variables (2008-2009)"	"fats_out3"	"dataset"	"14.05.2013"	"14.10.2024"	"2008"	"2009"	32678
+"Outward FATS - main variables (2007-2009)"	"fats_out2"	"dataset"	"14.03.2014"	"25.04.2024"	"2007"	"2009"	342618
+"Outward FATS, main variables - NACE Rev. 2 activity (2010-2020)"	"fats_out2_r2"	"dataset"	"03.01.2024"	"25.04.2024"	"2010"	"2020"	2070384
+"Persons employed in multinational enterprise groups by size class - statistics under development"	"egr_emp"	"dataset"	"20.04.2026"	"20.04.2026"	"2018"	"2024"	1376
+"Research and development variables in foreign controlled EU enterprises by NACE Rev. 2 activity (B-F) and country of control (from 2021 onwards)"	"fats_activ_rd"	"dataset"	"07.04.2026"	"12.11.2025"	"2021"	"2023"	75447
+"Research and development variables in foreign controlled EU enterprises by detailed breakdown of country of control (from 2021 onwards)"	"fats_ctrl_rd"	"dataset"	"07.04.2026"	"26.11.2026"	"2021"	"2023"	20492
+"SBS data by NUTS 2 region (NUTS 2006) and NACE Rev. 1.1 (1995-2007)"	"sbs_r_nuts03"	"dataset"	"27.10.2022"	"23.09.2023"	"1995"	"2007"	1562285
+"SBS data by NUTS 2 region and NACE Rev. 2 (2008-2020)"	"sbs_r_nuts06_r2"	"dataset"	"01.03.2024"	"10.01.2024"	"2008"	"2020"	1941405
+"Sector specific variables - profit and loss account, balance sheet, additional accounting variables (1992-2001)"	"sbs_cre_tspe"	"dataset"	"25.10.2017"	"03.01.2024"	"1992"	"2001"	5989
+"Services by employment size class (NACE Rev. 1.1, H-K) (1995-2001)"	"sbs_sc_1b_se95"	"dataset"	"24.05.2016"	"07.06.2024"	"1995"	"2001"	366737
+"Services by employment size class (NACE Rev. 1.1, H-K) (2002-2007)"	"sbs_sc_1b_se02"	"dataset"	"24.05.2016"	"07.06.2024"	"2002"	"2007"	322869
+"Services by employment size class (NACE Rev. 2, H-N, S95) (2005-2020)"	"sbs_sc_1b_se_r2"	"dataset"	"01.03.2024"	"23.09.2023"	"2005"	"2020"	2484479
+"Trade in goods with the top 5 partners"	"egi_tr3"	"dataset"	"14.04.2026"	"14.04.2026"	"2012"	"2025"	1689
+"Trade in services with the top 5 partners"	"egi_tr5"	"dataset"	"22.06.2026"	"21.05.2026"	"2010"	"2025"	439
+"Turnover statistics for construction (NACE Rev. 2, F) (2008-2020)"	"sbs_turn_con_r2"	"dataset"	"27.10.2022"	"23.09.2023"	"2008"	"2020"	5706
+"Turnover statistics for industry (NACE Rev. 2, B-E) (2008-2018)"	"sbs_turn_ind_r2"	"dataset"	"27.10.2022"	"21.12.2023"	"2008"	"2018"	30922
+"Value Added in Foreign Controlled Enterprises"	"egi_va1"	"dataset"	"28.05.2026"	"03.08.2026"	"2008"	"2023"	859

@@ -1,0 +1,488 @@
+{
+ "generated_from": {
+  "staged_store_records": 702964,
+  "raw_manifest_sha256": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+  "fdi_store_sha256": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c"
+ },
+ "identity_checks": {
+  "ifats_ebs: WORLD = DOM + WRL_REST (additive variables)": {
+   "pass": 13930,
+   "fail": 0,
+   "examples": []
+  },
+  "ifats_fats: WORLD = CONTROL + WRL_X_REP (additive variables)": {
+   "pass": 35706,
+   "fail": 6,
+   "examples": [
+    "g1a08_totals_a:SI:2009:B-N_S95_X_K:V16110:WORLD: 623131 vs 74087+549046",
+    "g1a08_totals_a:SI:2012:B-N_S95_X_K:V16110:WORLD: 574479 vs 87278+487204",
+    "g1a08_totals_a:SI:2013:B-N_S95_X_K:V16110:WORLD: 573850 vs 92322+481531",
+    "g1a08_totals_a:SI:2015:B-N_S95_X_K:V16110:WORLD: 591340 vs 121165+470171",
+    "g1a08_totals_a:SI:2017:B-N_S95_X_K:V16110:WORLD: 628177 vs 140131+488049"
+   ]
+  },
+  "ifats_pre2008: WORLD = CONTROL + WRL_X_REP (additive variables)": {
+   "pass": 1602,
+   "fail": 4,
+   "examples": [
+    "g1a03_aggregate:CZ:2004:J:V16110:WORLD: 88432 vs 46088+42338",
+    "g1a03_aggregate:RO:2005:C-K_X_J:V12150:WORLD: 28169.8 vs 6192.2+21995.8",
+    "g1a03_aggregate:RO:2005:D:V12110:WORLD: 41150 vs 14473.6+26811.2",
+    "g1a03_aggregate:RO:2005:G:V12110:WORLD: 56615.8 vs 13288.6+43359.4"
+   ]
+  },
+  "ctrl_detail cells equal the same cells in the other ifats_ebs tables": {
+   "pass": 6417,
+   "fail": 0,
+   "examples": []
+  },
+  "g1b08_detail cells equal the same cells in the other ifats_fats tables": {
+   "pass": 16882,
+   "fail": 13,
+   "examples": [
+    "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:CONTROL: 143260 vs g1a08_totals_a:HR:2014:B-N_S95_X_K:V11110:CONTROL: 143261",
+    "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:EXT_EU28: 954 vs g1a08_groups:HR:2014:B-N_S95_X_K:V11110:EXT_EU28: 953",
+    "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:WRL_X_REP: 4078 vs g1a08_totals_a:HR:2014:B-N_S95_X_K:V11110:WRL_X_REP: 4077",
+    "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:CONTROL: 866274 vs g1a08_totals_a:HR:2014:B-N_S95_X_K:V16110:CONTROL: 866275",
+    "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:EXT_EU28: 22266 vs g1a08_groups:HR:2014:B-N_S95_X_K:V16110:EXT_EU28: 22265"
+   ]
+  }
+ },
+ "population_check": {
+  "ifats_ebs|PL": [
+   "2021:differs_from_sbs(0.6222)",
+   "2022:differs_from_sbs(0.6281)"
+  ],
+  "ifats_fats|HR": [
+   "2008:fats_total_withheld"
+  ],
+  "ifats_fats|PL": [
+   "2008:differs_from_sbs(0.6263)",
+   "2009:differs_from_sbs(0.6331)",
+   "2010:differs_from_sbs(0.6387)",
+   "2011:differs_from_sbs(0.632)",
+   "2012:differs_from_sbs(0.6359)",
+   "2013:differs_from_sbs(0.6414)",
+   "2014:differs_from_sbs(0.6365)",
+   "2015:differs_from_sbs(0.6287)",
+   "2016:differs_from_sbs(0.6253)",
+   "2017:differs_from_sbs(0.623)",
+   "2018:differs_from_sbs(0.6592)",
+   "2019:differs_from_sbs(0.6595)",
+   "2020:differs_from_sbs(0.6521)"
+  ]
+ },
+ "egi_reproduction": {
+  "compared": 230,
+  "within_0_5pp": 228,
+  "max_abs_difference_pp": 10.74
+ },
+ "coverage_state_counts": {
+  "published": 17912,
+  "confidential": 444,
+  "unavailable": 3622,
+  "provisional": 342
+ },
+ "record_counts": {
+  "total": 702964,
+  "by_layer": {
+   "ifats_ebs": 222004,
+   "egi_ratio": 550,
+   "ifats_pre2008": 25831,
+   "ifats_fats": 401267,
+   "sbs_ebs": 10504,
+   "sbs_hist": 42808
+  },
+  "by_status": {
+   "published": 507840,
+   "confidential": 87930,
+   "break_in_series": 28296,
+   "definition_differs": 66903,
+   "unavailable_flagged": 3409,
+   "provisional": 8578,
+   "estimated": 8
+  },
+  "with_value": 611625,
+  "by_country_with_value": {
+   "DE": 67185,
+   "AT": 70212,
+   "PL": 63003,
+   "CZ": 65148,
+   "SK": 63200,
+   "HU": 70167,
+   "SI": 63314,
+   "HR": 58833,
+   "RO": 72256,
+   "RS": 18307
+  }
+ },
+ "shares": {
+  "computed": 26302,
+  "cross_country_eligible": 20759,
+  "ineligible_by_reason": {
+   "population_differs_from_sbs": 594,
+   "population_parent_section_differs_from_sbs": 15,
+   "population_sbs_code_not_published": 343,
+   "confidential_component": 1831,
+   "eurostat_flag_d_definition_differs": 2856,
+   "component_unavailable": 199,
+   "population_sbs_withheld": 11,
+   "population_parent_section_sbs_code_not_published": 121,
+   "population_no_sbs_check_pre2008": 1603
+  }
+ },
+ "common_periods_headline": {
+  "ifats_ebs|B-S_X_O_S94|EMP_NR": {
+   "all_ten": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "eu_nine": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "eu_eight_excluding_poland": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ]
+   },
+   "visegrad_four": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_austria_germany": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "central_east_eu_seven": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_serbia": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   }
+  },
+  "ifats_ebs|C|AV_MEUR": {
+   "all_ten": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "eu_nine": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "eu_eight_excluding_poland": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": [
+     "2022",
+     "2023",
+     "2024"
+    ]
+   },
+   "visegrad_four": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_austria_germany": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "central_east_eu_seven": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_serbia": {
+    "published_common": [
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ],
+    "eligible_common": []
+   }
+  },
+  "ifats_fats|B-N_S95_X_K|V16110": {
+   "all_ten": {
+    "published_common": [],
+    "eligible_common": []
+   },
+   "eu_nine": {
+    "published_common": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "eu_eight_excluding_poland": {
+    "published_common": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ]
+   },
+   "visegrad_four": {
+    "published_common": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_austria_germany": {
+    "published_common": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "central_east_eu_seven": {
+    "published_common": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_serbia": {
+    "published_common": [],
+    "eligible_common": []
+   }
+  },
+  "ifats_fats|C|V12150": {
+   "all_ten": {
+    "published_common": [],
+    "eligible_common": []
+   },
+   "eu_nine": {
+    "published_common": [
+     "2008",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "eu_eight_excluding_poland": {
+    "published_common": [
+     "2008",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": [
+     "2008",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017"
+    ]
+   },
+   "visegrad_four": {
+    "published_common": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_austria_germany": {
+    "published_common": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "central_east_eu_seven": {
+    "published_common": [
+     "2008",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020"
+    ],
+    "eligible_common": []
+   },
+   "visegrad_four_plus_serbia": {
+    "published_common": [],
+    "eligible_common": []
+   }
+  }
+ }
+}

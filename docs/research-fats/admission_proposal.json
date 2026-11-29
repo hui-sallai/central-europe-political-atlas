@@ -1,0 +1,238 @@
+{
+ "schema_version": "atlas-fats-admission-proposal-v1",
+ "status": "proposed_not_approved",
+ "created_on": "2026-11-30",
+ "summary": "Admit a bounded candidate store of Eurostat inward FATS observations (foreign-controlled enterprises) as a new descriptive store through a new official-data-refresh unit. Nothing under src/data/** or public/research-data/** has been written. Approval of this exact scope is needed first; then the normal plan → owner confirmation → apply sequence runs.",
+ "why_owner_approval": [
+  "scripts/data-refresh/units.mjs: adding a new unit and store kind is a separate, owner-approved change (Eurostat is already a registered family).",
+  "CLAUDE.md: src/data/** is protected; descriptive stores change only through the refresh workflow after a plan and owner confirmation.",
+  "A public export (public/research-data/fats_*.json) is a release-time change that needs its own exact-hash record (pattern of the 2026-11-28/29 FDI admission and mirror approval)."
+ ],
+ "proposed_unit": {
+  "id": "eurostat-fats",
+  "label": "Eurostat inward FATS: foreign-controlled enterprises (EBS 2021+; FATS Regulation 2008–2020; never spliced)",
+  "family": "Eurostat",
+  "command": [
+   "node",
+   "scripts/fats-research/build-fats-store.mjs",
+   "--target",
+   "src/data/fats"
+  ],
+  "offline": {
+   "flag": "--offline"
+  },
+  "stores": [
+   {
+    "path": "src/data/fats/fats_observations.json",
+    "kind": "fats"
+   }
+  ],
+  "writeSet": [
+   "src/data/fats/fats_observations.json",
+   "src/data/fats/fats_manifest.json",
+   "src/data/fats/raw/"
+  ],
+  "modelLinked": [],
+  "validators": [
+   "python3 -I scripts/fats-research/validate_fats.py",
+   "node scripts/fats-research/analyze-fats.mjs --check",
+   "pnpm data-coverage:validate"
+  ],
+  "modes": [
+   "annual",
+   "all-descriptive"
+  ],
+  "implementation_note": "After approval only: a --target switch on build-fats-store.mjs (today it writes .tmp-fats/candidate/ only), a store kind 'fats' in scripts/data-refresh/lib.mjs, the DATA_REFRESH_RUNS entry with exact NEW_PATH_SCOPE, the data_refresh_amendments record, the research-data-writers entry, and updates to the tooling tests that pin the last ledger run (data-refresh-amendments, refresh-provenance, institutions-registry preservation). The first offline ingestion would seed src/data/fats/raw/ byte-identically from docs/research-fats/raw/."
+ },
+ "candidate_store": {
+  "path_staged": ".tmp-fats/candidate/fats_observations.json",
+  "proposed_path": "src/data/fats/fats_observations.json",
+  "builder": "node scripts/fats-research/build-fats-store.mjs",
+  "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+  "bytes": 7483954,
+  "record_count": 269447,
+  "records_with_value": 233362,
+  "records_by_query": {
+   "activ_aggregate": 59856,
+   "activ_controlling": 26344,
+   "ctrl_detail": 2528,
+   "egi_employment": 275,
+   "egi_value_added": 275,
+   "g1a08_controlling_a": 45104,
+   "g1a08_controlling_b": 33425,
+   "g1a08_groups": 5638,
+   "g1a08_totals_a": 32016,
+   "g1a08_totals_b": 30285,
+   "g1b08_detail": 7025,
+   "sbs_ebs_totals": 5272,
+   "sbs_hist_totals": 21404
+  },
+  "layout": "columnar: columns + dictionaries + one array row per line; id = query_id:geo:period:nace:indicator_code:(c_ctrl or NA)"
+ },
+ "admission_scope": {
+  "include": [
+   "ifats_ebs (fats_activ, fats_ctrl; 2021–2024): enterprises, persons employed, value added, net turnover for 48 NACE codes and the control aggregates WORLD, DOM, WRL_REST (foreign-controlled), INT_EU27_2020, EXT_EU27_2020, EXT_EU_NAL, ESC_UCI, OFFSHO",
+   "ifats_ebs by controlling economy: persons employed and value added for 34 single economies in 10 NACE codes; fats_ctrl full partner list restricted to priority economies, continental/EU aggregates and every economy ≥ 1 % of the foreign-controlled total in any year",
+   "ifats_fats (fats_g1a_08, fats_g1b_08; 2008–2020): the same four variables for 46 NACE codes and WORLD, CONTROL, WRL_X_REP plus EU/extra-EU groups for B-N_S95_X_K, C and K; controlling economies as above",
+   "egi_ratio (egi_em1, egi_va1): Eurostat-published shares as published",
+   "sbs_ebs / sbs_hist totals (sbs_ovw_act, sbs_na_sca_r2): only the cells used for the population check"
+  ],
+  "exclude": [
+   "ifats_pre2008 (fats_g1a_03, NACE Rev. 1.1, 2003–2007): stays staged as a reference layer",
+   "non-core variables (output, personnel costs, investment, purchases, productivity) and the remaining economies of the full partner tables: stay in the staged store",
+   "any change to observations.json, the annual descriptive history, the single-vintage layer, the admitted FDI store or any model, readiness or registry file",
+   "Serbian national (SORS) enterprise statistics: not read"
+  ],
+  "dataset_vintage": {
+   "fats_activ": {
+    "update_data": "2026-10-08T11:00:00+0200",
+    "update_structure": "2026-10-08T11:00:00+0200",
+    "doi": "10.2908/FATS_ACTIV"
+   },
+   "fats_ctrl": {
+    "update_data": "2026-10-08T11:00:00+0200",
+    "update_structure": "2026-11-26T11:00:00+0100",
+    "doi": "10.2908/FATS_CTRL"
+   },
+   "fats_g1a_08": {
+    "update_data": "2023-11-03T23:00:00+0100",
+    "update_structure": "2024-04-12T23:00:00+0200",
+    "doi": "10.2908/FATS_G1A_08"
+   },
+   "fats_g1b_08": {
+    "update_data": "2023-11-03T23:00:00+0100",
+    "update_structure": "2026-11-26T11:00:00+0100",
+    "doi": "10.2908/FATS_G1B_08"
+   },
+   "fats_g1a_03": {
+    "update_data": "2011-10-19T11:00:00+0200",
+    "update_structure": "2024-10-14T23:00:00+0200",
+    "doi": "10.2908/FATS_G1A_03"
+   },
+   "egi_em1": {
+    "update_data": "2026-05-28T23:00:00+0200",
+    "update_structure": "2026-09-17T23:00:00+0200",
+    "doi": "10.2908/EGI_EM1"
+   },
+   "egi_va1": {
+    "update_data": "2026-05-28T23:00:00+0200",
+    "update_structure": "2026-08-03T23:00:00+0200",
+    "doi": "10.2908/EGI_VA1"
+   },
+   "sbs_ovw_act": {
+    "update_data": "2026-09-30T11:00:00+0200",
+    "update_structure": "2026-09-30T11:00:00+0200",
+    "doi": "10.2908/SBS_OVW_ACT"
+   },
+   "sbs_na_sca_r2": {
+    "update_data": "2024-03-01T23:00:00+0100",
+    "update_structure": "2023-12-21T23:00:00+0100",
+    "doi": "10.2908/SBS_NA_SCA_R2"
+   }
+  },
+  "retrieved_on": "2026-11-30"
+ },
+ "raw_responses": {
+  "activ_aggregate": {
+   "table": "fats_activ",
+   "sha256": "562477040d3d7245170716a5583a221f4bb39638d96ebe51d2ffd7b3da9596f6",
+   "bytes": 1997544
+  },
+  "activ_controlling": {
+   "table": "fats_activ",
+   "sha256": "805ade2c3e37f77f0bc0d42849571e867973cb53c1a5c607d9ccf36c3c44203d",
+   "bytes": 723766
+  },
+  "ctrl_detail": {
+   "table": "fats_ctrl",
+   "sha256": "2a7f6b7440e2643470fafe62e05860e6d817562a333262c5d903dd7a411c8e29",
+   "bytes": 537105
+  },
+  "g1a08_totals_a": {
+   "table": "fats_g1a_08",
+   "sha256": "1a2dba3ee5a95be3d37468e8d27c908b82dd68a49254d469ec88251016808447",
+   "bytes": 1085223
+  },
+  "g1a08_totals_b": {
+   "table": "fats_g1a_08",
+   "sha256": "24822079cce9ff481f56cdc30a7b76aa71f57412bce9e55ff86b782a482b690b",
+   "bytes": 1024338
+  },
+  "g1a08_groups": {
+   "table": "fats_g1a_08",
+   "sha256": "18fbfe00e89b5f7fcb463674246ad1a2d534cac9526e833b1890b7d4ceb6be95",
+   "bytes": 87444
+  },
+  "g1a08_controlling_a": {
+   "table": "fats_g1a_08",
+   "sha256": "6680cb783591e6184fc2006018919858c400dcdd5c992e2dc5ba99637d550770",
+   "bytes": 1272820
+  },
+  "g1a08_controlling_b": {
+   "table": "fats_g1a_08",
+   "sha256": "0e2f54f47a738cde96de477f571c5d739aa113fe613b74e63a7c9bdd60c18d8c",
+   "bytes": 899087
+  },
+  "g1b08_detail": {
+   "table": "fats_g1b_08",
+   "sha256": "decb2210a3d66c24d55710d90e2d86c8cddf97ad06dc2c9f65de652cc0c7d50d",
+   "bytes": 1657028
+  },
+  "g1a03_aggregate": {
+   "table": "fats_g1a_03",
+   "sha256": "0e9f67cc20ad3de9a999ab4a569fda768797526de94ae5fcc1d0225d3b4767fc",
+   "bytes": 337024
+  },
+  "egi_employment": {
+   "table": "egi_em1",
+   "sha256": "41e9a9ff81643395292128578f804a7a3f7bf67937f9bb0068aad2ca9b6b16e7",
+   "bytes": 6469
+  },
+  "egi_value_added": {
+   "table": "egi_va1",
+   "sha256": "c923bdec3a52e112c9cd23d7b3e634a536aed9ce932359a2bc51d0c9d47b461d",
+   "bytes": 6493
+  },
+  "sbs_ebs_totals": {
+   "table": "sbs_ovw_act",
+   "sha256": "7c6d1865a6081e2cc129776b3aed40393bea1a90c1ec2abe1a0b34078d3ef056",
+   "bytes": 159731
+  },
+  "sbs_hist_totals": {
+   "table": "sbs_na_sca_r2",
+   "sha256": "be50716fde1c2f5b068e1a7b0197f495bc5d0526ab76dfc2396322aed62a8253",
+   "bytes": 657113
+  }
+ },
+ "dataflows": {
+  "fats_activ": "738269e7e87f9e88e5beab852c19284a734eff0ded541f70221da0eff5ff06b8",
+  "fats_ctrl": "57376bea494d0bc23b6d9559e171a78fc56e25f4ed62161680216ecbb0e90d54",
+  "fats_g1a_08": "cc448f5ce3a846ed53b72035c9712b173810e1bb124c863f1186901a15e32232",
+  "fats_g1b_08": "a6d7d95e79f80a9e449017174af77bb34ab93ef36689d4ec409dbdcb395bbd3a",
+  "fats_g1a_03": "dd237098bfbaf8de0c4a1256d6dd44fe77d48df1ac95a430a058f3989615c023",
+  "egi_em1": "4370725c3de1daf60217a43cc78750b1818fc44f676b24a1ee9961424128df90",
+  "egi_va1": "34cfe6aefa34b3b338e37bb0c83786f6699d2b11917959783396a00c74704ff2",
+  "sbs_ovw_act": "26cf65b2a929f200b2815fb23d16325e3769e48fb64f935811b4de9964214ee2",
+  "sbs_na_sca_r2": "eb3766946d3e70f2db83530d917593897340ff32d849133a39fb96b0df9ece8d"
+ },
+ "content_constraints": {
+  "fats_activ": "c14d32884df46276e09240ed501c8da82f87b4474525e324fca99c49390c00e3",
+  "fats_ctrl": "0cf4d6ed77884842e0db396f74c677259e030a6ebe6f3ed541864d82568870ef",
+  "fats_g1a_08": "5366fdef36dc7a7622e8010f40e3831882d6a03f087f5742d1351fa793b70887",
+  "fats_g1b_08": "74d6755c0b3cbb192c1625615dd84c7247e46bb46ea95c791f4fce23f455239b",
+  "fats_g1a_03": "ec20289cade07261552a6f816d82a4c946aecfaf665134b43ac72f8230befa15",
+  "egi_em1": "b6a07d2c3b3832c17224a3455107311af7b599de278e6e5b41a32db0a1f4f960",
+  "egi_va1": "534359112a48a8123c3fe826b4892da9bc6c1e64bbcc69d352bc97da88c0cfa4",
+  "sbs_ovw_act": "3686225b65920ac7e2d4920210e66505840d20447e1ce4d02600166e2a9467f8",
+  "sbs_na_sca_r2": "6a52862b2ccab0a35e0e93fec4e1a984d8a289153c46d4dcef905606de085042"
+ },
+ "raw_manifest_sha256": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+ "acceptance_conditions": [
+  "Offline rebuild reproduces the candidate store byte-identically from the hash-checked raw responses (build-fats-store.mjs --check).",
+  "validate_fats.py passes: independent decoding, counts, units, framework separation, confidentiality, shares, population checks, common periods, FDI-store invariance and frozen boundaries.",
+  "WORLD = DOM + WRL_REST (EBS) and WORLD = CONTROL + WRL_X_REP (FATS Regulation) hold for additive variables, except the published inconsistencies listed in results/summary.json (6 + 4 cells, rounding scale), which are reported and never corrected.",
+  "No null becomes a number; confidential cells keep their flag; no EBS record before 2021 and no FATS-Regulation record after 2020.",
+  "The UI labels the layer and population of every value, shows Eurostat flag 'd' and the Poland population restriction, and never joins 2020 and 2021 in one line."
+ ],
+ "decision": null
+}

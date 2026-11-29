@@ -1,0 +1,47 @@
+{
+ "schema_version": "atlas-fats-evidence-v1",
+ "retrieved_on": "2026-11-30",
+ "rule": "Manual-read official pages on the registered host ec.europa.eu (robots.txt checked 2026-11-30: /eurostat/cache/, /eurostat/help/ and /eurostat/api/ not disallowed). Eurostat editorial content is CC BY 4.0; copies are archived unchanged.",
+ "robots_txt": {
+  "url": "https://ec.europa.eu/robots.txt",
+  "sha256": "fc082fc26f8bfdd488e560b11a7e2cc4b774e03c7fd5b51a00bdd3e1e21f75e2",
+  "archived": false
+ },
+ "files": {
+  "fats_sims.htm": {
+   "url": "https://ec.europa.eu/eurostat/cache/metadata/en/fats_sims.htm",
+   "title": "Foreign affiliates statistics (FATS) — Eurostat metadata (SIMS), metadata last update 12 November 2025",
+   "sha256": "048e3c709549ce5603134567b15951589c1f1c71fc9911c34ee9ec9294ff04b1",
+   "bytes": 221889
+  },
+  "sbs_esms.htm": {
+   "url": "https://ec.europa.eu/eurostat/cache/metadata/en/sbs_esms.htm",
+   "title": "Structural business statistics (EBS, from 2021) — Eurostat metadata",
+   "sha256": "24c62824f978d5b99a9e2ad19780a3430ff2d7c10fff3dc97530e239ad9824fe",
+   "bytes": 229061
+  },
+  "sbs_h_esms.htm": {
+   "url": "https://ec.europa.eu/eurostat/cache/metadata/en/sbs_h_esms.htm",
+   "title": "Structural business statistics — historical data (to 2020) — Eurostat metadata",
+   "sha256": "8d1f863339b327fc38731321db7dde40fd490ed22fb362ab4d5a40c7772c6c45",
+   "bytes": 234847
+  },
+  "catalogue_toc_extract.tsv": {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
+   "title": "Eurostat table of contents: FATS, SBS, EGI, EGR and ISS dataset rows (extract); full response hash in full_response_sha256",
+   "full_response_sha256": "a8347b90f7aeb7db4dd795c951c19fe4ca5157d755da68796a2dcdb80668b868",
+   "full_response_bytes": 1993902,
+   "sha256": "533d67a9b13c864f4f75e4aca98f92c7996e587989fdc1bb631e8ac7968087a5",
+   "bytes": 22039
+  },
+  "eurostat_copyright_notice.txt": {
+   "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "title": "Copyright notice and free re-use of data — Eurostat (text capture)",
+   "full_response_sha256": "f786eb405171b53c9f5f6670fafe30a31f800e0ca66846f370694bb1d5c5524b",
+   "full_response_archived": false,
+   "full_response_note": "The HTML response embeds per-request client data (requesting IP address, portal session token), so only the text capture is archived.",
+   "sha256": "0596793fe5b312a7b45785ce4ecae24c5aebbcbd551cce9264c1dbfb6ddbcfcc",
+   "bytes": 6404
+  }
+ }
+}
