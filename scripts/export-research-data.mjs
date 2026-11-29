@@ -714,6 +714,8 @@ function formatLatestObservation(countrySlug, indicatorId) {
 }
 
 function derivedMetricRecords() {
+  // Its more specific UI label belongs to the explorer. Keep the accepted export vocabulary.
+  const legacyFdi = indicatorDictionaryRecords.find(indicator => indicator.indicatorId === "fdi_inflow");
   const quality = getV4DataQualitySummary();
   const metricRecords = v4TemplateIndicatorIds.map((indicatorId) => {
     const indicator = getExtendedIndicator(indicatorId);
@@ -736,8 +738,8 @@ function derivedMetricRecords() {
       derived_metric_id: `v4_latest_comparison:${indicatorId}`,
       scope: "V4",
       indicator_id: indicatorId,
-      indicator_name_zh: indicator?.labelZh ?? indicatorId,
-      indicator_name_en: indicator?.labelEn ?? indicatorId,
+      indicator_name_zh: indicatorId === legacyFdi.indicatorId ? legacyFdi.nameZh : indicator?.labelZh ?? indicatorId,
+      indicator_name_en: indicatorId === legacyFdi.indicatorId ? legacyFdi.nameEn : indicator?.labelEn ?? indicatorId,
       category: indicator?.category ?? "unknown",
       unit: indicator?.unit ?? "",
       latest_values: latestValues,
@@ -781,7 +783,7 @@ function derivedMetricRecords() {
       model_boundary: "quality_control_only_not_model_output",
       summary: quality.summary,
       by_country: quality.byCountry,
-      by_indicator: quality.byIndicator,
+      by_indicator: quality.byIndicator.map(item => item.id === legacyFdi.indicatorId ? { ...item, label: legacyFdi.nameZh } : item),
     },
     ...metricRecords,
   ];
@@ -2124,6 +2126,17 @@ const varCountryJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalD
 const varLagJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_lag_characterization_${name}.json`), "utf8"));
 const varBootstrapJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_selection_bootstrap_${name}.json`), "utf8"));
 const varResidualJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_residual_diagnostic_${name}.json`), "utf8"));
+// Keep the admitted FDI store byte-identical, outside the application bundle.
+{
+  const bytes = fs.readFileSync(path.join(canonicalDataDir, "fdi", "fdi_observations.json"));
+  const fdi = JSON.parse(bytes);
+  if (fdi.schema_version !== "atlas-fdi-store-v1" || fdi.records.length !== fdi.record_count ||
+      fdi.records.some(row => row.value !== null && (!Number.isFinite(row.value) ||
+        !["official", "provisional", "official_flagged"].includes(row.status) || /[CN]/.test(row.obs_flag ?? "")))) {
+    throw new Error("Invalid or non-publishable value in the admitted FDI store");
+  }
+  fs.writeFileSync(path.join(outDir, "fdi_observations.json"), bytes);
+}
 fs.copyFileSync(path.join(canonicalDataDir, "high-frequency", "high_frequency_definition_registry.json"), path.join(outDir, "high_frequency_definition_registry.json"));
 fs.copyFileSync(path.join(canonicalDataDir, "historical-extension-audit", "historical_extension_research_conclusion.json"), path.join(outDir, "historical_extension_research_conclusion.json"));
 fs.copyFileSync(path.join(canonicalDataDir, "historical-extension-audit", "historical_extension_readiness.json"), path.join(outDir, "historical_extension_readiness.json"));

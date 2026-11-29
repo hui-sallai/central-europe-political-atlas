@@ -5774,6 +5774,104 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "fdi-core-research-2026-11-28",
+      "status": "owner_approved",
+      "approved_by": "Owner chat instruction of 2026-11-28 (\"Proceed every step you listed\") replying to the FDI core research report, whose second listed step was the exact-hash amendment to merge the 58 staged thematic event reviews (docs/research-themes/staged/event_reviews_2026-11-28.json, validated with the existing builder). Hashes identify event_mappings.json with the 58 records appended unchanged and the rebuilt thematic index; no store, event, project or model file is changed.",
+      "baseline": "6eb314b9919771d69701eed71aea881698253618",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "created_at": "2026-11-28",
+      "files": [
+        {
+          "path": "src/lib/research-themes/event_mappings.json",
+          "sha256": "79e8ff3353aadcafb5a499b19e473e20e5acea926a59d31fe13d2b69de810203",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/thematic_index.json",
+          "sha256": "2e1686f74511e45a184e713aeb461f2287385656f6b9a1b3cf1d1ac024f3c255",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
+    },
+    {
+      "amendment_id": "codex-fdi-integration-2026-11-28",
+      "baseline": "e3d5da237deaa691c8542843be90a69e1a5e8cf8",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/CountryFdiStructure.tsx",
+          "sha256": "5317e998eb59ef54fdb4b06b68cc93977f7d383874310a9a9cb5eb7069d63c40",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CountryResearchProfile.tsx",
+          "sha256": "2b1c560dbaa7692eee8138a76b74b2ff26df65368785d71dfa2fdcef5e12feb3",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "74cb0924ec1a18e179b036b1aecb59c8d9222b622f194b3c3ef0bf46034fa01e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FdiExplorer.tsx",
+          "sha256": "397046b5ad36d4880187eadcb298e8d61275c038c3f3edff520b220899fa59ba",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FdiThematicCoverage.tsx",
+          "sha256": "cee6f9d024ce48416c8bbb4a2f48c350ec55cc89ca00540b9490bae27f34cc49",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicEvidence.tsx",
+          "sha256": "526c19b7b7a74e994cce50c9e2c2659a8a68146df4b2a3018b682536956fb9cc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "0c9fd6c33186a3f990eeb2a300e98d51e699a5928b8c396074d16c9e1396d4f1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/extendedData.ts",
+          "sha256": "ab5139ab0d034b0737967857a23f2e368dbcaacadb0604ea984f6dd070b16809",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fdiResearch.ts",
+          "sha256": "efd8d4a8de17d533bfa091936275fec1b8e208518dfa9c3f89ef16af36871ab0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "922e9e657ced5e6c26e77d6d5fffc3f1de44b338ffaa46d756e7ef3222e77507",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/thematic_index.json",
+          "sha256": "f25fb31aa5ee8f359384c751760b1cdf6ff1fca943adcc89052273b9eca76b59",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/themes.json",
+          "sha256": "fe883d728e099df740058f68619ce2162040b3e13c8145133e94c879286395dd",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30.",
+      "created_at": "2026-11-30"
     }
   ]
 }

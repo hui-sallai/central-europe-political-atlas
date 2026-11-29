@@ -102,6 +102,13 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
     // Owner-approved Germany extension (1990–1998): existing Germany store/export files only, exact hashes.
     if (germany.approved.get(name) === actual) { amended.push(name); continue; }
     if (approved.has(name) && amendablePath(name) && approved.get(name) === actual) { amended.push(name); continue; }
+    // First publication of the admitted FDI store requires both exact pins and identical source bytes.
+    const fdiSource = 'src/data/fdi/fdi_observations.json';
+    if (!baseHash && name === 'public/research-data/fdi_observations.json' && current.has(fdiSource)
+        && mirrors.approved.get(name) === actual && refreshes.added.get(fdiSource) === actual && hashOf(fdiSource) === actual) {
+      amended.push(name);
+      continue;
+    }
     if (baseHash && mirrors.approved.has(name) && mirrorSyncPath(name) && mirrors.approved.get(name) === actual) { amended.push(name); continue; }
     failures.push(baseHash ? `Frozen file changed: ${name}` : `No new production, public, UI, model or economic files permitted: ${name}`);
   }

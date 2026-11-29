@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { approvedMirrorFiles, MIRROR_SYNC_FILE } from "../../docs/political-data/source-closure/ui-amendments.mjs";
 import { loadRegistry, validate, storeContext, buildLinks, changeDate, ADMITTED, LINKS_PATH } from "../../scripts/institutions/build-institutions.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -177,6 +178,20 @@ test("preservation: election stores and economic data are unchanged by this iter
   const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex");
   // Germany 1990–1998 (owner answer "Additive exception", 2026-11-23): the Germany stores and exports at the exact hashes of the extension record.
   for (const r of read("docs/legal-security/germany_extension_records.json").records.filter((r) => r.status === "owner_approved")) for (const f of r.files) admitted.set(f.path, f.sha256);
-  const unexplained = changed.filter((f) => !(/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)));
+  // Eurostat FDI layer (owner approval 2026-11-28, run eurostat-fdi-20261128): its new store, manifest, raw responses and the
+  // refresh ledger at the exact hashes of the data-refresh record.
+  const refreshed = new Map(read("docs/legal-security/data_refresh_amendments.json").refreshes.filter((r) => r.status === "owner_approved" && r.run_id === "eurostat-fdi-20261128").flatMap((r) => r.files.map((f) => [f.path, f.sha256])));
+  // The FDI public copy needs its own approved mirror as well as the original store admission.
+  const fdiSource = "src/data/fdi/fdi_observations.json";
+  const fdiMirror = "public/research-data/fdi_observations.json";
+  const mirrors = approvedMirrorFiles(read(MIRROR_SYNC_FILE).syncs);
+  assert.deepEqual(mirrors.problems, []);
+  if (changed.includes(fdiMirror)) {
+    const digest = sha(fdiMirror);
+    if (mirrors.approved.get(fdiMirror) === digest && refreshed.get(fdiSource) === digest && sha(fdiSource) === digest) {
+      refreshed.set(fdiMirror, digest);
+    }
+  }
+  const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

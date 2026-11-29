@@ -1,0 +1,382 @@
+{
+ "schema_version": "atlas-fdi-series-catalogue-v1",
+ "status": "staged_not_admitted",
+ "series": [
+  {
+   "series_id": "fdi_inward_position",
+   "label_en": "Inward FDI position (directional, net inward, immediate counterpart)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__F",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_outward_position",
+   "label_en": "Outward FDI position (directional, net outward)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NO",
+    "codes.fdi_item": "DO__D__F",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_flow",
+   "label_en": "Inward FDI flow (directional, net inward)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__F",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_outward_flow",
+   "label_en": "Outward FDI flow (directional, net outward)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NO",
+    "codes.fdi_item": "DO__D__F",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_position_equity",
+   "label_en": "Inward FDI position, equity (directional)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__F5",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_position_debt",
+   "label_en": "Inward FDI position, debt instruments (directional)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__FL",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_flow_equity_ex_re",
+   "label_en": "Inward FDI flow, equity other than reinvested earnings (directional)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__F5A",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_flow_reinvested_earnings",
+   "label_en": "Inward FDI flow, reinvestment of earnings (directional)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__F5B",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_flow_debt",
+   "label_en": "Inward FDI flow, debt instruments (directional)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "NI",
+    "codes.fdi_item": "DI__D__FL",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_dire_liabilities_flow",
+   "label_en": "Liabilities of resident direct investment enterprises, net incurrence (asset/liability; = Atlas fdi_inflow definition)",
+   "table": "bop_fdi6_flow",
+   "framework": "BPM6/BD4",
+   "presentation": "asset_liability",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "LIAB",
+    "codes.fdi_item": "DI__D__F",
+    "entity": "TOTAL"
+   },
+   "query_id": "flow_aggregate"
+  },
+  {
+   "series_id": "fdi_dire_liabilities_position",
+   "label_en": "Liabilities of resident direct investment enterprises, position (asset/liability)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "asset_liability",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "LIAB",
+    "codes.fdi_item": "DI__D__F",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_dia_assets_position",
+   "label_en": "Assets of resident direct investors in non-resident enterprises, position (asset/liability)",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "asset_liability",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "ASS",
+    "codes.fdi_item": "DO__D__F",
+    "entity": "TOTAL",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_dire_liabilities_position_spe",
+   "label_en": "Liabilities of resident SPEs that are direct investment enterprises, position",
+   "table": "bop_fdi6_pos",
+   "framework": "BPM6/BD4",
+   "presentation": "asset_liability",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "nace_r2": "FDI",
+    "partner": "WRL_REST",
+    "codes.stk_flow": "LIAB",
+    "codes.fdi_item": "DI__D__F",
+    "entity": "SPE",
+    "counterpart": "immediate"
+   },
+   "query_id": "pos_aggregate"
+  },
+  {
+   "series_id": "fdi_inward_position_pct_gdp",
+   "label_en": "Inward FDI position, % of GDP (Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC_GDP",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "positions_pct_gdp",
+    "direction": "inward",
+    "entity": "TOTAL"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_outward_position_pct_gdp",
+   "label_en": "Outward FDI position, % of GDP (Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC_GDP",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "positions_pct_gdp",
+    "direction": "outward",
+    "entity": "TOTAL"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_inward_flow_pct_gdp",
+   "label_en": "Inward FDI flow, % of GDP (Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC_GDP",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "flows_pct_gdp",
+    "direction": "inward",
+    "entity": "TOTAL"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_outward_flow_pct_gdp",
+   "label_en": "Outward FDI flow, % of GDP (Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC_GDP",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "flows_pct_gdp",
+    "direction": "outward",
+    "entity": "TOTAL"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_inward_position_pct_gdp_nspe",
+   "label_en": "Inward FDI position excluding SPEs, % of GDP (Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC_GDP",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "positions_pct_gdp",
+    "direction": "inward",
+    "entity": "NSPE"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_inward_rate_of_return",
+   "label_en": "Rate of return on inward FDI (income / position, %, Eurostat)",
+   "table": "bop_fdi6_ind",
+   "framework": "BPM6/BD4",
+   "presentation": "directional",
+   "unit": "PC",
+   "frequency": "annual",
+   "selection": {
+    "partner": "WRL_REST",
+    "indicator": "rate_of_return_income_over_positions_pct",
+    "direction": "inward",
+    "entity": "TOTAL"
+   },
+   "query_id": "indicators"
+  },
+  {
+   "series_id": "fdi_inward_position_bmd3",
+   "label_en": "Inward FDI position, BPM5/BD3 (directional), 2008–2012",
+   "table": "bop_fdi_pos_r2",
+   "framework": "BPM5/BD3",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "codes.post": "555"
+   },
+   "query_id": "bmd3_pos"
+  },
+  {
+   "series_id": "fdi_outward_position_bmd3",
+   "label_en": "Outward FDI position, BPM5/BD3 (directional), 2008–2012",
+   "table": "bop_fdi_pos_r2",
+   "framework": "BPM5/BD3",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "codes.post": "505"
+   },
+   "query_id": "bmd3_pos"
+  },
+  {
+   "series_id": "fdi_inward_flow_bmd3",
+   "label_en": "Inward FDI flow, BPM5/BD3 (directional), 2008–2012",
+   "table": "bop_fdi_flow_r2",
+   "framework": "BPM5/BD3",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "codes.post": "555"
+   },
+   "query_id": "bmd3_flow"
+  },
+  {
+   "series_id": "fdi_outward_flow_bmd3",
+   "label_en": "Outward FDI flow, BPM5/BD3 (directional), 2008–2012",
+   "table": "bop_fdi_flow_r2",
+   "framework": "BPM5/BD3",
+   "presentation": "directional",
+   "unit": "MIO_EUR",
+   "frequency": "annual",
+   "selection": {
+    "codes.post": "505"
+   },
+   "query_id": "bmd3_flow"
+  }
+ ]
+}

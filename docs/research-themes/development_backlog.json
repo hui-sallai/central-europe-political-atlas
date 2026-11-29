@@ -16,9 +16,10 @@
       "id": "B",
       "issue": "Inconsistent availability across country-indicator combinations",
       "owner": "Claude (data)",
-      "status": "open",
+      "status": "partially_addressed",
       "this_iteration": "coverage_matrix in src/lib/research-themes/thematic_index.json records, per country and theme, admitted versus defined indicators and the missing ones; Serbia EU funding is not_applicable rather than zero.",
-      "next": "FDI stocks, outward flows and partner/industry FDI; renewables share, generation mix, energy intensity; gas import dependency observations."
+      "next": "UI integration (Codex) and public export; energy-mix and gas-dependency items stay open.",
+      "iteration_2026_11_28": "FDI positions, outward flows, instrument, SPE, partner (immediate/ultimate) and activity FDI acquired from Eurostat (bop_fdi6_pos/flow/ind, BPM5 *_r2) and STAGED in docs/research-fdi/ (40,351 records, not admitted). Admission awaits the owner decision in docs/research-fdi/admission_proposal.json. ADMITTED the same day after the owner's approval: src/data/fdi/ via refresh unit eurostat-fdi (run eurostat-fdi-20261128)."
     },
     {
       "id": "C",
@@ -34,7 +35,8 @@
       "owner": "Claude (data)",
       "status": "partially_addressed",
       "this_iteration": "89 of 578 event records reviewed (88 of the 146 verified energy, industrial-policy, FDI, EU-funds and China events, plus one regional-type event); classes A 2, B 25, C 12, D 29, E 21. 489 records remain unreviewed and must show 'not yet reviewed'.",
-      "next": "Review the remaining 58 thematic-type events, then macro, fiscal and regional events."
+      "next": "Macro, fiscal and regional events (431).",
+      "iteration_2026_11_28": "Reconciled against the event store: 578 records, 89 reviewed, 489 unreviewed; 58 thematic-type events remained (energy 28, industrial_policy 20, EU_funds 6, China 4; FDI 0). All 58 reviewed and STAGED in docs/research-themes/staged/event_reviews_2026-11-28.json (B 2, C 3, D 41, E 12), validated with the existing builder. After an owner-approved merge: 147 reviewed, 431 unreviewed. MERGED the same day after the owner's approval (amendment fdi-core-research-2026-11-28): 147 reviewed, 431 unreviewed."
     },
     {
       "id": "E",
@@ -75,6 +77,71 @@
       "status": "resolved",
       "this_iteration": "commission.europa.eu registered (manual reading, owner-approved 2026-11-17). SK C(2024) 7457 (EUR 923 828 000) and PL COM(2024) 284 (grants EUR 25 276 853 716; loans EUR 34 541 303 518, recorded separately) read with SHA-256 and marked official_document_verified. The first PL request returned HTTP 429; one later retry succeeded. Follow-up 2026-11-17: www.gov.si, vlada.gov.hr and reforms-investments.ec.europa.eu registered (manual reading, owner-approved). The SI final request (grants EUR 268.67 million, loans EUR 3.1 million), the SI Maribor ERDF amount (exact EUR 17 353 132.20) and the HR water and Vir records were read on the government releases with SHA-256 and marked official_document_verified. The Czech country page confirms EUR 260 million in loans.",
       "next": "None."
+    },
+    {
+      "id": "FDI-1",
+      "issue": "No comparable FDI series before 2013; no Eurostat FDI before 2008",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "National central-bank BPM5 archives as separate layers (hosts not registered; owner decision)."
+    },
+    {
+      "id": "FDI-2",
+      "issue": "Confidential FDI cells (AT, RS, SK 2019, CZ flows 2023–24, RO gross positions)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Documented as withheld; not fillable from Eurostat."
+    },
+    {
+      "id": "FDI-3",
+      "issue": "Serbia national FDI (NBS) unverified",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Owner-approved manual reading of a named NBS file and a definition mapping against the Eurostat RS cells."
+    },
+    {
+      "id": "FDI-4",
+      "issue": "Ultimate investing economy reported only by DE, AT, CZ, HU, RO",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Not fillable (voluntary reporting)."
+    },
+    {
+      "id": "FDI-5",
+      "issue": "FDI activity shares sensitive to holding/head-office classification",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Acquire Eurostat inward FATS (fats_g1a_08, fats_activ) after a coverage and rights check."
+    },
+    {
+      "id": "FDI-6",
+      "issue": "Announced or project investment not linkable to BOP flows",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Project-level audited expenditure per resident legal entity."
+    },
+    {
+      "id": "FDI-7",
+      "issue": "BPM7/BD5 break expected from 2029",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
+      "next": "Record a new layer when Eurostat switches."
+    },
+    {
+      "id": "FDI-8",
+      "issue": "Canonical fdi_inflow label and vintage: asset/liability liabilities (not directional); 16 cells revised since admission, 9 pending cells now published",
+      "owner": "Owner decision / Codex (label)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). Owner approved the display relabel on 2026-11-28; it cannot go through the dictionary (regenerates src/data/indicators/indicators.json), so it is handed to Codex as a display override (docs/research-fdi/codex_handoff.md §3).",
+      "next": "Display relabel (Codex) and owner decision on the 2026-11-11 vintage hold."
     }
-  ]
+  ],
+  "updated_on": "2026-11-28"
 }

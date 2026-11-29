@@ -1,5 +1,6 @@
 "use client";
 import { ObservationProvenance } from "./DataRefreshTransparency";
+import dynamic from "next/dynamic";
 import { NationalComparisonWorkspace } from "./NationalComparisonWorkspace";
 import type {MonthlyPayload} from "@/lib/monthlyComparison";
 import { SourceAttributionNote } from "@/components/SourceAttributionNote";
@@ -7,7 +8,7 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { englishText } from "@/i18n/reviewedText";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Country, Indicator, Observation } from "@/types/researchData";
 import { getResearchPackageFilename } from "@/lib/releaseMetadata";
 import { MacroDriverWorkbench } from "@/components/MacroDriverWorkbench";
@@ -26,6 +27,19 @@ import { NotebookCollect } from "./NotebookCollect";
 import type { RefreshManifest } from "@/lib/refreshProvenance";
 import type { MonthlyComparisonCoverage } from "@/lib/monthlyComparisonHandoff";
 import { MonthlyComparisonHandoff } from "./MonthlyComparisonHandoff";
+
+const FdiExplorer = dynamic(() => import("./FdiExplorer").then(module => module.FdiExplorer));
+
+const liabilityLabel = { en: "FDI inflow (liabilities basis)", "zh-CN": "FDI 流入（负债口径）" };
+const liabilityDefinition = {
+  en: "Eurostat bop_fdi6_flow measures net incurrence of liabilities by resident direct-investment enterprises on the asset/liability basis. Directional net inward FDI is a separate series.",
+  "zh-CN": "Eurostat bop_fdi6_flow 中居民直接投资企业的负债净发生额，采用资产／负债原则。方向原则下的净流入另列为独立序列。",
+};
+
+function subscribeToNavigation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
 
 const MOBILE_CARD_LIMIT = 120;
 // The desktop annual table renders the first rows of the current sort; the full view is one click away and every
@@ -335,7 +349,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
   }, [basePath]);
 
   const indicatorMap = useMemo(() => new Map(indicators.map((item) => [item.id, item])), [indicators]);
-  const indicatorName = useCallback((id: string) => indicatorMap.get(id)?.name_zh ?? historyOnlyIndicatorLabels[id] ?? sorsSeriesLabels[id] ?? id, [indicatorMap]);
+  const indicatorName = useCallback((id: string) => id === "fdi_inflow" ? liabilityLabel[locale] : indicatorMap.get(id)?.name_zh ?? historyOnlyIndicatorLabels[id] ?? sorsSeriesLabels[id] ?? id, [indicatorMap, locale]);
   const countryRows = useMemo<AnnualRow[]>(() => {
     const formal = observations.filter((item) => item.country_slug === countrySlug).map((item): AnnualRow => ({ id: item.id, country_slug: item.country_slug, indicator: item.indicator, year: item.year, value: item.value, unit: item.unit, status: item.status, restriction: item.applicability_status === "not_applicable" || item.comparability_status === "not_applicable" ? "not_applicable" : item.comparability_status === "definition_mismatch" ? "definition_mismatch" : undefined, source_name: item.source_name, source_url: item.source_url, reliability: item.source_reliability, updated_at: item.updated_at, layer: "formal" }));
     const past = includeHistory && history ? history.records.filter((row) => row[0] === countrySlug).map((row): AnnualRow => ({ id: `hist:annual:${row[0]}:${row[1]}:${row[2]}`, country_slug: row[0], indicator: row[1], year: row[2], value: row[3], unit: row[4], status: valueStatusLabels[row[5]] ?? row[5], source_name: history.sources[row[6]].dataset, source_url: history.sources[row[6]].url, reliability: "A", updated_at: "", layer: "history" })) : [];
@@ -419,7 +433,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
           <select className="field-control mt-2" value={countrySlug} onChange={(event) => setCountrySlug(event.target.value)}>{countries.map((country) => <option key={country.slug} value={country.slug}>{locale === "en" ? country.name : `${country.name_zh} / ${country.name}`}</option>)}</select>
         </label>
         <label className="text-xs font-semibold text-[var(--muted)]">指标
-          <select className="field-control mt-2" value={indicatorId} onChange={(event) => setIndicatorId(event.target.value)}><option value="all">全部指标</option>{availableIndicatorIds.map((id) => <option key={id} value={id}>{indicatorName(id)}</option>)}</select>
+          <select className="field-control mt-2" value={indicatorId} onChange={(event) => setIndicatorId(event.target.value)}><option value="all">全部指标</option>{availableIndicatorIds.map((id) => <option key={id} value={id} title={id === "fdi_inflow" ? liabilityDefinition[locale] : undefined}>{indicatorName(id)}</option>)}</select>
         </label>
         <div className="grid grid-cols-2 gap-2">
           <label className="text-xs font-semibold text-[var(--muted)]">起始年份
@@ -443,6 +457,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
         <span className="text-xs text-[var(--muted)]">{historyState === "loading" ? "正在加载历史数据…" : historyState === "error" ? "历史数据不可用，仅显示正式观测" : "历史描述性数据仅供描述研究，不进入任何模型、指数或情景计算。"}</span>
       </div>
 
+      {indicatorId === "fdi_inflow" && <p className="my-3 text-sm">{liabilityDefinition[locale]}</p>}
       {includeSors && countrySlug === "serbia" ? <p className="mt-3 text-xs">{locale === "en" ? "The annual coverage panel applies to the registered Eurostat contract. SORS observations retain their separate definitions and comparability notes." : "年度覆盖说明对应登记的 Eurostat 数据契约；SORS 观测保留各自定义与可比性说明。"}</p> : null}
       {indicatorId !== "all" ? <HistoricalCoverage inventory={coverageInventory} error={coverageError} country={countrySlug} indicator={indicatorId} periods={countryRows.filter(r=>r.indicator===indicatorId&&r.layer!=="sors"&&r.value!==null).map(r=>String(r.year))} /> : null}
       {refreshManifest&&indicatorId!=="all"?<ObservationProvenance manifest={refreshManifest} country={countrySlug} rows={rows.map(r=>({period:String(r.year),value:r.value,unit:r.unit,status:r.status,dataset:r.layer==="sors"?"serbia_sors_annual":r.layer==="history"?"annual_history":"annual_observations",indicator:r.source_code??r.indicator,updated:r.updated_at,original:r.original_value,originalUnit:r.original_unit}))}/>:null}
@@ -502,7 +517,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       <div className="data-table-desktop data-table-viewport mt-5" tabIndex={0} role="region" aria-label="年度观测表（可滚动）">
         <table className="research-data-table w-full min-w-[980px] text-left text-sm">
           <thead><tr>{["指标", "年份", "数值", "单位", "数据层", "来源", "状态", "更新时间", "引用"].map((header) => <th key={header} className="px-3 py-3">{header}</th>)}</tr></thead>
-          <tbody>{tableRows.map((item) => <tr key={item.id}><td className="px-3 py-3 font-semibold">{indicatorName(item.indicator)}<span className="mt-1 block font-mono text-[10px] font-normal text-[var(--muted)]">{item.indicator}</span></td><td className="metric-number px-3 py-3">{item.year}</td><td className="metric-number px-3 py-3 font-semibold">{displayValue(item)}</td><td className="px-3 py-3">{item.unit}</td><td className="px-3 py-3">{layerBadge(item.layer)}{comparabilityNote(item)}</td><td className="px-3 py-3"><a href={item.source_url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--accent)] hover:underline">{item.source_name}</a><span className="mt-1 block text-[10px] text-[var(--muted)]">{item.reliability} 级</span></td><td className="px-3 py-3">{item.status}</td><td className="metric-number px-3 py-3 text-xs">{item.updated_at || "—"}</td><td className="px-3 py-3"><CopyCitationButton text={citationFor(item)} /><NotebookCollect create={() => collectObservation(item)} /></td></tr>)}</tbody>
+          <tbody>{tableRows.map((item) => <tr key={item.id}><td className="px-3 py-3 font-semibold" title={item.indicator === "fdi_inflow" ? liabilityDefinition[locale] : undefined}>{indicatorName(item.indicator)}<span className="mt-1 block font-mono text-[10px] font-normal text-[var(--muted)]">{item.indicator}</span></td><td className="metric-number px-3 py-3">{item.year}</td><td className="metric-number px-3 py-3 font-semibold">{displayValue(item)}</td><td className="px-3 py-3">{item.unit}</td><td className="px-3 py-3">{layerBadge(item.layer)}{comparabilityNote(item)}</td><td className="px-3 py-3"><a href={item.source_url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--accent)] hover:underline">{item.source_name}</a><span className="mt-1 block text-[10px] text-[var(--muted)]">{item.reliability} 级</span></td><td className="px-3 py-3">{item.status}</td><td className="metric-number px-3 py-3 text-xs">{item.updated_at || "—"}</td><td className="px-3 py-3"><CopyCitationButton text={citationFor(item)} /><NotebookCollect create={() => collectObservation(item)} /></td></tr>)}</tbody>
         </table>
       </div>
       {rows.length > DESKTOP_ROW_LIMIT ? <div className="data-table-desktop mt-3 flex flex-wrap items-center gap-3 text-xs text-[var(--muted)]" data-annual-table-limit={showAllRows ? "all" : DESKTOP_ROW_LIMIT}>
@@ -511,7 +526,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       </div> : null}
 
       <div className="data-card-mobile mt-5 grid gap-3">
-        {rows.slice(0, MOBILE_CARD_LIMIT).map((item) => <article key={item.id} className="editorial-panel p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold">{indicatorName(item.indicator)}</h3><p className="mt-1 text-xs text-[var(--muted)]">{item.year} · {item.unit}</p></div><p className="metric-number font-semibold text-[var(--accent)]">{displayValue(item)}</p></div><div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--line)] pt-3 text-xs"><a href={item.source_url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--accent)]">{item.source_name}</a>{layerBadge(item.layer)}<span>{item.status}</span></div><div className="mt-2 flex justify-end"><CopyCitationButton text={citationFor(item)} /><NotebookCollect create={() => collectObservation(item)} /></div></article>)}
+        {rows.slice(0, MOBILE_CARD_LIMIT).map((item) => <article key={item.id} className="editorial-panel p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold" title={item.indicator === "fdi_inflow" ? liabilityDefinition[locale] : undefined}>{indicatorName(item.indicator)}</h3><p className="mt-1 text-xs text-[var(--muted)]">{item.year} · {item.unit}</p></div><p className="metric-number font-semibold text-[var(--accent)]">{displayValue(item)}</p></div><div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--line)] pt-3 text-xs"><a href={item.source_url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--accent)]">{item.source_name}</a>{layerBadge(item.layer)}<span>{item.status}</span></div><div className="mt-2 flex justify-end"><CopyCitationButton text={citationFor(item)} /><NotebookCollect create={() => collectObservation(item)} /></div></article>)}
         {rows.length > MOBILE_CARD_LIMIT ? <p className="text-xs text-[var(--muted)]">移动端显示前 {MOBILE_CARD_LIMIT} 条；完整 {rows.length} 条请缩小年份范围或下载 CSV。</p> : null}
       </div>
 
@@ -528,6 +543,13 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
 export function DataExplorerV11(props: Parameters<typeof LegacyDataExplorer>[0] & {comparisonPayload:MonthlyPayload}) {
  const en=useLocale()==='en';
  const [advanced,setAdvanced]=useState(false);
+ const fdiOpen = useSyncExternalStore(subscribeToNavigation, () => new URLSearchParams(location.search).get("tab") === "fdi", () => false);
+ const presentationIndicators = useMemo(() => props.indicators.map(item => item.id === "fdi_inflow"
+   ? { ...item, name: liabilityLabel.en, name_zh: liabilityLabel["zh-CN"] }
+   : item), [props.indicators]);
  const exportProvenance=()=>{if(!props.refreshManifest)return;const u=URL.createObjectURL(new Blob([JSON.stringify(props.refreshManifest,null,2)],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="atlas-source-provenance.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
- return <><NationalComparisonWorkspace countries={props.countries} indicators={props.indicators} observations={props.observations} payload={props.comparisonPayload} discovery/><details className="mt-8" onToggle={e=>setAdvanced(e.currentTarget.open)}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!props.refreshManifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div><LegacyDataExplorer {...props}/></>:null}</details></>;
+ return <><nav className="mt-6 flex flex-wrap gap-2" aria-label={en ? "Data groups" : "数据组"}>
+   <a className="research-tab" aria-current={fdiOpen ? undefined : "page"} href={en ? "/en/data/" : "/data/"}>{en ? "Economic observations" : "经济观测"}</a>
+   <a className="research-tab" aria-current={fdiOpen ? "page" : undefined} href="?tab=fdi">{en ? "Foreign direct investment (FDI)" : "外国直接投资（FDI）"}</a>
+ </nav>{fdiOpen ? <FdiExplorer countries={props.countries}/> : <><NationalComparisonWorkspace countries={props.countries} indicators={presentationIndicators} observations={props.observations} payload={props.comparisonPayload} discovery/><details className="mt-8" onToggle={e=>setAdvanced(e.currentTarget.open)}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!props.refreshManifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div><LegacyDataExplorer {...props}/></>:null}</details></>}</>;
 }

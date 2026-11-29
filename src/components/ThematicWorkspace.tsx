@@ -4,6 +4,7 @@ import {useEffect,useState} from "react";
 import {localizedRoute,type Locale} from "@/i18n/config";
 import type {Bi,CoverageRow,EventMapping,FundingRecord,InvestmentRecord,Theme,indicatorCatalogue} from "@/lib/thematicResearch";
 import {ThematicCase,type ThematicCaseData} from "./ThematicCase";
+import {FdiThematicCoverage} from "./FdiThematicCoverage";
 import {ThematicEvidence} from "./ThematicEvidence";
 
 import {ThematicInvestments,type ProjectCitation} from "./ThematicInvestments";
@@ -52,6 +53,7 @@ export function ThematicWorkspace({theme,locale,cases,countries,coverage,mapping
       <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · {t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
+    {theme.theme_id==="fdi_production_networks" && <FdiThematicCoverage locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
     {warning&&<p role="alert">{t("Unrecognised country selection. Showing all countries.","无法识别国家选择，现显示全部国家。")}</p>}
     <section><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
     <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="card p-4 text-left" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>
@@ -71,7 +73,7 @@ export function ThematicWorkspace({theme,locale,cases,countries,coverage,mapping
     {f.sourceUrl&&<a className="underline" href={f.sourceUrl}>{f.sourceTitle??t("Source","来源")}</a>}</details>)}</section>}
     <ThematicEvidence theme={theme} countries={active} locale={locale} catalogue={catalogue} mappings={mappings} limitations={limitations} eventId={eventId||undefined}/>
     <details className="text-sm"><summary>{t("Download the verified research tables (CSV)","下载已核实的研究表格（CSV）")}</summary>
-    <p>{t("Complete tables for all themes and countries, from the source-data revision used here.","以下为本页使用的数据版本，含所有主题和国家。")}</p>
-    <ul>{[["coverage_matrix",t("Country and theme coverage","国家与主题覆盖")],["event_indicator_mappings",t("Reviewed event relationships","已审阅的事件关联")],["eu_funding_records",t("Financing stages","资金阶段")],["evidence_windows",t("Descriptive observation windows","描述性观测窗口")]].map(([file,title])=><li key={file}><a className="underline" href={"https://raw.githubusercontent.com/hui-sallai/central-europe-political-atlas/e6e21af43e02dca08842b248fd98c823f7a6b760/docs/research-themes/"+file+".csv"}>{title}</a></li>)}</ul></details>
+    <p>{t("Complete tables for all themes and countries, from the recorded research revisions.","表格含所有主题和国家，链接指向对应的研究版本。")}</p>
+    <ul>{[["coverage_matrix",t("Country and theme coverage","国家与主题覆盖")],["event_indicator_mappings",t("Reviewed event relationships","已审阅的事件关联")],["eu_funding_records",t("Financing stages","资金阶段")],["evidence_windows",t("Descriptive observation windows","描述性观测窗口")]].map(([file,title])=><li key={file}><a className="underline" href={"https://raw.githubusercontent.com/hui-sallai/central-europe-political-atlas/e3d5da237deaa691c8542843be90a69e1a5e8cf8/docs/research-themes/"+file+".csv"}>{title}</a></li>)}</ul></details>
   </main>;
 }

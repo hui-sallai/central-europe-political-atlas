@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { expect, test, type Download, type Locator } from "@playwright/test";
+import { expect, test, type Download, type Locator, type Request } from "@playwright/test";
 import { activeNotebookRaw } from "./notebook-storage";
 import { NOTEBOOK_PROJECTS_KEY, serializeProjectRegistry, singleNotebookProject } from "../../src/lib/notebookProjects";
 import { addNotebookEvidence, emptyNotebook, NOTEBOOK_STORAGE_KEY, serializeNotebook, type ResearchNotebook } from "../../src/lib/researchNotebook";
@@ -27,7 +27,19 @@ for (const prefix of ["/en", ""]) {
       await page.locator("[data-selected-election-collect] [data-notebook-add]").click();
       await expect.poll(async () => JSON.parse(await activeNotebookRaw(page)).items?.length).toBe(i + 1);
     }
-    await page.goto(prefix + "/notebook/");
+    // Playwright can retire a document without reporting completion for each of its speculative requests.
+    const pending = new Set<Request>();
+    let lastNetworkActivity = Date.now();
+    page.on("request", request => { pending.add(request); lastNetworkActivity = Date.now(); });
+    const settled = (request: Request) => { pending.delete(request); lastNetworkActivity = Date.now(); };
+    page.on("requestfinished", settled);
+    page.on("requestfailed", settled);
+    const waitForQuietNetwork = async () => {
+      const start = Date.now();
+      await expect.poll(() => pending.size === 0 && Date.now() - Math.max(start, lastNetworkActivity) >= 500).toBe(true);
+    };
+    await page.goto(prefix + "/notebook/", {waitUntil: "networkidle"});
+    pending.clear();
     const projectBefore = await page.evaluate(key => localStorage.getItem(key), NOTEBOOK_PROJECTS_KEY);
     const notebook: ResearchNotebook = JSON.parse(await activeNotebookRaw(page));
     const panel = page.locator("[data-notebook-brief]");
@@ -40,15 +52,29 @@ for (const prefix of ["/en", ""]) {
 
     const button = panel.getByRole("button", {name: en ? "Download citations and manifest (ZIP)" : "下载引用和报告清单（ZIP）", exact:true});
     await expect(button).toBeEnabled();
-    const transfers: string[] = [];
     const zipDigests: string[] = [];
-    page.on("request", request => {
-      if (request.method() !== "GET" || (request.url().startsWith("http") && new URL(request.url()).origin !== new URL(page.url()).origin)) transfers.push(request.url());
-    });
+    const downloadPrivately = async (control: Locator) => {
+      // Scrolling into the export area can start Next.js link prefetches before the user activates it.
+      await control.scrollIntoViewIfNeeded();
+      await control.focus();
+      await waitForQuietNetwork();
+      const transfers: string[] = [];
+      const record = (request: Request) => {
+        if (request.method() !== "GET" || (request.url().startsWith("http") && new URL(request.url()).origin !== new URL(page.url()).origin)) transfers.push(request.url());
+      };
+      page.on("request", record);
+      try {
+        const [saved] = await Promise.all([page.waitForEvent("download"), control.press("Enter")]);
+        await saved.path();
+        await waitForQuietNetwork();
+        expect(transfers).toEqual([]);
+        return saved;
+      } finally {
+        page.off("request", record);
+      }
+    };
     const downloadZip = async () => {
-      const result = page.waitForEvent("download");
-      await button.click();
-      const saved = await result;
+      const saved = await downloadPrivately(button);
       zipDigests.push(createHash("sha256").update(await readFile((await saved.path())!)).digest("hex"));
       return readEntries(saved);
     };
@@ -75,9 +101,8 @@ for (const prefix of ["/en", ""]) {
     }
     expect(await downloadZip()).toEqual(files);
     expect(zipDigests[1]).toBe(zipDigests[0]);
-    const md = page.waitForEvent("download");
-    await panel.getByRole("button", {name:en ? "Export Evidence Brief (Markdown)" : "导出研究证据简报（Markdown）",exact:true}).click();
-    expect(await readFile((await (await md).path())!, "utf8")).toContain(manifest.report.generated_at);
+    const md = await downloadPrivately(panel.getByRole("button", {name:en ? "Export Evidence Brief (Markdown)" : "导出研究证据简报（Markdown）",exact:true}));
+    expect(await readFile((await md.path())!, "utf8")).toContain(manifest.report.generated_at);
     await hu.getByRole("checkbox").uncheck();
     const subset = JSON.parse((await downloadZip())["report_manifest.json"]);
     expect(subset.selected_evidence_ids).toEqual([notebook.items[0].id]);
@@ -86,7 +111,6 @@ for (const prefix of ["/en", ""]) {
     expect(await page.evaluate(key => localStorage.getItem(key), NOTEBOOK_PROJECTS_KEY)).toBe(projectBefore);
     await panel.getByRole("button", {name:en ? "Deselect all" : "取消全选",exact:true}).click();
     await expect(button).toBeDisabled();
-    expect(transfers).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 
     await page.getByLabel(en ? "New project title" : "新项目标题", {exact: true}).fill("Separate ballot project");
@@ -96,7 +120,8 @@ for (const prefix of ["/en", ""]) {
     await page.goto(prefix + "/politics/germany/?election=" + german + "&vote_type=first_vote");
     await page.locator("[data-selected-election-collect] [data-notebook-add]").click();
     await expect.poll(async () => JSON.parse(await activeNotebookRaw(page)).items?.length).toBe(1);
-    await page.goto(prefix + "/notebook/");
+    await page.goto(prefix + "/notebook/", {waitUntil: "networkidle"});
+    pending.clear();
     await panel.locator("summary").press("Enter");
     const isolatedFiles = await downloadZip();
     const second = JSON.parse(isolatedFiles["report_manifest.json"]);

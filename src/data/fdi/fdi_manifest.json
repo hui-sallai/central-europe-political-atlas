@@ -1,0 +1,223 @@
+{
+ "schema_version": "atlas-fdi-raw-manifest-v1",
+ "note": "Eurostat responses admitted to the descriptive FDI store (run eurostat-fdi-20261128), seeded byte-identically from the staged archive docs/research-fdi/raw/.",
+ "tables": {
+  "bop_fdi6_pos": {
+   "dataflow_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/BOP_FDI6_POS/latest",
+   "retrieved_at": "2026-11-28T13:07:46.705Z",
+   "dataflow_sha256": "8dd649ae8bc56303b9067002b09df8328bec62e824b8f5cf2b06fbe47572aadc",
+   "name": "EU direct investment positions by country, ultimate and immediate counterpart and economic activity (BPM6)",
+   "created": "2022-12-20T16:02:31+0100",
+   "update_data": "2026-11-18T23:00:00+0100",
+   "update_structure": "2026-11-05T11:00:00+0100",
+   "oldest": "2007",
+   "latest": "2025",
+   "doi": "10.2908/BOP_FDI6_POS"
+  },
+  "bop_fdi6_flow": {
+   "dataflow_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/BOP_FDI6_FLOW/latest",
+   "retrieved_at": "2026-11-28T13:07:46.836Z",
+   "dataflow_sha256": "9647b6e3d7806e69e2d45d5822956a47cc07207e998359fe82c635604eeaa28d",
+   "name": "EU direct investment flows, by country and economic activity (BPM6)",
+   "created": "2015-02-02T14:01:32+0100",
+   "update_data": "2026-11-18T23:00:00+0100",
+   "update_structure": "2026-11-05T11:00:00+0100",
+   "oldest": "2013",
+   "latest": "2025",
+   "doi": "10.2908/BOP_FDI6_FLOW"
+  },
+  "bop_fdi6_ind": {
+   "dataflow_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/BOP_FDI6_IND/latest",
+   "retrieved_at": "2026-11-28T13:07:46.931Z",
+   "dataflow_sha256": "3b496c325b86733dbd18226f4fddcc81e9a8ea361b3b70ed0120af21ff1c8fd0",
+   "name": "EU direct investments indicators in % of GDP, impact indicators and rate of return on direct investment (BPM6)",
+   "created": "2017-01-12T14:32:17+0100",
+   "update_data": "2026-11-18T23:00:00+0100",
+   "update_structure": "2026-11-05T11:00:00+0100",
+   "oldest": "2007",
+   "latest": "2025",
+   "doi": "10.2908/BOP_FDI6_IND"
+  },
+  "bop_fdi_pos_r2": {
+   "dataflow_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/BOP_FDI_POS_R2/latest",
+   "retrieved_at": "2026-11-28T13:07:46.990Z",
+   "dataflow_sha256": "6139ea700a280f15a31aa5154c00ce25d7f3009663c750a181534d31afee6e42",
+   "name": "EU direct investment positions, by country and economic activity (NACE Rev. 2)",
+   "created": "2011-12-15T11:52:08+0100",
+   "update_data": "2015-07-16T23:00:00+0200",
+   "update_structure": "2025-11-14T23:00:00+0100",
+   "oldest": "2008",
+   "latest": "2012",
+   "doi": "10.2908/BOP_FDI_POS_R2"
+  },
+  "bop_fdi_flow_r2": {
+   "dataflow_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/BOP_FDI_FLOW_R2/latest",
+   "retrieved_at": "2026-11-28T13:07:47.056Z",
+   "dataflow_sha256": "d8a41b56a5879c81d6cfb72dd9c41730e4e451c7bb738b8c68b17a268389ec4d",
+   "name": "EU direct investment flows, by country and economic activity (NACE Rev. 2)",
+   "created": "2011-12-15T11:49:30+0100",
+   "update_data": "2015-07-16T23:00:00+0200",
+   "update_structure": "2025-11-14T23:00:00+0100",
+   "oldest": "2008",
+   "latest": "2012",
+   "doi": "10.2908/BOP_FDI_FLOW_R2"
+  }
+ },
+ "queries": {
+  "pos_aggregate": {
+   "table": "bop_fdi6_pos",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&counterp=IMM&entity=TOTAL&entity=SPE&stk_flow=ASS&stk_flow=LIAB&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DI__D__F5&fdi_item=DI__D__FL&fdi_item=DO__D__F&fdi_item=DO__D__F5&fdi_item=DO__D__FL&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:47.728Z",
+   "raw_file": "src/data/fdi/raw/pos_aggregate.json",
+   "sha256": "25025ecc7da409edf804e6c73494eecb186171b81b50f5226c14cf084648f857",
+   "bytes": 46921,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "pos_partner": {
+   "table": "bop_fdi6_pos",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&partner=EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=NL&partner=LU&partner=CY&partner=BE&partner=FR&partner=IT&partner=CH&partner=UK&partner=US&partner=CN_X_HK&partner=HK&partner=JP&partner=KR&partner=RU&partner=TR&partner=OFFSHO&partner=CZ&partner=HU&partner=PL&partner=SK&partner=SI&partner=HR&partner=RO&partner=RS&counterp=IMM&counterp=ULT&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:50.897Z",
+   "raw_file": "src/data/fdi/raw/pos_partner.json",
+   "sha256": "245a8a2356707b31af9481a337744766c90fb62b8794b1d4166064724ff8609a",
+   "bytes": 128149,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "pos_activity": {
+   "table": "bop_fdi6_pos",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13_C14&nace_r2=C16-C18&nace_r2=C19-C22&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C24_C25&nace_r2=C26&nace_r2=C28&nace_r2=C29_C30&nace_r2=C29&nace_r2=C_OTH&nace_r2=D35&nace_r2=E&nace_r2=F&nace_r2=G-U&nace_r2=G&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=K&nace_r2=K64&nace_r2=K642&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=N&nace_r2=PRV_RE&partner=WRL_REST&counterp=IMM&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:52.994Z",
+   "raw_file": "src/data/fdi/raw/pos_activity.json",
+   "sha256": "d360a85f95f01922a2bd7d72a6e353bcc3fc9d2837c2839bc54913fe23c0a4b3",
+   "bytes": 119961,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "flow_aggregate": {
+   "table": "bop_fdi6_flow",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&entity=TOTAL&entity=SPE&stk_flow=ASS&stk_flow=LIAB&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DI__D__F5A&fdi_item=DI__D__F5B&fdi_item=DI__D__FL&fdi_item=DO__D__F&fdi_item=DO__D__F5A&fdi_item=DO__D__F5B&fdi_item=DO__D__FL&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:54.053Z",
+   "raw_file": "src/data/fdi/raw/flow_aggregate.json",
+   "sha256": "1b248f160899663b8bec9cbd3b4ab1be79044ba49e08ccde2e858e543c12a7be",
+   "bytes": 48311,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "flow_partner": {
+   "table": "bop_fdi6_flow",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&partner=EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=NL&partner=LU&partner=CY&partner=BE&partner=FR&partner=IT&partner=CH&partner=UK&partner=US&partner=CN_X_HK&partner=HK&partner=JP&partner=KR&partner=RU&partner=TR&partner=OFFSHO&partner=CZ&partner=HU&partner=PL&partner=SK&partner=SI&partner=HR&partner=RO&partner=RS&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:56.988Z",
+   "raw_file": "src/data/fdi/raw/flow_partner.json",
+   "sha256": "c77cf4b67e44fa98a5da479432e009e6e9eef355c220b6d86d79978163742856",
+   "bytes": 101539,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "flow_activity": {
+   "table": "bop_fdi6_flow",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13_C14&nace_r2=C16-C18&nace_r2=C19-C22&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C24_C25&nace_r2=C26&nace_r2=C28&nace_r2=C29_C30&nace_r2=C29&nace_r2=C_OTH&nace_r2=D35&nace_r2=E&nace_r2=F&nace_r2=G-U&nace_r2=G&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=K&nace_r2=K64&nace_r2=K642&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=N&nace_r2=PRV_RE&partner=WRL_REST&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:59.037Z",
+   "raw_file": "src/data/fdi/raw/flow_activity.json",
+   "sha256": "a1253cbff58cf2a2680a71e710c8003e94b465fb80cb1eb6532fea54ee7fd1b4",
+   "bytes": 112379,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "indicators": {
+   "table": "bop_fdi6_ind",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_ind?format=JSON&lang=en&partner=WRL_REST&entity=TOTAL&entity=NSPE&indic_bp=FGDP&indic_bp=SGDP&indic_bp=IPOS&indic_bp=TIFDI&fdi_item=DI__D__F&fdi_item=DO__D__F&fdi_item=NAP&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:59.423Z",
+   "raw_file": "src/data/fdi/raw/indicators.json",
+   "sha256": "4c51d777844c2c47731c77d59fe832db6bfe275d8f0c3c34902aebf9729509ed",
+   "bytes": 19714,
+   "updated": "2026-11-18T23:00:00+0100"
+  },
+  "bmd3_pos": {
+   "table": "bop_fdi_pos_r2",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi_pos_r2?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WORLD&post=505&post=506&post=530&post=555&post=556&post=580&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:08:00.010Z",
+   "raw_file": "src/data/fdi/raw/bmd3_pos.json",
+   "sha256": "8a88ea61749fd94c76f42add6b682ef19eda4da770d8a98fa1ad4d7115f419ac",
+   "bytes": 7926,
+   "updated": "2025-11-14T23:00:00+0100"
+  },
+  "bmd3_flow": {
+   "table": "bop_fdi_flow_r2",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi_flow_r2?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WORLD&stk_flow=NET&post=505&post=510&post=525&post=530&post=555&post=560&post=575&post=580&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:08:00.628Z",
+   "raw_file": "src/data/fdi/raw/bmd3_flow.json",
+   "sha256": "0f1dae319f0b51794ca8599719a7f128479950862ef07dd5107e73fc93ad7b26",
+   "bytes": 8414,
+   "updated": "2025-11-14T23:00:00+0100"
+  }
+ },
+ "sources": [
+  {
+   "dataset": "bop_fdi6_pos:pos_aggregate",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&counterp=IMM&entity=TOTAL&entity=SPE&stk_flow=ASS&stk_flow=LIAB&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DI__D__F5&fdi_item=DI__D__FL&fdi_item=DO__D__F&fdi_item=DO__D__F5&fdi_item=DO__D__FL&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:47.728Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "25025ecc7da409edf804e6c73494eecb186171b81b50f5226c14cf084648f857",
+   "raw_file": "src/data/fdi/raw/pos_aggregate.json"
+  },
+  {
+   "dataset": "bop_fdi6_pos:pos_partner",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&partner=EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=NL&partner=LU&partner=CY&partner=BE&partner=FR&partner=IT&partner=CH&partner=UK&partner=US&partner=CN_X_HK&partner=HK&partner=JP&partner=KR&partner=RU&partner=TR&partner=OFFSHO&partner=CZ&partner=HU&partner=PL&partner=SK&partner=SI&partner=HR&partner=RO&partner=RS&counterp=IMM&counterp=ULT&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:50.897Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "245a8a2356707b31af9481a337744766c90fb62b8794b1d4166064724ff8609a",
+   "raw_file": "src/data/fdi/raw/pos_partner.json"
+  },
+  {
+   "dataset": "bop_fdi6_pos:pos_activity",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_pos?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13_C14&nace_r2=C16-C18&nace_r2=C19-C22&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C24_C25&nace_r2=C26&nace_r2=C28&nace_r2=C29_C30&nace_r2=C29&nace_r2=C_OTH&nace_r2=D35&nace_r2=E&nace_r2=F&nace_r2=G-U&nace_r2=G&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=K&nace_r2=K64&nace_r2=K642&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=N&nace_r2=PRV_RE&partner=WRL_REST&counterp=IMM&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:52.994Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "d360a85f95f01922a2bd7d72a6e353bcc3fc9d2837c2839bc54913fe23c0a4b3",
+   "raw_file": "src/data/fdi/raw/pos_activity.json"
+  },
+  {
+   "dataset": "bop_fdi6_flow:flow_aggregate",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&entity=TOTAL&entity=SPE&stk_flow=ASS&stk_flow=LIAB&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DI__D__F5A&fdi_item=DI__D__F5B&fdi_item=DI__D__FL&fdi_item=DO__D__F&fdi_item=DO__D__F5A&fdi_item=DO__D__F5B&fdi_item=DO__D__FL&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:54.053Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "1b248f160899663b8bec9cbd3b4ab1be79044ba49e08ccde2e858e543c12a7be",
+   "raw_file": "src/data/fdi/raw/flow_aggregate.json"
+  },
+  {
+   "dataset": "bop_fdi6_flow:flow_partner",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WRL_REST&partner=EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=NL&partner=LU&partner=CY&partner=BE&partner=FR&partner=IT&partner=CH&partner=UK&partner=US&partner=CN_X_HK&partner=HK&partner=JP&partner=KR&partner=RU&partner=TR&partner=OFFSHO&partner=CZ&partner=HU&partner=PL&partner=SK&partner=SI&partner=HR&partner=RO&partner=RS&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:56.988Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "c77cf4b67e44fa98a5da479432e009e6e9eef355c220b6d86d79978163742856",
+   "raw_file": "src/data/fdi/raw/flow_partner.json"
+  },
+  {
+   "dataset": "bop_fdi6_flow:flow_activity",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_flow?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13_C14&nace_r2=C16-C18&nace_r2=C19-C22&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C24_C25&nace_r2=C26&nace_r2=C28&nace_r2=C29_C30&nace_r2=C29&nace_r2=C_OTH&nace_r2=D35&nace_r2=E&nace_r2=F&nace_r2=G-U&nace_r2=G&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=K&nace_r2=K64&nace_r2=K642&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=N&nace_r2=PRV_RE&partner=WRL_REST&entity=TOTAL&stk_flow=NI&stk_flow=NO&fdi_item=DI__D__F&fdi_item=DO__D__F&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:59.037Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "a1253cbff58cf2a2680a71e710c8003e94b465fb80cb1eb6532fea54ee7fd1b4",
+   "raw_file": "src/data/fdi/raw/flow_activity.json"
+  },
+  {
+   "dataset": "bop_fdi6_ind:indicators",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi6_ind?format=JSON&lang=en&partner=WRL_REST&entity=TOTAL&entity=NSPE&indic_bp=FGDP&indic_bp=SGDP&indic_bp=IPOS&indic_bp=TIFDI&fdi_item=DI__D__F&fdi_item=DO__D__F&fdi_item=NAP&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:07:59.423Z",
+   "dataset_updated_at": "2026-11-18T23:00:00+0100",
+   "sha256": "4c51d777844c2c47731c77d59fe832db6bfe275d8f0c3c34902aebf9729509ed",
+   "raw_file": "src/data/fdi/raw/indicators.json"
+  },
+  {
+   "dataset": "bop_fdi_pos_r2:bmd3_pos",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi_pos_r2?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WORLD&post=505&post=506&post=530&post=555&post=556&post=580&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:08:00.010Z",
+   "dataset_updated_at": "2015-07-16T23:00:00+0200",
+   "sha256": "8a88ea61749fd94c76f42add6b682ef19eda4da770d8a98fa1ad4d7115f419ac",
+   "raw_file": "src/data/fdi/raw/bmd3_pos.json"
+  },
+  {
+   "dataset": "bop_fdi_flow_r2:bmd3_flow",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bop_fdi_flow_r2?format=JSON&lang=en&currency=MIO_EUR&nace_r2=FDI&partner=WORLD&stk_flow=NET&post=505&post=510&post=525&post=530&post=555&post=560&post=575&post=580&geo=AT&geo=DE&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+   "retrieved_at": "2026-11-28T13:08:00.628Z",
+   "dataset_updated_at": "2015-07-16T23:00:00+0200",
+   "sha256": "0f1dae319f0b51794ca8599719a7f128479950862ef07dd5107e73fc93ad7b26",
+   "raw_file": "src/data/fdi/raw/bmd3_flow.json"
+  }
+ ]
+}

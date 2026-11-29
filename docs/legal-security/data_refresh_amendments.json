@@ -890,6 +890,80 @@
           "sha256": "296f2a1189e586601f31a93944c8c0d96f51ca562311a68e9ad8ce8b019568b3"
         }
       ]
+    },
+    {
+      "run_id": "eurostat-fdi-20261128",
+      "status": "owner_approved",
+      "approved_on": "2026-11-28",
+      "approved_by": "owner chat instruction 2026-11-28 \"Proceed every step you listed\", replying to the FDI core research report whose first listed step was admission of the staged Eurostat FDI layer as a new descriptive refresh unit (docs/research-fdi/admission_proposal.json); push and deployment remain governed by the owner's separate push instruction",
+      "unit": "eurostat-fdi",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eurostat-fdi: data-refresh:apply store validators, offline rebuild and integrity check (build-fdi-store.mjs --check) against the approved raw hashes",
+      "ledger_plan_sha256": "a7747c13490654f7d6ec5016da8d342dd6dce4d44b553de479ab526494731836",
+      "summary": "Eurostat FDI layer (descriptive, unspliced): 40,351 records (35,707 with published values) in 3,421 country × selection series from bop_fdi6_pos, bop_fdi6_flow, bop_fdi6_ind (BPM6/BD4, 2013–2025) and bop_fdi_pos_r2, bop_fdi_flow_r2 (BPM5/BD3, 2008–2012), retrieved 2026-11-28 (one request per query) and seeded byte-identically from the staged archive. Withheld cells keep value null and their flag. Not a model input; observations.json and the single-vintage layer unchanged.",
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false,
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "b42cdac70d905426e21a4c90b1c60849873dc5023b3277a9119683f78ee173d6"
+        },
+        {
+          "path": "src/data/fdi/fdi_manifest.json",
+          "sha256": "a7c65aa670e443453d0a572448fc80ce7a97e5e7a2bcba130dffcafdfed4dcde"
+        },
+        {
+          "path": "src/data/fdi/fdi_observations.json",
+          "sha256": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c"
+        },
+        {
+          "path": "src/data/fdi/raw/bmd3_flow.json",
+          "sha256": "0f1dae319f0b51794ca8599719a7f128479950862ef07dd5107e73fc93ad7b26"
+        },
+        {
+          "path": "src/data/fdi/raw/bmd3_pos.json",
+          "sha256": "8a88ea61749fd94c76f42add6b682ef19eda4da770d8a98fa1ad4d7115f419ac"
+        },
+        {
+          "path": "src/data/fdi/raw/flow_activity.json",
+          "sha256": "a1253cbff58cf2a2680a71e710c8003e94b465fb80cb1eb6532fea54ee7fd1b4"
+        },
+        {
+          "path": "src/data/fdi/raw/flow_aggregate.json",
+          "sha256": "1b248f160899663b8bec9cbd3b4ab1be79044ba49e08ccde2e858e543c12a7be"
+        },
+        {
+          "path": "src/data/fdi/raw/flow_partner.json",
+          "sha256": "c77cf4b67e44fa98a5da479432e009e6e9eef355c220b6d86d79978163742856"
+        },
+        {
+          "path": "src/data/fdi/raw/indicators.json",
+          "sha256": "4c51d777844c2c47731c77d59fe832db6bfe275d8f0c3c34902aebf9729509ed"
+        },
+        {
+          "path": "src/data/fdi/raw/pos_activity.json",
+          "sha256": "d360a85f95f01922a2bd7d72a6e353bcc3fc9d2837c2839bc54913fe23c0a4b3"
+        },
+        {
+          "path": "src/data/fdi/raw/pos_aggregate.json",
+          "sha256": "25025ecc7da409edf804e6c73494eecb186171b81b50f5226c14cf084648f857"
+        },
+        {
+          "path": "src/data/fdi/raw/pos_partner.json",
+          "sha256": "245a8a2356707b31af9481a337744766c90fb62b8794b1d4166064724ff8609a"
+        }
+      ],
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "8187e0a525048ddb6910bc48a8fd90009ce76cb7dd5c82ae7110247f64f3f0af",
+        "reason": "Emit the byte-identical admitted mirror and preserve the pre-existing derived-metric export labels.",
+        "approved_on": "2026-11-30",
+        "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30."
+      }
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.0 Eurostat foreign direct investment research — 2026-11-30
+
+- Compare annual inward and outward flows, positions and published GDP ratios for selected countries in Data Explorer. Country profiles show investment instruments, counterpart economies and resident industries. The FDI workspace links dated event reviews to the corresponding statistical series. [Coverage and source definitions](docs/research-fdi/README.md)
+
 ### v2.0 German historical election research — 2026-11-24
 
 - Explore the two 1990 electoral areas, the 1994 basic-mandate clause, and historical Bundestag seat allocation by contestant and Land. The existing two-election comparison shows the 1998–2002 chamber reform. Earlier ballot selections can be exported with their own denominators and restored from the Notebook. [Implementation and evidence handoff](docs/v20-german-historical-research-2026-11-24.md)

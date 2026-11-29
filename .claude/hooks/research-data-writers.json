@@ -9,6 +9,7 @@
     { "script": "scripts/historical-monthly-descriptive/acquire.mjs", "writes": ["src/data/historical/monthly_*", "src/data/historical/raw/monthly/*"] },
     { "script": "scripts/historical-regional/acquire.mjs", "writes": ["src/data/historical/regional_*", "src/data/historical/raw/regional/*"] },
     { "script": "scripts/serbia-sors/ingest.mjs", "writes": ["src/data/serbia/*"] },
+    { "script": "scripts/fdi-research/build-fdi-store.mjs", "writes": ["src/data/fdi/*"] },
     { "script": "scripts/serbia-sors/audit.py", "writes": ["src/data/serbia/serbia_official_data_source_audit.json"] },
     { "script": "scripts/data-coverage/audit.mjs", "writes": ["src/data/data-coverage/descriptive_data_coverage_audit.json"] },
     { "script": "scripts/historical-monthly-extension/audit.mjs", "writes": ["src/data/historical-extension-audit/*"] },

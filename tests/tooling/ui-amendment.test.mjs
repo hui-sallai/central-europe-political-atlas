@@ -49,7 +49,7 @@ test('wildcard paths, missing sha256, OTHER classification and data_change_allow
 test('the committed amendment lists exact hashes for presentation files only', () => {
   const { problems, approved } = approvedUiFiles(record.amendments);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 268); // Exact paths in the committed presentation amendments.
+  assert.equal(approved.size, 273); // Exact paths in the committed presentation amendments.
   assert.equal(approved.has('src/components/HomeResearchDiscovery.tsx'), true);
   for (const [p] of approved) assert.ok(p === "src/i18n/config.ts" || /^src\/(app|components|lib)\//.test(p));
 });
@@ -94,6 +94,23 @@ test('mirror sync: exact listed public mirror hash passes; other hashes and unli
   assert.equal(runSync({ 'public/research-data/x.csv': H('f') }).ok, false);
   assert.equal(runSync({ 'public/research-data/x.csv': H('d'), 'public/research-data/y.json': H('d') }).ok, false, 'new unlisted public file');
 });
+test('the new FDI mirror needs its own approval, the admitted source and identical bytes', () => {
+  const source = 'src/data/fdi/fdi_observations.json', mirror = 'public/research-data/fdi_observations.json';
+  const refresh = JSON.parse(fs.readFileSync('docs/legal-security/data_refresh_amendments.json')).refreshes.find(r => r.run_id === 'eurostat-fdi-20261128');
+  const digest = refresh.files.find(f => f.path === source).sha256;
+  const mirrorApproval = { ...sync, files: [{ path: mirror, sha256: digest }] };
+  const files = { [source]: digest, [mirror]: digest };
+  const run = (hashes = files, mirrorSyncs = [mirrorApproval], dataRefreshes = [refresh]) =>
+    checkFrozenFiles({ baselineFiles: {}, currentFiles: Object.keys(hashes), hashOf: p => hashes[p], amendments: [], mirrorSyncs, dataRefreshes });
+  assert.ok(run().ok);
+  assert.equal(run(files, []).ok, false);
+  assert.equal(run(files, [mirrorApproval], []).ok, false);
+  assert.equal(run({ [mirror]: digest }).ok, false);
+  assert.equal(run({ ...files, [mirror]: H('a') }).ok, false);
+  assert.equal(run({ ...files, [source]: H('a') }).ok, false);
+  const other = 'public/research-data/other.json';
+  assert.equal(run({ ...files, [other]: digest }, [mirrorApproval, { ...sync, files: [{ path: other, sha256: digest }] }]).ok, false);
+});
 test('mirror sync can never cover src/data, political stores, engines or permissive records', () => {
   for (const p of ['src/data/observations.json', 'public/research-data/political/germany/election_results.csv', 'src/lib/varEngine.ts', 'public/research-data/*.json']) {
     assert.ok(approvedMirrorFiles([{ ...sync, files: [{ path: p, sha256: H('d') }] }]).problems.length > 0, p);
@@ -108,7 +125,7 @@ test('committed mirror-sync records list the public mirrors with exact hashes', 
   const rec = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/export_mirror_sync_records.json'), 'utf8'));
   const { approved, problems } = approvedMirrorFiles(rec.syncs);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 42); // 12 earlier + 30 new Serbia regional-map mirrors (spatial_display_gate.json superseded)
+  assert.equal(approved.size, 43); // Includes the approved Eurostat FDI observation mirror.
 });
 
 // Owner-approved private-evidence rule (2026-10-05)
