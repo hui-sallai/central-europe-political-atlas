@@ -1,0 +1,44 @@
+{
+  "proposal_sha256": "69af1df226bcc67118fcda0d7922b1f8f91394f0c3884120b421d56d6401e148",
+  "candidate_implementation": "0af0d2b748ff74cfbcdf0439a4f47b09bd13288f",
+  "approved_commit": "bea449e1791437640097cc06de089894f94621ea",
+  "verified_presentation_paths": 11,
+  "registered_unique_paths": 279,
+  "registered_normalized_mirrors": 44,
+  "registered_bytes": [
+    {
+      "path": "docs/legal-security/ui_governance_amendments.json",
+      "bytes": 286077,
+      "sha256": "3204bb20478fa5eb23aa9ed850d312fe336b41d59f37cf3f3fa1ef9fdb7b28cc"
+    },
+    {
+      "path": "tests/tooling/ui-amendment.test.mjs",
+      "bytes": 11922,
+      "sha256": "1e4831c548f3114182ef998474e51c8185169acc2cda1f83a8e813f6dc32bc84"
+    }
+  ],
+  "source_closure": {
+    "checkpoint_integrity": "pass",
+    "private_evidence": {
+      "verified": 0,
+      "absent_private_evidence": 10
+    },
+    "gate_checks": 48,
+    "countries_ready": 0,
+    "contact_packets": 4,
+    "frozen_files_checked": 848,
+    "germany_files_unchanged": 38,
+    "elections_registered": 28,
+    "elections_with_open_gates": 28,
+    "audit_complete": false,
+    "production_ready": 0
+  },
+  "tooling": {
+    "tests": 660,
+    "pass": 656,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 4,
+    "todo": 0
+  }
+}
