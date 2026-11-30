@@ -1,0 +1,182 @@
+{
+  "note": "Generated from docs/research-trade-structure/raw/ (archived structures and responses).",
+  "datasets": {
+    "DS-059341": {
+      "name": "International trade of EU and non-EU countries since 2002 by HS2-4-6",
+      "layer": "comext_hs",
+      "structure_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059341/latest?references=descendants&detail=referencepartial",
+      "structure_sha256": "74a397e8ec9e4345903ab9a97c0ec221716167b1416af18be3ac52e9129a3f17",
+      "retrieved_at": "2026-11-30T23:01:28.340Z",
+      "dissemination_timestamp_data": "2026-11-13T11:00:00+0100",
+      "codelists": {
+        "CXT_FREQ": 2,
+        "CXT_FREE_ISO": 269,
+        "CXT_NC": 9240,
+        "CXT_EU_FLUX": 2,
+        "CXT_INDICATORS": 3
+      },
+      "queries": [
+        {
+          "id": "hs2_bilateral_DE",
+          "cells": 116003,
+          "raw_sha256": "bc1e749db1c0a91f1f4922cc4a9c2afe6eb64a3a1accee32f37df43063631340",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_AT",
+          "cells": 112091,
+          "raw_sha256": "48b08618a79d4a3eb879174172ddbf053ec1bbc979538129f096a2997c5468e0",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_PL",
+          "cells": 109919,
+          "raw_sha256": "6854aab87d07445f0aa2bc67f00fbce25460b218f7500d6e47e3e62065f1f8a0",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_CZ",
+          "cells": 108853,
+          "raw_sha256": "0a79d8df0ec27191a0dedd57f9997e9edf989bbb87e194c956bcd0e93de8256e",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_SK",
+          "cells": 99686,
+          "raw_sha256": "6b5d4057218247e567b43a0e9c8990edadecc1218e752e362eaf94b4bf75c0fc",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_HU",
+          "cells": 107616,
+          "raw_sha256": "7516061eb68d9d069640022efc1691611c9d0945731f403492e6e45d0aafdfb1",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_SI",
+          "cells": 100357,
+          "raw_sha256": "b6b2ddc12788dca068b86c2fcfcc3ed3a4457db9bce84ab8b1e9f639837bb547",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_HR",
+          "cells": 95338,
+          "raw_sha256": "8b726b290448831e85ec512c034c1fc11ae5c5abc216842f0efd65345740452c",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_RO",
+          "cells": 100018,
+          "raw_sha256": "a4f450a6cfe84eaab2f8ff418f2d5cde32d8103d662d3dc4bfaca5ade86c25fa",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_bilateral_XS",
+          "cells": 84602,
+          "raw_sha256": "64a540206ba5eb4a123d52bc0601c0f64500d70b253266e2f9d7c84dc0ec2238",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "strategic_imports_1",
+          "cells": 113556,
+          "raw_sha256": "cd8d94bed422c19b5ecf0590ee278ef0baa9766b053e1c7284f5992f21020493",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "strategic_exports_1",
+          "cells": 109620,
+          "raw_sha256": "8df3da7b2af1d418648d260f0b81659fa0a9f7851737ed954cbb5ceaa38e02e2",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "strategic_imports_2",
+          "cells": 110080,
+          "raw_sha256": "cb07d06ba589452e9a7f07c557474b01924d2f05ea18beed17d1b4dd4e26f545",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "strategic_exports_2",
+          "cells": 93926,
+          "raw_sha256": "8f97a441866c487d9c74e12ac6ae3baff148f98d2a0b7b2272f09c971d5006ce",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        },
+        {
+          "id": "hs2_eu27_reference",
+          "cells": 63230,
+          "raw_sha256": "73a7ec4c01e0d246edfc56cb24c537a29154932bde24f0a1df90d72fea8c09a5",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        }
+      ]
+    },
+    "DS-059366": {
+      "name": "International trade of EU and non-EU countries since 2002 by CPA 2.2",
+      "layer": "comext_cpa",
+      "structure_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059366/latest?references=descendants&detail=referencepartial",
+      "structure_sha256": "9917a2c9653a237a79898e79f702d65c5a4a66ddf99e6efe2cfe05545cb75545",
+      "retrieved_at": "2026-11-30T23:01:30.324Z",
+      "dissemination_timestamp_data": "2026-11-13T11:00:00+0100",
+      "codelists": {
+        "CXT_FREQ": 2,
+        "CXT_FREE_ISO": 269,
+        "CXT_CPA_22": 735,
+        "CXT_EU_FLUX": 2,
+        "CXT_INDICATORS": 3
+      },
+      "queries": [
+        {
+          "id": "cpa_structure",
+          "cells": 238939,
+          "raw_sha256": "f400951fd07606006682ee51078b31dd17f8f00478d3d9babafb627046bf5587",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        }
+      ]
+    },
+    "DS-059328": {
+      "name": "EU trade since 2002 by BEC/rev.4",
+      "layer": "comext_bec4",
+      "structure_url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059328/latest?references=descendants&detail=referencepartial",
+      "structure_sha256": "94cf965f4b7f65845ecd7e83bb3ef2dfe7bc81d6531a917fe74f02952bedf612",
+      "retrieved_at": "2026-11-30T23:01:32.043Z",
+      "dissemination_timestamp_data": "2026-11-13T11:00:00+0100",
+      "codelists": {
+        "CXT_FREQ": 2,
+        "CXT_FREE_ISO": 268,
+        "CXT_BEC-IND": 21,
+        "CXT_EU_FLUX": 2,
+        "CXT_INDICATORS": 3
+      },
+      "queries": [
+        {
+          "id": "bec4_enduse",
+          "cells": 49348,
+          "raw_sha256": "e16bbfea2bf0d52eb0cdbd85b75bc0caa5aacb349559f9b7815f540d9ef09053",
+          "update_data": "2026-11-13T11:00:00+0100",
+          "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm"
+        }
+      ]
+    },
+    "1701IND01": {
+      "name": "SORS External trade of goods",
+      "layer": "sors_national (reference)",
+      "url": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/1701IND01/3/json",
+      "raw_sha256": "52a2e562d93e0df6982ae4bc8f0a41144dd485ac0e6c6eea4718036ef51f5858",
+      "retrieved_at": "2026-11-30T23:16:58.304Z"
+    }
+  }
+}

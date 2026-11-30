@@ -1,0 +1,92 @@
+{
+  "schema_version": "atlas-trade-classification-inventory-v1",
+  "prepared_on": "2026-12-01",
+  "principle": "Product groups are statistical product classifications of traded goods. They are not NACE enterprise activities, not production, not value added and not a statement about any enterprise or project. Original classifications are kept separate; no code is spliced across HS editions; no correspondence weight is allocated.",
+  "classifications": [
+    {
+      "id": "HS2-4-6 (CN-based)",
+      "dataset": "Eurostat Comext DS-059341",
+      "official_basis": "Combined Nomenclature (CN) of the reference year, which is the Harmonized System (WCO) plus EU eight-digit subdivisions; DS-059341 disseminates the HS levels (chapter, heading, subheading). Product codes are those valid in the reference year.",
+      "editions_by_reference_year": {"2002-2006": "HS2002", "2007-2011": "HS2007", "2012-2016": "HS2012", "2017-2021": "HS2017", "2022-2025": "HS2022"},
+      "not_elsewhere_specified": "Codes ending in 'XX' (e.g. '8507XX', '85XX') and chapter '99' ('Other products') hold trade that the reporter discloses only at a higher level (confidential trade, trade below declaration limits, trade broken down at chapter level only). Chapter totals include their own 'XX' codes; chapter 99 is a separate code inside TOTAL.",
+      "use_in_atlas": "HS chapter (two-digit) for the full product structure; selected four- and six-digit codes for strategic groups. Chapter-level time series cross HS edition changes; the edition is recorded per observation and chapter content reassignments at edition changes are not quantified.",
+      "chapter_77": "reserved in the HS; not requested"
+    },
+    {
+      "id": "CPA 2.2",
+      "dataset": "Eurostat Comext DS-059366",
+      "official_basis": "Classification of Products by Activity, version 2.2 (Regulation (EU) 2019/1933), the product classification aligned with NACE Rev. 2 divisions. Eurostat publishes the trade values by CPA; the conversion from CN is Eurostat's.",
+      "not_elsewhere_specified": "Codes 'XX', 'XXX', 'XXXX' and division-level 'nnX' codes hold trade not allocated to a more detailed CPA code.",
+      "use_in_atlas": "The official product-by-activity bridge to the FATS NACE divisions (C20, C21, C26, C27, C28, C29, C30) and to the FDI activity breakdown. A CPA division of traded products is still a product group, not the population of enterprises classified to the NACE division: goods of CPA 29 may be exported by wholesalers or by enterprises classified elsewhere, and enterprises of NACE C29 export goods of other CPA divisions.",
+      "selection_rule": "every CPA division, the three-digit groups of divisions 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, all not-elsewhere-specified codes and TOTAL (derived from the archived codelist)"
+    },
+    {
+      "id": "BEC Rev. 4 (Eurostat BEC-IND codes)",
+      "dataset": "Eurostat Comext DS-059328",
+      "official_basis": "UN Broad Economic Categories, Revision 4, as disseminated by Eurostat with three-digit codes (111 … 700) and 'XXX' for confidential and not-allocated trade.",
+      "reporters": "EU member states only — Serbia is not a reporter in DS-059328, so BEC shares cover the nine EU Atlas countries",
+      "use_in_atlas": "Published end-use categories (e.g. 410 capital goods except transport equipment; 420 capital goods parts and accessories; 530 transport equipment parts and accessories). Shares are computed only for the published categories.",
+      "sna_basic_classes": {
+        "status": "reference_grouping_not_verified",
+        "proposed": {"capital_goods": ["410", "521"], "intermediate_goods": ["111", "121", "210", "220", "310", "322", "420", "530"], "consumption_goods": ["112", "122", "522", "610", "620", "630"], "not_assigned": ["321", "510", "700", "XXX"]},
+        "note": "This grouping follows the BEC Rev. 4 manual (UN Statistical Papers Series M No. 53, Rev. 4) as commonly cited. The manual is on a host that is not registered for acquisition, so the mapping has not been checked against the primary document in this task. The results publish the three groups only as a labelled reference and never in eligibility-gated outputs."
+      },
+      "bec_rev5": "Eurostat DS-059329 (BEC Rev. 5, since 2017) is available but not acquired; Rev. 5 and Rev. 4 are different classifications and are not spliced."
+    },
+    {
+      "id": "SITC Rev. 4",
+      "dataset": "Eurostat Comext DS-059331 (not acquired); SORS 170301IND01–170303IND02 (not acquired)",
+      "use_in_atlas": "Not used. Recorded because SORS national tables use SITC Rev. 4; Comext provides HS, CPA and BEC for Serbia on the special trade system, which keeps Serbia in the same source as the EU reporters."
+    }
+  ],
+  "strategic_product_groups": [
+    {
+      "group": "motor_vehicles_and_components",
+      "codes": {"8703": "motor cars and other vehicles principally designed for the transport of persons (< 10)", "870380": "of 8703: with only electric motor for propulsion", "8704": "motor vehicles for the transport of goods", "8708": "parts and accessories of the motor vehicles of headings 8701 to 8705", "8407": "spark-ignition reciprocating or rotary internal combustion piston engines", "8408": "compression-ignition internal combustion piston engines (diesel or semi-diesel)"},
+      "scope_limits": "8407 and 8408 include engines for uses other than road vehicles (marine, stationary, machinery). 8708 excludes many vehicle components classified elsewhere (tyres 4011, glass 7007, seats 9401, lamps 8512, wiring sets 8544, batteries 8507, engines 8407/8408, electronic control units in chapter 85). The group therefore neither equals 'automotive manufacturing' nor NACE C29.",
+      "edition_notes": "870380 exists only from HS2017; before 2017 battery-electric cars were classified with other cars in 8703 subheadings. No splice is made."
+    },
+    {
+      "group": "batteries_and_accumulators",
+      "codes": {"8507": "electric accumulators, incl. separators; parts", "850760": "lithium-ion accumulators", "850780": "other accumulators (residual subheading)", "850790": "parts of accumulators"},
+      "scope_limits": "8507 covers rechargeable accumulators only; primary cells are 8506. 850760 covers lithium-ion cells, modules and packs as classified by customs; it does not identify cell manufacturing, cathode or anode materials (chapters 28, 38, 72, 81) or a battery plant. Chapter 85 as a whole is electrical machinery and must never be described as batteries.",
+      "edition_notes": "The content of the residual 850780 changes when 850760 is introduced; first years with published values are computed in results/strategic_code_vintage.csv."
+    },
+    {
+      "group": "electrical_equipment",
+      "codes": {"8501": "electric motors and generators (excl. generating sets)", "8504": "electrical transformers, static converters, inductors", "8536": "electrical apparatus for switching or protecting circuits (≤ 1 000 V)", "8537": "boards, panels, consoles for electric control", "8544": "insulated wire, cable (incl. wiring harnesses)"},
+      "scope_limits": "Selected headings only; not the whole of chapter 85 or CPA 27."
+    },
+    {
+      "group": "electronics_and_computing",
+      "codes": {"8471": "automatic data-processing machines and units", "8473": "parts and accessories of machines of headings 8470 to 8472", "8517": "telephone sets incl. smartphones; other apparatus for transmission of voice, images or data", "8528": "monitors, projectors and reception apparatus for television", "8541": "semiconductor devices incl. photovoltaic cells and modules, LEDs", "8542": "electronic integrated circuits"},
+      "scope_limits": "8541 includes photovoltaic cells and modules; HS2022 reorganised 8541 subheadings (photovoltaic cells moved to 854142/854143). Only the four-digit heading is used."
+    },
+    {
+      "group": "machinery_and_industrial_equipment",
+      "codes": {"8411": "turbo-jets, turbo-propellers and other gas turbines", "8413": "pumps for liquids", "8414": "air or vacuum pumps, compressors and fans", "8429": "self-propelled bulldozers, excavators and similar", "8481": "taps, cocks, valves", "8483": "transmission shafts, bearing housings, gears, gearboxes"},
+      "scope_limits": "Illustrative major headings of chapter 84; not the whole of chapter 84 or CPA 28. 8483 includes gearboxes of non-automotive use."
+    },
+    {
+      "group": "pharmaceuticals_and_chemicals",
+      "codes": {"3002": "human and animal blood; antisera, vaccines, toxins, cultures", "3004": "medicaments in measured doses or for retail sale", "3901": "polymers of ethylene in primary forms"},
+      "scope_limits": "3002 and 3004 are dominated in some reporters by transit and distribution trade of multinational groups; the product label says nothing about where active ingredients are produced."
+    },
+    {
+      "group": "metals_and_industrial_materials",
+      "codes": {"7208": "flat-rolled iron or non-alloy steel, hot-rolled, ≥ 600 mm", "7403": "refined copper and copper alloys, unwrought", "7601": "unwrought aluminium"},
+      "scope_limits": "Selected primary and semi-finished metal headings only."
+    },
+    {
+      "group": "energy_commodities",
+      "codes": {"2701": "coal; briquettes", "2709": "crude petroleum oils", "2710": "petroleum oils other than crude (incl. fuels)", "2711": "petroleum gases incl. natural gas (LNG and gaseous)", "2716": "electrical energy"},
+      "scope_limits": "Trade statistics record the partner as origin (extra-EU imports) or consignment (intra-EU imports); pipeline gas transiting a member state may appear under the consigning member state. 2716 electricity trade is recorded under special conventions and some reporters publish it only partially."
+    }
+  ],
+  "cpa_groups_for_fats_bridge": {
+    "C20": "CPA 20 chemicals and chemical products", "C21": "CPA 21 basic pharmaceutical products and preparations", "C26": "CPA 26 computer, electronic and optical products",
+    "C27": "CPA 27 electrical equipment (272 batteries and accumulators is a three-digit group within it)", "C28": "CPA 28 machinery and equipment n.e.c.",
+    "C29": "CPA 29 motor vehicles, trailers and semi-trailers (291 motor vehicles, 293 parts and accessories)", "C30": "CPA 30 other transport equipment",
+    "rule": "A CPA division is compared side by side with the FATS NACE division of the same code. They are different statistical populations (traded products vs enterprises); no share of trade is attributed to foreign-controlled enterprises."
+  }
+}

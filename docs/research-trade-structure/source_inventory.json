@@ -1,0 +1,46 @@
+{
+  "schema_version": "atlas-trade-source-inventory-v1",
+  "prepared_on": "2026-12-01",
+  "existing_atlas_trade_capability": {
+    "admitted_total_goods_network": {
+      "files": ["src/data/network/trade_edges.json", "network_coverage.json", "network_metrics.json", "network_nodes.json", "network_ui_pack.json", "network_acquisition_manifest.json"],
+      "source": "UN Comtrade public preview API, C/A/HS, cmdCode TOTAL, current USD",
+      "scope": "10 reporters × 2015–2025 × exports/imports, all partners; 46,151 edges, 220 reporter-year-flow groups, 12 below the 0.95 eligible-coverage gate (Slovakia imports 2015–2025, Germany imports 2022)",
+      "product_detail": "none (TOTAL goods only)",
+      "status": "admitted; not refreshed or modified by this task"
+    },
+    "china_trade_research_outputs": {
+      "files": ["public/research-data/china_trade_historical_series.json", "china_trade_qa.json", "china_sector_linkage_matrix.json", "china_exposure_*.json"],
+      "scope": "China export/import/trade shares of TOTAL goods (UN Comtrade), 40 country-years; sector linkage matrix is project-based, not trade-based",
+      "status": "admitted; read only for a cross-source comparison"
+    },
+    "aggregate_trade_indicators": {
+      "indicators": ["exports_goods_services", "imports_goods_services", "trade_balance", "exports_gdp", "imports_gdp", "automotive_export_share (Eurostat ext_tec09, NACE C29, cross-country parity file)", "germany_export_dependence", "energy_import_dependency", "gas_import_dependency"],
+      "status": "admitted national-accounts or aggregate indicators; no product breakdown"
+    },
+    "gaps_identified": [
+      "no product-level (HS/CN, CPA, BEC) trade for any reporter",
+      "no bilateral trade by product",
+      "no trade before 2015 in the network; no consistent EUR series",
+      "no end-use (intermediate / capital / consumption) breakdown",
+      "no specialisation index with an explicit reference group",
+      "no trade series that can sit beside the FATS NACE divisions on an official product-by-activity basis"
+    ]
+  },
+  "sources": [
+    {"id": "comext_DS-059341", "institution": "Eurostat", "dataset": "DS-059341 International trade of EU and non-EU countries since 2002 by HS2-4-6", "interface": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341 (JSON-stat 2.0); SDMX 2.1 structure", "frequency": ["A", "M"], "dimensions": ["freq", "reporter (269 codes incl. XS Serbia)", "partner", "product (CN-based HS2-4-6, 9,240 codes)", "flow (1 import, 2 export)", "indicators (VALUE_EUR, VALUE_NAC, QUANTITY_KG)"], "reporters_verified": "all ten Atlas reporters; EU27_2020 is not a reporter code; CN and US are not reporters", "periods": "annual 2002–2025 for the nine EU reporters; Serbia 2005–2025", "flags": "none disseminated", "update": "2026-11-13T11:00:00+0100", "acquired": true},
+    {"id": "comext_DS-059366", "institution": "Eurostat", "dataset": "DS-059366 International trade of EU and non-EU countries since 2002 by CPA 2.2", "interface": "same API", "acquired": true, "use": "official product-by-activity bridge to FATS/FDI NACE divisions"},
+    {"id": "comext_DS-059328", "institution": "Eurostat", "dataset": "DS-059328 EU trade since 2002 by BEC/rev.4", "interface": "same API", "acquired": true, "use": "end-use categories", "reporters_verified": "nine EU Atlas reporters; Serbia absent (EU trade dataset)"},
+    {"id": "comext_DS-045409", "institution": "Eurostat", "dataset": "DS-045409 EU trade since 1988 by HS2-4-6 and CN8", "acquired": false, "reason": "EU reporters only (Serbia absent); CN8 and SUPPLEMENTARY_QUANTITY available. Probe: Hungary 2023 exports 153,974,045,843 EUR vs 153,974,045,846 in DS-059341 (3 EUR difference between datasets) — datasets are not mixed."},
+    {"id": "comext_DS-059331", "institution": "Eurostat", "dataset": "DS-059331 by SITC", "acquired": false, "reason": "HS/CPA/BEC suffice; SITC kept as a documented alternative"},
+    {"id": "comext_DS-059329", "institution": "Eurostat", "dataset": "DS-059329 EU trade since 2017 by BEC/rev.5", "acquired": false, "reason": "Rev. 5 starts in 2017; not spliced with Rev. 4"},
+    {"id": "comext_DS-059334", "institution": "Eurostat", "dataset": "DS-059334 Extra-EU trade by mode of transport", "acquired": false},
+    {"id": "comext_DS-059358_059367", "institution": "Eurostat", "dataset": "PRODCOM sold production, exports and imports", "acquired": false, "reason": "production-side readiness only"},
+    {"id": "eurostat_figaro", "institution": "Eurostat", "dataset": "naio_10_fcp_s/u/ip/ii (2010–2024), naio_10_fgte (exports by industry, FIGARO application), naio_10_fgtex (trading partner exposure)", "acquired": false, "structure_read": ["naio_10_fgte", "naio_10_fgtex"], "finding": "naio_10_fgtex geo list includes RS and all nine EU Atlas countries; units THS_EUR, PC_GDP, PC_GRSEXP; 2010–2024"},
+    {"id": "eurostat_ext_lt", "institution": "Eurostat", "dataset": "ext_lt_introeu27_2020, ext_lt_intercc, ext_lt_intertrd (long-term SITC indicators)", "acquired": false},
+    {"id": "sors_1701IND01", "institution": "Statistical Office of the Republic of Serbia", "dataset": "External trade of goods (national totals, general trade system)", "interface": "https://opendata.stat.gov.rs/data/WcfJsonRestService.Service1.svc/dataset/1701IND01/3/json", "acquired": true, "use": "reference only"},
+    {"id": "sors_sitc_tables", "institution": "SORS", "dataset": "170301IND01…170304IND02 (SITC Rev. 4 sections/divisions/groups, NSFT products, 2004–2025)", "acquired": false, "reason": "national general-trade-system SITC; Comext provides Serbia on the Community concept"},
+    {"id": "un_comtrade_product", "institution": "UN Statistics Division", "dataset": "UN Comtrade HS product-level", "acquired": false, "reason": "terms host not registered; licence review due; see rights_assessments.json"},
+    {"id": "oecd_tiva", "institution": "OECD", "dataset": "Trade in Value Added / ICIO", "acquired": false, "reason": "readiness only; no request made"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "atlas-trade-admission-proposal-v1",
+  "status": "proposed_not_approved",
+  "prepared_on": "2026-12-01",
+  "decision_required_from": "owner",
+  "authorizes_nothing": "This file is a proposal. No path under src/data/** or public/research-data/** is written by this research task.",
+  "unit": "eurostat-comext-products",
+  "store_kind": "trade_products",
+  "cadence": "annual (Comext annual data final by October of the following year)",
+  "proposed_canonical_path": "src/data/trade/trade_product_observations.json",
+  "candidate_store": {
+    "staged_path": ".tmp-trade/candidate/trade_product_observations.json",
+    "builder": "node scripts/trade-structure-research/build-trade-store.mjs",
+    "record_count": 681686,
+    "bytes": 21909713,
+    "sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6",
+    "schema_version": "atlas-trade-structure-store-v1",
+    "scope_rule": {
+      "hs2_bilateral": "partners WORLD, INT_EU27_2020, EXT_EU27_2020: every HS chapter and TOTAL; 23 country partners: TOTAL and chapters 27 30 39 40 72 84 85 87 90 94 (VALUE_EUR)",
+      "strategic": "38 reviewed HS4/HS6 codes + TOTAL; partners WORLD, INT_EU27_2020, EXT_EU27_2020, DE, CN, US, KR, JP (VALUE_EUR); QUANTITY_KG with partner WORLD only",
+      "hs2_eu27_reference": "27 member-state reporters, partner WORLD, exports, every chapter and TOTAL",
+      "cpa_structure": "aggregate partners: every acquired CPA code; DE, CN, US: divisions and TOTAL",
+      "bec4_enduse": "every acquired row"
+    }
+  },
+  "full_staged_acquisition": {
+    "path": ".tmp-trade/trade_staged_observations.json",
+    "record_count": 1813182,
+    "sha256": "6b3b99e6a078b6c0b2389162c29b647f33810274227444dfabae8b06da7b6030",
+    "admission": "not proposed (research use only)"
+  },
+  "raw_manifest_sha256": "23c616194927535bb762ad1c2499daa7298103f03960df1026012007efd7d58f",
+  "raw_responses": {
+    "hs2_bilateral_DE": "bc1e749db1c0a91f1f4922cc4a9c2afe6eb64a3a1accee32f37df43063631340",
+    "hs2_bilateral_AT": "48b08618a79d4a3eb879174172ddbf053ec1bbc979538129f096a2997c5468e0",
+    "hs2_bilateral_PL": "6854aab87d07445f0aa2bc67f00fbce25460b218f7500d6e47e3e62065f1f8a0",
+    "hs2_bilateral_CZ": "0a79d8df0ec27191a0dedd57f9997e9edf989bbb87e194c956bcd0e93de8256e",
+    "hs2_bilateral_SK": "6b5d4057218247e567b43a0e9c8990edadecc1218e752e362eaf94b4bf75c0fc",
+    "hs2_bilateral_HU": "7516061eb68d9d069640022efc1691611c9d0945731f403492e6e45d0aafdfb1",
+    "hs2_bilateral_SI": "b6b2ddc12788dca068b86c2fcfcc3ed3a4457db9bce84ab8b1e9f639837bb547",
+    "hs2_bilateral_HR": "8b726b290448831e85ec512c034c1fc11ae5c5abc216842f0efd65345740452c",
+    "hs2_bilateral_RO": "a4f450a6cfe84eaab2f8ff418f2d5cde32d8103d662d3dc4bfaca5ade86c25fa",
+    "hs2_bilateral_XS": "64a540206ba5eb4a123d52bc0601c0f64500d70b253266e2f9d7c84dc0ec2238",
+    "strategic_imports_1": "cd8d94bed422c19b5ecf0590ee278ef0baa9766b053e1c7284f5992f21020493",
+    "strategic_exports_1": "8df3da7b2af1d418648d260f0b81659fa0a9f7851737ed954cbb5ceaa38e02e2",
+    "strategic_imports_2": "cb07d06ba589452e9a7f07c557474b01924d2f05ea18beed17d1b4dd4e26f545",
+    "strategic_exports_2": "8f97a441866c487d9c74e12ac6ae3baff148f98d2a0b7b2272f09c971d5006ce",
+    "hs2_eu27_reference": "73a7ec4c01e0d246edfc56cb24c537a29154932bde24f0a1df90d72fea8c09a5",
+    "cpa_structure": "f400951fd07606006682ee51078b31dd17f8f00478d3d9babafb627046bf5587",
+    "bec4_enduse": "e16bbfea2bf0d52eb0cdbd85b75bc0caa5aacb349559f9b7815f540d9ef09053"
+  },
+  "dataset_releases": {
+    "DS-059341": {
+      "update_data": "2026-11-13T11:00:00+0100",
+      "structure_sha256": "74a397e8ec9e4345903ab9a97c0ec221716167b1416af18be3ac52e9129a3f17"
+    },
+    "DS-059366": {
+      "update_data": "2026-11-13T11:00:00+0100",
+      "structure_sha256": "9917a2c9653a237a79898e79f702d65c5a4a66ddf99e6efe2cfe05545cb75545"
+    },
+    "DS-059328": {
+      "update_data": "2026-11-13T11:00:00+0100",
+      "structure_sha256": "94cf965f4b7f65845ecd7e83bb3ef2dfe7bc81d6531a917fe74f02952bedf612"
+    }
+  },
+  "rights_decision": "rights-eurostat-comext-2026-12-01 (docs/research-trade-structure/rights_assessments.json)",
+  "excluded_from_admission": [
+    "SORS 1701IND01 (reference only)",
+    "country-partner rows of non-focus HS chapters (staged only)",
+    "strategic rows for partners AT FR IT NL RU TW (staged only)",
+    "CPA three-digit rows for DE CN US (staged only)",
+    "all derived results (computed at runtime by the accessor)"
+  ],
+  "frozen_boundaries_preserved": {
+    "fdi_store_sha256": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c",
+    "fats_store_sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+    "total_trade_network": "src/data/network/** unchanged; not refreshed"
+  },
+  "public_mirror": {
+    "proposed": false,
+    "note": "A mirror (~22 MB) would need a separate exact-hash owner decision; splitting by reporter is recommended for page weight."
+  },
+  "admission_steps_if_approved": [
+    "register refresh unit eurostat-comext-products and store kind trade_products in scripts/data-refresh/units.mjs (DATA_REFRESH_RUNS + NEW_PATH_SCOPE pattern of the FDI/FATS admissions)",
+    "plan → owner confirmation → apply writes the exact candidate bytes",
+    "independent verification against this proposal hash",
+    "separate decisions for public mirror and presentation"
+  ],
+  "validation": "python3 -I scripts/trade-structure-research/validate_trade.py"
+}

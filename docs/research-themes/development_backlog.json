@@ -205,7 +205,79 @@
       "status": "open",
       "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
       "next": "Historical SBS NACE Rev. 1.1 tables (identified, not acquired)."
+    },
+    {
+      "id": "TRADE-1",
+      "issue": "No world-reference RCA (EU27 and Atlas-10 references only)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "UN Comtrade world exports by HS chapter after owner registration of the terms host and a reviewed publication scope."
+    },
+    {
+      "id": "TRADE-2",
+      "issue": "Product-level partner selection covers 62–92 % of WORLD (TOTAL goods); partner concentration only as an interval",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Bounded all-partner acquisition for TOTAL and selected chapters (scope decision)."
+    },
+    {
+      "id": "TRADE-3",
+      "issue": "Confidential trade only inside not-elsewhere-specified codes (no Comext cell flags)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Not fillable by computation; never reconstructed."
+    },
+    {
+      "id": "TRADE-4",
+      "issue": "Serbia: special trade system only from 2010; import partner rule not stated in national metadata",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Owner-approved manual reading of SORS methodology."
+    },
+    {
+      "id": "TRADE-5",
+      "issue": "HS edition changes 2007/2012/2017/2022 not quantified at chapter level",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Eurostat CN correspondence tables; never weight-allocated without official evidence."
+    },
+    {
+      "id": "TRADE-6",
+      "issue": "Intra-EU imports by consignment, not origin (Asian-origin goods via DE/NL)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Extra-EU origin aggregates; any official origin-based intra-EU data."
+    },
+    {
+      "id": "TRADE-7",
+      "issue": "No link between trade and foreign-controlled enterprises",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Eurostat trade by enterprise characteristics (ext_tec) after scope decision."
+    },
+    {
+      "id": "TRADE-8",
+      "issue": "No value-added trade (gross trade only)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "FIGARO naio_10_fgtex / naio_10_fgte bounded acquisition after scope approval."
+    },
+    {
+      "id": "TRADE-9",
+      "issue": "Monthly data and CN8 not acquired",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
+      "next": "Bounded CN8 extract for named strategic codes after scope approval."
     }
   ],
-  "updated_on": "2026-11-30"
+  "updated_on": "2026-12-01"
 }

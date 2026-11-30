@@ -1,0 +1,71 @@
+{
+  "staged_rows": 1813182,
+  "rows_by_query": {
+    "hs2_bilateral_DE": 116003,
+    "hs2_bilateral_AT": 112091,
+    "hs2_bilateral_PL": 109919,
+    "hs2_bilateral_CZ": 108853,
+    "hs2_bilateral_SK": 99686,
+    "hs2_bilateral_HU": 107616,
+    "hs2_bilateral_SI": 100357,
+    "hs2_bilateral_HR": 95338,
+    "hs2_bilateral_RO": 100018,
+    "hs2_bilateral_XS": 84602,
+    "strategic_imports_1": 113556,
+    "strategic_exports_1": 109620,
+    "strategic_imports_2": 110080,
+    "strategic_exports_2": 93926,
+    "hs2_eu27_reference": 63230,
+    "cpa_structure": 238939,
+    "bec4_enduse": 49348
+  },
+  "rows_by_indicator": {
+    "VALUE_EUR": 1599591,
+    "QUANTITY_KG": 213591
+  },
+  "null_values": 0,
+  "hs2_gates": {
+    "reporter_year_flows": 474,
+    "eligible": 464,
+    "reasons": {
+      "serbia_trade_system_before_2010": 10
+    }
+  },
+  "product_share_rows": 45901,
+  "rca_rows": 22733,
+  "eu27_reference_complete_years": [
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "reference_query_inconsistencies": 0,
+  "bilateral_rows": 20889,
+  "partner_concentration_rows": 5214,
+  "partner_point_eligible": 85,
+  "strategic_rows": 17449,
+  "bec_rows": 8202,
+  "bridge_rows": 1800,
+  "controller_rows": 1408,
+  "mirror_rows": 1440
+}
