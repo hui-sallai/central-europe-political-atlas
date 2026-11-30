@@ -49,8 +49,8 @@ export function selectRecords(records) {
   });
 }
 
-export function buildCandidate(manifest) {
-  const records = selectRecords(buildRecords(manifest));
+export function buildCandidate(manifest, selectedQueries) {
+  const records = selectRecords(buildRecords(manifest, selectedQueries));
   const cols = ["query_id", "geo", "period", "nace", "indicator_code", "c_ctrl", "value", "obs_flag", "status"];
   const coded = ["query_id", "geo", "period", "nace", "indicator_code", "c_ctrl", "obs_flag", "status"];
   const dict = Object.fromEntries(coded.map((c) => [c, [...new Set(records.map((r) => r[c] ?? null))].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))]));

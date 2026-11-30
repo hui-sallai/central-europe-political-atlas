@@ -1,0 +1,2989 @@
+{
+ "archive_file_sha256": {
+  "activ_aggregate.json": "562477040d3d7245170716a5583a221f4bb39638d96ebe51d2ffd7b3da9596f6",
+  "activ_controlling.json": "805ade2c3e37f77f0bc0d42849571e867973cb53c1a5c607d9ccf36c3c44203d",
+  "constraint_egi_em1.xml": "b6a07d2c3b3832c17224a3455107311af7b599de278e6e5b41a32db0a1f4f960",
+  "constraint_egi_va1.xml": "534359112a48a8123c3fe826b4892da9bc6c1e64bbcc69d352bc97da88c0cfa4",
+  "constraint_fats_activ.xml": "c14d32884df46276e09240ed501c8da82f87b4474525e324fca99c49390c00e3",
+  "constraint_fats_ctrl.xml": "0cf4d6ed77884842e0db396f74c677259e030a6ebe6f3ed541864d82568870ef",
+  "constraint_fats_g1a_03.xml": "ec20289cade07261552a6f816d82a4c946aecfaf665134b43ac72f8230befa15",
+  "constraint_fats_g1a_08.xml": "5366fdef36dc7a7622e8010f40e3831882d6a03f087f5742d1351fa793b70887",
+  "constraint_fats_g1b_08.xml": "74d6755c0b3cbb192c1625615dd84c7247e46bb46ea95c791f4fce23f455239b",
+  "constraint_sbs_na_sca_r2.xml": "6a52862b2ccab0a35e0e93fec4e1a984d8a289153c46d4dcef905606de085042",
+  "constraint_sbs_ovw_act.xml": "3686225b65920ac7e2d4920210e66505840d20447e1ce4d02600166e2a9467f8",
+  "ctrl_detail.json": "2a7f6b7440e2643470fafe62e05860e6d817562a333262c5d903dd7a411c8e29",
+  "dataflow_egi_em1.xml": "4370725c3de1daf60217a43cc78750b1818fc44f676b24a1ee9961424128df90",
+  "dataflow_egi_va1.xml": "34cfe6aefa34b3b338e37bb0c83786f6699d2b11917959783396a00c74704ff2",
+  "dataflow_fats_activ.xml": "738269e7e87f9e88e5beab852c19284a734eff0ded541f70221da0eff5ff06b8",
+  "dataflow_fats_ctrl.xml": "57376bea494d0bc23b6d9559e171a78fc56e25f4ed62161680216ecbb0e90d54",
+  "dataflow_fats_g1a_03.xml": "dd237098bfbaf8de0c4a1256d6dd44fe77d48df1ac95a430a058f3989615c023",
+  "dataflow_fats_g1a_08.xml": "cc448f5ce3a846ed53b72035c9712b173810e1bb124c863f1186901a15e32232",
+  "dataflow_fats_g1b_08.xml": "a6d7d95e79f80a9e449017174af77bb34ab93ef36689d4ec409dbdcb395bbd3a",
+  "dataflow_sbs_na_sca_r2.xml": "eb3766946d3e70f2db83530d917593897340ff32d849133a39fb96b0df9ece8d",
+  "dataflow_sbs_ovw_act.xml": "26cf65b2a929f200b2815fb23d16325e3769e48fb64f935811b4de9964214ee2",
+  "egi_employment.json": "41e9a9ff81643395292128578f804a7a3f7bf67937f9bb0068aad2ca9b6b16e7",
+  "egi_value_added.json": "c923bdec3a52e112c9cd23d7b3e634a536aed9ce932359a2bc51d0c9d47b461d",
+  "evidence/catalogue_toc_extract.tsv": "533d67a9b13c864f4f75e4aca98f92c7996e587989fdc1bb631e8ac7968087a5",
+  "evidence/eurostat_copyright_notice.txt": "0596793fe5b312a7b45785ce4ecae24c5aebbcbd551cce9264c1dbfb6ddbcfcc",
+  "evidence/evidence_manifest.json": "e3997aad9caa0c34d0bbd930ab22e18f81eac8538432a4fafa4eef98054d7773",
+  "evidence/fats_sims.htm": "048e3c709549ce5603134567b15951589c1f1c71fc9911c34ee9ec9294ff04b1",
+  "evidence/sbs_esms.htm": "24c62824f978d5b99a9e2ad19780a3430ff2d7c10fff3dc97530e239ad9824fe",
+  "evidence/sbs_h_esms.htm": "8d1f863339b327fc38731321db7dde40fd490ed22fb362ab4d5a40c7772c6c45",
+  "g1a03_aggregate.json": "0e9f67cc20ad3de9a999ab4a569fda768797526de94ae5fcc1d0225d3b4767fc",
+  "g1a08_controlling_a.json": "6680cb783591e6184fc2006018919858c400dcdd5c992e2dc5ba99637d550770",
+  "g1a08_controlling_b.json": "0e2f54f47a738cde96de477f571c5d739aa113fe613b74e63a7c9bdd60c18d8c",
+  "g1a08_groups.json": "18fbfe00e89b5f7fcb463674246ad1a2d534cac9526e833b1890b7d4ceb6be95",
+  "g1a08_totals_a.json": "1a2dba3ee5a95be3d37468e8d27c908b82dd68a49254d469ec88251016808447",
+  "g1a08_totals_b.json": "24822079cce9ff481f56cdc30a7b76aa71f57412bce9e55ff86b782a482b690b",
+  "g1b08_detail.json": "decb2210a3d66c24d55710d90e2d86c8cddf97ad06dc2c9f65de652cc0c7d50d",
+  "manifest.json": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+  "sbs_ebs_totals.json": "7c6d1865a6081e2cc129776b3aed40393bea1a90c1ec2abe1a0b34078d3ef056",
+  "sbs_hist_totals.json": "be50716fde1c2f5b068e1a7b0197f495bc5d0526ab76dfc2396322aed62a8253"
+ },
+ "candidate_bytes": 7483954,
+ "candidate_numeric": 233362,
+ "candidate_numeric_by_original_flag": {
+  "(none)": 197073,
+  "b": 9492,
+  "bd": 1065,
+  "bd|C": 0,
+  "bu": 0,
+  "b|C": 0,
+  "d": 22225,
+  "dp": 280,
+  "du": 0,
+  "d|C": 0,
+  "e": 4,
+  "p": 3223,
+  "u": 0,
+  "|C": 0
+ },
+ "candidate_original_flags": {
+  "(none)": 197073,
+  "b": 9808,
+  "bd": 1065,
+  "bd|C": 172,
+  "bu": 21,
+  "b|C": 1034,
+  "d": 22368,
+  "dp": 280,
+  "du": 4,
+  "d|C": 4311,
+  "e": 4,
+  "p": 3223,
+  "u": 653,
+  "|C": 29431
+ },
+ "candidate_overlap": {
+  "all_differing_numerical_pairs": [
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "b",
+     "b"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2011:B-N_S95_X_K:V16110:CH",
+     "g1b08_detail:SI:2011:B-N_S95_X_K:V16110:CH"
+    ],
+    "values": [
+     8900,
+     8901
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:CH",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:CH"
+    ],
+    "values": [
+     11817,
+     11816
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:RU",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:RU"
+    ],
+    "values": [
+     4559,
+     4557
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:US",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:US"
+    ],
+    "values": [
+     6021,
+     6020
+    ]
+   },
+   {
+    "above_dossier_tolerance": false,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V12150:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V12150:FR"
+    ],
+    "values": [
+     603.5,
+     603.6
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V16110:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V16110:FR"
+    ],
+    "values": [
+     15126,
+     15127
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_groups:HR:2014:B-N_S95_X_K:V16110:EXT_EU28",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:EXT_EU28"
+    ],
+    "values": [
+     22265,
+     22266
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V16110:CONTROL",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:CONTROL"
+    ],
+    "values": [
+     866275,
+     866274
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V16110:WRL_X_REP",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:WRL_X_REP"
+    ],
+    "values": [
+     133151,
+     133152
+    ]
+   }
+  ],
+  "by_table_pair": {
+   "fats_activ / fats_ctrl": {
+    "both_numeric": 2090,
+    "different_availability": 0,
+    "different_flags": 0,
+    "overlap": 2096,
+    "same_value_and_flag": 2096
+   },
+   "fats_g1a_08 / fats_g1b_08": {
+    "any_numeric_difference": 9,
+    "both_numeric": 5755,
+    "different_availability": 6,
+    "different_flags": 94,
+    "dossier_numeric_difference": 8,
+    "overlap": 5917,
+    "same_value_and_flag": 5814
+   }
+  },
+  "distinct_framework_axis_coordinates_omitting_table": 261434,
+  "unique_table_axis_cells": 269447
+ },
+ "candidate_published_nonpositive": {
+  "negative": 378,
+  "zeroes": 48794
+ },
+ "candidate_query_rows": {
+  "activ_aggregate": 59856,
+  "activ_controlling": 26344,
+  "ctrl_detail": 2528,
+  "egi_employment": 275,
+  "egi_value_added": 275,
+  "g1a08_controlling_a": 45104,
+  "g1a08_controlling_b": 33425,
+  "g1a08_groups": 5638,
+  "g1a08_totals_a": 32016,
+  "g1a08_totals_b": 30285,
+  "g1b08_detail": 7025,
+  "sbs_ebs_totals": 5272,
+  "sbs_hist_totals": 21404
+ },
+ "candidate_sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+ "candidate_statuses": {
+  "break_in_series": 10557,
+  "confidential": 34948,
+  "definition_differs": 22225,
+  "estimated": 4,
+  "provisional": 3503,
+  "published": 197073,
+  "unavailable_flagged": 1137
+ },
+ "candidate_years_by_query": {
+  "activ_aggregate": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "activ_controlling": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "ctrl_detail": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "egi_employment": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023"
+  ],
+  "egi_value_added": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023"
+  ],
+  "g1a08_controlling_a": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "g1a08_controlling_b": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "g1a08_groups": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "g1a08_totals_a": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "g1a08_totals_b": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "g1b08_detail": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ],
+  "sbs_ebs_totals": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "sbs_hist_totals": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020"
+  ]
+ },
+ "controller_result_ids": {
+  "numerator_ids_missing_from_candidate": [],
+  "recorded_denominator_ids_missing_from_candidate": [],
+  "result_rows": 17082,
+  "rounded_only_groups": [
+   {
+    "max_unrounded_pct": "0.9962355728620296016297884830",
+    "query_reporter_nace_variable_controller": "activ_controlling:DE:J:AV_MEUR:BE",
+    "rows": 4
+   },
+   {
+    "max_unrounded_pct": "0.9986446141306481145820585702",
+    "query_reporter_nace_variable_controller": "activ_controlling:PL:C27:AV_MEUR:HK",
+    "rows": 4
+   },
+   {
+    "max_unrounded_pct": "0.9964025664165358321692153639",
+    "query_reporter_nace_variable_controller": "activ_controlling:PL:J:EMP_NR:NO",
+    "rows": 4
+   }
+  ],
+  "store_only_rows_in_corresponding_published_result_domains": {
+   "activ_controlling": 13132,
+   "ctrl_detail": 0,
+   "g1b08_detail": 0
+  },
+  "strictly_unrounded_result_rows": 17070
+ },
+ "egi_variable_rows": {
+  "AV_PC": 142,
+  "AV_PCH_PRE": 133,
+  "EMP_PC": 142,
+  "EMP_PCH_PRE": 133
+ },
+ "full_partner_selection": {
+  "ctrl_detail": {
+   "exact_geography_industry_variable_controller_groups": 393,
+   "rounded_groups": 393,
+   "rounded_only_excluding_priority": 0
+  },
+  "g1b08_detail": {
+   "exact_geography_industry_variable_controller_groups": 379,
+   "rounded_groups": 379,
+   "rounded_only_excluding_priority": 0
+  }
+ },
+ "full_staged_file_sha256": "55aa27e8d1d2149636ec77692580fdd328db87e311f5ab96651fcdb527113e55",
+ "indicator_units_from_official_labels": {
+  "AV_MEUR": "MIO_EUR",
+  "AV_PC": "PC",
+  "AV_PCH_PRE": "PCH_PRE",
+  "EMP_NR": "NR",
+  "EMP_PC": "PC",
+  "EMP_PCH_PRE": "PCH_PRE",
+  "ENT_NR": "NR",
+  "EXPN_SAL_BEN_MEUR": "MIO_EUR",
+  "GRSINV_TNCA_MEUR": "MIO_EUR",
+  "LABPRY_TEUR": "THS_EUR",
+  "NETTUR_MEUR": "MIO_EUR",
+  "PUR_MEUR": "MIO_EUR",
+  "V11110": "NR",
+  "V12110": "MIO_EUR",
+  "V12120": "MIO_EUR",
+  "V12150": "MIO_EUR",
+  "V13310": "MIO_EUR",
+  "V15110": "MIO_EUR",
+  "V16110": "NR",
+  "V16130": "NR",
+  "V91110": "THS_EUR",
+  "VAL_OUT_MEUR": "MIO_EUR"
+ },
+ "raw_manifest_sha256": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+ "raw_numeric": 611625,
+ "raw_overlap": {
+  "all_differing_numerical_pairs": [
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "b",
+     "b"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2011:B-N_S95_X_K:V16110:CH",
+     "g1b08_detail:SI:2011:B-N_S95_X_K:V16110:CH"
+    ],
+    "values": [
+     8900,
+     8901
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:CH",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:CH"
+    ],
+    "values": [
+     11817,
+     11816
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:RU",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:RU"
+    ],
+    "values": [
+     4559,
+     4557
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_controlling_a:SI:2015:B-N_S95_X_K:V16110:US",
+     "g1b08_detail:SI:2015:B-N_S95_X_K:V16110:US"
+    ],
+    "values": [
+     6021,
+     6020
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V11110:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V11110:FR"
+    ],
+    "values": [
+     143,
+     144
+    ]
+   },
+   {
+    "above_dossier_tolerance": false,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V12110:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V12110:FR"
+    ],
+    "values": [
+     4052.7,
+     4052.8
+    ]
+   },
+   {
+    "above_dossier_tolerance": false,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V12150:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V12150:FR"
+    ],
+    "values": [
+     603.5,
+     603.6
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_controlling_a:SK:2009:B-N_S95_X_K:V16110:FR",
+     "g1b08_detail:SK:2009:B-N_S95_X_K:V16110:FR"
+    ],
+    "values": [
+     15126,
+     15127
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_groups:HR:2014:B-N_S95_X_K:V11110:EXT_EU28",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:EXT_EU28"
+    ],
+    "values": [
+     953,
+     954
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_groups:HR:2014:B-N_S95_X_K:V16110:EXT_EU28",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:EXT_EU28"
+    ],
+    "values": [
+     22265,
+     22266
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V11110:CONTROL",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:CONTROL"
+    ],
+    "values": [
+     143261,
+     143260
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V11110:WRL_X_REP",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V11110:WRL_X_REP"
+    ],
+    "values": [
+     4077,
+     4078
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V16110:CONTROL",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:CONTROL"
+    ],
+    "values": [
+     866275,
+     866274
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     null,
+     null
+    ],
+    "ids": [
+     "g1a08_totals_a:HR:2014:B-N_S95_X_K:V16110:WRL_X_REP",
+     "g1b08_detail:HR:2014:B-N_S95_X_K:V16110:WRL_X_REP"
+    ],
+    "values": [
+     133151,
+     133152
+    ]
+   },
+   {
+    "above_dossier_tolerance": true,
+    "flags": [
+     "d",
+     "d"
+    ],
+    "ids": [
+     "g1a08_totals_a:RO:2008:B-N_S95_X_K:V11110:WORLD",
+     "g1b08_detail:RO:2008:B-N_S95_X_K:V11110:WORLD"
+    ],
+    "values": [
+     506405,
+     506404
+    ]
+   }
+  ],
+  "by_table_pair": {
+   "fats_activ / fats_ctrl": {
+    "both_numeric": 6417,
+    "different_availability": 0,
+    "different_flags": 0,
+    "overlap": 6544,
+    "same_value_and_flag": 6544
+   },
+   "fats_g1a_08 / fats_g1b_08": {
+    "any_numeric_difference": 15,
+    "both_numeric": 16895,
+    "different_availability": 35,
+    "different_flags": 238,
+    "dossier_numeric_difference": 13,
+    "overlap": 17884,
+    "same_value_and_flag": 17631
+   }
+  },
+  "distinct_framework_axis_coordinates_omitting_table": 678536,
+  "unique_table_axis_cells": 702964
+ },
+ "raw_query_rows": {
+  "activ_aggregate": 129828,
+  "activ_controlling": 52688,
+  "ctrl_detail": 39488,
+  "egi_employment": 275,
+  "egi_value_added": 275,
+  "g1a03_aggregate": 25831,
+  "g1a08_controlling_a": 90208,
+  "g1a08_controlling_b": 66688,
+  "g1a08_groups": 5638,
+  "g1a08_totals_a": 68223,
+  "g1a08_totals_b": 63760,
+  "g1b08_detail": 106750,
+  "sbs_ebs_totals": 10504,
+  "sbs_hist_totals": 42808
+ },
+ "raw_statuses": {
+  "break_in_series": 28296,
+  "confidential": 87930,
+  "definition_differs": 66903,
+  "estimated": 8,
+  "provisional": 8578,
+  "published": 507840,
+  "unavailable_flagged": 3409
+ },
+ "research_commit": "7223c1ec2168ddcb7b426d13706c8ee0bd922d8d",
+ "reviewed_control_categories": {
+  "AD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Andorra",
+    "fats_g1b_08": "Andorra"
+   },
+   "staged_query_rows": 596
+  },
+  "AE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "United Arab Emirates",
+    "fats_g1b_08": "United Arab Emirates"
+   },
+   "staged_query_rows": 600
+  },
+  "AF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Afghanistan",
+    "fats_g1b_08": "Afghanistan"
+   },
+   "staged_query_rows": 596
+  },
+  "AFR": {
+   "category": "continental grouping",
+   "official_labels": {
+    "fats_ctrl": "Africa",
+    "fats_g1b_08": "Africa"
+   },
+   "staged_query_rows": 262
+  },
+  "AG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Antigua and Barbuda",
+    "fats_g1b_08": "Antigua and Barbuda"
+   },
+   "staged_query_rows": 596
+  },
+  "AI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Anguilla",
+    "fats_g1b_08": "Anguilla"
+   },
+   "staged_query_rows": 600
+  },
+  "AL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Albania",
+    "fats_g1b_08": "Albania"
+   },
+   "staged_query_rows": 596
+  },
+  "AM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Armenia",
+    "fats_g1b_08": "Armenia"
+   },
+   "staged_query_rows": 600
+  },
+  "AME": {
+   "category": "continental grouping",
+   "official_labels": {
+    "fats_ctrl": "America",
+    "fats_g1b_08": "America"
+   },
+   "staged_query_rows": 262
+  },
+  "AN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_g1b_08": "Netherlands Antilles"
+   },
+   "staged_query_rows": 96
+  },
+  "AO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Angola",
+    "fats_g1b_08": "Angola"
+   },
+   "staged_query_rows": 596
+  },
+  "AQ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Antarctica",
+    "fats_g1b_08": "Antarctica"
+   },
+   "staged_query_rows": 596
+  },
+  "AR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Argentina",
+    "fats_g1b_08": "Argentina"
+   },
+   "staged_query_rows": 596
+  },
+  "AS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "American Samoa",
+    "fats_g1b_08": "American Samoa"
+   },
+   "staged_query_rows": 596
+  },
+  "ASI": {
+   "category": "continental grouping",
+   "official_labels": {
+    "fats_ctrl": "Asia",
+    "fats_g1b_08": "Asia"
+   },
+   "staged_query_rows": 262
+  },
+  "AT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Austria",
+    "fats_ctrl": "Austria",
+    "fats_g1a_03": "Austria",
+    "fats_g1a_08": "Austria",
+    "fats_g1b_08": "Austria"
+   },
+   "staged_query_rows": 7995
+  },
+  "AU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Australia",
+    "fats_ctrl": "Australia",
+    "fats_g1a_08": "Australia",
+    "fats_g1b_08": "Australia"
+   },
+   "staged_query_rows": 6979
+  },
+  "AW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Aruba",
+    "fats_g1b_08": "Aruba"
+   },
+   "staged_query_rows": 596
+  },
+  "AZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Azerbaijan",
+    "fats_g1b_08": "Azerbaijan"
+   },
+   "staged_query_rows": 596
+  },
+  "BA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bosnia and Herzegovina",
+    "fats_g1b_08": "Bosnia and Herzegovina"
+   },
+   "staged_query_rows": 600
+  },
+  "BB": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Barbados",
+    "fats_g1b_08": "Barbados"
+   },
+   "staged_query_rows": 600
+  },
+  "BD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bangladesh",
+    "fats_g1b_08": "Bangladesh"
+   },
+   "staged_query_rows": 596
+  },
+  "BE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Belgium",
+    "fats_ctrl": "Belgium",
+    "fats_g1a_08": "Belgium",
+    "fats_g1b_08": "Belgium"
+   },
+   "staged_query_rows": 7012
+  },
+  "BF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Burkina Faso",
+    "fats_g1b_08": "Burkina Faso"
+   },
+   "staged_query_rows": 596
+  },
+  "BG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Bulgaria",
+    "fats_ctrl": "Bulgaria",
+    "fats_g1a_08": "Bulgaria",
+    "fats_g1b_08": "Bulgaria"
+   },
+   "staged_query_rows": 6931
+  },
+  "BH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bahrain",
+    "fats_g1b_08": "Bahrain"
+   },
+   "staged_query_rows": 596
+  },
+  "BI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Burundi",
+    "fats_g1b_08": "Burundi"
+   },
+   "staged_query_rows": 596
+  },
+  "BJ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Benin",
+    "fats_g1b_08": "Benin"
+   },
+   "staged_query_rows": 596
+  },
+  "BM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bermuda",
+    "fats_g1b_08": "Bermuda"
+   },
+   "staged_query_rows": 600
+  },
+  "BN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Brunei Darussalam",
+    "fats_g1b_08": "Brunei Darussalam"
+   },
+   "staged_query_rows": 596
+  },
+  "BO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bolivia",
+    "fats_g1b_08": "Bolivia"
+   },
+   "staged_query_rows": 596
+  },
+  "BQ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bonaire, Saint Eustatius and Saba",
+    "fats_g1b_08": "Bonaire, Saint Eustatius and Saba"
+   },
+   "staged_query_rows": 496
+  },
+  "BR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Brazil",
+    "fats_g1b_08": "Brazil"
+   },
+   "staged_query_rows": 600
+  },
+  "BS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bahamas",
+    "fats_g1b_08": "Bahamas"
+   },
+   "staged_query_rows": 596
+  },
+  "BT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bhutan",
+    "fats_g1b_08": "Bhutan"
+   },
+   "staged_query_rows": 596
+  },
+  "BV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Bouvet Island",
+    "fats_g1b_08": "Bouvet Island"
+   },
+   "staged_query_rows": 596
+  },
+  "BW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Botswana",
+    "fats_g1b_08": "Botswana"
+   },
+   "staged_query_rows": 596
+  },
+  "BY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Belarus",
+    "fats_g1b_08": "Belarus"
+   },
+   "staged_query_rows": 596
+  },
+  "BZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Belize",
+    "fats_g1b_08": "Belize"
+   },
+   "staged_query_rows": 596
+  },
+  "CA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Canada",
+    "fats_ctrl": "Canada",
+    "fats_g1a_08": "Canada",
+    "fats_g1b_08": "Canada"
+   },
+   "staged_query_rows": 6993
+  },
+  "CC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cocos (Keeling) Islands",
+    "fats_g1b_08": "Cocos (Keeling) Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "CD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Democratic Republic of the Congo",
+    "fats_g1b_08": "Democratic Republic of the Congo"
+   },
+   "staged_query_rows": 596
+  },
+  "CF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Central African Republic",
+    "fats_g1b_08": "Central African Republic"
+   },
+   "staged_query_rows": 596
+  },
+  "CG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Congo",
+    "fats_g1b_08": "Congo"
+   },
+   "staged_query_rows": 596
+  },
+  "CH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Switzerland",
+    "fats_ctrl": "Switzerland",
+    "fats_g1a_03": "Switzerland",
+    "fats_g1a_08": "Switzerland",
+    "fats_g1b_08": "Switzerland"
+   },
+   "staged_query_rows": 8721
+  },
+  "CI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Côte d’Ivoire",
+    "fats_g1b_08": "Côte d’Ivoire"
+   },
+   "staged_query_rows": 596
+  },
+  "CK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cook Islands",
+    "fats_g1b_08": "Cook Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "CL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Chile",
+    "fats_g1b_08": "Chile"
+   },
+   "staged_query_rows": 596
+  },
+  "CM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cameroon",
+    "fats_g1b_08": "Cameroon"
+   },
+   "staged_query_rows": 596
+  },
+  "CN_X_HK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "China except Hong Kong",
+    "fats_ctrl": "China except Hong Kong",
+    "fats_g1a_08": "China except Hong Kong",
+    "fats_g1b_08": "China except Hong Kong"
+   },
+   "staged_query_rows": 6961
+  },
+  "CO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Colombia",
+    "fats_g1b_08": "Colombia"
+   },
+   "staged_query_rows": 596
+  },
+  "CONTROL": {
+   "category": "domestically controlled total",
+   "official_labels": {
+    "fats_g1a_03": "Controlled by the reporting country",
+    "fats_g1a_08": "Controlled by the reporting country",
+    "fats_g1b_08": "Controlled by the reporting country"
+   },
+   "staged_query_rows": 46251
+  },
+  "CR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Costa Rica",
+    "fats_g1b_08": "Costa Rica"
+   },
+   "staged_query_rows": 596
+  },
+  "CU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cuba",
+    "fats_g1b_08": "Cuba"
+   },
+   "staged_query_rows": 596
+  },
+  "CV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cabo Verde",
+    "fats_g1b_08": "Cabo Verde"
+   },
+   "staged_query_rows": 596
+  },
+  "CW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Curaçao",
+    "fats_g1b_08": "Curaçao"
+   },
+   "staged_query_rows": 496
+  },
+  "CX": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Christmas Island",
+    "fats_g1b_08": "Christmas Island"
+   },
+   "staged_query_rows": 596
+  },
+  "CY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Cyprus",
+    "fats_ctrl": "Cyprus",
+    "fats_g1a_08": "Cyprus",
+    "fats_g1b_08": "Cyprus"
+   },
+   "staged_query_rows": 6978
+  },
+  "CZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Czechia",
+    "fats_ctrl": "Czechia",
+    "fats_g1a_08": "Czechia",
+    "fats_g1b_08": "Czechia"
+   },
+   "staged_query_rows": 6240
+  },
+  "DE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Germany",
+    "fats_ctrl": "Germany",
+    "fats_g1a_03": "Germany",
+    "fats_g1a_08": "Germany",
+    "fats_g1b_08": "Germany"
+   },
+   "staged_query_rows": 8004
+  },
+  "DJ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Djibouti",
+    "fats_g1b_08": "Djibouti"
+   },
+   "staged_query_rows": 596
+  },
+  "DK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Denmark",
+    "fats_ctrl": "Denmark",
+    "fats_g1a_08": "Denmark",
+    "fats_g1b_08": "Denmark"
+   },
+   "staged_query_rows": 7003
+  },
+  "DM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Dominica",
+    "fats_g1b_08": "Dominica"
+   },
+   "staged_query_rows": 596
+  },
+  "DO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Dominican Republic",
+    "fats_g1b_08": "Dominican Republic"
+   },
+   "staged_query_rows": 596
+  },
+  "DOM": {
+   "category": "domestically controlled total",
+   "official_labels": {
+    "fats_activ": "Domestic country",
+    "fats_ctrl": "Domestic country"
+   },
+   "staged_query_rows": 17223
+  },
+  "DZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Algeria",
+    "fats_g1b_08": "Algeria"
+   },
+   "staged_query_rows": 596
+  },
+  "EC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Ecuador",
+    "fats_g1b_08": "Ecuador"
+   },
+   "staged_query_rows": 596
+  },
+  "EE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Estonia",
+    "fats_g1b_08": "Estonia"
+   },
+   "staged_query_rows": 600
+  },
+  "EG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Egypt",
+    "fats_g1b_08": "Egypt"
+   },
+   "staged_query_rows": 596
+  },
+  "EL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Greece",
+    "fats_g1b_08": "Greece"
+   },
+   "staged_query_rows": 600
+  },
+  "ER": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Eritrea",
+    "fats_g1b_08": "Eritrea"
+   },
+   "staged_query_rows": 596
+  },
+  "ES": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Spain",
+    "fats_ctrl": "Spain",
+    "fats_g1a_08": "Spain",
+    "fats_g1b_08": "Spain"
+   },
+   "staged_query_rows": 6998
+  },
+  "ESC_UCI": {
+   "category": "equally shared control",
+   "official_labels": {
+    "fats_activ": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+    "fats_ctrl": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+    "fats_g1a_08": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+    "fats_g1b_08": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State"
+   },
+   "staged_query_rows": 15790
+  },
+  "ET": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Ethiopia",
+    "fats_g1b_08": "Ethiopia"
+   },
+   "staged_query_rows": 596
+  },
+  "EUR": {
+   "category": "continental grouping",
+   "official_labels": {
+    "fats_ctrl": "Europe*",
+    "fats_g1b_08": "Europe*"
+   },
+   "staged_query_rows": 262
+  },
+  "EXT_EU25": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_03": "Extra-EU25 (2004-2006)"
+   },
+   "staged_query_rows": 928
+  },
+  "EXT_EU27_2007": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_03": "Extra-EU27 (2007-2013)",
+    "fats_g1a_08": "Extra-EU27 (2007-2013)",
+    "fats_g1b_08": "Extra-EU27 (2007-2013)"
+   },
+   "staged_query_rows": 1425
+  },
+  "EXT_EU27_2007_NAL": {
+   "category": "unallocated",
+   "official_labels": {
+    "fats_g1a_08": "Extra-EU27 (2007-2013), not allocated",
+    "fats_g1b_08": "Extra-EU27 (2007-2013), not allocated"
+   },
+   "staged_query_rows": 593
+  },
+  "EXT_EU27_2020": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_activ": "Extra-EU27 (from 2020)",
+    "fats_ctrl": "Extra-EU27 (from 2020)",
+    "fats_g1a_08": "Extra-EU27 (from 2020)",
+    "fats_g1b_08": "Extra-EU27 (from 2020)"
+   },
+   "staged_query_rows": 17290
+  },
+  "EXT_EU28": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_08": "Extra-EU28 (2013-2020)",
+    "fats_g1b_08": "Extra-EU28 (2013-2020)"
+   },
+   "staged_query_rows": 842
+  },
+  "EXT_EU_NAL": {
+   "category": "unallocated",
+   "official_labels": {
+    "fats_activ": "Extra-EU, not allocated",
+    "fats_ctrl": "Extra-EU, not allocated",
+    "fats_g1a_08": "Extra-EU, not allocated",
+    "fats_g1b_08": "Extra-EU, not allocated"
+   },
+   "staged_query_rows": 15016
+  },
+  "FI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Finland",
+    "fats_ctrl": "Finland",
+    "fats_g1a_08": "Finland",
+    "fats_g1b_08": "Finland"
+   },
+   "staged_query_rows": 6975
+  },
+  "FJ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Fiji",
+    "fats_g1b_08": "Fiji"
+   },
+   "staged_query_rows": 596
+  },
+  "FK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Falkland Islands",
+    "fats_g1b_08": "Falkland Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "FM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Federated States of Micronesia",
+    "fats_g1b_08": "Federated States of Micronesia"
+   },
+   "staged_query_rows": 596
+  },
+  "FO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Faroes",
+    "fats_g1b_08": "Faroes"
+   },
+   "staged_query_rows": 596
+  },
+  "FR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "France",
+    "fats_ctrl": "France",
+    "fats_g1a_03": "France",
+    "fats_g1a_08": "France",
+    "fats_g1b_08": "France"
+   },
+   "staged_query_rows": 8740
+  },
+  "GA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Gabon",
+    "fats_g1b_08": "Gabon"
+   },
+   "staged_query_rows": 596
+  },
+  "GD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Grenada",
+    "fats_g1b_08": "Grenada"
+   },
+   "staged_query_rows": 596
+  },
+  "GE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Georgia",
+    "fats_g1b_08": "Georgia"
+   },
+   "staged_query_rows": 596
+  },
+  "GG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guernsey",
+    "fats_g1b_08": "Guernsey"
+   },
+   "staged_query_rows": 596
+  },
+  "GH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Ghana",
+    "fats_g1b_08": "Ghana"
+   },
+   "staged_query_rows": 596
+  },
+  "GI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Gibraltar",
+    "fats_g1b_08": "Gibraltar"
+   },
+   "staged_query_rows": 600
+  },
+  "GL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Greenland",
+    "fats_g1b_08": "Greenland"
+   },
+   "staged_query_rows": 596
+  },
+  "GM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Gambia, The",
+    "fats_g1b_08": "Gambia, The"
+   },
+   "staged_query_rows": 596
+  },
+  "GN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guinea",
+    "fats_g1b_08": "Guinea"
+   },
+   "staged_query_rows": 596
+  },
+  "GQ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Equatorial Guinea",
+    "fats_g1b_08": "Equatorial Guinea"
+   },
+   "staged_query_rows": 596
+  },
+  "GS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "South Georgia and the South Sandwich Islands",
+    "fats_g1b_08": "South Georgia and the South Sandwich Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "GT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guatemala",
+    "fats_g1b_08": "Guatemala"
+   },
+   "staged_query_rows": 596
+  },
+  "GU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guam",
+    "fats_g1b_08": "Guam"
+   },
+   "staged_query_rows": 596
+  },
+  "GW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guinea-Bissau",
+    "fats_g1b_08": "Guinea-Bissau"
+   },
+   "staged_query_rows": 596
+  },
+  "GY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Guyana",
+    "fats_g1b_08": "Guyana"
+   },
+   "staged_query_rows": 596
+  },
+  "HK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Hong Kong",
+    "fats_ctrl": "Hong Kong",
+    "fats_g1a_08": "Hong Kong",
+    "fats_g1b_08": "Hong Kong"
+   },
+   "staged_query_rows": 6943
+  },
+  "HM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Heard Island and McDonald Islands",
+    "fats_g1b_08": "Heard Island and McDonald Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "HN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Honduras",
+    "fats_g1b_08": "Honduras"
+   },
+   "staged_query_rows": 596
+  },
+  "HR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Croatia",
+    "fats_ctrl": "Croatia",
+    "fats_g1a_08": "Croatia",
+    "fats_g1b_08": "Croatia"
+   },
+   "staged_query_rows": 4650
+  },
+  "HT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Haiti",
+    "fats_g1b_08": "Haiti"
+   },
+   "staged_query_rows": 596
+  },
+  "HU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Hungary",
+    "fats_ctrl": "Hungary",
+    "fats_g1a_08": "Hungary",
+    "fats_g1b_08": "Hungary"
+   },
+   "staged_query_rows": 6247
+  },
+  "ID": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Indonesia",
+    "fats_g1b_08": "Indonesia"
+   },
+   "staged_query_rows": 600
+  },
+  "IE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Ireland",
+    "fats_ctrl": "Ireland",
+    "fats_g1a_08": "Ireland",
+    "fats_g1b_08": "Ireland"
+   },
+   "staged_query_rows": 6997
+  },
+  "IL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Israel",
+    "fats_ctrl": "Israel",
+    "fats_g1a_08": "Israel",
+    "fats_g1b_08": "Israel"
+   },
+   "staged_query_rows": 6978
+  },
+  "IM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Isle of Man",
+    "fats_g1b_08": "Isle of Man"
+   },
+   "staged_query_rows": 596
+  },
+  "IN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "India",
+    "fats_g1b_08": "India"
+   },
+   "staged_query_rows": 600
+  },
+  "INT_EU": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1b_08": "Intra-EU"
+   },
+   "staged_query_rows": 0
+  },
+  "INT_EU25": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_03": "Intra-EU25 (2004-2006)"
+   },
+   "staged_query_rows": 935
+  },
+  "INT_EU27_2007": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_03": "Intra-EU27 (2007-2013)",
+    "fats_g1a_08": "Intra-EU27 (2007-2013)",
+    "fats_g1b_08": "Intra-EU27 (2007-2013)"
+   },
+   "staged_query_rows": 1428
+  },
+  "INT_EU27_2020": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_activ": "Intra-EU27 (from 2020)",
+    "fats_ctrl": "Intra-EU27 (from 2020)",
+    "fats_g1a_08": "Intra-EU27 (from 2020)",
+    "fats_g1b_08": "Intra-EU27 (from 2020)"
+   },
+   "staged_query_rows": 17328
+  },
+  "INT_EU28": {
+   "category": "EU grouping",
+   "official_labels": {
+    "fats_g1a_08": "Intra-EU28 (2013-2020)",
+    "fats_g1b_08": "Intra-EU28 (2013-2020)"
+   },
+   "staged_query_rows": 842
+  },
+  "IO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "British Indian Ocean Territory",
+    "fats_g1b_08": "British Indian Ocean Territory"
+   },
+   "staged_query_rows": 596
+  },
+  "IQ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Iraq",
+    "fats_g1b_08": "Iraq"
+   },
+   "staged_query_rows": 596
+  },
+  "IR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Iran",
+    "fats_g1b_08": "Iran"
+   },
+   "staged_query_rows": 596
+  },
+  "IS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Iceland",
+    "fats_g1b_08": "Iceland"
+   },
+   "staged_query_rows": 596
+  },
+  "IT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Italy",
+    "fats_ctrl": "Italy",
+    "fats_g1a_03": "Italy",
+    "fats_g1a_08": "Italy",
+    "fats_g1b_08": "Italy"
+   },
+   "staged_query_rows": 8801
+  },
+  "JE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Jersey",
+    "fats_g1b_08": "Jersey"
+   },
+   "staged_query_rows": 596
+  },
+  "JM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Jamaica",
+    "fats_g1b_08": "Jamaica"
+   },
+   "staged_query_rows": 596
+  },
+  "JO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Jordan",
+    "fats_g1b_08": "Jordan"
+   },
+   "staged_query_rows": 600
+  },
+  "JP": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Japan",
+    "fats_ctrl": "Japan",
+    "fats_g1a_03": "Japan",
+    "fats_g1a_08": "Japan",
+    "fats_g1b_08": "Japan"
+   },
+   "staged_query_rows": 8519
+  },
+  "KE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kenya",
+    "fats_g1b_08": "Kenya"
+   },
+   "staged_query_rows": 596
+  },
+  "KG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kyrgyzstan",
+    "fats_g1b_08": "Kyrgyzstan"
+   },
+   "staged_query_rows": 596
+  },
+  "KH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cambodia",
+    "fats_g1b_08": "Cambodia"
+   },
+   "staged_query_rows": 596
+  },
+  "KI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kiribati",
+    "fats_g1b_08": "Kiribati"
+   },
+   "staged_query_rows": 596
+  },
+  "KM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Comoros",
+    "fats_g1b_08": "Comoros"
+   },
+   "staged_query_rows": 596
+  },
+  "KN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Saint Kitts and Nevis",
+    "fats_g1b_08": "Saint Kitts and Nevis"
+   },
+   "staged_query_rows": 596
+  },
+  "KP": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "North Korea",
+    "fats_g1b_08": "North Korea"
+   },
+   "staged_query_rows": 596
+  },
+  "KR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Republic of Korea",
+    "fats_g1b_08": "Republic of Korea"
+   },
+   "staged_query_rows": 596
+  },
+  "KW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kuwait",
+    "fats_g1b_08": "Kuwait"
+   },
+   "staged_query_rows": 596
+  },
+  "KY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Cayman Islands",
+    "fats_g1b_08": "Cayman Islands"
+   },
+   "staged_query_rows": 600
+  },
+  "KZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kazakhstan",
+    "fats_g1b_08": "Kazakhstan"
+   },
+   "staged_query_rows": 596
+  },
+  "LA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Laos",
+    "fats_g1b_08": "Laos"
+   },
+   "staged_query_rows": 596
+  },
+  "LB": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Lebanon",
+    "fats_g1b_08": "Lebanon"
+   },
+   "staged_query_rows": 596
+  },
+  "LC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Saint Lucia",
+    "fats_g1b_08": "Saint Lucia"
+   },
+   "staged_query_rows": 596
+  },
+  "LI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Liechtenstein",
+    "fats_g1b_08": "Liechtenstein"
+   },
+   "staged_query_rows": 600
+  },
+  "LK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Sri Lanka",
+    "fats_g1b_08": "Sri Lanka"
+   },
+   "staged_query_rows": 596
+  },
+  "LR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Liberia",
+    "fats_g1b_08": "Liberia"
+   },
+   "staged_query_rows": 596
+  },
+  "LS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Lesotho",
+    "fats_g1b_08": "Lesotho"
+   },
+   "staged_query_rows": 596
+  },
+  "LT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Lithuania",
+    "fats_g1b_08": "Lithuania"
+   },
+   "staged_query_rows": 600
+  },
+  "LU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Luxembourg",
+    "fats_ctrl": "Luxembourg",
+    "fats_g1a_03": "Luxembourg",
+    "fats_g1a_08": "Luxembourg",
+    "fats_g1b_08": "Luxembourg"
+   },
+   "staged_query_rows": 8577
+  },
+  "LV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Latvia",
+    "fats_g1b_08": "Latvia"
+   },
+   "staged_query_rows": 596
+  },
+  "LY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Libya",
+    "fats_g1b_08": "Libya"
+   },
+   "staged_query_rows": 596
+  },
+  "MA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Morocco",
+    "fats_g1b_08": "Morocco"
+   },
+   "staged_query_rows": 596
+  },
+  "MD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Moldova",
+    "fats_g1b_08": "Moldova"
+   },
+   "staged_query_rows": 596
+  },
+  "ME": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Montenegro",
+    "fats_g1b_08": "Montenegro"
+   },
+   "staged_query_rows": 596
+  },
+  "MG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Madagascar",
+    "fats_g1b_08": "Madagascar"
+   },
+   "staged_query_rows": 596
+  },
+  "MH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Marshall Islands",
+    "fats_g1b_08": "Marshall Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "MK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "North Macedonia",
+    "fats_g1b_08": "North Macedonia"
+   },
+   "staged_query_rows": 600
+  },
+  "ML": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mali",
+    "fats_g1b_08": "Mali"
+   },
+   "staged_query_rows": 596
+  },
+  "MM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Myanmar/Burma",
+    "fats_g1b_08": "Myanmar/Burma"
+   },
+   "staged_query_rows": 596
+  },
+  "MN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mongolia",
+    "fats_g1b_08": "Mongolia"
+   },
+   "staged_query_rows": 596
+  },
+  "MO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Macao",
+    "fats_g1b_08": "Macao"
+   },
+   "staged_query_rows": 596
+  },
+  "MP": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Northern Mariana Islands",
+    "fats_g1b_08": "Northern Mariana Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "MR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mauritania",
+    "fats_g1b_08": "Mauritania"
+   },
+   "staged_query_rows": 596
+  },
+  "MS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Montserrat",
+    "fats_g1b_08": "Montserrat"
+   },
+   "staged_query_rows": 596
+  },
+  "MT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Malta",
+    "fats_ctrl": "Malta",
+    "fats_g1a_08": "Malta",
+    "fats_g1b_08": "Malta"
+   },
+   "staged_query_rows": 6950
+  },
+  "MU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mauritius",
+    "fats_g1b_08": "Mauritius"
+   },
+   "staged_query_rows": 596
+  },
+  "MV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Maldives",
+    "fats_g1b_08": "Maldives"
+   },
+   "staged_query_rows": 596
+  },
+  "MW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Malawi",
+    "fats_g1b_08": "Malawi"
+   },
+   "staged_query_rows": 596
+  },
+  "MX": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mexico",
+    "fats_g1b_08": "Mexico"
+   },
+   "staged_query_rows": 596
+  },
+  "MY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Malaysia",
+    "fats_g1b_08": "Malaysia"
+   },
+   "staged_query_rows": 596
+  },
+  "MZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Mozambique",
+    "fats_g1b_08": "Mozambique"
+   },
+   "staged_query_rows": 596
+  },
+  "NA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Namibia",
+    "fats_g1b_08": "Namibia"
+   },
+   "staged_query_rows": 596
+  },
+  "NC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "New Caledonia",
+    "fats_g1b_08": "New Caledonia"
+   },
+   "staged_query_rows": 596
+  },
+  "NE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Niger",
+    "fats_g1b_08": "Niger"
+   },
+   "staged_query_rows": 596
+  },
+  "NF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Norfolk Island",
+    "fats_g1b_08": "Norfolk Island"
+   },
+   "staged_query_rows": 596
+  },
+  "NG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Nigeria",
+    "fats_g1b_08": "Nigeria"
+   },
+   "staged_query_rows": 596
+  },
+  "NI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Nicaragua",
+    "fats_g1b_08": "Nicaragua"
+   },
+   "staged_query_rows": 596
+  },
+  "NL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Netherlands",
+    "fats_ctrl": "Netherlands",
+    "fats_g1a_03": "Netherlands",
+    "fats_g1a_08": "Netherlands",
+    "fats_g1b_08": "Netherlands"
+   },
+   "staged_query_rows": 8743
+  },
+  "NO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Norway",
+    "fats_ctrl": "Norway",
+    "fats_g1a_08": "Norway",
+    "fats_g1b_08": "Norway"
+   },
+   "staged_query_rows": 6967
+  },
+  "NP": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Nepal",
+    "fats_g1b_08": "Nepal"
+   },
+   "staged_query_rows": 596
+  },
+  "NR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Naoero",
+    "fats_g1b_08": "Naoero"
+   },
+   "staged_query_rows": 596
+  },
+  "NU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Niue",
+    "fats_g1b_08": "Niue"
+   },
+   "staged_query_rows": 596
+  },
+  "NZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "New Zealand",
+    "fats_g1b_08": "New Zealand"
+   },
+   "staged_query_rows": 600
+  },
+  "OCE_PLR": {
+   "category": "continental grouping",
+   "official_labels": {
+    "fats_ctrl": "Oceania and southern polar regions",
+    "fats_g1b_08": "Oceania and southern polar regions"
+   },
+   "staged_query_rows": 262
+  },
+  "OFFSHO": {
+   "category": "offshore centres",
+   "official_labels": {
+    "fats_activ": "Offshore financial centers",
+    "fats_ctrl": "Offshore financial centers",
+    "fats_g1a_08": "Offshore financial centers",
+    "fats_g1b_08": "Offshore financial centers"
+   },
+   "staged_query_rows": 18322
+  },
+  "OM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Oman",
+    "fats_g1b_08": "Oman"
+   },
+   "staged_query_rows": 596
+  },
+  "PA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Panama",
+    "fats_g1b_08": "Panama"
+   },
+   "staged_query_rows": 600
+  },
+  "PE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Peru",
+    "fats_g1b_08": "Peru"
+   },
+   "staged_query_rows": 596
+  },
+  "PF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "French Polynesia",
+    "fats_g1b_08": "French Polynesia"
+   },
+   "staged_query_rows": 600
+  },
+  "PG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Papua New Guinea",
+    "fats_g1b_08": "Papua New Guinea"
+   },
+   "staged_query_rows": 596
+  },
+  "PH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Philippines",
+    "fats_g1b_08": "Philippines"
+   },
+   "staged_query_rows": 596
+  },
+  "PK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Pakistan",
+    "fats_g1b_08": "Pakistan"
+   },
+   "staged_query_rows": 596
+  },
+  "PL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Poland",
+    "fats_ctrl": "Poland",
+    "fats_g1a_08": "Poland",
+    "fats_g1b_08": "Poland"
+   },
+   "staged_query_rows": 6335
+  },
+  "PN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Pitcairn Islands",
+    "fats_g1b_08": "Pitcairn Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "PS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Palestine*",
+    "fats_g1b_08": "Palestine*"
+   },
+   "staged_query_rows": 596
+  },
+  "PT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Portugal",
+    "fats_g1b_08": "Portugal"
+   },
+   "staged_query_rows": 596
+  },
+  "PW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Palau",
+    "fats_g1b_08": "Palau"
+   },
+   "staged_query_rows": 596
+  },
+  "PY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Paraguay",
+    "fats_g1b_08": "Paraguay"
+   },
+   "staged_query_rows": 596
+  },
+  "QA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Qatar",
+    "fats_g1b_08": "Qatar"
+   },
+   "staged_query_rows": 596
+  },
+  "RO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Romania",
+    "fats_ctrl": "Romania",
+    "fats_g1a_08": "Romania",
+    "fats_g1b_08": "Romania"
+   },
+   "staged_query_rows": 6177
+  },
+  "RS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Serbia",
+    "fats_g1b_08": "Serbia"
+   },
+   "staged_query_rows": 584
+  },
+  "RU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Russia",
+    "fats_ctrl": "Russia",
+    "fats_g1a_08": "Russia",
+    "fats_g1b_08": "Russia"
+   },
+   "staged_query_rows": 6997
+  },
+  "RW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Rwanda",
+    "fats_g1b_08": "Rwanda"
+   },
+   "staged_query_rows": 600
+  },
+  "SA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Saudi Arabia",
+    "fats_g1b_08": "Saudi Arabia"
+   },
+   "staged_query_rows": 596
+  },
+  "SB": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Solomon Islands",
+    "fats_g1b_08": "Solomon Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "SC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Seychelles",
+    "fats_g1b_08": "Seychelles"
+   },
+   "staged_query_rows": 600
+  },
+  "SD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Sudan",
+    "fats_g1b_08": "Sudan"
+   },
+   "staged_query_rows": 596
+  },
+  "SE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Sweden",
+    "fats_ctrl": "Sweden",
+    "fats_g1a_08": "Sweden",
+    "fats_g1b_08": "Sweden"
+   },
+   "staged_query_rows": 7007
+  },
+  "SG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Singapore",
+    "fats_g1b_08": "Singapore"
+   },
+   "staged_query_rows": 600
+  },
+  "SH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Saint Helena, Ascension and Tristan da Cunha",
+    "fats_g1b_08": "Saint Helena, Ascension and Tristan da Cunha"
+   },
+   "staged_query_rows": 596
+  },
+  "SI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Slovenia",
+    "fats_ctrl": "Slovenia",
+    "fats_g1a_08": "Slovenia",
+    "fats_g1b_08": "Slovenia"
+   },
+   "staged_query_rows": 6229
+  },
+  "SK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Slovakia",
+    "fats_ctrl": "Slovakia",
+    "fats_g1a_08": "Slovakia",
+    "fats_g1b_08": "Slovakia"
+   },
+   "staged_query_rows": 6239
+  },
+  "SL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Sierra Leone",
+    "fats_g1b_08": "Sierra Leone"
+   },
+   "staged_query_rows": 596
+  },
+  "SM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "San Marino",
+    "fats_g1b_08": "San Marino"
+   },
+   "staged_query_rows": 596
+  },
+  "SN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Senegal",
+    "fats_g1b_08": "Senegal"
+   },
+   "staged_query_rows": 596
+  },
+  "SO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Somalia",
+    "fats_g1b_08": "Somalia"
+   },
+   "staged_query_rows": 596
+  },
+  "SR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Suriname",
+    "fats_g1b_08": "Suriname"
+   },
+   "staged_query_rows": 596
+  },
+  "SS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "South Sudan",
+    "fats_g1b_08": "South Sudan"
+   },
+   "staged_query_rows": 480
+  },
+  "ST": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "São Tomé and Príncipe",
+    "fats_g1b_08": "São Tomé and Príncipe"
+   },
+   "staged_query_rows": 600
+  },
+  "SV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "El Salvador",
+    "fats_g1b_08": "El Salvador"
+   },
+   "staged_query_rows": 596
+  },
+  "SX": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Sint Maarten",
+    "fats_g1b_08": "Sint Maarten"
+   },
+   "staged_query_rows": 496
+  },
+  "SY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Syria",
+    "fats_g1b_08": "Syria"
+   },
+   "staged_query_rows": 596
+  },
+  "SZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Eswatini",
+    "fats_g1b_08": "Eswatini"
+   },
+   "staged_query_rows": 596
+  },
+  "TC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Turks and Caicos Islands",
+    "fats_g1b_08": "Turks and Caicos Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "TD": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Chad",
+    "fats_g1b_08": "Chad"
+   },
+   "staged_query_rows": 596
+  },
+  "TF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "French Southern and Antarctic Lands",
+    "fats_g1b_08": "French Southern and Antarctic Lands"
+   },
+   "staged_query_rows": 596
+  },
+  "TG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Togo",
+    "fats_g1b_08": "Togo"
+   },
+   "staged_query_rows": 596
+  },
+  "TH": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Thailand",
+    "fats_g1b_08": "Thailand"
+   },
+   "staged_query_rows": 600
+  },
+  "TJ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tajikistan",
+    "fats_g1b_08": "Tajikistan"
+   },
+   "staged_query_rows": 596
+  },
+  "TK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tokelau",
+    "fats_g1b_08": "Tokelau"
+   },
+   "staged_query_rows": 596
+  },
+  "TL": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Timor-Leste",
+    "fats_g1b_08": "Timor-Leste"
+   },
+   "staged_query_rows": 592
+  },
+  "TM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Turkmenistan",
+    "fats_g1b_08": "Turkmenistan"
+   },
+   "staged_query_rows": 596
+  },
+  "TN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tunisia",
+    "fats_g1b_08": "Tunisia"
+   },
+   "staged_query_rows": 596
+  },
+  "TO": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tonga",
+    "fats_g1b_08": "Tonga"
+   },
+   "staged_query_rows": 596
+  },
+  "TR": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "Türkiye",
+    "fats_ctrl": "Türkiye",
+    "fats_g1a_08": "Türkiye",
+    "fats_g1b_08": "Türkiye"
+   },
+   "staged_query_rows": 6959
+  },
+  "TT": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Trinidad and Tobago",
+    "fats_g1b_08": "Trinidad and Tobago"
+   },
+   "staged_query_rows": 596
+  },
+  "TV": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tuvalu",
+    "fats_g1b_08": "Tuvalu"
+   },
+   "staged_query_rows": 596
+  },
+  "TW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Taiwan",
+    "fats_g1b_08": "Taiwan"
+   },
+   "staged_query_rows": 600
+  },
+  "TZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Tanzania",
+    "fats_g1b_08": "Tanzania"
+   },
+   "staged_query_rows": 596
+  },
+  "UA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Ukraine",
+    "fats_g1b_08": "Ukraine"
+   },
+   "staged_query_rows": 600
+  },
+  "UG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Uganda",
+    "fats_g1b_08": "Uganda"
+   },
+   "staged_query_rows": 596
+  },
+  "UK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "United Kingdom",
+    "fats_ctrl": "United Kingdom",
+    "fats_g1a_03": "United Kingdom",
+    "fats_g1a_08": "United Kingdom",
+    "fats_g1b_08": "United Kingdom"
+   },
+   "staged_query_rows": 8704
+  },
+  "UM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "United States Minor Outlying Islands",
+    "fats_g1b_08": "United States Minor Outlying Islands"
+   },
+   "staged_query_rows": 596
+  },
+  "US": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_activ": "United States",
+    "fats_ctrl": "United States",
+    "fats_g1a_03": "United States",
+    "fats_g1a_08": "United States",
+    "fats_g1b_08": "United States"
+   },
+   "staged_query_rows": 8760
+  },
+  "UY": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Uruguay",
+    "fats_g1b_08": "Uruguay"
+   },
+   "staged_query_rows": 596
+  },
+  "UZ": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Uzbekistan",
+    "fats_g1b_08": "Uzbekistan"
+   },
+   "staged_query_rows": 596
+  },
+  "VA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Holy See",
+    "fats_g1b_08": "Holy See"
+   },
+   "staged_query_rows": 596
+  },
+  "VC": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Saint Vincent and the Grenadines",
+    "fats_g1b_08": "Saint Vincent and the Grenadines"
+   },
+   "staged_query_rows": 600
+  },
+  "VE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Venezuela",
+    "fats_g1b_08": "Venezuela"
+   },
+   "staged_query_rows": 596
+  },
+  "VG": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "British Virgin Islands",
+    "fats_g1b_08": "British Virgin Islands"
+   },
+   "staged_query_rows": 600
+  },
+  "VI": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "US Virgin Islands",
+    "fats_g1b_08": "US Virgin Islands"
+   },
+   "staged_query_rows": 600
+  },
+  "VN": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Viet Nam",
+    "fats_g1b_08": "Viet Nam"
+   },
+   "staged_query_rows": 596
+  },
+  "VU": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Vanuatu",
+    "fats_g1b_08": "Vanuatu"
+   },
+   "staged_query_rows": 596
+  },
+  "WF": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Wallis and Futuna",
+    "fats_g1b_08": "Wallis and Futuna"
+   },
+   "staged_query_rows": 596
+  },
+  "WORLD": {
+   "category": "all enterprises",
+   "official_labels": {
+    "fats_activ": "All countries of the world",
+    "fats_ctrl": "All countries of the world",
+    "fats_g1a_03": "All countries of the world",
+    "fats_g1a_08": "All countries of the world",
+    "fats_g1b_08": "All countries of the world"
+   },
+   "staged_query_rows": 63480
+  },
+  "WRL_REST": {
+   "category": "foreign controlled total",
+   "official_labels": {
+    "fats_activ": "Rest of the world",
+    "fats_ctrl": "Rest of the world"
+   },
+   "staged_query_rows": 17220
+  },
+  "WRL_X_REP": {
+   "category": "foreign controlled total",
+   "official_labels": {
+    "fats_g1a_03": "World total except for the reporting country",
+    "fats_g1a_08": "World total except for the reporting country",
+    "fats_g1b_08": "World total except for the reporting country"
+   },
+   "staged_query_rows": 46230
+  },
+  "WS": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Samoa",
+    "fats_g1b_08": "Samoa"
+   },
+   "staged_query_rows": 596
+  },
+  "XK": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Kosovo*"
+   },
+   "staged_query_rows": 160
+  },
+  "YE": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Yemen",
+    "fats_g1b_08": "Yemen"
+   },
+   "staged_query_rows": 596
+  },
+  "ZA": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "South Africa",
+    "fats_g1b_08": "South Africa"
+   },
+   "staged_query_rows": 600
+  },
+  "ZM": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Zambia",
+    "fats_g1b_08": "Zambia"
+   },
+   "staged_query_rows": 596
+  },
+  "ZW": {
+   "category": "individual economy",
+   "official_labels": {
+    "fats_ctrl": "Zimbabwe",
+    "fats_g1b_08": "Zimbabwe"
+   },
+   "staged_query_rows": 596
+  }
+ },
+ "rounded_only_outside_priorities": {},
+ "unpaired_sbs_input_rows": {
+  "count": 1124,
+  "examples": {
+   "AT": "sbs_hist_totals:AT:2008:S95:V11110:NA",
+   "CZ": "sbs_hist_totals:CZ:2008:S95:V11110:NA",
+   "DE": "sbs_hist_totals:DE:2008:S95:V11110:NA",
+   "HR": "sbs_hist_totals:HR:2008:S95:V11110:NA",
+   "HU": "sbs_hist_totals:HU:2008:S95:V11110:NA",
+   "PL": "sbs_hist_totals:PL:2008:S95:V11110:NA",
+   "RO": "sbs_hist_totals:RO:2008:S95:V11110:NA",
+   "RS": "sbs_hist_totals:RS:2016:B-N_S95_X_K:V11110:NA",
+   "SI": "sbs_hist_totals:SI:2008:S95:V11110:NA",
+   "SK": "sbs_hist_totals:SK:2008:S95:V11110:NA"
+  },
+  "missing_same_axes_world_by_geo": {
+   "AT": 8,
+   "CZ": 12,
+   "DE": 8,
+   "HR": 176,
+   "HU": 8,
+   "PL": 8,
+   "RO": 8,
+   "RS": 880,
+   "SI": 8,
+   "SK": 8
+  },
+  "numerical_rows": 1109
+ }
+}

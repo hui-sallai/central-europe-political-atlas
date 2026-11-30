@@ -175,10 +175,10 @@ async function fetchBuf(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-export function buildRecords(manifest) {
+export function buildRecords(manifest, queries = QUERIES) {
   const records = [];
   const seen = new Set();
-  for (const q of QUERIES) {
+  for (const q of queries) {
     const m = manifest.queries[q.id];
     const buf = fs.readFileSync(rel(m.raw_file));
     if (sha(buf) !== m.sha256) throw new Error(`raw hash mismatch: ${m.raw_file}`);
