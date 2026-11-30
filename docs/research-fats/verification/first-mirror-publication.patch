@@ -1,0 +1,88 @@
+--- a/docs/political-data/source-closure/ui-amendments.mjs
++++ b/docs/political-data/source-closure/ui-amendments.mjs
+@@ -70,6 +70,27 @@
+   return { approved, problems };
+ }
+ 
++// First inward-FATS publication is scoped to the separately reviewed normalized bytes.
++export const fatsFirstMirror = Object.freeze({
++  source: 'src/data/fats/fats_observations.json',
++  mirror: 'public/research-data/fats_observations.json',
++  sha256: '3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a',
++  run: 'eurostat-fats-20261130',
++  sync: 'eurostat-fats-first-normalized-mirror',
++});
++
++export function firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, actualSource) {
++  const { source, mirror, sha256, run, sync } = fatsFirstMirror;
++  const publication = mirrorSyncs.filter(r => r.sync_id === sync);
++  const admission = dataRefreshes.filter(r => r.run_id === run);
++  if (actualSource !== sha256 || admission.length !== 1 || publication.length !== 1 ||
++      publication[0].files?.length !== 1) return false;
++  const sourcePins = approvedDataRefreshFiles(admission);
++  const mirrorPins = approvedMirrorFiles(publication);
++  return sourcePins.problems.length === 0 && mirrorPins.problems.length === 0 &&
++    sourcePins.added.get(source) === sha256 && mirrorPins.approved.get(mirror) === sha256;
++}
++
+ // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
+ // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
+ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
+@@ -88,6 +109,14 @@
+   for (const name of Object.keys(baselineFiles)) if (!current.has(name)) failures.push(`Frozen file removed: ${name}`);
+   for (const name of currentFiles) {
+     const baseHash = baselineFiles[name];
++    if (name === fatsFirstMirror.mirror) {
++      const source = fatsFirstMirror.source;
++      const ok = current.has(source) && hashOf(name) === fatsFirstMirror.sha256 &&
++        firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(source));
++      if (!ok) failures.push('Inward FATS mirror needs its own approval and exact admitted source bytes');
++      else if (baseHash !== fatsFirstMirror.sha256) amended.push(name);
++      continue;
++    }
+     if (name === 'package.json' && baseHash) continue; // compared field-by-field by the checkpoint
+     const actual = hashOf(name);
+     if (baseHash && actual === baseHash) continue;
+--- a/scripts/export-research-data.mjs
++++ b/scripts/export-research-data.mjs
+@@ -1,4 +1,7 @@
+ import { buildProvenance, LOCAL_PROVENANCE, PROVENANCE_FILE } from "./release/release-provenance.mjs";
++import { fatsFirstMirror, firstFatsMirrorApproved, MIRROR_SYNC_FILE } from "../docs/political-data/source-closure/ui-amendments.mjs";
++import { DATA_REFRESH_FILE } from "../docs/political-data/source-closure/data-refresh-amendments.mjs";
++import { createHash } from "node:crypto";
+ import { createRequire } from "node:module";
+ import { execFileSync } from "node:child_process";
+ import fs from "node:fs";
+@@ -2126,6 +2129,21 @@
+ const varLagJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_lag_characterization_${name}.json`), "utf8"));
+ const varBootstrapJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_selection_bootstrap_${name}.json`), "utf8"));
+ const varResidualJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_residual_diagnostic_${name}.json`), "utf8"));
++// First normalized FATS mirror. Publication, the exporter and canonical admission have distinct approvals.
++{
++  const { syncs } = JSON.parse(fs.readFileSync(path.join(projectRoot, MIRROR_SYNC_FILE), "utf8"));
++  const { refreshes } = JSON.parse(fs.readFileSync(path.join(projectRoot, DATA_REFRESH_FILE), "utf8"));
++  const bytes = fs.readFileSync(path.join(projectRoot, fatsFirstMirror.source));
++  const hash = content => createHash("sha256").update(content).digest("hex");
++  const exporterPin = refreshes.find(r => r.run_id === fatsFirstMirror.run)?.export_script_pin;
++  if (!firstFatsMirrorApproved(syncs, refreshes, hash(bytes)) ||
++      exporterPin?.path !== "scripts/export-research-data.mjs" ||
++      exporterPin.sha256 !== hash(fs.readFileSync(fileURLToPath(import.meta.url)))) {
++    throw new Error("Missing or mismatched exact first-publication approval for inward FATS");
++  }
++  execFileSync(process.execPath, [path.join(projectRoot, "scripts/fats-research/refresh-admission.mjs"), "--check-admitted"]);
++  fs.writeFileSync(path.join(projectRoot, fatsFirstMirror.mirror), bytes);
++}
+ // Keep the admitted FDI store byte-identical, outside the application bundle.
+ {
+   const bytes = fs.readFileSync(path.join(canonicalDataDir, "fdi", "fdi_observations.json"));
+--- a/tests/tooling/ui-amendment.test.mjs
++++ b/tests/tooling/ui-amendment.test.mjs
+@@ -125,7 +125,7 @@
+   const rec = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/export_mirror_sync_records.json'), 'utf8'));
+   const { approved, problems } = approvedMirrorFiles(rec.syncs);
+   assert.deepEqual(problems, []);
+-  assert.equal(approved.size, 43); // Includes the approved Eurostat FDI observation mirror.
++  assert.equal(approved.size, 44); // Includes the separately approved first FATS mirror.
+ });
+ 
+ // Owner-approved private-evidence rule (2026-10-05)

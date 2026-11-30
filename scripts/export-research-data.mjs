@@ -1,4 +1,7 @@
 import { buildProvenance, LOCAL_PROVENANCE, PROVENANCE_FILE } from "./release/release-provenance.mjs";
+import { fatsFirstMirror, firstFatsMirrorApproved, MIRROR_SYNC_FILE } from "../docs/political-data/source-closure/ui-amendments.mjs";
+import { DATA_REFRESH_FILE } from "../docs/political-data/source-closure/data-refresh-amendments.mjs";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -2126,6 +2129,21 @@ const varCountryJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalD
 const varLagJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_lag_characterization_${name}.json`), "utf8"));
 const varBootstrapJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_selection_bootstrap_${name}.json`), "utf8"));
 const varResidualJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_residual_diagnostic_${name}.json`), "utf8"));
+// First normalized FATS mirror. Publication, the exporter and canonical admission have distinct approvals.
+{
+  const { syncs } = JSON.parse(fs.readFileSync(path.join(projectRoot, MIRROR_SYNC_FILE), "utf8"));
+  const { refreshes } = JSON.parse(fs.readFileSync(path.join(projectRoot, DATA_REFRESH_FILE), "utf8"));
+  const bytes = fs.readFileSync(path.join(projectRoot, fatsFirstMirror.source));
+  const hash = content => createHash("sha256").update(content).digest("hex");
+  const exporterPin = refreshes.find(r => r.run_id === fatsFirstMirror.run)?.export_script_pin;
+  if (!firstFatsMirrorApproved(syncs, refreshes, hash(bytes)) ||
+      exporterPin?.path !== "scripts/export-research-data.mjs" ||
+      exporterPin.sha256 !== hash(fs.readFileSync(fileURLToPath(import.meta.url)))) {
+    throw new Error("Missing or mismatched exact first-publication approval for inward FATS");
+  }
+  execFileSync(process.execPath, [path.join(projectRoot, "scripts/fats-research/refresh-admission.mjs"), "--check-admitted"]);
+  fs.writeFileSync(path.join(projectRoot, fatsFirstMirror.mirror), bytes);
+}
 // Keep the admitted FDI store byte-identical, outside the application bundle.
 {
   const bytes = fs.readFileSync(path.join(canonicalDataDir, "fdi", "fdi_observations.json"));

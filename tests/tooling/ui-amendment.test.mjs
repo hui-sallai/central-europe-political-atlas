@@ -125,7 +125,7 @@ test('committed mirror-sync records list the public mirrors with exact hashes', 
   const rec = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/export_mirror_sync_records.json'), 'utf8'));
   const { approved, problems } = approvedMirrorFiles(rec.syncs);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 43); // Includes the approved Eurostat FDI observation mirror.
+  assert.equal(approved.size, 44); // Includes the separately approved first FATS mirror.
 });
 
 // Owner-approved private-evidence rule (2026-10-05)

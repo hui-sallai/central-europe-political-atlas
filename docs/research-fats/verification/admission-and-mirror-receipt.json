@@ -1,0 +1,55 @@
+{
+  "schema_version": "atlas-fats-admission-receipt-v1",
+  "scope": "Local canonical admission and first normalized mirror. Presentation, merge and deployment are separate.",
+  "run_id": "eurostat-fats-20261130",
+  "research_commit": "7223c1ec2168ddcb7b426d13706c8ee0bd922d8d",
+  "accepted_main_at_review": "d76b64729fddbc6bd7a53e474ddd24f91a9d02fb",
+  "plan_inputs_commit": "4b40461c6aefb3eb80f6b83c87ac7e408e410c2a",
+  "approved_canonical_proposal": {
+    "file": "docs/research-fats/verification/canonical-admission-plan.json",
+    "sha256": "d765bcb089ab739e8d24badc5f3ee6fb3ea64efe52ad4631e72b1d653d6c3a1d"
+  },
+  "executed_offline_plan_sha256": "237f48b01b8a25c4fd4d439fc33977bfc4561edb26e7332b2fb8017a4d05f762",
+  "applied_at_utc": "2026-11-30T11:47:03.593Z",
+  "approved_files_added": 15,
+  "archives": 13,
+  "separate_query_series": 38234,
+  "series_with_new_numeric_periods": 36277,
+  "candidate_rows": 269447,
+  "non_null_observations": 233362,
+  "reference_only": {
+    "EGI_yearly_change_rows": 266,
+    "unmatched_historical_SBS_rows": 1124,
+    "of_which_Serbian_SBS_rows": 880
+  },
+  "ledger": {
+    "entry_number": 11,
+    "previous_file_sha256": "b42cdac70d905426e21a4c90b1c60849873dc5023b3277a9119683f78ee173d6",
+    "previous_entry_sha256": "fc940a7cb54c0388e096833934f06a48a793118bc5e18a5c6fac366da07db51f",
+    "added_entry_sha256_without_newline": "b71e2033972105f95b8b1225abbf79a52e3d6da84ac808e3ba6c8050b76b1913",
+    "file_sha256_at_admission": "8af682a4efaa93a38dfbe7c915a84f72d9def38aa869322017425559e934f96b"
+  },
+  "metadata_sha256": "6eb65b0d41704fa8b7a482cab09e844a0c5d2c227583a798195415a6c63d30ae",
+  "export_approval": {
+    "reviewed_patch": "docs/research-fats/verification/first-mirror-publication.patch",
+    "patch_sha256": "ce8bbe1fb07819ebb19bbaa015480226b9913db0770e1b7b0e2f25fec3aa131c",
+    "sync_id": "eurostat-fats-first-normalized-mirror",
+    "files": {
+      "path": "public/research-data/fats_observations.json",
+      "bytes": 7483954,
+      "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a"
+    },
+    "exporter_sha256": "8dd28980d68e52f0d41b29b30978364c4b227ade3db17a5ed68986f56ecd9def",
+    "closure_checker_sha256": "54a0db049ae7d5722fab1a18fba22af0db7b85ddeda1354cc82e522a51725032",
+    "mirror_count_test_sha256_at_first_publication": "2eb2e575981b09c1a2279819d7c8430f0928503157959e32527fa9375abd02c2"
+  },
+  "validation": {
+    "canonical_post_apply": 11,
+    "canonical_source_closure_gates": 48,
+    "isolated_canonical_and_mirror_source_closure_gates": 48,
+    "ordinary_exporter_exit_status": 0,
+    "frozen_outputs_reused": true,
+    "FDI_normalized_and_public_sha256": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c",
+    "formal_model_impact": "none"
+  }
+}
