@@ -1,0 +1,150 @@
+{
+ "schema_version": "atlas-fats-rights-assessment-v1",
+ "assessed_on": "2026-11-30",
+ "global_registry": "docs/legal-security/source_rights_registry.json entry src-eurostat (cleared_with_conditions) — NOT modified",
+ "host": {
+  "host": "ec.europa.eu",
+  "registry": "docs/legal-security/network_acquisition_registry.json: automation_allowed true, status allowed",
+  "robots_txt_sha256_2026_11_30": "fc082fc26f8bfdd488e560b11a7e2cc4b774e03c7fd5b51a00bdd3e1e21f75e2",
+  "paths_used": [
+   "/eurostat/api/dissemination/statistics/1.0/data/",
+   "/eurostat/api/dissemination/sdmx/2.1/dataflow/",
+   "/eurostat/api/dissemination/sdmx/2.1/contentconstraint/",
+   "/eurostat/api/dissemination/catalogue/toc/txt",
+   "/eurostat/cache/metadata/en/",
+   "/eurostat/help/copyright-notice"
+  ],
+  "robots_result": "none of these paths is disallowed for User-agent *",
+  "user_agent": "central-europe-atlas-research (registered official query); no spoofing",
+  "requests": "All to ec.europa.eu, sequential, one request per resource: robots.txt 1; catalogue TOC 1; structure discovery 20 (10 dataflow+descendants, 10 content constraints); acquisition runs 13 (first run, stopped by HTTP 413 on the oversized fats_g1a_08 query), 23 (after splitting that query) and 32 (archived run: 9 dataflows, 9 constraints, 14 data queries); metadata pages 3; copyright notice 1. Only the last acquisition run is archived and hash-pinned."
+ },
+ "terms": {
+  "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+  "sha256": "0596793fe5b312a7b45785ce4ecae24c5aebbcbd551cce9264c1dbfb6ddbcfcc",
+  "read_on": "2026-11-30",
+  "findings": [
+   "Reuse of statistical data and metadata, commercial or non-commercial, is authorised provided the source is acknowledged (Commission Decision of 12 December 2011).",
+   "Modifications to the data must be stated clearly, with a disclaimer of Eurostat's non-responsibility.",
+   "Commercial-use exception for data of countries other than EU, EFTA and official acceding/candidate countries. All ten reporting countries are EU members or (Serbia) an official candidate country; controlling-economy codes (US, CN_X_HK, JP, KR …) are attributes of data reported by these countries, not data for those countries. The Atlas is non-commercial in any case.",
+   "No third-party-rights notice on fats_activ, fats_ctrl, fats_g1a_08, fats_g1b_08, fats_g1a_03, egi_em1, egi_va1, sbs_ovw_act or sbs_na_sca_r2 dataflows or metadata pages.",
+   "Citation: 'Source: [DOI of the dataset], [access date]'; customised extracts: 'Source: [datacode link], [access date]'."
+  ],
+  "archived_as": "raw/evidence/eurostat_copyright_notice.txt (text capture)",
+  "full_response_sha256": "f786eb405171b53c9f5f6670fafe30a31f800e0ca66846f370694bb1d5c5524b"
+ },
+ "datasets": {
+  "fats_activ": {
+   "doi": "10.2908/FATS_ACTIV",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "fats_ctrl": {
+   "doi": "10.2908/FATS_CTRL",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "fats_g1a_08": {
+   "doi": "10.2908/FATS_G1A_08",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "fats_g1b_08": {
+   "doi": "10.2908/FATS_G1B_08",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "fats_g1a_03": {
+   "doi": "10.2908/FATS_G1A_03",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "egi_em1": {
+   "doi": "10.2908/EGI_EM1",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "egi_va1": {
+   "doi": "10.2908/EGI_VA1",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "sbs_ovw_act": {
+   "doi": "10.2908/SBS_OVW_ACT",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  },
+  "sbs_na_sca_r2": {
+   "doi": "10.2908/SBS_NA_SCA_R2",
+   "reuse": "cleared_with_conditions",
+   "conditions": [
+    "attribution 'Source: Eurostat' with DOI and access date",
+    "disclose modification (arrangement, shares, Chinese labels)",
+    "non-responsibility disclaimer"
+   ],
+   "confidentiality": "Confidential cells (flag C) are published empty by Eurostat and kept empty; secondary suppression respected; no residual derivation",
+   "third_party": "none identified",
+   "raw_redistribution": "cleared_with_conditions (unchanged JSON-stat responses with attribution)"
+  }
+ },
+ "not_done": [
+  "No publisher contacted.",
+  "The global Eurostat registry entry was not changed.",
+  "No national statistical institute host was contacted."
+ ]
+}

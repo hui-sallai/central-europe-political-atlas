@@ -1,0 +1,1843 @@
+{
+  "schema_version": "atlas-fats-manifest-v1",
+  "unit": "eurostat-fats",
+  "proposed_first_run": "eurostat-fats-20261130",
+  "data_type": "descriptive_enterprise_activity",
+  "research_snapshot": "7223c1ec2168ddcb7b426d13706c8ee0bd922d8d",
+  "source_manifest_sha256": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+  "normalized_store": {
+    "path": "src/data/fats/fats_observations.json",
+    "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+    "records": 269447
+  },
+  "admission_authority": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "ledger": "src/data/data-refresh/refresh_ledger.jsonl",
+    "note": "Admission requires the owner-approved exact hashes and the linked apply receipt. The immutable store carries its original research-stage status."
+  },
+  "source_conditions": {
+    "publisher": "Eurostat",
+    "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "attribution": "Cite Eurostat, the dataset DOI or data code and the access date of the individual extract.",
+    "translation": "Atlas translations and descriptions are its own responsibility. Where there is a discrepancy, consult the original Eurostat text.",
+    "modifications": "The Atlas arranged a subset of Eurostat records and calculates descriptive shares. Eurostat bears no responsibility for the Atlas calculations or translations.",
+    "exceptions": "Third-party rights and statistical confidentiality apply. No residual reconstruction. Data from other providers or reporting economies require independent rights review."
+  },
+  "disclosure": {
+    "en": "Source: Eurostat. Cite the dataset DOI or code and the actual access date for this extract. The Atlas selects and arranges the records, calculates descriptive shares and supplies its own translations. Eurostat bears no responsibility for those changes or translations. Official original-language definitions prevail. Third-party rights apply; confidential cells are withheld and must not be inferred.",
+    "zh-CN": "来源为欧盟统计局（Eurostat）。引用时请注明数据集 DOI 或代码及该次提取的实际访问日期。Atlas 选取、编排记录，计算描述性占比，并提供译文。欧盟统计局不对这些修改或译文负责。统计定义以官方原文为准。第三方权利仍适用，保密单元格不披露，也不得反推。"
+  },
+  "concept_sources": {
+    "inward_fats": "https://ec.europa.eu/eurostat/cache/metadata/en/fats_sims.htm",
+    "ebs_sbs": "https://ec.europa.eu/eurostat/cache/metadata/en/sbs_esms.htm",
+    "historical_sbs": "https://ec.europa.eu/eurostat/cache/metadata/en/sbs_h_esms.htm"
+  },
+  "semantics": {
+    "control": "The ultimate controlling institutional unit is the unit at the head of the chain of control. Control concerns the ability to determine general corporate policy; it can involve direct or indirect control. Use Eurostat's published classifications.",
+    "domestic": "The ultimate controller is resident in the compiling economy.",
+    "foreign": "The ultimate controller is not resident in the compiling economy.",
+    "enterprise": "An organisational unit producing goods or services with autonomy in decision-making; one or more legal units may form one enterprise.",
+    "persons_employed": "Persons employed include employees and self-employed persons. Historical and EBS population and variable definitions are table-specific.",
+    "value_added": "Use the table-specific official indicator: V12150 is historical value added at factor cost (gross operating income adjusted for operating subsidies and indirect taxes). AV_MEUR is EBS value added, based on net operating income adjusted for depreciation, amortisation and employee benefits.",
+    "turnover": "Use the table-specific official indicator: V12110 covers historical turnover or gross premiums written. Under EBS, NETTUR_MEUR is income from ordinary activities after price reductions, discounts and rebates.",
+    "fdi": "FDI begins at 10% of voting power in the direct-investment relationship. FATS records enterprise activity by ultimate control.",
+    "strict_comparison": "Same year, table, framework, precise industry, population, additive variable and unit; positive denominator, no applicable definition-difference flag and exact-sector SBS evidence within the Atlas 2% screen.",
+    "parent_section": "A parent-section check permits only a qualified description where the sector is outside the SBS coverage. Withheld SBS cells remain withheld.",
+    "chronology": "Separate 2008–2020 and 2021–2024 frameworks. Break each series at missing, suppressed and recorded break observations. Serbia has no admitted pre-2021 FATS history.",
+    "controller_coverage": "The two full partner tables retain priority economies, groups and any qualifying economy reaching 1% on its unrounded share using the same-table foreign-controlled total. Industry extracts retain all acquired controlling economies for the selected measures. The archived descriptive output has 12 rows from three selections reaching 1% only after rounding; preserve the archive and label selection-policy differences. Overlapping aggregates cannot be summed; never infer a suppressed cell.",
+    "auxiliary_sbs": "The immutable candidate includes 1,124 historical SBS rows without an exact FATS WORLD match, including 880 Serbian rows from 2016–2020. They supply no FATS observation, denominator or eligible enterprise share.",
+    "egi": "The candidate retains 266 percentage-change rows. Official EGI percentage-change rows remain reference-only pending a separate use decision; percentages and percentage changes are distinct. Published EGI ratios do not override population restrictions."
+  },
+  "tables": {
+    "fats_activ": {
+      "title": "Foreign controlled EU enterprises by NACE Rev. 2 activity and country of control (from 2021 onwards)",
+      "dataset_code": "fats_activ",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/fats_activ/default/table?lang=en",
+      "doi": "10.2908/FATS_ACTIV",
+      "doi_url": "https://doi.org/10.2908/FATS_ACTIV",
+      "update_data": "2026-10-08T11:00:00+0200",
+      "update_structure": "2026-10-08T11:00:00+0200",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/FATS_ACTIV/latest",
+        "retrieved_at": "2026-11-29T22:31:39.421Z",
+        "sha256": "738269e7e87f9e88e5beab852c19284a734eff0ded541f70221da0eff5ff06b8"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/FATS_ACTIV",
+        "retrieved_at": "2026-11-29T22:31:39.629Z",
+        "sha256": "c14d32884df46276e09240ed501c8da82f87b4474525e324fca99c49390c00e3"
+      },
+      "framework": {
+        "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+        "years": "2021+",
+        "classification": "NACE Rev. 2",
+        "population": "market producers of NACE Rev. 2 sections B–N, P–R and divisions S95, S96 (total code B-S_X_O_S94)",
+        "unit": "enterprise (Council Regulation (EEC) No 696/93)"
+      },
+      "indicators": {
+        "ENT_NR": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "EMP_NR": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "AV_MEUR": {
+          "label": "Value added - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "NETTUR_MEUR": {
+          "label": "Net turnover - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        }
+      },
+      "industries": {
+        "B-S_X_O_S94": "Industry, construction and market services (except public administration and defence; compulsory social security; activities of membership organisations)",
+        "B": "Mining and quarrying",
+        "C": "Manufacturing",
+        "C10-C12": "Manufacture of food products; beverages and tobacco products",
+        "C13-C15": "Manufacture of textiles, wearing apparel, leather and related products",
+        "C16-C18": "Manufacture of wood, paper, printing and reproduction",
+        "C19": "Manufacture of coke and refined petroleum products",
+        "C20": "Manufacture of chemicals and chemical products",
+        "C21": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+        "C22_C23": "Manufacture of rubber and plastic products and other non-metallic mineral products",
+        "C24_C25": "Manufacture of basic metals and fabricated metal products, except machinery and equipment",
+        "C26": "Manufacture of computer, electronic and optical products",
+        "C27": "Manufacture of electrical equipment",
+        "C28": "Manufacture of machinery and equipment n.e.c.",
+        "C29_C30": "Manufacture of motor vehicles, trailers, semi-trailers and of other transport equipment",
+        "C31_C32": "Manufacture of furniture; other manufacturing",
+        "C33": "Repair and installation of machinery and equipment",
+        "D": "Electricity, gas, steam and air conditioning supply",
+        "E": "Water supply; sewerage, waste management and remediation activities",
+        "F": "Construction",
+        "G-S_X_O_S94": "Services (except public administration, defence, compulsory social security, activities of membership organisations, households as employers and extra-territorial organisations and bodies)",
+        "G": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+        "H": "Transportation and storage",
+        "H49": "Land transport and transport via pipelines",
+        "H50": "Water transport",
+        "H51": "Air transport",
+        "H52_H53": "Warehousing and support activities for transportation; postal and courier activities",
+        "I": "Accommodation and food service activities",
+        "J": "Information and communication",
+        "J58": "Publishing activities",
+        "J59_J60": "Motion picture, video, television programme production; programming and broadcasting activities",
+        "J61": "Telecommunications",
+        "J62_J63": "Computer programming, consultancy, and information service activities",
+        "K": "Financial and insurance activities",
+        "L": "Real estate activities",
+        "M": "Professional, scientific and technical activities",
+        "M69-M71": "Legal and accounting activities; activities of head offices; management consultancy activities; architectural and engineering activities; technical testing and analysis",
+        "M72": "Scientific research and development",
+        "M73-M75": "Advertising and market research; other professional, scientific and technical activities; veterinary activities",
+        "N": "Administrative and support service activities",
+        "N77": "Rental and leasing activities",
+        "N78-N82": "Employment, travel agency, security and investigation, service and landscape, office administrative and support activities",
+        "P": "Education",
+        "Q": "Human health and social work activities",
+        "Q86": "Human health activities",
+        "Q87_Q88": "Residential care activities and social work activities without accommodation",
+        "R": "Arts, entertainment and recreation",
+        "S95_S96": "Repair of computers, personal and household goods; other personal service activities"
+      },
+      "controlling_economies": {
+        "INT_EU27_2020": {
+          "label": "Intra-EU27 (from 2020)",
+          "kind": "intra_eu27_2020"
+        },
+        "EXT_EU27_2020": {
+          "label": "Extra-EU27 (from 2020)",
+          "kind": "extra_eu27_2020"
+        },
+        "EXT_EU_NAL": {
+          "label": "Extra-EU, not allocated",
+          "kind": "extra_eu_not_allocated"
+        },
+        "DOM": {
+          "label": "Domestic country",
+          "kind": "domestic_controlled"
+        },
+        "ESC_UCI": {
+          "label": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+          "kind": "equally_shared_control"
+        },
+        "OFFSHO": {
+          "label": "Offshore financial centers",
+          "kind": "offshore_centres"
+        },
+        "WORLD": {
+          "label": "All countries of the world",
+          "kind": "all_enterprises"
+        },
+        "WRL_REST": {
+          "label": "Rest of the world",
+          "kind": "foreign_controlled"
+        },
+        "BE": {
+          "label": "Belgium",
+          "kind": "single_economy"
+        },
+        "BG": {
+          "label": "Bulgaria",
+          "kind": "single_economy"
+        },
+        "CZ": {
+          "label": "Czechia",
+          "kind": "single_economy"
+        },
+        "DK": {
+          "label": "Denmark",
+          "kind": "single_economy"
+        },
+        "DE": {
+          "label": "Germany",
+          "kind": "single_economy"
+        },
+        "IE": {
+          "label": "Ireland",
+          "kind": "single_economy"
+        },
+        "ES": {
+          "label": "Spain",
+          "kind": "single_economy"
+        },
+        "FR": {
+          "label": "France",
+          "kind": "single_economy"
+        },
+        "HR": {
+          "label": "Croatia",
+          "kind": "single_economy"
+        },
+        "IT": {
+          "label": "Italy",
+          "kind": "single_economy"
+        },
+        "CY": {
+          "label": "Cyprus",
+          "kind": "single_economy"
+        },
+        "LU": {
+          "label": "Luxembourg",
+          "kind": "single_economy"
+        },
+        "HU": {
+          "label": "Hungary",
+          "kind": "single_economy"
+        },
+        "MT": {
+          "label": "Malta",
+          "kind": "single_economy"
+        },
+        "NL": {
+          "label": "Netherlands",
+          "kind": "single_economy"
+        },
+        "AT": {
+          "label": "Austria",
+          "kind": "single_economy"
+        },
+        "PL": {
+          "label": "Poland",
+          "kind": "single_economy"
+        },
+        "RO": {
+          "label": "Romania",
+          "kind": "single_economy"
+        },
+        "SI": {
+          "label": "Slovenia",
+          "kind": "single_economy"
+        },
+        "SK": {
+          "label": "Slovakia",
+          "kind": "single_economy"
+        },
+        "FI": {
+          "label": "Finland",
+          "kind": "single_economy"
+        },
+        "SE": {
+          "label": "Sweden",
+          "kind": "single_economy"
+        },
+        "NO": {
+          "label": "Norway",
+          "kind": "single_economy"
+        },
+        "CH": {
+          "label": "Switzerland",
+          "kind": "single_economy"
+        },
+        "UK": {
+          "label": "United Kingdom",
+          "kind": "single_economy"
+        },
+        "TR": {
+          "label": "Türkiye",
+          "kind": "single_economy"
+        },
+        "RU": {
+          "label": "Russia",
+          "kind": "single_economy"
+        },
+        "CA": {
+          "label": "Canada",
+          "kind": "single_economy"
+        },
+        "US": {
+          "label": "United States",
+          "kind": "single_economy"
+        },
+        "CN_X_HK": {
+          "label": "China except Hong Kong",
+          "kind": "single_economy"
+        },
+        "HK": {
+          "label": "Hong Kong",
+          "kind": "single_economy"
+        },
+        "JP": {
+          "label": "Japan",
+          "kind": "single_economy"
+        },
+        "IL": {
+          "label": "Israel",
+          "kind": "single_economy"
+        },
+        "AU": {
+          "label": "Australia",
+          "kind": "single_economy"
+        }
+      },
+      "source_flags": {
+        "d": "definition differs (see metadata)",
+        "b": "break in time series",
+        "|C": "|confidential",
+        "d|C": "definition differs (see metadata)|confidential",
+        "b|C": "break in time series|confidential"
+      }
+    },
+    "fats_ctrl": {
+      "title": "Foreign controlled EU enterprises by detailed breakdown of countries of control (from 2021 onwards)",
+      "dataset_code": "fats_ctrl",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/fats_ctrl/default/table?lang=en",
+      "doi": "10.2908/FATS_CTRL",
+      "doi_url": "https://doi.org/10.2908/FATS_CTRL",
+      "update_data": "2026-10-08T11:00:00+0200",
+      "update_structure": "2026-11-26T11:00:00+0100",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/FATS_CTRL/latest",
+        "retrieved_at": "2026-11-29T22:31:39.701Z",
+        "sha256": "57376bea494d0bc23b6d9559e171a78fc56e25f4ed62161680216ecbb0e90d54"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/FATS_CTRL",
+        "retrieved_at": "2026-11-29T22:31:39.800Z",
+        "sha256": "0cf4d6ed77884842e0db396f74c677259e030a6ebe6f3ed541864d82568870ef"
+      },
+      "framework": {
+        "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+        "years": "2021+",
+        "classification": "NACE Rev. 2",
+        "population": "market producers of NACE Rev. 2 sections B–N, P–R and divisions S95, S96 (total code B-S_X_O_S94)",
+        "unit": "enterprise (Council Regulation (EEC) No 696/93)"
+      },
+      "indicators": {
+        "ENT_NR": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "EMP_NR": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "AV_MEUR": {
+          "label": "Value added - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "NETTUR_MEUR": {
+          "label": "Net turnover - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        }
+      },
+      "industries": {
+        "B-S_X_O_S94": "Industry, construction and market services (except public administration and defence; compulsory social security; activities of membership organisations)"
+      },
+      "controlling_economies": {
+        "EUR": {
+          "label": "Europe*",
+          "kind": "continent_europe"
+        },
+        "BE": {
+          "label": "Belgium",
+          "kind": "single_economy"
+        },
+        "BG": {
+          "label": "Bulgaria",
+          "kind": "single_economy"
+        },
+        "CZ": {
+          "label": "Czechia",
+          "kind": "single_economy"
+        },
+        "DK": {
+          "label": "Denmark",
+          "kind": "single_economy"
+        },
+        "DE": {
+          "label": "Germany",
+          "kind": "single_economy"
+        },
+        "IE": {
+          "label": "Ireland",
+          "kind": "single_economy"
+        },
+        "EL": {
+          "label": "Greece",
+          "kind": "single_economy"
+        },
+        "ES": {
+          "label": "Spain",
+          "kind": "single_economy"
+        },
+        "FR": {
+          "label": "France",
+          "kind": "single_economy"
+        },
+        "HR": {
+          "label": "Croatia",
+          "kind": "single_economy"
+        },
+        "IT": {
+          "label": "Italy",
+          "kind": "single_economy"
+        },
+        "CY": {
+          "label": "Cyprus",
+          "kind": "single_economy"
+        },
+        "LT": {
+          "label": "Lithuania",
+          "kind": "single_economy"
+        },
+        "LU": {
+          "label": "Luxembourg",
+          "kind": "single_economy"
+        },
+        "HU": {
+          "label": "Hungary",
+          "kind": "single_economy"
+        },
+        "MT": {
+          "label": "Malta",
+          "kind": "single_economy"
+        },
+        "NL": {
+          "label": "Netherlands",
+          "kind": "single_economy"
+        },
+        "AT": {
+          "label": "Austria",
+          "kind": "single_economy"
+        },
+        "PL": {
+          "label": "Poland",
+          "kind": "single_economy"
+        },
+        "RO": {
+          "label": "Romania",
+          "kind": "single_economy"
+        },
+        "SI": {
+          "label": "Slovenia",
+          "kind": "single_economy"
+        },
+        "SK": {
+          "label": "Slovakia",
+          "kind": "single_economy"
+        },
+        "FI": {
+          "label": "Finland",
+          "kind": "single_economy"
+        },
+        "SE": {
+          "label": "Sweden",
+          "kind": "single_economy"
+        },
+        "INT_EU27_2020": {
+          "label": "Intra-EU27 (from 2020)",
+          "kind": "intra_eu27_2020"
+        },
+        "LI": {
+          "label": "Liechtenstein",
+          "kind": "single_economy"
+        },
+        "NO": {
+          "label": "Norway",
+          "kind": "single_economy"
+        },
+        "CH": {
+          "label": "Switzerland",
+          "kind": "single_economy"
+        },
+        "UK": {
+          "label": "United Kingdom",
+          "kind": "single_economy"
+        },
+        "BA": {
+          "label": "Bosnia and Herzegovina",
+          "kind": "single_economy"
+        },
+        "MK": {
+          "label": "North Macedonia",
+          "kind": "single_economy"
+        },
+        "RS": {
+          "label": "Serbia",
+          "kind": "single_economy"
+        },
+        "TR": {
+          "label": "Türkiye",
+          "kind": "single_economy"
+        },
+        "UA": {
+          "label": "Ukraine",
+          "kind": "single_economy"
+        },
+        "JE": {
+          "label": "Jersey",
+          "kind": "single_economy"
+        },
+        "RU": {
+          "label": "Russia",
+          "kind": "single_economy"
+        },
+        "EXT_EU27_2020": {
+          "label": "Extra-EU27 (from 2020)",
+          "kind": "extra_eu27_2020"
+        },
+        "EXT_EU_NAL": {
+          "label": "Extra-EU, not allocated",
+          "kind": "extra_eu_not_allocated"
+        },
+        "AFR": {
+          "label": "Africa",
+          "kind": "continent_africa"
+        },
+        "ZA": {
+          "label": "South Africa",
+          "kind": "single_economy"
+        },
+        "AME": {
+          "label": "America",
+          "kind": "continent_america"
+        },
+        "BM": {
+          "label": "Bermuda",
+          "kind": "single_economy"
+        },
+        "CA": {
+          "label": "Canada",
+          "kind": "single_economy"
+        },
+        "US": {
+          "label": "United States",
+          "kind": "single_economy"
+        },
+        "VG": {
+          "label": "British Virgin Islands",
+          "kind": "single_economy"
+        },
+        "KY": {
+          "label": "Cayman Islands",
+          "kind": "single_economy"
+        },
+        "MX": {
+          "label": "Mexico",
+          "kind": "single_economy"
+        },
+        "BR": {
+          "label": "Brazil",
+          "kind": "single_economy"
+        },
+        "ASI": {
+          "label": "Asia",
+          "kind": "continent_asia"
+        },
+        "KZ": {
+          "label": "Kazakhstan",
+          "kind": "single_economy"
+        },
+        "CN_X_HK": {
+          "label": "China except Hong Kong",
+          "kind": "single_economy"
+        },
+        "HK": {
+          "label": "Hong Kong",
+          "kind": "single_economy"
+        },
+        "JP": {
+          "label": "Japan",
+          "kind": "single_economy"
+        },
+        "KR": {
+          "label": "Republic of Korea",
+          "kind": "single_economy"
+        },
+        "IN": {
+          "label": "India",
+          "kind": "single_economy"
+        },
+        "SG": {
+          "label": "Singapore",
+          "kind": "single_economy"
+        },
+        "IL": {
+          "label": "Israel",
+          "kind": "single_economy"
+        },
+        "AE": {
+          "label": "United Arab Emirates",
+          "kind": "single_economy"
+        },
+        "OCE_PLR": {
+          "label": "Oceania and southern polar regions",
+          "kind": "continent_oceania_polar"
+        },
+        "AU": {
+          "label": "Australia",
+          "kind": "single_economy"
+        },
+        "DOM": {
+          "label": "Domestic country",
+          "kind": "domestic_controlled"
+        },
+        "ESC_UCI": {
+          "label": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+          "kind": "equally_shared_control"
+        },
+        "OFFSHO": {
+          "label": "Offshore financial centers",
+          "kind": "offshore_centres"
+        },
+        "WORLD": {
+          "label": "All countries of the world",
+          "kind": "all_enterprises"
+        },
+        "WRL_REST": {
+          "label": "Rest of the world",
+          "kind": "foreign_controlled"
+        }
+      },
+      "source_flags": {
+        "|C": "|confidential",
+        "d": "definition differs (see metadata)",
+        "d|C": "definition differs (see metadata)|confidential",
+        "b": "break in time series"
+      }
+    },
+    "fats_g1a_08": {
+      "title": "Foreign control of enterprises by economic activity and a selection of controlling countries (2008-2020)",
+      "dataset_code": "fats_g1a_08",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/fats_g1a_08/default/table?lang=en",
+      "doi": "10.2908/FATS_G1A_08",
+      "doi_url": "https://doi.org/10.2908/FATS_G1A_08",
+      "update_data": "2023-11-03T23:00:00+0100",
+      "update_structure": "2024-04-12T23:00:00+0200",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/FATS_G1A_08/latest",
+        "retrieved_at": "2026-11-29T22:31:39.937Z",
+        "sha256": "cc448f5ce3a846ed53b72035c9712b173810e1bb124c863f1186901a15e32232"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/FATS_G1A_08",
+        "retrieved_at": "2026-11-29T22:31:40.049Z",
+        "sha256": "5366fdef36dc7a7622e8010f40e3831882d6a03f087f5742d1351fa793b70887"
+      },
+      "framework": {
+        "framework": "FATS Regulation (EC) No 716/2007",
+        "years": "2008–2020",
+        "classification": "NACE Rev. 2",
+        "population": "business economy B–N and S95 excluding K (total code B-N_S95_X_K); K reported separately",
+        "unit": "enterprise (Council Regulation (EEC) No 696/93)"
+      },
+      "indicators": {
+        "V11110": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "V12110": {
+          "label": "Turnover or gross premiums written - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "V12150": {
+          "label": "Value added at factor cost - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "V16110": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "additive"
+        }
+      },
+      "industries": {
+        "B-N_S95_X_K": "Total business economy; repair of computers, personal and household goods; except financial and insurance activities",
+        "B": "Mining and quarrying",
+        "C": "Manufacturing",
+        "C10": "Manufacture of food products",
+        "C11": "Manufacture of beverages",
+        "C12": "Manufacture of tobacco products",
+        "C13": "Manufacture of textiles",
+        "C14": "Manufacture of wearing apparel",
+        "C15": "Manufacture of leather and related products",
+        "C16": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+        "C17": "Manufacture of paper and paper products",
+        "C18": "Printing and reproduction of recorded media",
+        "C19": "Manufacture of coke and refined petroleum products",
+        "C20": "Manufacture of chemicals and chemical products",
+        "C21": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+        "C22": "Manufacture of rubber and plastic products",
+        "C23": "Manufacture of other non-metallic mineral products",
+        "C24": "Manufacture of basic metals",
+        "C25": "Manufacture of fabricated metal products, except machinery and equipment",
+        "C26": "Manufacture of computer, electronic and optical products",
+        "C27": "Manufacture of electrical equipment",
+        "C28": "Manufacture of machinery and equipment n.e.c.",
+        "C29": "Manufacture of motor vehicles, trailers and semi-trailers",
+        "C30": "Manufacture of other transport equipment",
+        "C31": "Manufacture of furniture",
+        "C32": "Other manufacturing",
+        "C33": "Repair and installation of machinery and equipment",
+        "D": "Electricity, gas, steam and air conditioning supply",
+        "E": "Water supply; sewerage, waste management and remediation activities",
+        "F": "Construction",
+        "G": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+        "G45": "Wholesale and retail trade and repair of motor vehicles and motorcycles",
+        "G46": "Wholesale trade, except of motor vehicles and motorcycles",
+        "G47": "Retail trade, except of motor vehicles and motorcycles",
+        "H": "Transportation and storage",
+        "I": "Accommodation and food service activities",
+        "J": "Information and communication",
+        "J62": "Computer programming, consultancy and related activities",
+        "K": "Financial and insurance activities",
+        "K64": "Financial service activities, except insurance and pension funding",
+        "L": "Real estate activities",
+        "M": "Professional, scientific and technical activities",
+        "M70": "Activities of head offices; management consultancy activities",
+        "M72": "Scientific research and development",
+        "N": "Administrative and support service activities",
+        "S95": "Repair of computers and personal and household goods"
+      },
+      "controlling_economies": {
+        "CONTROL": {
+          "label": "Controlled by the reporting country",
+          "kind": "domestic_controlled"
+        },
+        "WORLD": {
+          "label": "All countries of the world",
+          "kind": "all_enterprises"
+        },
+        "WRL_X_REP": {
+          "label": "World total except for the reporting country",
+          "kind": "foreign_controlled"
+        },
+        "INT_EU27_2020": {
+          "label": "Intra-EU27 (from 2020)",
+          "kind": "intra_eu27_2020"
+        },
+        "INT_EU28": {
+          "label": "Intra-EU28 (2013-2020)",
+          "kind": "intra_eu28"
+        },
+        "INT_EU27_2007": {
+          "label": "Intra-EU27 (2007-2013)",
+          "kind": "intra_eu27_2007"
+        },
+        "EXT_EU27_2020": {
+          "label": "Extra-EU27 (from 2020)",
+          "kind": "extra_eu27_2020"
+        },
+        "EXT_EU28": {
+          "label": "Extra-EU28 (2013-2020)",
+          "kind": "extra_eu28"
+        },
+        "EXT_EU27_2007": {
+          "label": "Extra-EU27 (2007-2013)",
+          "kind": "extra_eu27_2007"
+        },
+        "EXT_EU_NAL": {
+          "label": "Extra-EU, not allocated",
+          "kind": "extra_eu_not_allocated"
+        },
+        "EXT_EU27_2007_NAL": {
+          "label": "Extra-EU27 (2007-2013), not allocated",
+          "kind": "extra_eu27_2007_not_allocated"
+        },
+        "ESC_UCI": {
+          "label": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+          "kind": "equally_shared_control"
+        },
+        "OFFSHO": {
+          "label": "Offshore financial centers",
+          "kind": "offshore_centres"
+        },
+        "BE": {
+          "label": "Belgium",
+          "kind": "single_economy"
+        },
+        "BG": {
+          "label": "Bulgaria",
+          "kind": "single_economy"
+        },
+        "CZ": {
+          "label": "Czechia",
+          "kind": "single_economy"
+        },
+        "DK": {
+          "label": "Denmark",
+          "kind": "single_economy"
+        },
+        "DE": {
+          "label": "Germany",
+          "kind": "single_economy"
+        },
+        "IE": {
+          "label": "Ireland",
+          "kind": "single_economy"
+        },
+        "ES": {
+          "label": "Spain",
+          "kind": "single_economy"
+        },
+        "FR": {
+          "label": "France",
+          "kind": "single_economy"
+        },
+        "HR": {
+          "label": "Croatia",
+          "kind": "single_economy"
+        },
+        "IT": {
+          "label": "Italy",
+          "kind": "single_economy"
+        },
+        "CY": {
+          "label": "Cyprus",
+          "kind": "single_economy"
+        },
+        "LU": {
+          "label": "Luxembourg",
+          "kind": "single_economy"
+        },
+        "HU": {
+          "label": "Hungary",
+          "kind": "single_economy"
+        },
+        "MT": {
+          "label": "Malta",
+          "kind": "single_economy"
+        },
+        "NL": {
+          "label": "Netherlands",
+          "kind": "single_economy"
+        },
+        "AT": {
+          "label": "Austria",
+          "kind": "single_economy"
+        },
+        "PL": {
+          "label": "Poland",
+          "kind": "single_economy"
+        },
+        "RO": {
+          "label": "Romania",
+          "kind": "single_economy"
+        },
+        "SI": {
+          "label": "Slovenia",
+          "kind": "single_economy"
+        },
+        "SK": {
+          "label": "Slovakia",
+          "kind": "single_economy"
+        },
+        "FI": {
+          "label": "Finland",
+          "kind": "single_economy"
+        },
+        "SE": {
+          "label": "Sweden",
+          "kind": "single_economy"
+        },
+        "NO": {
+          "label": "Norway",
+          "kind": "single_economy"
+        },
+        "CH": {
+          "label": "Switzerland",
+          "kind": "single_economy"
+        },
+        "UK": {
+          "label": "United Kingdom",
+          "kind": "single_economy"
+        },
+        "TR": {
+          "label": "Türkiye",
+          "kind": "single_economy"
+        },
+        "RU": {
+          "label": "Russia",
+          "kind": "single_economy"
+        },
+        "CA": {
+          "label": "Canada",
+          "kind": "single_economy"
+        },
+        "US": {
+          "label": "United States",
+          "kind": "single_economy"
+        },
+        "CN_X_HK": {
+          "label": "China except Hong Kong",
+          "kind": "single_economy"
+        },
+        "HK": {
+          "label": "Hong Kong",
+          "kind": "single_economy"
+        },
+        "JP": {
+          "label": "Japan",
+          "kind": "single_economy"
+        },
+        "IL": {
+          "label": "Israel",
+          "kind": "single_economy"
+        },
+        "AU": {
+          "label": "Australia",
+          "kind": "single_economy"
+        }
+      },
+      "source_flags": {
+        "p": "provisional",
+        "b": "break in time series",
+        "d": "definition differs (see metadata)",
+        "d|C": "definition differs (see metadata)|confidential",
+        "bd": "break in time series, definition differs (see metadata)",
+        "|C": "|confidential",
+        "u": "low reliability",
+        "b|C": "break in time series|confidential",
+        "dp": "definition differs (see metadata), provisional",
+        "du": "definition differs (see metadata), low reliability",
+        "bu": "break in time series, low reliability",
+        "bd|C": "break in time series, definition differs (see metadata)|confidential"
+      }
+    },
+    "fats_g1b_08": {
+      "title": "Foreign control of enterprises by controlling countries (2008-2020)",
+      "dataset_code": "fats_g1b_08",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/fats_g1b_08/default/table?lang=en",
+      "doi": "10.2908/FATS_G1B_08",
+      "doi_url": "https://doi.org/10.2908/FATS_G1B_08",
+      "update_data": "2023-11-03T23:00:00+0100",
+      "update_structure": "2026-11-26T11:00:00+0100",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/FATS_G1B_08/latest",
+        "retrieved_at": "2026-11-29T22:31:40.141Z",
+        "sha256": "a6d7d95e79f80a9e449017174af77bb34ab93ef36689d4ec409dbdcb395bbd3a"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/FATS_G1B_08",
+        "retrieved_at": "2026-11-29T22:31:40.256Z",
+        "sha256": "74d6755c0b3cbb192c1625615dd84c7247e46bb46ea95c791f4fce23f455239b"
+      },
+      "framework": {
+        "framework": "FATS Regulation (EC) No 716/2007",
+        "years": "2008–2020",
+        "classification": "NACE Rev. 2",
+        "population": "business economy B–N and S95 excluding K (total code B-N_S95_X_K); K reported separately",
+        "unit": "enterprise (Council Regulation (EEC) No 696/93)"
+      },
+      "indicators": {
+        "V11110": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "additive"
+        },
+        "V12110": {
+          "label": "Turnover or gross premiums written - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "V12150": {
+          "label": "Value added at factor cost - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "additive"
+        },
+        "V16110": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "additive"
+        }
+      },
+      "industries": {
+        "B-N_S95_X_K": "Total business economy; repair of computers, personal and household goods; except financial and insurance activities"
+      },
+      "controlling_economies": {
+        "EUR": {
+          "label": "Europe*",
+          "kind": "continent_europe"
+        },
+        "BE": {
+          "label": "Belgium",
+          "kind": "single_economy"
+        },
+        "BG": {
+          "label": "Bulgaria",
+          "kind": "single_economy"
+        },
+        "CZ": {
+          "label": "Czechia",
+          "kind": "single_economy"
+        },
+        "DK": {
+          "label": "Denmark",
+          "kind": "single_economy"
+        },
+        "DE": {
+          "label": "Germany",
+          "kind": "single_economy"
+        },
+        "IE": {
+          "label": "Ireland",
+          "kind": "single_economy"
+        },
+        "EL": {
+          "label": "Greece",
+          "kind": "single_economy"
+        },
+        "ES": {
+          "label": "Spain",
+          "kind": "single_economy"
+        },
+        "FR": {
+          "label": "France",
+          "kind": "single_economy"
+        },
+        "HR": {
+          "label": "Croatia",
+          "kind": "single_economy"
+        },
+        "IT": {
+          "label": "Italy",
+          "kind": "single_economy"
+        },
+        "CY": {
+          "label": "Cyprus",
+          "kind": "single_economy"
+        },
+        "LT": {
+          "label": "Lithuania",
+          "kind": "single_economy"
+        },
+        "LU": {
+          "label": "Luxembourg",
+          "kind": "single_economy"
+        },
+        "HU": {
+          "label": "Hungary",
+          "kind": "single_economy"
+        },
+        "MT": {
+          "label": "Malta",
+          "kind": "single_economy"
+        },
+        "NL": {
+          "label": "Netherlands",
+          "kind": "single_economy"
+        },
+        "AT": {
+          "label": "Austria",
+          "kind": "single_economy"
+        },
+        "PL": {
+          "label": "Poland",
+          "kind": "single_economy"
+        },
+        "RO": {
+          "label": "Romania",
+          "kind": "single_economy"
+        },
+        "SI": {
+          "label": "Slovenia",
+          "kind": "single_economy"
+        },
+        "SK": {
+          "label": "Slovakia",
+          "kind": "single_economy"
+        },
+        "FI": {
+          "label": "Finland",
+          "kind": "single_economy"
+        },
+        "SE": {
+          "label": "Sweden",
+          "kind": "single_economy"
+        },
+        "INT_EU27_2020": {
+          "label": "Intra-EU27 (from 2020)",
+          "kind": "intra_eu27_2020"
+        },
+        "INT_EU28": {
+          "label": "Intra-EU28 (2013-2020)",
+          "kind": "intra_eu28"
+        },
+        "INT_EU27_2007": {
+          "label": "Intra-EU27 (2007-2013)",
+          "kind": "intra_eu27_2007"
+        },
+        "LI": {
+          "label": "Liechtenstein",
+          "kind": "single_economy"
+        },
+        "NO": {
+          "label": "Norway",
+          "kind": "single_economy"
+        },
+        "CH": {
+          "label": "Switzerland",
+          "kind": "single_economy"
+        },
+        "UK": {
+          "label": "United Kingdom",
+          "kind": "single_economy"
+        },
+        "BA": {
+          "label": "Bosnia and Herzegovina",
+          "kind": "single_economy"
+        },
+        "MK": {
+          "label": "North Macedonia",
+          "kind": "single_economy"
+        },
+        "RS": {
+          "label": "Serbia",
+          "kind": "single_economy"
+        },
+        "TR": {
+          "label": "Türkiye",
+          "kind": "single_economy"
+        },
+        "UA": {
+          "label": "Ukraine",
+          "kind": "single_economy"
+        },
+        "JE": {
+          "label": "Jersey",
+          "kind": "single_economy"
+        },
+        "RU": {
+          "label": "Russia",
+          "kind": "single_economy"
+        },
+        "EXT_EU27_2020": {
+          "label": "Extra-EU27 (from 2020)",
+          "kind": "extra_eu27_2020"
+        },
+        "EXT_EU28": {
+          "label": "Extra-EU28 (2013-2020)",
+          "kind": "extra_eu28"
+        },
+        "EXT_EU27_2007": {
+          "label": "Extra-EU27 (2007-2013)",
+          "kind": "extra_eu27_2007"
+        },
+        "EXT_EU_NAL": {
+          "label": "Extra-EU, not allocated",
+          "kind": "extra_eu_not_allocated"
+        },
+        "EXT_EU27_2007_NAL": {
+          "label": "Extra-EU27 (2007-2013), not allocated",
+          "kind": "extra_eu27_2007_not_allocated"
+        },
+        "AFR": {
+          "label": "Africa",
+          "kind": "continent_africa"
+        },
+        "ZA": {
+          "label": "South Africa",
+          "kind": "single_economy"
+        },
+        "AME": {
+          "label": "America",
+          "kind": "continent_america"
+        },
+        "BM": {
+          "label": "Bermuda",
+          "kind": "single_economy"
+        },
+        "CA": {
+          "label": "Canada",
+          "kind": "single_economy"
+        },
+        "US": {
+          "label": "United States",
+          "kind": "single_economy"
+        },
+        "VG": {
+          "label": "British Virgin Islands",
+          "kind": "single_economy"
+        },
+        "KY": {
+          "label": "Cayman Islands",
+          "kind": "single_economy"
+        },
+        "MX": {
+          "label": "Mexico",
+          "kind": "single_economy"
+        },
+        "BR": {
+          "label": "Brazil",
+          "kind": "single_economy"
+        },
+        "ASI": {
+          "label": "Asia",
+          "kind": "continent_asia"
+        },
+        "KZ": {
+          "label": "Kazakhstan",
+          "kind": "single_economy"
+        },
+        "CN_X_HK": {
+          "label": "China except Hong Kong",
+          "kind": "single_economy"
+        },
+        "HK": {
+          "label": "Hong Kong",
+          "kind": "single_economy"
+        },
+        "JP": {
+          "label": "Japan",
+          "kind": "single_economy"
+        },
+        "KR": {
+          "label": "Republic of Korea",
+          "kind": "single_economy"
+        },
+        "IN": {
+          "label": "India",
+          "kind": "single_economy"
+        },
+        "SG": {
+          "label": "Singapore",
+          "kind": "single_economy"
+        },
+        "IL": {
+          "label": "Israel",
+          "kind": "single_economy"
+        },
+        "AE": {
+          "label": "United Arab Emirates",
+          "kind": "single_economy"
+        },
+        "OCE_PLR": {
+          "label": "Oceania and southern polar regions",
+          "kind": "continent_oceania_polar"
+        },
+        "AU": {
+          "label": "Australia",
+          "kind": "single_economy"
+        },
+        "CONTROL": {
+          "label": "Controlled by the reporting country",
+          "kind": "domestic_controlled"
+        },
+        "ESC_UCI": {
+          "label": "Equally-shared control of UCI (Ultimate controlling institutional unit of a foreign affiliate) of more than one Member State",
+          "kind": "equally_shared_control"
+        },
+        "OFFSHO": {
+          "label": "Offshore financial centers",
+          "kind": "offshore_centres"
+        },
+        "WORLD": {
+          "label": "All countries of the world",
+          "kind": "all_enterprises"
+        },
+        "WRL_X_REP": {
+          "label": "World total except for the reporting country",
+          "kind": "foreign_controlled"
+        }
+      },
+      "source_flags": {
+        "d": "definition differs (see metadata)",
+        "p": "provisional",
+        "b": "break in time series",
+        "d|C": "definition differs (see metadata)|confidential",
+        "b|C": "break in time series|confidential",
+        "|C": "|confidential",
+        "dp": "definition differs (see metadata), provisional",
+        "du": "definition differs (see metadata), low reliability",
+        "u": "low reliability",
+        "bu": "break in time series, low reliability"
+      }
+    },
+    "egi_em1": {
+      "title": "Employment in Foreign Controlled Enterprises",
+      "dataset_code": "egi_em1",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/egi_em1/default/table?lang=en",
+      "doi": "10.2908/EGI_EM1",
+      "doi_url": "https://doi.org/10.2908/EGI_EM1",
+      "update_data": "2026-05-28T23:00:00+0200",
+      "update_structure": "2026-09-17T23:00:00+0200",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/EGI_EM1/latest",
+        "retrieved_at": "2026-11-29T22:31:40.583Z",
+        "sha256": "4370725c3de1daf60217a43cc78750b1818fc44f676b24a1ee9961424128df90"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/EGI_EM1",
+        "retrieved_at": "2026-11-29T22:31:40.707Z",
+        "sha256": "b6a07d2c3b3832c17224a3455107311af7b599de278e6e5b41a32db0a1f4f960"
+      },
+      "framework": {
+        "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+        "years": "2008–2023 as published",
+        "classification": "NACE Rev. 2",
+        "population": "B-N_S95_X_K as labelled in the dataflow",
+        "unit": "percentage of the business-economy total"
+      },
+      "indicators": {
+        "EMP_PC": {
+          "label": "Persons employed - percentage",
+          "concept": "persons_employed_share_foreign_controlled",
+          "unit": "PC",
+          "use": "published_EGI_reference"
+        },
+        "EMP_PCH_PRE": {
+          "label": "Persons employed - percentage change (t/t-1)",
+          "concept": "persons_employed_foreign_controlled_change",
+          "unit": "PCH_PRE",
+          "use": "reference_only_percentage_change"
+        }
+      },
+      "industries": {
+        "B-N_S95_X_K": "Total business economy; repair of computers, personal and household goods; except financial and insurance activities"
+      },
+      "controlling_economies": {},
+      "source_flags": {}
+    },
+    "egi_va1": {
+      "title": "Value Added in Foreign Controlled Enterprises",
+      "dataset_code": "egi_va1",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/egi_va1/default/table?lang=en",
+      "doi": "10.2908/EGI_VA1",
+      "doi_url": "https://doi.org/10.2908/EGI_VA1",
+      "update_data": "2026-05-28T23:00:00+0200",
+      "update_structure": "2026-08-03T23:00:00+0200",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/EGI_VA1/latest",
+        "retrieved_at": "2026-11-29T22:31:40.783Z",
+        "sha256": "34cfe6aefa34b3b338e37bb0c83786f6699d2b11917959783396a00c74704ff2"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/EGI_VA1",
+        "retrieved_at": "2026-11-29T22:31:40.988Z",
+        "sha256": "534359112a48a8123c3fe826b4892da9bc6c1e64bbcc69d352bc97da88c0cfa4"
+      },
+      "framework": {
+        "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+        "years": "2008–2023 as published",
+        "classification": "NACE Rev. 2",
+        "population": "B-N_S95_X_K as labelled in the dataflow",
+        "unit": "percentage of the business-economy total"
+      },
+      "indicators": {
+        "AV_PC": {
+          "label": "Value added - percentage",
+          "concept": "value_added_share_foreign_controlled",
+          "unit": "PC",
+          "use": "published_EGI_reference"
+        },
+        "AV_PCH_PRE": {
+          "label": "Value added - percentage change (t/t-1)",
+          "concept": "value_added_foreign_controlled_change",
+          "unit": "PCH_PRE",
+          "use": "reference_only_percentage_change"
+        }
+      },
+      "industries": {
+        "B-N_S95_X_K": "Total business economy; repair of computers, personal and household goods; except financial and insurance activities"
+      },
+      "controlling_economies": {},
+      "source_flags": {}
+    },
+    "sbs_ovw_act": {
+      "title": "Enterprises by detailed NACE Rev. 2 activity and special aggregates",
+      "dataset_code": "sbs_ovw_act",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table?lang=en",
+      "doi": "10.2908/SBS_OVW_ACT",
+      "doi_url": "https://doi.org/10.2908/SBS_OVW_ACT",
+      "update_data": "2026-09-30T11:00:00+0200",
+      "update_structure": "2026-09-30T11:00:00+0200",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/SBS_OVW_ACT/latest",
+        "retrieved_at": "2026-11-29T22:31:41.116Z",
+        "sha256": "26cf65b2a929f200b2815fb23d16325e3769e48fb64f935811b4de9964214ee2"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/SBS_OVW_ACT",
+        "retrieved_at": "2026-11-29T22:31:41.254Z",
+        "sha256": "3686225b65920ac7e2d4920210e66505840d20447e1ce4d02600166e2a9467f8"
+      },
+      "framework": {
+        "framework": "SBS under EBS Regulation (EU) 2019/2152",
+        "years": "2021+",
+        "classification": "NACE Rev. 2",
+        "population": "market producers, as in sbs_ovw_act",
+        "unit": "enterprise"
+      },
+      "indicators": {
+        "ENT_NR": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "population_check"
+        },
+        "EMP_NR": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "population_check"
+        },
+        "AV_MEUR": {
+          "label": "Value added - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "population_check"
+        },
+        "NETTUR_MEUR": {
+          "label": "Net turnover - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "population_check"
+        }
+      },
+      "industries": {
+        "B-S_X_O_S94": "Industry, construction and market services (except public administration and defence; compulsory social security; activities of membership organisations)",
+        "B": "Mining and quarrying",
+        "C": "Manufacturing",
+        "C19": "Manufacture of coke and refined petroleum products",
+        "C20": "Manufacture of chemicals and chemical products",
+        "C21": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+        "C26": "Manufacture of computer, electronic and optical products",
+        "C27": "Manufacture of electrical equipment",
+        "C28": "Manufacture of machinery and equipment n.e.c.",
+        "C33": "Repair and installation of machinery and equipment",
+        "D": "Electricity, gas, steam and air conditioning supply",
+        "E": "Water supply; sewerage, waste management and remediation activities",
+        "F": "Construction",
+        "G-S_X_O_S94": "Services (except public administration, defence, compulsory social security, activities of membership organisations, households as employers and extra-territorial organisations and bodies)",
+        "G": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+        "H": "Transportation and storage",
+        "H49": "Land transport and transport via pipelines",
+        "H50": "Water transport",
+        "H51": "Air transport",
+        "I": "Accommodation and food service activities",
+        "J": "Information and communication",
+        "J58": "Publishing activities",
+        "J61": "Telecommunications",
+        "K": "Financial and insurance activities",
+        "L": "Real estate activities",
+        "M": "Professional, scientific and technical activities",
+        "M72": "Scientific research and development",
+        "N": "Administrative and support service activities",
+        "N77": "Rental and leasing activities",
+        "P": "Education",
+        "Q": "Human health and social work activities",
+        "Q86": "Human health activities",
+        "R": "Arts, entertainment and recreation"
+      },
+      "controlling_economies": {},
+      "source_flags": {
+        "b": "break in time series",
+        "|C": "|confidential",
+        "b|C": "break in time series|confidential",
+        "e": "estimated"
+      }
+    },
+    "sbs_na_sca_r2": {
+      "title": "Annual enterprise statistics for special aggregates of NACE Rev.2 activities (2005-2020)",
+      "dataset_code": "sbs_na_sca_r2",
+      "dataset_url": "https://ec.europa.eu/eurostat/databrowser/view/sbs_na_sca_r2/default/table?lang=en",
+      "doi": "10.2908/SBS_NA_SCA_R2",
+      "doi_url": "https://doi.org/10.2908/SBS_NA_SCA_R2",
+      "update_data": "2024-03-01T23:00:00+0100",
+      "update_structure": "2023-12-21T23:00:00+0100",
+      "dataflow": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/SBS_NA_SCA_R2/latest",
+        "retrieved_at": "2026-11-29T22:31:41.349Z",
+        "sha256": "eb3766946d3e70f2db83530d917593897340ff32d849133a39fb96b0df9ece8d"
+      },
+      "content_constraint": {
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/contentconstraint/ESTAT/SBS_NA_SCA_R2",
+        "retrieved_at": "2026-11-29T22:31:41.509Z",
+        "sha256": "6a52862b2ccab0a35e0e93fec4e1a984d8a289153c46d4dcef905606de085042"
+      },
+      "framework": {
+        "framework": "SBS Regulation (EC) No 295/2008 (historical)",
+        "years": "2005–2020",
+        "classification": "NACE Rev. 2",
+        "population": "as in sbs_na_sca_r2",
+        "unit": "enterprise"
+      },
+      "indicators": {
+        "V11110": {
+          "label": "Enterprises - number",
+          "concept": "enterprises",
+          "unit": "NR",
+          "use": "population_check"
+        },
+        "V12110": {
+          "label": "Turnover or gross premiums written - million euro",
+          "concept": "turnover",
+          "unit": "MIO_EUR",
+          "use": "population_check"
+        },
+        "V12150": {
+          "label": "Value added at factor cost - million euro",
+          "concept": "value_added",
+          "unit": "MIO_EUR",
+          "use": "population_check"
+        },
+        "V16110": {
+          "label": "Persons employed - number",
+          "concept": "persons_employed",
+          "unit": "NR",
+          "use": "population_check"
+        }
+      },
+      "industries": {
+        "B-N_S95_X_K": "Total business economy; repair of computers, personal and household goods; except financial and insurance activities",
+        "B": "Mining and quarrying",
+        "C": "Manufacturing",
+        "C10": "Manufacture of food products",
+        "C11": "Manufacture of beverages",
+        "C12": "Manufacture of tobacco products",
+        "C13": "Manufacture of textiles",
+        "C14": "Manufacture of wearing apparel",
+        "C15": "Manufacture of leather and related products",
+        "C16": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",
+        "C17": "Manufacture of paper and paper products",
+        "C18": "Printing and reproduction of recorded media",
+        "C19": "Manufacture of coke and refined petroleum products",
+        "C20": "Manufacture of chemicals and chemical products",
+        "C21": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+        "C22": "Manufacture of rubber and plastic products",
+        "C23": "Manufacture of other non-metallic mineral products",
+        "C24": "Manufacture of basic metals",
+        "C25": "Manufacture of fabricated metal products, except machinery and equipment",
+        "C26": "Manufacture of computer, electronic and optical products",
+        "C27": "Manufacture of electrical equipment",
+        "C28": "Manufacture of machinery and equipment n.e.c.",
+        "C29": "Manufacture of motor vehicles, trailers and semi-trailers",
+        "C30": "Manufacture of other transport equipment",
+        "C31": "Manufacture of furniture",
+        "C32": "Other manufacturing",
+        "C33": "Repair and installation of machinery and equipment",
+        "D": "Electricity, gas, steam and air conditioning supply",
+        "E": "Water supply; sewerage, waste management and remediation activities",
+        "F": "Construction",
+        "G": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+        "G45": "Wholesale and retail trade and repair of motor vehicles and motorcycles",
+        "G46": "Wholesale trade, except of motor vehicles and motorcycles",
+        "G47": "Retail trade, except of motor vehicles and motorcycles",
+        "H": "Transportation and storage",
+        "I": "Accommodation and food service activities",
+        "J": "Information and communication",
+        "J62": "Computer programming, consultancy and related activities",
+        "L": "Real estate activities",
+        "M": "Professional, scientific and technical activities",
+        "M70": "Activities of head offices; management consultancy activities",
+        "M72": "Scientific research and development",
+        "N": "Administrative and support service activities",
+        "S95": "Repair of computers and personal and household goods"
+      },
+      "controlling_economies": {},
+      "source_flags": {
+        "b": "break in time series",
+        "p": "provisional",
+        "|C": "|confidential",
+        "b|C": "break in time series|confidential"
+      }
+    }
+  },
+  "queries": {
+    "activ_aggregate": {
+      "table": "fats_activ",
+      "layer": "ifats_ebs",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_activ?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16-C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22_C23&nace_r2=C24_C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29_C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G-S_X_O_S94&nace_r2=G&nace_r2=H&nace_r2=H49&nace_r2=H50&nace_r2=H51&nace_r2=H52_H53&nace_r2=I&nace_r2=J&nace_r2=J58&nace_r2=J59_J60&nace_r2=J61&nace_r2=J62_J63&nace_r2=K&nace_r2=L&nace_r2=M&nace_r2=M69-M71&nace_r2=M72&nace_r2=M73-M75&nace_r2=N&nace_r2=N77&nace_r2=N78-N82&nace_r2=P&nace_r2=Q&nace_r2=Q86&nace_r2=Q87_Q88&nace_r2=R&nace_r2=S95_S96&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&indic_sbs=VAL_OUT_MEUR&indic_sbs=EXPN_SAL_BEN_MEUR&indic_sbs=GRSINV_TNCA_MEUR&indic_sbs=PUR_MEUR&indic_sbs=LABPRY_TEUR&c_ctrl=WORLD&c_ctrl=DOM&c_ctrl=WRL_REST&c_ctrl=INT_EU27_2020&c_ctrl=EXT_EU27_2020&c_ctrl=EXT_EU_NAL&c_ctrl=ESC_UCI&c_ctrl=OFFSHO&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:43.494Z",
+      "response_updated": "2026-10-08T11:00:00+0200",
+      "raw_file": "src/data/fats/raw/activ_aggregate.json",
+      "bytes": 1997544,
+      "sha256": "562477040d3d7245170716a5583a221f4bb39638d96ebe51d2ffd7b3da9596f6"
+    },
+    "activ_controlling": {
+      "table": "fats_activ",
+      "layer": "ifats_ebs",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_activ?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=C&nace_r2=C20&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29_C30&nace_r2=G-S_X_O_S94&nace_r2=J&nace_r2=K&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:44.139Z",
+      "response_updated": "2026-10-08T11:00:00+0200",
+      "raw_file": "src/data/fats/raw/activ_controlling.json",
+      "bytes": 723766,
+      "sha256": "805ade2c3e37f77f0bc0d42849571e867973cb53c1a5c607d9ccf36c3c44203d"
+    },
+    "ctrl_detail": {
+      "table": "fats_ctrl",
+      "layer": "ifats_ebs",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_ctrl?format=JSON&lang=en&nace_r2=B-S_X_O_S94&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:44.411Z",
+      "response_updated": "2026-11-26T11:00:00+0100",
+      "raw_file": "src/data/fats/raw/ctrl_detail.json",
+      "bytes": 537105,
+      "sha256": "2a7f6b7440e2643470fafe62e05860e6d817562a333262c5d903dd7a411c8e29"
+    },
+    "g1a08_totals_a": {
+      "table": "fats_g1a_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=B&nace_r2=C&nace_r2=C10&nace_r2=C11&nace_r2=C12&nace_r2=C13&nace_r2=C14&nace_r2=C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&indic_sb=V91110&c_ctrl=WORLD&c_ctrl=CONTROL&c_ctrl=WRL_X_REP&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:45.032Z",
+      "response_updated": "2024-04-12T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/g1a08_totals_a.json",
+      "bytes": 1085223,
+      "sha256": "1a2dba3ee5a95be3d37468e8d27c908b82dd68a49254d469ec88251016808447"
+    },
+    "g1a08_totals_b": {
+      "table": "fats_g1a_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=C30&nace_r2=C31&nace_r2=C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G&nace_r2=G45&nace_r2=G46&nace_r2=G47&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=J62&nace_r2=K&nace_r2=K64&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=M72&nace_r2=N&nace_r2=S95&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&indic_sb=V91110&c_ctrl=WORLD&c_ctrl=CONTROL&c_ctrl=WRL_X_REP&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:45.747Z",
+      "response_updated": "2024-04-12T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/g1a08_totals_b.json",
+      "bytes": 1024338,
+      "sha256": "24822079cce9ff481f56cdc30a7b76aa71f57412bce9e55ff86b782a482b690b"
+    },
+    "g1a08_groups": {
+      "table": "fats_g1a_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=C&nace_r2=K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=INT_EU27_2020&c_ctrl=INT_EU28&c_ctrl=INT_EU27_2007&c_ctrl=EXT_EU27_2020&c_ctrl=EXT_EU28&c_ctrl=EXT_EU27_2007&c_ctrl=EXT_EU_NAL&c_ctrl=EXT_EU27_2007_NAL&c_ctrl=ESC_UCI&c_ctrl=OFFSHO&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:47.429Z",
+      "response_updated": "2024-04-12T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/g1a08_groups.json",
+      "bytes": 87444,
+      "sha256": "18fbfe00e89b5f7fcb463674246ad1a2d534cac9526e833b1890b7d4ceb6be95"
+    },
+    "g1a08_controlling_a": {
+      "table": "fats_g1a_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=C&nace_r2=C20&nace_r2=C26&nace_r2=C27&nace_r2=C28&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:48.658Z",
+      "response_updated": "2024-04-12T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/g1a08_controlling_a.json",
+      "bytes": 1272820,
+      "sha256": "6680cb783591e6184fc2006018919858c400dcdd5c992e2dc5ba99637d550770"
+    },
+    "g1a08_controlling_b": {
+      "table": "fats_g1a_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=C29&nace_r2=C30&nace_r2=G&nace_r2=J&nace_r2=K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:53.915Z",
+      "response_updated": "2024-04-12T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/g1a08_controlling_b.json",
+      "bytes": 899087,
+      "sha256": "0e2f54f47a738cde96de477f571c5d739aa113fe613b74e63a7c9bdd60c18d8c"
+    },
+    "g1b08_detail": {
+      "table": "fats_g1b_08",
+      "layer": "ifats_fats",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1b_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.004Z",
+      "response_updated": "2026-11-26T11:00:00+0100",
+      "raw_file": "src/data/fats/raw/g1b08_detail.json",
+      "bytes": 1657028,
+      "sha256": "decb2210a3d66c24d55710d90e2d86c8cddf97ad06dc2c9f65de652cc0c7d50d"
+    },
+    "egi_employment": {
+      "table": "egi_em1",
+      "layer": "egi_ratio",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/egi_em1?format=JSON&lang=en&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.896Z",
+      "response_updated": "2026-09-17T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/egi_employment.json",
+      "bytes": 6469,
+      "sha256": "41e9a9ff81643395292128578f804a7a3f7bf67937f9bb0068aad2ca9b6b16e7"
+    },
+    "egi_value_added": {
+      "table": "egi_va1",
+      "layer": "egi_ratio",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/egi_va1?format=JSON&lang=en&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.994Z",
+      "response_updated": "2026-08-03T23:00:00+0200",
+      "raw_file": "src/data/fats/raw/egi_value_added.json",
+      "bytes": 6493,
+      "sha256": "c923bdec3a52e112c9cd23d7b3e634a536aed9ce932359a2bc51d0c9d47b461d"
+    },
+    "sbs_ebs_totals": {
+      "table": "sbs_ovw_act",
+      "layer": "sbs_ebs",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=B&nace_r2=C&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G-S_X_O_S94&nace_r2=G&nace_r2=H&nace_r2=H49&nace_r2=H50&nace_r2=H51&nace_r2=I&nace_r2=J&nace_r2=J58&nace_r2=J61&nace_r2=K&nace_r2=L&nace_r2=M&nace_r2=M72&nace_r2=N&nace_r2=N77&nace_r2=P&nace_r2=Q&nace_r2=Q86&nace_r2=R&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&indic_sbs=VAL_OUT_MEUR&indic_sbs=EXPN_SAL_BEN_MEUR&indic_sbs=GRSINV_TNCA_MEUR&indic_sbs=PUR_MEUR&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:32:00.290Z",
+      "response_updated": "2026-09-30T11:00:00+0200",
+      "raw_file": "src/data/fats/raw/sbs_ebs_totals.json",
+      "bytes": 159731,
+      "sha256": "7c6d1865a6081e2cc129776b3aed40393bea1a90c1ec2abe1a0b34078d3ef056"
+    },
+    "sbs_hist_totals": {
+      "table": "sbs_na_sca_r2",
+      "layer": "sbs_hist",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_na_sca_r2?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=B&nace_r2=C&nace_r2=C10&nace_r2=C11&nace_r2=C12&nace_r2=C13&nace_r2=C14&nace_r2=C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31&nace_r2=C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G&nace_r2=G45&nace_r2=G46&nace_r2=G47&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=J62&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=M72&nace_r2=N&nace_r2=S95&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:32:00.651Z",
+      "response_updated": "2024-03-01T23:00:00+0100",
+      "raw_file": "src/data/fats/raw/sbs_hist_totals.json",
+      "bytes": 657113,
+      "sha256": "be50716fde1c2f5b068e1a7b0197f495bc5d0526ab76dfc2396322aed62a8253"
+    }
+  },
+  "sources": [
+    {
+      "dataset": "fats_activ:activ_aggregate",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_activ?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=B&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16-C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22_C23&nace_r2=C24_C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29_C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G-S_X_O_S94&nace_r2=G&nace_r2=H&nace_r2=H49&nace_r2=H50&nace_r2=H51&nace_r2=H52_H53&nace_r2=I&nace_r2=J&nace_r2=J58&nace_r2=J59_J60&nace_r2=J61&nace_r2=J62_J63&nace_r2=K&nace_r2=L&nace_r2=M&nace_r2=M69-M71&nace_r2=M72&nace_r2=M73-M75&nace_r2=N&nace_r2=N77&nace_r2=N78-N82&nace_r2=P&nace_r2=Q&nace_r2=Q86&nace_r2=Q87_Q88&nace_r2=R&nace_r2=S95_S96&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&indic_sbs=VAL_OUT_MEUR&indic_sbs=EXPN_SAL_BEN_MEUR&indic_sbs=GRSINV_TNCA_MEUR&indic_sbs=PUR_MEUR&indic_sbs=LABPRY_TEUR&c_ctrl=WORLD&c_ctrl=DOM&c_ctrl=WRL_REST&c_ctrl=INT_EU27_2020&c_ctrl=EXT_EU27_2020&c_ctrl=EXT_EU_NAL&c_ctrl=ESC_UCI&c_ctrl=OFFSHO&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:43.494Z",
+      "dataset_updated_at": "2026-10-08T11:00:00+0200",
+      "sha256": "562477040d3d7245170716a5583a221f4bb39638d96ebe51d2ffd7b3da9596f6",
+      "raw_file": "src/data/fats/raw/activ_aggregate.json"
+    },
+    {
+      "dataset": "fats_activ:activ_controlling",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_activ?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=C&nace_r2=C20&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29_C30&nace_r2=G-S_X_O_S94&nace_r2=J&nace_r2=K&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:44.139Z",
+      "dataset_updated_at": "2026-10-08T11:00:00+0200",
+      "sha256": "805ade2c3e37f77f0bc0d42849571e867973cb53c1a5c607d9ccf36c3c44203d",
+      "raw_file": "src/data/fats/raw/activ_controlling.json"
+    },
+    {
+      "dataset": "fats_ctrl:ctrl_detail",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_ctrl?format=JSON&lang=en&nace_r2=B-S_X_O_S94&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:44.411Z",
+      "dataset_updated_at": "2026-10-08T11:00:00+0200",
+      "sha256": "2a7f6b7440e2643470fafe62e05860e6d817562a333262c5d903dd7a411c8e29",
+      "raw_file": "src/data/fats/raw/ctrl_detail.json"
+    },
+    {
+      "dataset": "fats_g1a_08:g1a08_totals_a",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=B&nace_r2=C&nace_r2=C10&nace_r2=C11&nace_r2=C12&nace_r2=C13&nace_r2=C14&nace_r2=C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&indic_sb=V91110&c_ctrl=WORLD&c_ctrl=CONTROL&c_ctrl=WRL_X_REP&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:45.032Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "1a2dba3ee5a95be3d37468e8d27c908b82dd68a49254d469ec88251016808447",
+      "raw_file": "src/data/fats/raw/g1a08_totals_a.json"
+    },
+    {
+      "dataset": "fats_g1a_08:g1a08_totals_b",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=C30&nace_r2=C31&nace_r2=C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G&nace_r2=G45&nace_r2=G46&nace_r2=G47&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=J62&nace_r2=K&nace_r2=K64&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=M72&nace_r2=N&nace_r2=S95&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&indic_sb=V91110&c_ctrl=WORLD&c_ctrl=CONTROL&c_ctrl=WRL_X_REP&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:45.747Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "24822079cce9ff481f56cdc30a7b76aa71f57412bce9e55ff86b782a482b690b",
+      "raw_file": "src/data/fats/raw/g1a08_totals_b.json"
+    },
+    {
+      "dataset": "fats_g1a_08:g1a08_groups",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=C&nace_r2=K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=INT_EU27_2020&c_ctrl=INT_EU28&c_ctrl=INT_EU27_2007&c_ctrl=EXT_EU27_2020&c_ctrl=EXT_EU28&c_ctrl=EXT_EU27_2007&c_ctrl=EXT_EU_NAL&c_ctrl=EXT_EU27_2007_NAL&c_ctrl=ESC_UCI&c_ctrl=OFFSHO&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:47.429Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "18fbfe00e89b5f7fcb463674246ad1a2d534cac9526e833b1890b7d4ceb6be95",
+      "raw_file": "src/data/fats/raw/g1a08_groups.json"
+    },
+    {
+      "dataset": "fats_g1a_08:g1a08_controlling_a",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=C&nace_r2=C20&nace_r2=C26&nace_r2=C27&nace_r2=C28&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:48.658Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "6680cb783591e6184fc2006018919858c400dcdd5c992e2dc5ba99637d550770",
+      "raw_file": "src/data/fats/raw/g1a08_controlling_a.json"
+    },
+    {
+      "dataset": "fats_g1a_08:g1a08_controlling_b",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1a_08?format=JSON&lang=en&nace_r2=C29&nace_r2=C30&nace_r2=G&nace_r2=J&nace_r2=K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&c_ctrl=DE&c_ctrl=AT&c_ctrl=NL&c_ctrl=LU&c_ctrl=BE&c_ctrl=FR&c_ctrl=IT&c_ctrl=ES&c_ctrl=IE&c_ctrl=SE&c_ctrl=DK&c_ctrl=FI&c_ctrl=CY&c_ctrl=MT&c_ctrl=CZ&c_ctrl=HU&c_ctrl=PL&c_ctrl=SK&c_ctrl=SI&c_ctrl=HR&c_ctrl=RO&c_ctrl=BG&c_ctrl=CH&c_ctrl=NO&c_ctrl=UK&c_ctrl=TR&c_ctrl=RU&c_ctrl=US&c_ctrl=CA&c_ctrl=CN_X_HK&c_ctrl=HK&c_ctrl=JP&c_ctrl=IL&c_ctrl=AU&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:53.915Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "0e2f54f47a738cde96de477f571c5d739aa113fe613b74e63a7c9bdd60c18d8c",
+      "raw_file": "src/data/fats/raw/g1a08_controlling_b.json"
+    },
+    {
+      "dataset": "fats_g1b_08:g1b08_detail",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/fats_g1b_08?format=JSON&lang=en&nace_r2=B-N_S95_X_K&indic_sb=V11110&indic_sb=V16110&indic_sb=V12150&indic_sb=V12110&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.004Z",
+      "dataset_updated_at": "2023-11-03T23:00:00+0100",
+      "sha256": "decb2210a3d66c24d55710d90e2d86c8cddf97ad06dc2c9f65de652cc0c7d50d",
+      "raw_file": "src/data/fats/raw/g1b08_detail.json"
+    },
+    {
+      "dataset": "egi_em1:egi_employment",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/egi_em1?format=JSON&lang=en&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.896Z",
+      "dataset_updated_at": "2026-05-28T23:00:00+0200",
+      "sha256": "41e9a9ff81643395292128578f804a7a3f7bf67937f9bb0068aad2ca9b6b16e7",
+      "raw_file": "src/data/fats/raw/egi_employment.json"
+    },
+    {
+      "dataset": "egi_va1:egi_value_added",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/egi_va1?format=JSON&lang=en&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:31:59.994Z",
+      "dataset_updated_at": "2026-05-28T23:00:00+0200",
+      "sha256": "c923bdec3a52e112c9cd23d7b3e634a536aed9ce932359a2bc51d0c9d47b461d",
+      "raw_file": "src/data/fats/raw/egi_value_added.json"
+    },
+    {
+      "dataset": "sbs_ovw_act:sbs_ebs_totals",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_ovw_act?format=JSON&lang=en&nace_r2=B-S_X_O_S94&nace_r2=B&nace_r2=C&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G-S_X_O_S94&nace_r2=G&nace_r2=H&nace_r2=H49&nace_r2=H50&nace_r2=H51&nace_r2=I&nace_r2=J&nace_r2=J58&nace_r2=J61&nace_r2=K&nace_r2=L&nace_r2=M&nace_r2=M72&nace_r2=N&nace_r2=N77&nace_r2=P&nace_r2=Q&nace_r2=Q86&nace_r2=R&indic_sbs=ENT_NR&indic_sbs=EMP_NR&indic_sbs=AV_MEUR&indic_sbs=NETTUR_MEUR&indic_sbs=VAL_OUT_MEUR&indic_sbs=EXPN_SAL_BEN_MEUR&indic_sbs=GRSINV_TNCA_MEUR&indic_sbs=PUR_MEUR&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:32:00.290Z",
+      "dataset_updated_at": "2026-09-30T11:00:00+0200",
+      "sha256": "7c6d1865a6081e2cc129776b3aed40393bea1a90c1ec2abe1a0b34078d3ef056",
+      "raw_file": "src/data/fats/raw/sbs_ebs_totals.json"
+    },
+    {
+      "dataset": "sbs_na_sca_r2:sbs_hist_totals",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_na_sca_r2?format=JSON&lang=en&nace_r2=B-N_S95_X_K&nace_r2=B&nace_r2=C&nace_r2=C10&nace_r2=C11&nace_r2=C12&nace_r2=C13&nace_r2=C14&nace_r2=C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31&nace_r2=C32&nace_r2=C33&nace_r2=D&nace_r2=E&nace_r2=F&nace_r2=G&nace_r2=G45&nace_r2=G46&nace_r2=G47&nace_r2=H&nace_r2=I&nace_r2=J&nace_r2=J62&nace_r2=L&nace_r2=M&nace_r2=M70&nace_r2=M72&nace_r2=N&nace_r2=S95&indic_sb=V11110&indic_sb=V16110&indic_sb=V16130&indic_sb=V12150&indic_sb=V12110&indic_sb=V12120&indic_sb=V13310&indic_sb=V15110&geo=DE&geo=AT&geo=PL&geo=CZ&geo=SK&geo=HU&geo=SI&geo=HR&geo=RO&geo=RS",
+      "retrieved_at": "2026-11-29T22:32:00.651Z",
+      "dataset_updated_at": "2024-03-01T23:00:00+0100",
+      "sha256": "be50716fde1c2f5b068e1a7b0197f495bc5d0526ab76dfc2396322aed62a8253",
+      "raw_file": "src/data/fats/raw/sbs_hist_totals.json"
+    }
+  ]
+}

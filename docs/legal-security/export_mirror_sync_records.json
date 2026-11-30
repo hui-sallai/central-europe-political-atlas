@@ -319,6 +319,24 @@
       "status": "owner_approved",
       "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30.",
       "reason": "Public byte mirror of the admitted eurostat-fdi-20261128 observation store."
+    },
+    {
+      "sync_id": "eurostat-fats-first-normalized-mirror",
+      "verification": "research-export:check",
+      "canonical_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_version_change_allowed": false,
+      "new_research_decision": false,
+      "files": [
+        {
+          "path": "public/research-data/fats_observations.json",
+          "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner, separate explicit approval of the exact normalized inward-FATS mirror, exporter, and first-mirror checker on 2026-11-30.",
+      "reason": "First public byte mirror of the admitted eurostat-fats-20261130 observation store. This covers only the normalized file, with reference-only EGI changes and unmatched historical SBS cells."
     }
   ]
 }

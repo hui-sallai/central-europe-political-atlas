@@ -115,8 +115,8 @@
       "issue": "FDI activity shares sensitive to holding/head-office classification",
       "owner": "Claude (data)",
       "status": "open",
-      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md).",
-      "next": "Acquire Eurostat inward FATS (fats_g1a_08, fats_activ) after a coverage and rights check."
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). 2026-11-30: inward FATS acquired and staged (docs/research-fats/; 702,964 observations, candidate store 269,447); foreign-controlled value added and employment by NACE now available as a complementary measure, pending admission.",
+      "next": "Owner decision on docs/research-fats/admission_proposal.json; then Codex integration (docs/research-fats/codex_handoff.md)."
     },
     {
       "id": "FDI-6",
@@ -141,7 +141,71 @@
       "status": "open",
       "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). Owner approved the display relabel on 2026-11-28; it cannot go through the dictionary (regenerates src/data/indicators/indicators.json), so it is handed to Codex as a display override (docs/research-fdi/codex_handoff.md §3).",
       "next": "Display relabel (Codex) and owner decision on the 2026-11-11 vintage hold."
+    },
+    {
+      "id": "FATS-1",
+      "issue": "Poland FATS population restricted 2008–2022 (≈62–66 % of SBS employment); all Polish cells flagged d",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "Not fillable by computation; GUS national metadata needs an owner host decision."
+    },
+    {
+      "id": "FATS-2",
+      "issue": "Serbia absent from 2008–2020 FATS and from EGI; only 2021–2024 (fats_activ)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "RZS/SORS national FATS releases (not investigated; manual owner-approved read)."
+    },
+    {
+      "id": "FATS-3",
+      "issue": "No common eligible year for groups containing Poland (incl. Visegrád four)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "Country histories side by side; strict comparisons use EU-eight."
+    },
+    {
+      "id": "FATS-4",
+      "issue": "Framework break 2020/2021 (Reg. 716/2007 → EBS 2019/2152; total population widened)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "None from Eurostat; never spliced."
+    },
+    {
+      "id": "FATS-5",
+      "issue": "Confidential cells in detailed industries and controlling economies",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "Not fillable; never derived as residuals."
+    },
+    {
+      "id": "FATS-6",
+      "issue": "R&D of foreign-controlled enterprises not acquired (fats_activ_rd, fats_g1a_rd)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "Acquire after a scope decision (upgrading questions)."
+    },
+    {
+      "id": "FATS-7",
+      "issue": "Korea and other economies only in total-economy partner tables, not by industry",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "None from Eurostat."
+    },
+    {
+      "id": "FATS-8",
+      "issue": "NACE Rev. 1.1 layer 2003–2007 sparse, no SBS check",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-11-30 in the inward FATS core research iteration (docs/research-fats/gaps_and_future_research.md).",
+      "next": "Historical SBS NACE Rev. 1.1 tables (identified, not acquired)."
     }
   ],
-  "updated_on": "2026-11-28"
+  "updated_on": "2026-11-30"
 }

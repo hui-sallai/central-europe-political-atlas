@@ -1,0 +1,285 @@
+country,geo,period,indicator,egi_published_pct,egi_flag,fats_g1a_08_share_pct,difference_pp,note,egi_id
+austria,AT,2008,AV_PC,24.04,,24.04,0,,egi_value_added:AT:2008:B-N_S95_X_K:AV_PC:NA
+austria,AT,2009,AV_PC,22.97,,22.97,0,,egi_value_added:AT:2009:B-N_S95_X_K:AV_PC:NA
+austria,AT,2010,AV_PC,25.18,,25.18,0,,egi_value_added:AT:2010:B-N_S95_X_K:AV_PC:NA
+austria,AT,2011,AV_PC,25.49,,25.49,0,,egi_value_added:AT:2011:B-N_S95_X_K:AV_PC:NA
+austria,AT,2012,AV_PC,25.03,,25.03,0,,egi_value_added:AT:2012:B-N_S95_X_K:AV_PC:NA
+austria,AT,2013,AV_PC,24.84,,24.84,0,,egi_value_added:AT:2013:B-N_S95_X_K:AV_PC:NA
+austria,AT,2014,AV_PC,26.34,,26.34,0,,egi_value_added:AT:2014:B-N_S95_X_K:AV_PC:NA
+austria,AT,2015,AV_PC,26.93,,26.93,0,,egi_value_added:AT:2015:B-N_S95_X_K:AV_PC:NA
+austria,AT,2016,AV_PC,27.77,,27.77,0,,egi_value_added:AT:2016:B-N_S95_X_K:AV_PC:NA
+austria,AT,2017,AV_PC,27.31,,27.31,0,,egi_value_added:AT:2017:B-N_S95_X_K:AV_PC:NA
+austria,AT,2018,AV_PC,27.98,,27.98,0,,egi_value_added:AT:2018:B-N_S95_X_K:AV_PC:NA
+austria,AT,2019,AV_PC,27.16,,27.16,0,,egi_value_added:AT:2019:B-N_S95_X_K:AV_PC:NA
+austria,AT,2020,AV_PC,26.04,,26.01,-0.03,,egi_value_added:AT:2020:B-N_S95_X_K:AV_PC:NA
+austria,AT,2021,AV_PC,25,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:AT:2021:B-N_S95_X_K:AV_PC:NA
+austria,AT,2022,AV_PC,25.77,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:AT:2022:B-N_S95_X_K:AV_PC:NA
+austria,AT,2023,AV_PC,24.56,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:AT:2023:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2008,AV_PC,40.63,,40.63,0,,egi_value_added:CZ:2008:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2009,AV_PC,41.93,,41.93,0,,egi_value_added:CZ:2009:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2010,AV_PC,42.87,,42.87,0,,egi_value_added:CZ:2010:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2011,AV_PC,42.94,,42.94,0,,egi_value_added:CZ:2011:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2012,AV_PC,41.56,,41.56,0,,egi_value_added:CZ:2012:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2013,AV_PC,42.05,,42.05,0,,egi_value_added:CZ:2013:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2014,AV_PC,42.33,,42.33,0,,egi_value_added:CZ:2014:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2015,AV_PC,41.78,,41.78,0,,egi_value_added:CZ:2015:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2016,AV_PC,43.31,,43.31,0,,egi_value_added:CZ:2016:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2017,AV_PC,42.86,,42.86,0,,egi_value_added:CZ:2017:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2018,AV_PC,42.84,,42.84,0,,egi_value_added:CZ:2018:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2019,AV_PC,42.68,,42.68,0,,egi_value_added:CZ:2019:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2020,AV_PC,42.3,,42.3,0,,egi_value_added:CZ:2020:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2021,AV_PC,43.68,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:CZ:2021:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2022,AV_PC,44.82,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:CZ:2022:B-N_S95_X_K:AV_PC:NA
+czechia,CZ,2023,AV_PC,40.15,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:CZ:2023:B-N_S95_X_K:AV_PC:NA
+germany,DE,2008,AV_PC,20.2,,20.2,0,,egi_value_added:DE:2008:B-N_S95_X_K:AV_PC:NA
+germany,DE,2009,AV_PC,17.36,,17.36,0,,egi_value_added:DE:2009:B-N_S95_X_K:AV_PC:NA
+germany,DE,2010,AV_PC,20.32,,20.32,0,,egi_value_added:DE:2010:B-N_S95_X_K:AV_PC:NA
+germany,DE,2011,AV_PC,18.14,,18.14,0,,egi_value_added:DE:2011:B-N_S95_X_K:AV_PC:NA
+germany,DE,2012,AV_PC,23.97,,23.97,0,,egi_value_added:DE:2012:B-N_S95_X_K:AV_PC:NA
+germany,DE,2013,AV_PC,23.57,,23.57,0,,egi_value_added:DE:2013:B-N_S95_X_K:AV_PC:NA
+germany,DE,2014,AV_PC,21.87,,21.87,0,,egi_value_added:DE:2014:B-N_S95_X_K:AV_PC:NA
+germany,DE,2015,AV_PC,20.05,,20.05,0,,egi_value_added:DE:2015:B-N_S95_X_K:AV_PC:NA
+germany,DE,2016,AV_PC,24.83,,24.83,0,,egi_value_added:DE:2016:B-N_S95_X_K:AV_PC:NA
+germany,DE,2017,AV_PC,27.01,,27.01,0,,egi_value_added:DE:2017:B-N_S95_X_K:AV_PC:NA
+germany,DE,2018,AV_PC,18.52,,18.52,0,,egi_value_added:DE:2018:B-N_S95_X_K:AV_PC:NA
+germany,DE,2019,AV_PC,18.83,,18.83,0,,egi_value_added:DE:2019:B-N_S95_X_K:AV_PC:NA
+germany,DE,2020,AV_PC,19.08,,19.08,0,,egi_value_added:DE:2020:B-N_S95_X_K:AV_PC:NA
+germany,DE,2021,AV_PC,16.66,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:DE:2021:B-N_S95_X_K:AV_PC:NA
+germany,DE,2022,AV_PC,17.38,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:DE:2022:B-N_S95_X_K:AV_PC:NA
+germany,DE,2023,AV_PC,18.23,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:DE:2023:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2010,AV_PC,20.79,,20.79,0,,egi_value_added:HR:2010:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2011,AV_PC,24.56,,24.56,0,,egi_value_added:HR:2011:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2012,AV_PC,25.33,,25.33,0,,egi_value_added:HR:2012:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2013,AV_PC,23.97,,23.97,0,,egi_value_added:HR:2013:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2014,AV_PC,24.87,,24.87,0,,egi_value_added:HR:2014:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2015,AV_PC,25.31,,25.31,0,,egi_value_added:HR:2015:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2016,AV_PC,23.39,,23.39,0,,egi_value_added:HR:2016:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2017,AV_PC,28.85,,28.85,0,,egi_value_added:HR:2017:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2018,AV_PC,29.82,,29.82,0,,egi_value_added:HR:2018:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2019,AV_PC,29.2,,29.2,0,,egi_value_added:HR:2019:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2020,AV_PC,27.51,,27.51,0,,egi_value_added:HR:2020:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2021,AV_PC,31.78,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HR:2021:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2022,AV_PC,35.79,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HR:2022:B-N_S95_X_K:AV_PC:NA
+croatia,HR,2023,AV_PC,31.75,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HR:2023:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2008,AV_PC,46.99,,46.99,0,,egi_value_added:HU:2008:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2009,AV_PC,49.1,,49.1,0,,egi_value_added:HU:2009:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2010,AV_PC,49.26,,49.26,0,,egi_value_added:HU:2010:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2011,AV_PC,51.89,,51.89,0,,egi_value_added:HU:2011:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2012,AV_PC,51.69,,51.69,0,,egi_value_added:HU:2012:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2013,AV_PC,52.23,,52.23,0,,egi_value_added:HU:2013:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2014,AV_PC,52.66,,52.66,0,,egi_value_added:HU:2014:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2015,AV_PC,52.46,,52.46,0,,egi_value_added:HU:2015:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2016,AV_PC,51.39,,51.39,0,,egi_value_added:HU:2016:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2017,AV_PC,49.98,,49.98,0,,egi_value_added:HU:2017:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2018,AV_PC,47.43,,47.43,0,,egi_value_added:HU:2018:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2019,AV_PC,46.13,,46.13,0,,egi_value_added:HU:2019:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2020,AV_PC,46.54,,46.54,0,,egi_value_added:HU:2020:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2021,AV_PC,41.98,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HU:2021:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2022,AV_PC,40.81,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HU:2022:B-N_S95_X_K:AV_PC:NA
+hungary,HU,2023,AV_PC,40.63,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:HU:2023:B-N_S95_X_K:AV_PC:NA
+poland,PL,2008,AV_PC,32.13,,32.13,0,,egi_value_added:PL:2008:B-N_S95_X_K:AV_PC:NA
+poland,PL,2009,AV_PC,32.98,,32.98,0,,egi_value_added:PL:2009:B-N_S95_X_K:AV_PC:NA
+poland,PL,2010,AV_PC,33.71,,33.71,0,,egi_value_added:PL:2010:B-N_S95_X_K:AV_PC:NA
+poland,PL,2011,AV_PC,35.07,,35.07,0,,egi_value_added:PL:2011:B-N_S95_X_K:AV_PC:NA
+poland,PL,2012,AV_PC,33.2,,33.2,0,,egi_value_added:PL:2012:B-N_S95_X_K:AV_PC:NA
+poland,PL,2013,AV_PC,34.78,,34.78,0,,egi_value_added:PL:2013:B-N_S95_X_K:AV_PC:NA
+poland,PL,2014,AV_PC,35.38,,35.38,0,,egi_value_added:PL:2014:B-N_S95_X_K:AV_PC:NA
+poland,PL,2015,AV_PC,35.47,,35.47,0,,egi_value_added:PL:2015:B-N_S95_X_K:AV_PC:NA
+poland,PL,2016,AV_PC,36.77,,36.77,0,,egi_value_added:PL:2016:B-N_S95_X_K:AV_PC:NA
+poland,PL,2017,AV_PC,36.97,,36.97,0,,egi_value_added:PL:2017:B-N_S95_X_K:AV_PC:NA
+poland,PL,2018,AV_PC,36.97,,36.97,0,,egi_value_added:PL:2018:B-N_S95_X_K:AV_PC:NA
+poland,PL,2019,AV_PC,38.89,,38.89,0,,egi_value_added:PL:2019:B-N_S95_X_K:AV_PC:NA
+poland,PL,2020,AV_PC,30.89,,37.24,6.35,,egi_value_added:PL:2020:B-N_S95_X_K:AV_PC:NA
+poland,PL,2021,AV_PC,40.34,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:PL:2021:B-N_S95_X_K:AV_PC:NA
+poland,PL,2022,AV_PC,38.36,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:PL:2022:B-N_S95_X_K:AV_PC:NA
+poland,PL,2023,AV_PC,29.53,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:PL:2023:B-N_S95_X_K:AV_PC:NA
+romania,RO,2008,AV_PC,39.34,,39.34,0,,egi_value_added:RO:2008:B-N_S95_X_K:AV_PC:NA
+romania,RO,2009,AV_PC,40.34,,40.34,0,,egi_value_added:RO:2009:B-N_S95_X_K:AV_PC:NA
+romania,RO,2010,AV_PC,42.71,,42.71,0,,egi_value_added:RO:2010:B-N_S95_X_K:AV_PC:NA
+romania,RO,2011,AV_PC,40.75,,40.75,0,,egi_value_added:RO:2011:B-N_S95_X_K:AV_PC:NA
+romania,RO,2012,AV_PC,45.47,,45.47,0,,egi_value_added:RO:2012:B-N_S95_X_K:AV_PC:NA
+romania,RO,2013,AV_PC,45.05,,45.05,0,,egi_value_added:RO:2013:B-N_S95_X_K:AV_PC:NA
+romania,RO,2014,AV_PC,43.9,,43.9,0,,egi_value_added:RO:2014:B-N_S95_X_K:AV_PC:NA
+romania,RO,2015,AV_PC,43.87,,43.87,0,,egi_value_added:RO:2015:B-N_S95_X_K:AV_PC:NA
+romania,RO,2016,AV_PC,43.97,,43.97,0,,egi_value_added:RO:2016:B-N_S95_X_K:AV_PC:NA
+romania,RO,2017,AV_PC,44.18,,44.18,0,,egi_value_added:RO:2017:B-N_S95_X_K:AV_PC:NA
+romania,RO,2018,AV_PC,44.72,,44.72,0,,egi_value_added:RO:2018:B-N_S95_X_K:AV_PC:NA
+romania,RO,2019,AV_PC,42.61,,42.61,0,,egi_value_added:RO:2019:B-N_S95_X_K:AV_PC:NA
+romania,RO,2020,AV_PC,42.47,,42.47,0,,egi_value_added:RO:2020:B-N_S95_X_K:AV_PC:NA
+romania,RO,2021,AV_PC,41.74,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:RO:2021:B-N_S95_X_K:AV_PC:NA
+romania,RO,2022,AV_PC,41.61,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:RO:2022:B-N_S95_X_K:AV_PC:NA
+romania,RO,2023,AV_PC,41.25,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:RO:2023:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2008,AV_PC,16.5,,16.5,0,,egi_value_added:SI:2008:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2009,AV_PC,16.46,,16.46,0,,egi_value_added:SI:2009:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2010,AV_PC,17.05,,17.05,0,,egi_value_added:SI:2010:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2011,AV_PC,19.21,,19.21,0,,egi_value_added:SI:2011:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2012,AV_PC,20.36,,20.36,0,,egi_value_added:SI:2012:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2013,AV_PC,21.94,,21.94,0,,egi_value_added:SI:2013:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2014,AV_PC,24.09,,24.09,0,,egi_value_added:SI:2014:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2015,AV_PC,26.31,,26.31,0,,egi_value_added:SI:2015:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2016,AV_PC,27.28,,27.28,0,,egi_value_added:SI:2016:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2017,AV_PC,27.23,,27.23,0,,egi_value_added:SI:2017:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2018,AV_PC,27.99,,27.99,0,,egi_value_added:SI:2018:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2019,AV_PC,27.83,,27.83,0,,egi_value_added:SI:2019:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2020,AV_PC,27.79,,27.79,0,,egi_value_added:SI:2020:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2021,AV_PC,27.33,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SI:2021:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2022,AV_PC,28.42,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SI:2022:B-N_S95_X_K:AV_PC:NA
+slovenia,SI,2023,AV_PC,27.41,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SI:2023:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2008,AV_PC,41.65,,41.65,0,,egi_value_added:SK:2008:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2009,AV_PC,43.31,,43.31,0,,egi_value_added:SK:2009:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2010,AV_PC,36.47,,36.47,0,,egi_value_added:SK:2010:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2011,AV_PC,38.23,,38.23,0,,egi_value_added:SK:2011:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2012,AV_PC,39.93,,39.93,0,,egi_value_added:SK:2012:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2013,AV_PC,35.44,,35.44,0,,egi_value_added:SK:2013:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2014,AV_PC,43.59,,43.59,0,,egi_value_added:SK:2014:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2015,AV_PC,45.83,,45.83,0,,egi_value_added:SK:2015:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2016,AV_PC,48.07,,48.07,0,,egi_value_added:SK:2016:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2017,AV_PC,48.14,,48.14,0,,egi_value_added:SK:2017:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2018,AV_PC,46.99,,46.99,0,,egi_value_added:SK:2018:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2019,AV_PC,46.31,,46.31,0,,egi_value_added:SK:2019:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2020,AV_PC,45.76,,45.76,0,,egi_value_added:SK:2020:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2021,AV_PC,49.43,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SK:2021:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2022,AV_PC,51.52,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SK:2022:B-N_S95_X_K:AV_PC:NA
+slovakia,SK,2023,AV_PC,50.29,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_value_added:SK:2023:B-N_S95_X_K:AV_PC:NA
+austria,AT,2008,EMP_PC,18.67,,18.67,0,,egi_employment:AT:2008:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2009,EMP_PC,18.69,,18.69,0,,egi_employment:AT:2009:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2010,EMP_PC,18.78,,18.78,0,,egi_employment:AT:2010:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2011,EMP_PC,19.45,,19.45,0,,egi_employment:AT:2011:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2012,EMP_PC,19.26,,19.26,0,,egi_employment:AT:2012:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2013,EMP_PC,19.45,,19.45,0,,egi_employment:AT:2013:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2014,EMP_PC,19.75,,19.75,0,,egi_employment:AT:2014:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2015,EMP_PC,19.9,,19.9,0,,egi_employment:AT:2015:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2016,EMP_PC,20.39,,20.39,0,,egi_employment:AT:2016:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2017,EMP_PC,20.88,,20.88,0,,egi_employment:AT:2017:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2018,EMP_PC,21.01,,21,-0.01,,egi_employment:AT:2018:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2019,EMP_PC,20.92,,20.92,0,,egi_employment:AT:2019:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2020,EMP_PC,21.02,,21.01,-0.01,,egi_employment:AT:2020:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2021,EMP_PC,18.2,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:AT:2021:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2022,EMP_PC,18.24,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:AT:2022:B-N_S95_X_K:EMP_PC:NA
+austria,AT,2023,EMP_PC,18.33,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:AT:2023:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2008,EMP_PC,27.35,,27.35,0,,egi_employment:CZ:2008:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2009,EMP_PC,26.99,,26.99,0,,egi_employment:CZ:2009:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2010,EMP_PC,26.87,,26.87,0,,egi_employment:CZ:2010:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2011,EMP_PC,27.27,,27.27,0,,egi_employment:CZ:2011:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2012,EMP_PC,26.68,,26.68,0,,egi_employment:CZ:2012:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2013,EMP_PC,26.67,,26.67,0,,egi_employment:CZ:2013:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2014,EMP_PC,26.81,,26.81,0,,egi_employment:CZ:2014:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2015,EMP_PC,26.83,,26.83,0,,egi_employment:CZ:2015:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2016,EMP_PC,27.62,,27.62,0,,egi_employment:CZ:2016:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2017,EMP_PC,28.03,,28.03,0,,egi_employment:CZ:2017:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2018,EMP_PC,28.31,,28.31,0,,egi_employment:CZ:2018:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2019,EMP_PC,28.4,,28.4,0,,egi_employment:CZ:2019:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2020,EMP_PC,28.46,,28.46,0,,egi_employment:CZ:2020:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2021,EMP_PC,27.9,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:CZ:2021:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2022,EMP_PC,28.12,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:CZ:2022:B-N_S95_X_K:EMP_PC:NA
+czechia,CZ,2023,EMP_PC,27.51,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:CZ:2023:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2008,EMP_PC,12.03,,12.03,0,,egi_employment:DE:2008:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2009,EMP_PC,9.13,,9.13,0,,egi_employment:DE:2009:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2010,EMP_PC,9.92,,9.92,0,,egi_employment:DE:2010:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2011,EMP_PC,10.29,,10.29,0,,egi_employment:DE:2011:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2012,EMP_PC,11.59,,11.59,0,,egi_employment:DE:2012:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2013,EMP_PC,12.22,,12.22,0,,egi_employment:DE:2013:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2014,EMP_PC,11.66,,11.66,0,,egi_employment:DE:2014:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2015,EMP_PC,10.84,,10.84,0,,egi_employment:DE:2015:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2016,EMP_PC,11.19,,11.19,0,,egi_employment:DE:2016:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2017,EMP_PC,11.93,,11.93,0,,egi_employment:DE:2017:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2018,EMP_PC,11.88,,11.88,0,,egi_employment:DE:2018:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2019,EMP_PC,12.1,,12.1,0,,egi_employment:DE:2019:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2020,EMP_PC,12.85,,12.85,0,,egi_employment:DE:2020:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2021,EMP_PC,10.23,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:DE:2021:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2022,EMP_PC,11.26,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:DE:2022:B-N_S95_X_K:EMP_PC:NA
+germany,DE,2023,EMP_PC,12.15,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:DE:2023:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2010,EMP_PC,9.75,,9.75,0,,egi_employment:HR:2010:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2011,EMP_PC,11.52,,11.52,0,,egi_employment:HR:2011:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2012,EMP_PC,12.6,,12.6,0,,egi_employment:HR:2012:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2013,EMP_PC,12.73,,12.73,0,,egi_employment:HR:2013:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2014,EMP_PC,13.32,,13.32,0,,egi_employment:HR:2014:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2015,EMP_PC,15.31,,15.31,0,,egi_employment:HR:2015:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2016,EMP_PC,12.98,,12.98,0,,egi_employment:HR:2016:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2017,EMP_PC,16.53,,16.53,0,,egi_employment:HR:2017:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2018,EMP_PC,18.24,,18.24,0,,egi_employment:HR:2018:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2019,EMP_PC,17.43,,17.43,0,,egi_employment:HR:2019:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2020,EMP_PC,17.02,,17.02,0,,egi_employment:HR:2020:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2021,EMP_PC,20.97,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HR:2021:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2022,EMP_PC,21.71,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HR:2022:B-N_S95_X_K:EMP_PC:NA
+croatia,HR,2023,EMP_PC,21.77,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HR:2023:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2008,EMP_PC,23.78,,23.78,0,,egi_employment:HU:2008:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2009,EMP_PC,24.24,,24.24,0,,egi_employment:HU:2009:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2010,EMP_PC,24.71,,24.71,0,,egi_employment:HU:2010:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2011,EMP_PC,25.79,,25.79,0,,egi_employment:HU:2011:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2012,EMP_PC,26.02,,26.02,0,,egi_employment:HU:2012:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2013,EMP_PC,26.41,,26.41,0,,egi_employment:HU:2013:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2014,EMP_PC,26.41,,26.41,0,,egi_employment:HU:2014:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2015,EMP_PC,26,,26,0,,egi_employment:HU:2015:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2016,EMP_PC,25.71,,25.71,0,,egi_employment:HU:2016:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2017,EMP_PC,26.12,,26.12,0,,egi_employment:HU:2017:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2018,EMP_PC,25.96,,25.96,0,,egi_employment:HU:2018:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2019,EMP_PC,25.08,,25.08,0,,egi_employment:HU:2019:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2020,EMP_PC,24.79,,24.79,0,,egi_employment:HU:2020:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2021,EMP_PC,22.95,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HU:2021:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2022,EMP_PC,22.64,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HU:2022:B-N_S95_X_K:EMP_PC:NA
+hungary,HU,2023,EMP_PC,23.64,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:HU:2023:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2008,EMP_PC,22.36,,22.36,0,,egi_employment:PL:2008:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2009,EMP_PC,22.84,,22.84,0,,egi_employment:PL:2009:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2010,EMP_PC,24.27,,24.27,0,,egi_employment:PL:2010:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2011,EMP_PC,25.38,,25.38,0,,egi_employment:PL:2011:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2012,EMP_PC,25.47,,25.47,0,,egi_employment:PL:2012:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2013,EMP_PC,26.46,,26.46,0,,egi_employment:PL:2013:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2014,EMP_PC,27.57,,27.57,0,,egi_employment:PL:2014:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2015,EMP_PC,28.8,,28.8,0,,egi_employment:PL:2015:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2016,EMP_PC,29.32,,29.32,0,,egi_employment:PL:2016:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2017,EMP_PC,30.39,,30.39,0,,egi_employment:PL:2017:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2018,EMP_PC,30.19,,30.19,0,,egi_employment:PL:2018:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2019,EMP_PC,31.77,,31.77,0,,egi_employment:PL:2019:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2020,EMP_PC,20.13,,30.87,10.74,,egi_employment:PL:2020:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2021,EMP_PC,20,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:PL:2021:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2022,EMP_PC,21.11,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:PL:2022:B-N_S95_X_K:EMP_PC:NA
+poland,PL,2023,EMP_PC,20.35,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:PL:2023:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2008,EMP_PC,22.22,,22.22,0,,egi_employment:RO:2008:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2009,EMP_PC,24.35,,24.35,0,,egi_employment:RO:2009:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2010,EMP_PC,25.4,,25.4,0,,egi_employment:RO:2010:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2011,EMP_PC,22.01,,22.01,0,,egi_employment:RO:2011:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2012,EMP_PC,25.81,,25.81,0,,egi_employment:RO:2012:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2013,EMP_PC,26,,26,0,,egi_employment:RO:2013:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2014,EMP_PC,26.89,,26.89,0,,egi_employment:RO:2014:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2015,EMP_PC,27.07,,27.07,0,,egi_employment:RO:2015:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2016,EMP_PC,27.64,,27.64,0,,egi_employment:RO:2016:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2017,EMP_PC,28.79,,28.79,0,,egi_employment:RO:2017:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2018,EMP_PC,29.22,,29.22,0,,egi_employment:RO:2018:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2019,EMP_PC,28.59,,28.59,0,,egi_employment:RO:2019:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2020,EMP_PC,28.94,,28.94,0,,egi_employment:RO:2020:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2021,EMP_PC,26.58,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:RO:2021:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2022,EMP_PC,27.22,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:RO:2022:B-N_S95_X_K:EMP_PC:NA
+romania,RO,2023,EMP_PC,26.94,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:RO:2023:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2008,EMP_PC,12.04,,12.04,0,,egi_employment:SI:2008:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2009,EMP_PC,11.89,,11.89,0,,egi_employment:SI:2009:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2010,EMP_PC,12.48,,12.48,0,,egi_employment:SI:2010:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2011,EMP_PC,14.25,,14.25,0,,egi_employment:SI:2011:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2012,EMP_PC,15.19,,15.19,0,,egi_employment:SI:2012:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2013,EMP_PC,16.09,,16.09,0,,egi_employment:SI:2013:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2014,EMP_PC,19.25,,19.25,0,,egi_employment:SI:2014:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2015,EMP_PC,20.49,,20.49,0,,egi_employment:SI:2015:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2016,EMP_PC,22.07,,22.07,0,,egi_employment:SI:2016:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2017,EMP_PC,22.31,,22.31,0,,egi_employment:SI:2017:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2018,EMP_PC,23.38,,23.38,0,,egi_employment:SI:2018:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2019,EMP_PC,23.49,,23.49,0,,egi_employment:SI:2019:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2020,EMP_PC,23.39,,23.39,0,,egi_employment:SI:2020:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2021,EMP_PC,22.55,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SI:2021:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2022,EMP_PC,22.39,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SI:2022:B-N_S95_X_K:EMP_PC:NA
+slovenia,SI,2023,EMP_PC,22.44,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SI:2023:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2008,EMP_PC,32.65,,32.65,0,,egi_employment:SK:2008:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2009,EMP_PC,33.61,,33.61,0,,egi_employment:SK:2009:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2010,EMP_PC,22.43,,22.43,0,,egi_employment:SK:2010:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2011,EMP_PC,25.02,,25.02,0,,egi_employment:SK:2011:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2012,EMP_PC,26.81,,26.81,0,,egi_employment:SK:2012:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2013,EMP_PC,22.38,,22.38,0,,egi_employment:SK:2013:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2014,EMP_PC,25.5,,25.5,0,,egi_employment:SK:2014:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2015,EMP_PC,25.97,,25.97,0,,egi_employment:SK:2015:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2016,EMP_PC,28.47,,28.47,0,,egi_employment:SK:2016:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2017,EMP_PC,28.67,,28.67,0,,egi_employment:SK:2017:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2018,EMP_PC,28.37,,28.37,0,,egi_employment:SK:2018:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2019,EMP_PC,27.99,,27.99,0,,egi_employment:SK:2019:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2020,EMP_PC,28.25,,28.25,0,,egi_employment:SK:2020:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2021,EMP_PC,27.23,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SK:2021:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2022,EMP_PC,28.45,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SK:2022:B-N_S95_X_K:EMP_PC:NA
+slovakia,SK,2023,EMP_PC,27.98,,,,"2021+: fats_activ publishes no B-N_S95_X_K aggregate, so the EGI value is not reproducible from the acquired FATS cells",egi_employment:SK:2023:B-N_S95_X_K:EMP_PC:NA

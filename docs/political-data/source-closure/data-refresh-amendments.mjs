@@ -284,6 +284,28 @@ export const DATA_REFRESH_RUNS = {
       'src/data/fdi/raw/pos_partner.json',
     ],
   },
+  'eurostat-fats-20261130': {
+    approved_on: '2026-11-30', unit: 'eurostat-fats', allow_new_paths: true,
+    verification: 'eurostat-fats: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/fats/fats_manifest.json',
+      'src/data/fats/fats_observations.json',
+      'src/data/fats/raw/activ_aggregate.json',
+      'src/data/fats/raw/activ_controlling.json',
+      'src/data/fats/raw/ctrl_detail.json',
+      'src/data/fats/raw/egi_employment.json',
+      'src/data/fats/raw/egi_value_added.json',
+      'src/data/fats/raw/g1a08_controlling_a.json',
+      'src/data/fats/raw/g1a08_controlling_b.json',
+      'src/data/fats/raw/g1a08_groups.json',
+      'src/data/fats/raw/g1a08_totals_a.json',
+      'src/data/fats/raw/g1a08_totals_b.json',
+      'src/data/fats/raw/g1b08_detail.json',
+      'src/data/fats/raw/sbs_ebs_totals.json',
+      'src/data/fats/raw/sbs_hist_totals.json',
+    ],
+  },
 };
 // A run may add new files only if it declares allow_new_paths, and only within these descriptive locations., and only within these descriptive locations.
 export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|regional)\/full\/[^/*?[\]{}]+\.(json|csv)$/, /^src\/data\/data-coverage\/historical_recovery_inventory\.json$/, /^public\/research-data\/historical_recovery_inventory\.json$/,
@@ -293,7 +315,10 @@ export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|reg
   /^src\/data\/historical\/annual_single_vintage_reference\.json$/, /^public\/research-data\/annual_single_vintage_reference\.json$/,
   // eurostat-fdi-20261128 (owner approval 2026-11-28): exactly the FDI store, its manifest and the nine archived responses.
   /^src\/data\/fdi\/fdi_(observations|manifest)\.json$/, /^src\/data\/fdi\/raw\/(pos|flow)_(aggregate|partner|activity)\.json$/, /^src\/data\/fdi\/raw\/(indicators|bmd3_pos|bmd3_flow)\.json$/];
-export const newPathAllowed = (runId, file) => Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
+export const newPathAllowed = (runId, file) => {
+  if (runId === 'eurostat-fats-20261130') return file.startsWith('src/data/fats/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
+  return Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
+};
 const flags = ['formal_model_input_change_allowed', 'frozen_snapshot_change_allowed', 'political_data_change_allowed', 'model_change_allowed', 'research_gate_change_allowed', 'release_version_change_allowed'];
 export function approvedDataRefreshFiles(records) {
   const approved = new Map(), problems = [];

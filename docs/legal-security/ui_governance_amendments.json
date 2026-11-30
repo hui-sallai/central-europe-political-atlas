@@ -5872,6 +5872,75 @@
       "status": "owner_approved",
       "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30.",
       "created_at": "2026-11-30"
+    },
+    {
+      "amendment_id": "codex-inward-fats-presentation-2026-11-30",
+      "baseline": "7dfbfa8231b29c09eb92d056821dec1d01504c15",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/CountryResearchProfile.tsx",
+          "sha256": "c556c8f814a2bd6d66b0e6b95bc68d7a27a9d82a5bff0f1b1f429f1d0038f7ed",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "d066c16ef9252d975564fc93d3042792b1877a56f76f671be62cdbd5e9c6aa4e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataRefreshTransparency.tsx",
+          "sha256": "c6cc2afa12a86b76f49a2604169decded02bf5f7676bd05f94a396a9a5a7f7fa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FatsActivityContext.tsx",
+          "sha256": "26a7ed8483a464aa0fdbb6efc75f02517d1f9c1ed3db314e6fa81e32f0c45a74",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FatsExplorer.tsx",
+          "sha256": "93b734e7c9341602104a865586c0e56b1a914577c51ab47e5a69303ce2f17b3e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "579b91aa69087e57255d63dddec74d0a634e3a05fb60f3f08f79be79ba171a6e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fatsFdiContext.ts",
+          "sha256": "d6604545ffa4e8ff4ae2c19aed995b129650c7d80ded9eb12c37b110af0e87c9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fatsLabels.ts",
+          "sha256": "8186be05c89929019afe5cd081e884289dfc0d21b093f6e45521f68ea50188bd",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fatsNavigation.ts",
+          "sha256": "85d3035fb9bf885207664ad82faf28d9c57aa451d6750495954ddbfc3f507c26",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fatsResearch.ts",
+          "sha256": "1b4d4a7c3499983fd263eea31c9b4c87d5dae9a01182d0a704b7dc1a3315eff8",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "14bec3f2edcac87e4e888611970f78d7144201461a03e3b4501609e7b5637f45",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner, explicit approval of the eleven exact inward-FATS presentation hashes and the presentation-count guard.",
+      "created_at": "2026-11-30"
     }
   ]
 }

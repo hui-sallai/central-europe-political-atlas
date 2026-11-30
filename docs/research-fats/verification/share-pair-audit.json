@@ -1,0 +1,296 @@
+{
+  "above_original_tolerance": 13,
+  "audited_layers": {
+    "ifats_ebs": {
+      "definition_or_population_mismatch": 767,
+      "population_unverified": 144,
+      "qualified_parent_only": 1884,
+      "strict": 4346,
+      "unavailable": 531
+    },
+    "ifats_fats": {
+      "definition_or_population_mismatch": 2867,
+      "population_unverified": 331,
+      "strict": 16040,
+      "unavailable": 1529
+    },
+    "ifats_pre2008": {
+      "reference_only": 1606,
+      "unavailable": 207
+    }
+  },
+  "bounded_controller_computed": 83057,
+  "bounded_controller_pairs": 111391,
+  "candidate_sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+  "common_examples": {
+    "ifats_ebs|B-S_X_O_S94|EMP_NR": {
+      "EU8": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "HU_CZ": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "HU_RO_RS": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ]
+      },
+      "V4": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": []
+      },
+      "all_ten": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": []
+      }
+    },
+    "ifats_ebs|C29_C30|EMP_NR": {
+      "EU8": {
+        "published": [],
+        "qualified_parent_only": [],
+        "strict": []
+      },
+      "HU_CZ": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "strict": []
+      },
+      "HU_RO_RS": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "strict": []
+      },
+      "V4": {
+        "published": [
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "qualified_parent_only": [],
+        "strict": []
+      },
+      "all_ten": {
+        "published": [],
+        "qualified_parent_only": [],
+        "strict": []
+      }
+    },
+    "ifats_fats|B-N_S95_X_K|V16110": {
+      "EU8": {
+        "published": [
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020"
+        ],
+        "qualified_parent_only": [],
+        "strict": [
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020"
+        ]
+      },
+      "HU_CZ": {
+        "published": [
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020"
+        ],
+        "qualified_parent_only": [],
+        "strict": [
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020"
+        ]
+      },
+      "HU_RO_RS": {
+        "published": [],
+        "qualified_parent_only": [],
+        "strict": []
+      },
+      "V4": {
+        "published": [
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020"
+        ],
+        "qualified_parent_only": [],
+        "strict": []
+      },
+      "all_ten": {
+        "published": [],
+        "qualified_parent_only": [],
+        "strict": []
+      }
+    }
+  },
+  "controller_queries": {
+    "activ_controlling/activ_aggregate": 10564,
+    "ctrl_detail/ctrl_detail": 1664,
+    "g1b08_detail/g1b08_detail": 4854
+  },
+  "egi_reference_rows": 284,
+  "exact_published_table_differences": 15,
+  "fdi_counterpart_scope_rows": 1427,
+  "full_audit_files": {
+    "all-candidate-controller-pairs.csv": {
+      "rows": 111391,
+      "sha256": "34feb42073a2ccf38d6f639ec938bca5832e54f1d25087dd23004a910bd87dd8"
+    },
+    "common-periods.csv": {
+      "rows": 3080,
+      "sha256": "ff35eb337dd62bef4ca220f7cbdfa8c45e221749973e08981941d09d99afa3e9"
+    },
+    "controller-pairs.csv": {
+      "rows": 17082,
+      "sha256": "32fec677b57fd8436b8c6d491394ed8881c4cf6fef95b272e83552c89d000d4f"
+    },
+    "core-pairs.csv": {
+      "rows": 30252,
+      "sha256": "e89688484859da7a4e2da1bb305b24e498f5ae1e553d56ab20d6d66afce06933"
+    },
+    "egi-official-reference.csv": {
+      "rows": 284,
+      "sha256": "ca8f00b3b191b5b4d00a8cbda19e7e0bd5fed98d2f43d83e1dc6ead627ea8a61"
+    },
+    "fdi-fats-counterparts.csv": {
+      "rows": 1427,
+      "sha256": "5570ef1e54081ec15e42f3267cf50f9634c9615a41a4f38f249e4a0dc2f0b24e"
+    },
+    "poland-populations.csv": {
+      "rows": 17,
+      "sha256": "2b270ad51c233886d4ae45b6e28b0741a2ece7130c54c3a08f1a01501abd85b6"
+    },
+    "published-table-differences.csv": {
+      "rows": 15,
+      "sha256": "cff408a082a4b5fd8c754fc386d9b8827ec6f953c169fe3958173cd9083fe274"
+    }
+  },
+  "original_controller_pair_rows": 17082,
+  "original_controller_percentages": 15070,
+  "original_controller_rows_without_candidate_pair": 0,
+  "original_group_strict_lists_changed": 28,
+  "original_rows_reclassified_as_strict": 0,
+  "original_share_rows": 28332,
+  "original_shares_computed": 26302,
+  "original_strict_to_other": {
+    "qualified_parent_only": 1210
+  },
+  "policy": "proposed_for_review",
+  "raw_manifest_sha256": "b7947d2377fea44ee8e46415b3b6488998c8fd714c836a4366a6727112f0e8af",
+  "table_overlap": {
+    "ctrl_detail/paired_values": 6417,
+    "g1b08_detail/paired_values": 16895,
+    "g1b08_detail/unequal_exact": 15
+  }
+}

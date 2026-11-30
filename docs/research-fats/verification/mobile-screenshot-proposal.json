@@ -1,0 +1,42 @@
+{
+  "scope": "Six mobile Data Explorer baselines for the new FATS navigation entry. No threshold, workflow, product or release changes.",
+  "verified_presentation_commit": "bea449e1791437640097cc06de089894f94621ea",
+  "files": [
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/data.png",
+      "expected_sha256": "234ea531e94c4ee5fed73c3a72b47f7c9ffc319e93d55c2c413716076c424dc5",
+      "actual_sha256": "5cf81eb56bcd2a7579e9d6a726bf6fb10169a4a92c55fbb9023f3310a37f3592",
+      "diff_sha256": "f2d57b87a51c74cde83f238f13775f94221b47dd30b78643fa60f1ef23201d4c"
+    },
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-light.png",
+      "expected_sha256": "599bd0991c222d4798af5814f8eceb674e4bae9babe718bdff29d54eea69a9f6",
+      "actual_sha256": "f67cf95e31252ef729eafb59db9b5e62956a1abf90f1dce62125bc47c1879431",
+      "diff_sha256": "4b5b7244b742def8dd518af2430f0e31d4d66a8ccb4baad7cd77cb535dfc8991"
+    },
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-dark.png",
+      "expected_sha256": "c91952535cb4cf6faa59af81fe5bdf7e15faeba17353de2617fac93731175968",
+      "actual_sha256": "4c162dabd090b9e8e0198da15199a1b21fb9c958d4293da661cc5ba5b9980a06",
+      "diff_sha256": "38aa256b9feeec51b2e441ef83f7b174416d9598aa11da04e58525ca3920668d"
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/data.png",
+      "expected_sha256": "3a3205a34d4d57bfc8edf24831e1e699576833ffd0e3e0f943ff78317dd2dd17",
+      "actual_sha256": "116b4763c77dd000c881e4aefff90e2329326e0a36af1596532dc3e2402485c5",
+      "diff_sha256": "dc6802bd6e3daa9089c4dfe8d9c6f7431c9be011f24555b26c1e8c6908148af0"
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-data-light.png",
+      "expected_sha256": "79781969aed22132db512f07028163599c937885b154a08fc652fd7d64cd5f04",
+      "actual_sha256": "e8056e7c417f7adcd082c4bb354f5cc3fab28a5b4820e562c70f6ad1ea22c23b",
+      "diff_sha256": "d4659f027462e41da0cd4e60c3d70177b3055ac2e44bd0b13f29797c266f2aba"
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-data-dark.png",
+      "expected_sha256": "c53e3b6e516b2513c5dd1471c16cf044b52c66e480cd432460339ade6c7cac8a",
+      "actual_sha256": "0a9db1ffc1037cf464ec820b1b0ba3cd6fa92e3b27e996d9999b639e8ba7d4f4",
+      "diff_sha256": "6caa56698209312da82b956c11606c134a45c3fef06a522e90e4ee3ff4fdcc2f"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+--- a/scripts/data-refresh/units.mjs
++++ b/scripts/data-refresh/units.mjs
+@@ -5,7 +5,17 @@
+ // Only sources already registered in the pipeline appear here (Eurostat, ECB/BIS via the macro-driver pipeline, SORS via
+ // the Serbia audit + mapping registry). Adding a source family is a separate, owner-approved change.
+
++import { firstIngestionPaths } from "../fats-research/refresh-admission.mjs";
++
+ export const UNITS = {
++  "eurostat-fats": {
++    label: "Eurostat inward FATS, annual descriptive enterprise activity", family: "Eurostat",
++    command: ["node", "scripts/fats-research/refresh-admission.mjs"], offline: { flag: "--offline" },
++    stores: [{ path: "src/data/fats/fats_observations.json", kind: "fats" }],
++    manifest: "src/data/fats/fats_manifest.json", writeSet: firstIngestionPaths, modelLinked: [],
++    validators: ["node scripts/fats-research/refresh-admission.mjs --check-present", "pnpm data-coverage:validate"],
++    note: "One bounded, offline first ingestion. No live or automatic annual refresh is authorized.",
++  },
+   "eurostat-high-frequency": {
+     label: "Eurostat monthly high-frequency series (HICP, industrial production, unemployment, yields, …)",
+     family: "Eurostat",
+@@ -141,6 +151,7 @@
+   "serbia-mfin": ["serbia-mfin"],
+   "single-vintage-reference": ["single-vintage-reference"],
+   "eurostat-fdi": ["eurostat-fdi"],
++  "eurostat-fats": ["eurostat-fats"],
+   "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
+ };
+
+--- a/scripts/data-refresh/lib.mjs
++++ b/scripts/data-refresh/lib.mjs
+@@ -56,7 +56,10 @@
+ // ---------------------------------------------------------------------------------------------------------------
+ const sourceRef = (doc, record) => (doc.series_sources ?? doc.sources ?? []).find((s) => s.source_ref === record.source_ref) ?? {};
+
++import { fatsRefreshRecords } from "../fats-research/refresh-store-adapter.mjs";
++
+ export const ADAPTERS = {
++  fats: fatsRefreshRecords,
+   hf: (doc) => doc.records.map((r) => ({
+     key: r.observation_id, series: `${r.country}:${r.indicator}`, country: r.country, indicator: r.indicator, dataset: r.source_dataset, source: r.source,
+     period: r.period, value: r.value, unit: r.unit, definition: [r.definition_version, r.classification_version, r.index_reference, r.seasonal_adjustment, r.transformation].join("|"),
+--- a/scripts/data-refresh/apply.mjs
++++ b/scripts/data-refresh/apply.mjs
+@@ -15,6 +15,8 @@
+ import { fileURLToPath } from "node:url";
+ import { compareFiles, DECLARED_FORMAL_INPUTS, DEFAULT_TOLERANCE, diffStore, fileSha, findHashPins, LEDGER_PATH, NON_OVERRIDABLE, readJson, seriesFlags, sha256, snapshotCoverage, TOOL_VERSION, verifyLedger } from "./lib.mjs";
+ import { FORBIDDEN_TARGETS, STAGE_VALIDATORS, UNITS } from "./units.mjs";
++
++import { authorizeFirstIngestion } from "../fats-research/refresh-admission.mjs";
+
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+ const args = process.argv.slice(2);
+@@ -47,6 +49,7 @@
+ const selected = plan.units.filter((u) => requested.includes(u.unit));
+ if (!selected.length) { console.log("Nothing to apply (no unit with changes selected)."); process.exit(0); }
+ for (const u of selected) {
++  if (u.unit === "eurostat-fats") authorizeFirstIngestion(root, stage, plan, u, acceptStop);
+   if (UNITS[u.unit].blocked) fail(`${u.unit} is blocked: ${UNITS[u.unit].blocked}`);
+   if (u.run.status !== "ok") fail(`${u.unit}: acquisition ${u.run.status}`);
+   if (u.proposed_action === "hold_for_owner_review" && !acceptStop) fail(`${u.unit} is held for owner review:\n  ${u.stops.join("\n  ")}\nPass --accept-stop "<owner decision>" only after the owner has reviewed and accepted these points.`);
+--- a/.claude/hooks/research-data-writers.json
++++ b/.claude/hooks/research-data-writers.json
+@@ -2,6 +2,7 @@
+   "schema_version": "research-data-writers-v1",
+   "purpose": "Backstop for .claude/hooks/lib/research-data-guard.mjs. `writers` are scripts known to write canonical research stores or research outputs under src/data/** or public/research-data/**; running them (directly, via pnpm, or spawned by a dispatcher) always asks the owner, even where static analysis cannot see the write target. `read_only` are validators that import writer modules but were reviewed and do not write (the static scan would otherwise ask). Entries are matched by repository path, not by name pattern.",
+   "writers": [
++    { "script": "scripts/fats-research/refresh-admission.mjs", "writes": ["src/data/fats/* (official planner stage only)"] },
+     { "script": "scripts/acquire-eurostat-monthly.mjs", "writes": ["src/data/high-frequency/*", "src/data/analysis/var_readiness.json", "public/research-data/high_frequency_runtime.json"] },
+     { "script": "scripts/acquisition/acquire-macro-drivers.py", "writes": ["src/data/macro-drivers/*"] },
+     { "script": "scripts/acquisition/acquire-ecb-monetary-events.py", "writes": ["src/data/identified-shocks/*"] },

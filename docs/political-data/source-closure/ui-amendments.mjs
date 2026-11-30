@@ -70,6 +70,27 @@ export function approvedMirrorFiles(records) {
   return { approved, problems };
 }
 
+// First inward-FATS publication is scoped to the separately reviewed normalized bytes.
+export const fatsFirstMirror = Object.freeze({
+  source: 'src/data/fats/fats_observations.json',
+  mirror: 'public/research-data/fats_observations.json',
+  sha256: '3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a',
+  run: 'eurostat-fats-20261130',
+  sync: 'eurostat-fats-first-normalized-mirror',
+});
+
+export function firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, actualSource) {
+  const { source, mirror, sha256, run, sync } = fatsFirstMirror;
+  const publication = mirrorSyncs.filter(r => r.sync_id === sync);
+  const admission = dataRefreshes.filter(r => r.run_id === run);
+  if (actualSource !== sha256 || admission.length !== 1 || publication.length !== 1 ||
+      publication[0].files?.length !== 1) return false;
+  const sourcePins = approvedDataRefreshFiles(admission);
+  const mirrorPins = approvedMirrorFiles(publication);
+  return sourcePins.problems.length === 0 && mirrorPins.problems.length === 0 &&
+    sourcePins.added.get(source) === sha256 && mirrorPins.approved.get(mirror) === sha256;
+}
+
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
 export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
@@ -88,6 +109,14 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
   for (const name of Object.keys(baselineFiles)) if (!current.has(name)) failures.push(`Frozen file removed: ${name}`);
   for (const name of currentFiles) {
     const baseHash = baselineFiles[name];
+    if (name === fatsFirstMirror.mirror) {
+      const source = fatsFirstMirror.source;
+      const ok = current.has(source) && hashOf(name) === fatsFirstMirror.sha256 &&
+        firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(source));
+      if (!ok) failures.push('Inward FATS mirror needs its own approval and exact admitted source bytes');
+      else if (baseHash !== fatsFirstMirror.sha256) amended.push(name);
+      continue;
+    }
     if (name === 'package.json' && baseHash) continue; // compared field-by-field by the checkpoint
     const actual = hashOf(name);
     if (baseHash && actual === baseHash) continue;

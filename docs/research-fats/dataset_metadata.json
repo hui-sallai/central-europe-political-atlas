@@ -1,0 +1,557 @@
+{
+ "schema_version": "atlas-fats-dataset-metadata-v1",
+ "generated_by": "scripts/fats-research/analyze-fats.mjs",
+ "datasets": [
+  {
+   "dataset_id": "fats_activ",
+   "title": "Foreign controlled EU enterprises by NACE Rev. 2 activity and country of control (from 2021 onwards)",
+   "doi": "10.2908/FATS_ACTIV",
+   "doi_url": "https://doi.org/10.2908/FATS_ACTIV",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "ifats_ebs",
+   "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+   "years": "2021+",
+   "classification": "NACE Rev. 2",
+   "population": "market producers of NACE Rev. 2 sections B–N, P–R and divisions S95, S96 (total code B-S_X_O_S94)",
+   "unit": "enterprise (Council Regulation (EEC) No 696/93)",
+   "note": "Eurostat inward FATS; source data: national SBS surveys/administrative sources, UCI attribution from business registers, FDI registers, surveys and the EuroGroups Register",
+   "reference_periods_in_dataset": "2021–2024",
+   "update_data": "2026-10-08T11:00:00+0200",
+   "update_structure": "2026-10-08T11:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "RS"
+   ],
+   "atlas_countries_not_in_dataset": [],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 48,
+    "indic_sbs": 19,
+    "c_ctrl": 50,
+    "geo": 32,
+    "TIME_PERIOD": 4
+   },
+   "acquired_queries": [
+    "activ_aggregate",
+    "activ_controlling"
+   ],
+   "records_acquired": 182516,
+   "records_with_value": 156502,
+   "flags_observed": {
+    "b": 3087,
+    "b|C": 558,
+    "d": 14622,
+    "d|C": 3264,
+    "|C": 22192
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "738269e7e87f9e88e5beab852c19284a734eff0ded541f70221da0eff5ff06b8",
+   "constraint_sha256": "c14d32884df46276e09240ed501c8da82f87b4474525e324fca99c49390c00e3",
+   "retrieved_at": "2026-11-29T22:31:39.421Z"
+  },
+  {
+   "dataset_id": "fats_ctrl",
+   "title": "Foreign controlled EU enterprises by detailed breakdown of countries of control (from 2021 onwards)",
+   "doi": "10.2908/FATS_CTRL",
+   "doi_url": "https://doi.org/10.2908/FATS_CTRL",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "ifats_ebs",
+   "framework": "EBS Regulation (EU) 2019/2152; Implementing Regulation (EU) 2020/1197, Table 14",
+   "years": "2021+",
+   "classification": "NACE Rev. 2",
+   "population": "market producers of NACE Rev. 2 sections B–N, P–R and divisions S95, S96 (total code B-S_X_O_S94)",
+   "unit": "enterprise (Council Regulation (EEC) No 696/93)",
+   "note": "as fats_activ; business-economy total by detailed country of control",
+   "reference_periods_in_dataset": "2021–2024",
+   "update_data": "2026-10-08T11:00:00+0200",
+   "update_structure": "2026-11-26T11:00:00+0100",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "RS"
+   ],
+   "atlas_countries_not_in_dataset": [],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 1,
+    "indic_sbs": 19,
+    "c_ctrl": 250,
+    "geo": 32,
+    "TIME_PERIOD": 4
+   },
+   "acquired_queries": [
+    "ctrl_detail"
+   ],
+   "records_acquired": 39488,
+   "records_with_value": 36284,
+   "flags_observed": {
+    "b": 972,
+    "d": 3581,
+    "d|C": 315,
+    "|C": 2889
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "57376bea494d0bc23b6d9559e171a78fc56e25f4ed62161680216ecbb0e90d54",
+   "constraint_sha256": "0cf4d6ed77884842e0db396f74c677259e030a6ebe6f3ed541864d82568870ef",
+   "retrieved_at": "2026-11-29T22:31:39.701Z"
+  },
+  {
+   "dataset_id": "fats_g1a_08",
+   "title": "Foreign control of enterprises by economic activity and a selection of controlling countries (2008-2020)",
+   "doi": "10.2908/FATS_G1A_08",
+   "doi_url": "https://doi.org/10.2908/FATS_G1A_08",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "ifats_fats",
+   "framework": "FATS Regulation (EC) No 716/2007",
+   "years": "2008–2020",
+   "classification": "NACE Rev. 2",
+   "population": "business economy B–N and S95 excluding K (total code B-N_S95_X_K); K reported separately",
+   "unit": "enterprise (Council Regulation (EEC) No 696/93)",
+   "note": "Eurostat inward FATS (historical, Reg. 716/2007)",
+   "reference_periods_in_dataset": "2008–2020",
+   "update_data": "2023-11-03T23:00:00+0100",
+   "update_structure": "2024-04-12T23:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO"
+   ],
+   "atlas_countries_not_in_dataset": [
+    "RS"
+   ],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 130,
+    "indic_sb": 23,
+    "c_ctrl": 55,
+    "geo": 33,
+    "TIME_PERIOD": 13
+   },
+   "acquired_queries": [
+    "g1a08_totals_a",
+    "g1a08_totals_b",
+    "g1a08_groups",
+    "g1a08_controlling_a",
+    "g1a08_controlling_b"
+   ],
+   "records_acquired": 294517,
+   "records_with_value": 254142,
+   "flags_observed": {
+    "b": 12378,
+    "bd": 2167,
+    "bd|C": 258,
+    "bu": 26,
+    "b|C": 1274,
+    "d": 27444,
+    "dp": 319,
+    "du": 9,
+    "d|C": 4560,
+    "p": 5402,
+    "u": 946,
+    "|C": 32233
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "cc448f5ce3a846ed53b72035c9712b173810e1bb124c863f1186901a15e32232",
+   "constraint_sha256": "5366fdef36dc7a7622e8010f40e3831882d6a03f087f5742d1351fa793b70887",
+   "retrieved_at": "2026-11-29T22:31:39.937Z"
+  },
+  {
+   "dataset_id": "fats_g1b_08",
+   "title": "Foreign control of enterprises by controlling countries (2008-2020)",
+   "doi": "10.2908/FATS_G1B_08",
+   "doi_url": "https://doi.org/10.2908/FATS_G1B_08",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "ifats_fats",
+   "framework": "FATS Regulation (EC) No 716/2007",
+   "years": "2008–2020",
+   "classification": "NACE Rev. 2",
+   "population": "business economy B–N and S95 excluding K (total code B-N_S95_X_K); K reported separately",
+   "unit": "enterprise (Council Regulation (EEC) No 696/93)",
+   "note": "as fats_g1a_08; business-economy total by detailed country of control",
+   "reference_periods_in_dataset": "2008–2020",
+   "update_data": "2023-11-03T23:00:00+0100",
+   "update_structure": "2026-11-26T11:00:00+0100",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO"
+   ],
+   "atlas_countries_not_in_dataset": [
+    "RS"
+   ],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 1,
+    "indic_sb": 23,
+    "c_ctrl": 256,
+    "geo": 33,
+    "TIME_PERIOD": 13
+   },
+   "acquired_queries": [
+    "g1b08_detail"
+   ],
+   "records_acquired": 106750,
+   "records_with_value": 94046,
+   "flags_observed": {
+    "b": 7788,
+    "bu": 3,
+    "b|C": 927,
+    "d": 22383,
+    "dp": 554,
+    "du": 6,
+    "d|C": 3156,
+    "p": 799,
+    "u": 113,
+    "|C": 7587
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "a6d7d95e79f80a9e449017174af77bb34ab93ef36689d4ec409dbdcb395bbd3a",
+   "constraint_sha256": "74d6755c0b3cbb192c1625615dd84c7247e46bb46ea95c791f4fce23f455239b",
+   "retrieved_at": "2026-11-29T22:31:40.141Z"
+  },
+  {
+   "dataset_id": "fats_g1a_03",
+   "title": "Foreign control of enterprises by economic activity and a selection of controlling countries (2003-2007)",
+   "doi": "10.2908/FATS_G1A_03",
+   "doi_url": "https://doi.org/10.2908/FATS_G1A_03",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "ifats_pre2008",
+   "framework": "pre-regulation FATS data collection",
+   "years": "2003–2007",
+   "classification": "NACE Rev. 1.1",
+   "population": "sections C–K excluding J (total code C-K_X_J)",
+   "unit": "enterprise",
+   "note": "Eurostat inward FATS (historical, NACE Rev. 1.1)",
+   "reference_periods_in_dataset": "2003–2007",
+   "update_data": "2011-10-19T11:00:00+0200",
+   "update_structure": "2024-10-14T23:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "RO"
+   ],
+   "atlas_countries_not_in_dataset": [
+    "HR",
+    "RS"
+   ],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r1": 117,
+    "indic_sb": 27,
+    "c_ctrl": 51,
+    "geo": 23,
+    "TIME_PERIOD": 5
+   },
+   "acquired_queries": [
+    "g1a03_aggregate"
+   ],
+   "records_acquired": 25831,
+   "records_with_value": 18276,
+   "flags_observed": {
+    "d": 14,
+    "d|C": 4,
+    "u": 325,
+    "|C": 7226
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "dd237098bfbaf8de0c4a1256d6dd44fe77d48df1ac95a430a058f3989615c023",
+   "constraint_sha256": "ec20289cade07261552a6f816d82a4c946aecfaf665134b43ac72f8230befa15",
+   "retrieved_at": "2026-11-29T22:31:40.334Z"
+  },
+  {
+   "dataset_id": "egi_em1",
+   "title": "Employment in Foreign Controlled Enterprises",
+   "doi": "10.2908/EGI_EM1",
+   "doi_url": "https://doi.org/10.2908/EGI_EM1",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "egi_ratio",
+   "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+   "years": "2008–2023 as published",
+   "classification": "NACE Rev. 2",
+   "population": "B-N_S95_X_K as labelled in the dataflow",
+   "unit": "percentage of the business-economy total",
+   "note": "Eurostat economic globalisation indicator: share of persons employed in foreign-controlled enterprises",
+   "reference_periods_in_dataset": "2008–2023",
+   "update_data": "2026-05-28T23:00:00+0200",
+   "update_structure": "2026-09-17T23:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO"
+   ],
+   "atlas_countries_not_in_dataset": [
+    "RS"
+   ],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 1,
+    "indic_sbs": 2,
+    "geo": 29,
+    "TIME_PERIOD": 16
+   },
+   "acquired_queries": [
+    "egi_employment"
+   ],
+   "records_acquired": 275,
+   "records_with_value": 275,
+   "flags_observed": {},
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "4370725c3de1daf60217a43cc78750b1818fc44f676b24a1ee9961424128df90",
+   "constraint_sha256": "b6a07d2c3b3832c17224a3455107311af7b599de278e6e5b41a32db0a1f4f960",
+   "retrieved_at": "2026-11-29T22:31:40.583Z"
+  },
+  {
+   "dataset_id": "egi_va1",
+   "title": "Value Added in Foreign Controlled Enterprises",
+   "doi": "10.2908/EGI_VA1",
+   "doi_url": "https://doi.org/10.2908/EGI_VA1",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "egi_ratio",
+   "framework": "Eurostat economic globalisation indicators derived from inward FATS and SBS",
+   "years": "2008–2023 as published",
+   "classification": "NACE Rev. 2",
+   "population": "B-N_S95_X_K as labelled in the dataflow",
+   "unit": "percentage of the business-economy total",
+   "note": "Eurostat economic globalisation indicator: share of value added of foreign-controlled enterprises",
+   "reference_periods_in_dataset": "2008–2023",
+   "update_data": "2026-05-28T23:00:00+0200",
+   "update_structure": "2026-08-03T23:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO"
+   ],
+   "atlas_countries_not_in_dataset": [
+    "RS"
+   ],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 1,
+    "indic_sbs": 2,
+    "geo": 29,
+    "TIME_PERIOD": 16
+   },
+   "acquired_queries": [
+    "egi_value_added"
+   ],
+   "records_acquired": 275,
+   "records_with_value": 275,
+   "flags_observed": {},
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "34cfe6aefa34b3b338e37bb0c83786f6699d2b11917959783396a00c74704ff2",
+   "constraint_sha256": "534359112a48a8123c3fe826b4892da9bc6c1e64bbcc69d352bc97da88c0cfa4",
+   "retrieved_at": "2026-11-29T22:31:40.783Z"
+  },
+  {
+   "dataset_id": "sbs_ovw_act",
+   "title": "Enterprises by detailed NACE Rev. 2 activity and special aggregates",
+   "doi": "10.2908/SBS_OVW_ACT",
+   "doi_url": "https://doi.org/10.2908/SBS_OVW_ACT",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "sbs_ebs",
+   "framework": "SBS under EBS Regulation (EU) 2019/2152",
+   "years": "2021+",
+   "classification": "NACE Rev. 2",
+   "population": "market producers, as in sbs_ovw_act",
+   "unit": "enterprise",
+   "note": "Eurostat SBS (EBS), used only for the population check",
+   "reference_periods_in_dataset": "2021–2024",
+   "update_data": "2026-09-30T11:00:00+0200",
+   "update_structure": "2026-09-30T11:00:00+0200",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "RS"
+   ],
+   "atlas_countries_not_in_dataset": [],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 920,
+    "indic_sbs": 48,
+    "geo": 37,
+    "TIME_PERIOD": 4
+   },
+   "acquired_queries": [
+    "sbs_ebs_totals"
+   ],
+   "records_acquired": 10504,
+   "records_with_value": 10101,
+   "flags_observed": {
+    "b": 322,
+    "b|C": 7,
+    "e": 8,
+    "|C": 396
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "26cf65b2a929f200b2815fb23d16325e3769e48fb64f935811b4de9964214ee2",
+   "constraint_sha256": "3686225b65920ac7e2d4920210e66505840d20447e1ce4d02600166e2a9467f8",
+   "retrieved_at": "2026-11-29T22:31:41.116Z"
+  },
+  {
+   "dataset_id": "sbs_na_sca_r2",
+   "title": "Annual enterprise statistics for special aggregates of NACE Rev.2 activities (2005-2020)",
+   "doi": "10.2908/SBS_NA_SCA_R2",
+   "doi_url": "https://doi.org/10.2908/SBS_NA_SCA_R2",
+   "institution": "Eurostat (European Commission); national data compiled by the national statistical institutes",
+   "layer": "sbs_hist",
+   "framework": "SBS Regulation (EC) No 295/2008 (historical)",
+   "years": "2005–2020",
+   "classification": "NACE Rev. 2",
+   "population": "as in sbs_na_sca_r2",
+   "unit": "enterprise",
+   "note": "Eurostat SBS (historical), used only for the population check",
+   "reference_periods_in_dataset": "2005–2020",
+   "update_data": "2024-03-01T23:00:00+0100",
+   "update_structure": "2023-12-21T23:00:00+0100",
+   "atlas_countries_in_dataset": [
+    "DE",
+    "AT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "HR",
+    "RO",
+    "RS"
+   ],
+   "atlas_countries_not_in_dataset": [],
+   "dimension_sizes": {
+    "freq": 1,
+    "nace_r2": 110,
+    "indic_sb": 33,
+    "geo": 39,
+    "TIME_PERIOD": 16
+   },
+   "acquired_queries": [
+    "sbs_hist_totals"
+   ],
+   "records_acquired": 42808,
+   "records_with_value": 41724,
+   "flags_observed": {
+    "b": 2422,
+    "b|C": 34,
+    "p": 1504,
+    "|C": 1050
+   },
+   "flag_legend": {
+    "C": "confidential (published empty)",
+    "d": "definition differs",
+    "b": "break in time series",
+    "p": "provisional",
+    "u": "low reliability",
+    "e": "estimated"
+   },
+   "dataflow_sha256": "eb3766946d3e70f2db83530d917593897340ff32d849133a39fb96b0df9ece8d",
+   "constraint_sha256": "6a52862b2ccab0a35e0e93fec4e1a984d8a289153c46d4dcef905606de085042",
+   "retrieved_at": "2026-11-29T22:31:41.349Z"
+  }
+ ]
+}

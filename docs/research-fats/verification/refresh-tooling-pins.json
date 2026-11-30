@@ -1,0 +1,42 @@
+{
+  "schema_version": "atlas-fats-tooling-review-v1",
+  "status": "proposed_not_approved",
+  "files": [
+    {
+      "path": "scripts/fats-research/refresh-admission.mjs",
+      "sha256": "545631f94410c988f96a9edd02ba9d8340ab093ebd0f2c07d6e2e0eb1dba7ba0"
+    },
+    {
+      "path": "scripts/fats-research/refresh-store-adapter.mjs",
+      "sha256": "fbd33c00aed7875cb7aa5a2c4c8f7bc3c7ac6c0df9922ce6646559c013d2131e"
+    },
+    {
+      "path": "scripts/fats-research/acquire-eurostat-fats.mjs",
+      "sha256": "19676347441862d57fb3ae91aabbd0311404ea5d268c2fe3f7f2cb644864f136"
+    },
+    {
+      "path": "scripts/fats-research/build-fats-store.mjs",
+      "sha256": "bcdb47f5621fc441321ab99dd4cb08a299db1d46c967f6e047b422278f536d31"
+    },
+    {
+      "path": "docs/research-fats/verification/refresh-registration.patch",
+      "sha256": "75ee114ec8e62affb201efdc9603ada633d931dccec9311f96b131478c21a0ee"
+    },
+    {
+      "path": "docs/research-fats/verification/post-admission-rule.patch.in",
+      "sha256": "9a83671210f16a6472d9d0e646bd5c581c21a31598061a351888cbf5dc19c539"
+    },
+    {
+      "path": "docs/research-fats/verification/refresh-amendment-template.json",
+      "sha256": "b7f28a251ed288d28fcfbe3215001cec66633915cc4d9997b15b2b79d4392148"
+    },
+    {
+      "path": "docs/research-fats/verification/canonical-admission-plan.json",
+      "sha256": "d765bcb089ab739e8d24badc5f3ee6fb3ea64efe52ad4631e72b1d653d6c3a1d"
+    },
+    {
+      "path": "docs/research-fats/verification/proposed-fats-manifest.json",
+      "sha256": "6eb65b0d41704fa8b7a482cab09e844a0c5d2c227583a798195415a6c63d30ae"
+    }
+  ]
+}

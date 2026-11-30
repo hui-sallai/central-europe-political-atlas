@@ -1,0 +1,29 @@
+{
+  "input_sha256": {
+    "fats": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a",
+    "fdi": "976a4b0b37b288500d056f088c23514d1ba2fc8037971d1a2135b47d0bb59f7c"
+  },
+  "verified": {
+    "numeric": 3741,
+    "unavailable": 1436,
+    "fdi_fats_side_by_side": 112,
+    "counterpart_vs_controlling_economy": 1427
+  },
+  "paired_source_id_stream_sha256": "6d89cc000354093cc2f87cb6489b1cdca7749836d9ee51291da76e4758d8a9b2",
+  "example": {
+    "HU_2024": {
+      "fats_foreign_employment_share_pct": "23.35",
+      "fats_foreign_value_added_share_pct": "41.53",
+      "fats_foreign_manufacturing_value_added_share_pct": "63.65",
+      "fats_foreign_manufacturing_value_added_meur": "22182.65",
+      "fats_foreign_manufacturing_value_added_flag": "",
+      "fdi_inward_position_pct_gdp": "115.5",
+      "fdi_inward_position_pct_gdp_status": "official",
+      "fdi_inward_position_excl_spe_pct_gdp": "52.9",
+      "fdi_inward_position_excl_spe_status": "official",
+      "fdi_inward_position_manufacturing_meur": "50932.9",
+      "fdi_inward_position_manufacturing_status": "official",
+      "fdi_inward_position_all_activities_meur": "238014.7"
+    }
+  }
+}

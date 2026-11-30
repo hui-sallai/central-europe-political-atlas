@@ -4,6 +4,7 @@ import {useEffect,useState} from "react";
 import {localizedRoute,type Locale} from "@/i18n/config";
 import type {Bi,CoverageRow,EventMapping,FundingRecord,InvestmentRecord,Theme,indicatorCatalogue} from "@/lib/thematicResearch";
 import {ThematicCase,type ThematicCaseData} from "./ThematicCase";
+import {FatsActivityContext} from "./FatsActivityContext";
 import {FdiThematicCoverage} from "./FdiThematicCoverage";
 import {ThematicEvidence} from "./ThematicEvidence";
 
@@ -54,6 +55,7 @@ export function ThematicWorkspace({theme,locale,cases,countries,coverage,mapping
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
     {theme.theme_id==="fdi_production_networks" && <FdiThematicCoverage locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
+    {(theme.theme_id==="fdi_production_networks" || theme.theme_id==="industrial_policy_strategic_investment") && <FatsActivityContext countries={countries.filter(c=>active.includes(c.id))} context={theme.theme_id==="fdi_production_networks"?"investment":"industry"} locale={locale}/>}
     {warning&&<p role="alert">{t("Unrecognised country selection. Showing all countries.","无法识别国家选择，现显示全部国家。")}</p>}
     <section><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
     <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="card p-4 text-left" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>

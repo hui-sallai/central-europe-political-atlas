@@ -1,0 +1,106 @@
+{
+  "schema_version": "atlas-inward-fats-presentation-review-v1",
+  "status": "pending_owner_approval",
+  "scope": "Descriptive inward-FATS views in the existing bilingual Data Explorer, country profiles and thematic workspace, including their compact refresh summary.",
+  "proposal_date": "2026-11-30",
+  "canonical_and_mirror_receipt": "docs/research-fats/verification/admission-and-mirror-receipt.json",
+  "presentation": {
+    "amendment_id": "codex-inward-fats-presentation-2026-11-30",
+    "baseline": "7dfbfa8231b29c09eb92d056821dec1d01504c15",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/CountryResearchProfile.tsx",
+        "sha256": "c556c8f814a2bd6d66b0e6b95bc68d7a27a9d82a5bff0f1b1f429f1d0038f7ed",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "d066c16ef9252d975564fc93d3042792b1877a56f76f671be62cdbd5e9c6aa4e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataRefreshTransparency.tsx",
+        "sha256": "c6cc2afa12a86b76f49a2604169decded02bf5f7676bd05f94a396a9a5a7f7fa",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/FatsActivityContext.tsx",
+        "sha256": "26a7ed8483a464aa0fdbb6efc75f02517d1f9c1ed3db314e6fa81e32f0c45a74",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/FatsExplorer.tsx",
+        "sha256": "93b734e7c9341602104a865586c0e56b1a914577c51ab47e5a69303ce2f17b3e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "579b91aa69087e57255d63dddec74d0a634e3a05fb60f3f08f79be79ba171a6e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fatsFdiContext.ts",
+        "sha256": "d6604545ffa4e8ff4ae2c19aed995b129650c7d80ded9eb12c37b110af0e87c9",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fatsLabels.ts",
+        "sha256": "8186be05c89929019afe5cd081e884289dfc0d21b093f6e45521f68ea50188bd",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fatsNavigation.ts",
+        "sha256": "85d3035fb9bf885207664ad82faf28d9c57aa451d6750495954ddbfc3f507c26",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fatsResearch.ts",
+        "sha256": "1b4d4a7c3499983fd263eea31c9b4c87d5dae9a01182d0a704b7dc1a3315eff8",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/refreshProvenance.ts",
+        "sha256": "14bec3f2edcac87e4e888611970f78d7144201461a03e3b4501609e7b5637f45",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "prior_sha256_by_path": {
+    "src/components/CountryResearchProfile.tsx": "2b1c560dbaa7692eee8138a76b74b2ff26df65368785d71dfa2fdcef5e12feb3",
+    "src/components/DataExplorerV11.tsx": "74cb0924ec1a18e179b036b1aecb59c8d9222b622f194b3c3ef0bf46034fa01e",
+    "src/components/DataRefreshTransparency.tsx": "1fde1a834e909d6a4c9132d51f18a04763350c939a72ab770825a9e74a94c02f",
+    "src/components/FatsActivityContext.tsx": null,
+    "src/components/FatsExplorer.tsx": null,
+    "src/components/ThematicWorkspace.tsx": "0c9fd6c33186a3f990eeb2a300e98d51e699a5928b8c396074d16c9e1396d4f1",
+    "src/lib/fatsFdiContext.ts": null,
+    "src/lib/fatsLabels.ts": null,
+    "src/lib/fatsNavigation.ts": null,
+    "src/lib/fatsResearch.ts": null,
+    "src/lib/refreshProvenance.ts": "922e9e657ced5e6c26e77d6d5fffc3f1de44b338ffaa46d756e7ef3222e77507"
+  },
+  "governance_register": {
+    "path": "docs/legal-security/ui_governance_amendments.json",
+    "current_sha256": "fb769739c4ac42cc632bbaeb178388e5c618c0b1f9db71d44ac8128686941846",
+    "conditional_sha256_if_approved": "3204bb20478fa5eb23aa9ed850d312fe336b41d59f37cf3f3fa1ef9fdb7b28cc",
+    "conditional_record_fields": {
+      "approved_by_if_authorized": "Owner, explicit approval of the eleven exact inward-FATS presentation hashes and the presentation-count guard.",
+      "created_at": "2026-11-30"
+    },
+    "decision_required": "Register the presentation amendment only after explicit owner authorization for these exact bytes. Any later decision date or change in the receipt fields requires recalculating the resulting registry digest."
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "before_sha256": "2eb2e575981b09c1a2279819d7c8430f0928503157959e32527fa9375abd02c2",
+    "proposed_sha256": "1e4831c548f3114182ef998474e51c8185169acc2cda1f83a8e813f6dc32bc84",
+    "unique_ui_paths_before": 273,
+    "unique_ui_paths_if_approved": 279,
+    "independently_approved_mirror_paths": 44,
+    "edit": "Change only the unique presentation-path count from 273 to 279."
+  },
+  "authority": "Presentation approval is separate from admission and first normalized mirror publication. Release, push, merge and deployment require their applicable decisions."
+}

@@ -1,0 +1,70 @@
+{
+  "status": "offline_rehearsal_held_for_owner",
+  "research_commit": "7223c1ec2168ddcb7b426d13706c8ee0bd922d8d",
+  "tooling_overlay": "refresh-registration.patch and the proposed FATS writer and adapters",
+  "preview_plan_sha256": "126d6d5c2e6178bec87210ef85578aad7cfff61a895c99a2de1e0872c3db439e",
+  "preview_created_at": "2026-11-30T11:40:51.125Z",
+  "reviewed_scope_sha256": "d765bcb089ab739e8d24badc5f3ee6fb3ea64efe52ad4631e72b1d653d6c3a1d",
+  "proposed_manifest_sha256": "6eb65b0d41704fa8b7a482cab09e844a0c5d2c227583a798195415a6c63d30ae",
+  "official_planner_exit": 3,
+  "stage_validators": [
+    {
+      "command": "node scripts/fats-research/refresh-admission.mjs --check-present",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm data-coverage:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm var:readiness-validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm baseline-definition:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-extension:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-monthly:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm serbia-audit:validate",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/historical-annual/build-single-vintage-reference.mjs --check",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-annual:validate",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/fdi-research/build-fdi-store.mjs --check",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-regional:validate",
+      "status": "pass"
+    }
+  ],
+  "files_added_in_stage": 15,
+  "series": 38234,
+  "numeric_additions": 233362,
+  "revisions": 0,
+  "deletions": 0,
+  "new_series_stops": 38234,
+  "formal_model_impact": "none",
+  "unregistered_side_effects": [],
+  "coverage_reaudit": "not_needed",
+  "canonical_files_written": 0,
+  "ledger_before_and_after_sha256": "b42cdac70d905426e21a4c90b1c60849873dc5023b3277a9119683f78ee173d6",
+  "public_mirror_written": false,
+  "unapproved_apply": "rejected before writes; missing unique owner approval",
+  "use": "This isolated run exercises the normal official planner. The authorized transaction needs a fresh plan against the then-current reviewed baseline; a receipt does not yet exist."
+}

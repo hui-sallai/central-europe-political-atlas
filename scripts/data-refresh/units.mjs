@@ -5,7 +5,17 @@
 // Only sources already registered in the pipeline appear here (Eurostat, ECB/BIS via the macro-driver pipeline, SORS via
 // the Serbia audit + mapping registry). Adding a source family is a separate, owner-approved change.
 
+import { firstIngestionPaths } from "../fats-research/refresh-admission.mjs";
+
 export const UNITS = {
+  "eurostat-fats": {
+    label: "Eurostat inward FATS, annual descriptive enterprise activity", family: "Eurostat",
+    command: ["node", "scripts/fats-research/refresh-admission.mjs"], offline: { flag: "--offline" },
+    stores: [{ path: "src/data/fats/fats_observations.json", kind: "fats" }],
+    manifest: "src/data/fats/fats_manifest.json", writeSet: firstIngestionPaths, modelLinked: [],
+    validators: ["node scripts/fats-research/refresh-admission.mjs --check-present", "pnpm data-coverage:validate"],
+    note: "One bounded, offline first ingestion. No live or automatic annual refresh is authorized.",
+  },
   "eurostat-high-frequency": {
     label: "Eurostat monthly high-frequency series (HICP, industrial production, unemployment, yields, …)",
     family: "Eurostat",
@@ -141,6 +151,7 @@ export const MODES = {
   "serbia-mfin": ["serbia-mfin"],
   "single-vintage-reference": ["single-vintage-reference"],
   "eurostat-fdi": ["eurostat-fdi"],
+  "eurostat-fats": ["eurostat-fats"],
   "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
 };
 

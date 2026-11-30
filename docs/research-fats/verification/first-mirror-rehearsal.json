@@ -1,0 +1,53 @@
+{
+  "status": "proposal_rehearsal_passed",
+  "conditions": 21,
+  "checks": [
+    "exact approved bytes, receipt and exporter publish one memory copy",
+    "no publication registration blocks all mirror writes",
+    "pending publication blocks all mirror writes",
+    "duplicate publication record blocks all mirror writes",
+    "approval for a different public path blocks all mirror writes",
+    "extra raw archive in mirror record blocks all mirror writes",
+    "wrong public pin blocks all mirror writes",
+    "no canonical admission blocks all mirror writes",
+    "proposal-only canonical record blocks all mirror writes",
+    "wrong canonical pin blocks all mirror writes",
+    "missing canonical bytes blocks all mirror writes",
+    "changed canonical bytes blocks all mirror writes",
+    "wrong exporter pin blocks all mirror writes",
+    "missing exporter approval blocks all mirror writes",
+    "failed post-admission/ledger verification blocks all mirror writes",
+    "checkpoint accepts the single exact new mirror",
+    "checkpoint denies absent owner publication registration",
+    "checkpoint denies mirror-only admission",
+    "checkpoint denies mismatched published bytes",
+    "checkpoint checks existing identical mirror against current source",
+    "checkpoint rejects neighboring new raw/metadata exports"
+  ],
+  "patch_sha256": "ce8bbe1fb07819ebb19bbaa015480226b9913db0770e1b7b0e2f25fec3aa131c",
+  "mirror": {
+    "path": "public/research-data/fats_observations.json",
+    "bytes": 7483954,
+    "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a"
+  },
+  "proposed_files": [
+    {
+      "path": "docs/political-data/source-closure/ui-amendments.mjs",
+      "before_sha256": "62eecb6e931ca988d6f671e9d6bb30e38e4838895e509543f82c30e2fb913a47",
+      "after_sha256": "54a0db049ae7d5722fab1a18fba22af0db7b85ddeda1354cc82e522a51725032"
+    },
+    {
+      "path": "scripts/export-research-data.mjs",
+      "before_sha256": "8187e0a525048ddb6910bc48a8fd90009ce76cb7dd5c82ae7110247f64f3f0af",
+      "after_sha256": "8dd28980d68e52f0d41b29b30978364c4b227ade3db17a5ed68986f56ecd9def"
+    },
+    {
+      "path": "tests/tooling/ui-amendment.test.mjs",
+      "before_sha256": "17f94253165c2865d6cc485f6a6ce45eff5bb610a3011e228b422a068a396dce",
+      "after_sha256": "2eb2e575981b09c1a2279819d7c8430f0928503157959e32527fa9375abd02c2"
+    }
+  ],
+  "package_builder_sha256": "85b41adee11740c6bfcd87fe00b44021ca8514f127e240f9e8c902f2a32e3821",
+  "registry_changes_applied": false,
+  "repository_mirror_written": false
+}

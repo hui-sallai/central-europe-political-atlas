@@ -964,6 +964,94 @@
         "approved_on": "2026-11-30",
         "approved_by": "Owner, explicit approval of the exact FDI integration proposal hashes on 2026-11-30."
       }
+    },
+    {
+      "run_id": "eurostat-fats-20261130",
+      "status": "owner_approved",
+      "approved_on": "2026-11-30",
+      "approved_by": "Owner instruction of 2026-11-30 approving the bounded FATS canonical plan d765bcb089ab739e8d24badc5f3ee6fb3ea64efe52ad4631e72b1d653d6c3a1d, its 15 exact file hashes, the linked ledger append and its exclusions.",
+      "unit": "eurostat-fats",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eurostat-fats: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)",
+      "ledger_plan_sha256": "237f48b01b8a25c4fd4d439fc33977bfc4561edb26e7332b2fb8017a4d05f762",
+      "summary": "First bounded Eurostat inward-FATS descriptive store: immutable normalized bytes, source metadata and thirteen retained archives. Scope decisions apply to EGI changes and unmatched SBS rows.",
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "8af682a4efaa93a38dfbe7c915a84f72d9def38aa869322017425559e934f96b"
+        },
+        {
+          "path": "src/data/fats/fats_manifest.json",
+          "sha256": "6eb65b0d41704fa8b7a482cab09e844a0c5d2c227583a798195415a6c63d30ae"
+        },
+        {
+          "path": "src/data/fats/fats_observations.json",
+          "sha256": "3cd4b256ac3e45b8d05aa5fe9002927713277b08d8efdf27501e27e682845e1a"
+        },
+        {
+          "path": "src/data/fats/raw/activ_aggregate.json",
+          "sha256": "562477040d3d7245170716a5583a221f4bb39638d96ebe51d2ffd7b3da9596f6"
+        },
+        {
+          "path": "src/data/fats/raw/activ_controlling.json",
+          "sha256": "805ade2c3e37f77f0bc0d42849571e867973cb53c1a5c607d9ccf36c3c44203d"
+        },
+        {
+          "path": "src/data/fats/raw/ctrl_detail.json",
+          "sha256": "2a7f6b7440e2643470fafe62e05860e6d817562a333262c5d903dd7a411c8e29"
+        },
+        {
+          "path": "src/data/fats/raw/egi_employment.json",
+          "sha256": "41e9a9ff81643395292128578f804a7a3f7bf67937f9bb0068aad2ca9b6b16e7"
+        },
+        {
+          "path": "src/data/fats/raw/egi_value_added.json",
+          "sha256": "c923bdec3a52e112c9cd23d7b3e634a536aed9ce932359a2bc51d0c9d47b461d"
+        },
+        {
+          "path": "src/data/fats/raw/g1a08_controlling_a.json",
+          "sha256": "6680cb783591e6184fc2006018919858c400dcdd5c992e2dc5ba99637d550770"
+        },
+        {
+          "path": "src/data/fats/raw/g1a08_controlling_b.json",
+          "sha256": "0e2f54f47a738cde96de477f571c5d739aa113fe613b74e63a7c9bdd60c18d8c"
+        },
+        {
+          "path": "src/data/fats/raw/g1a08_groups.json",
+          "sha256": "18fbfe00e89b5f7fcb463674246ad1a2d534cac9526e833b1890b7d4ceb6be95"
+        },
+        {
+          "path": "src/data/fats/raw/g1a08_totals_a.json",
+          "sha256": "1a2dba3ee5a95be3d37468e8d27c908b82dd68a49254d469ec88251016808447"
+        },
+        {
+          "path": "src/data/fats/raw/g1a08_totals_b.json",
+          "sha256": "24822079cce9ff481f56cdc30a7b76aa71f57412bce9e55ff86b782a482b690b"
+        },
+        {
+          "path": "src/data/fats/raw/g1b08_detail.json",
+          "sha256": "decb2210a3d66c24d55710d90e2d86c8cddf97ad06dc2c9f65de652cc0c7d50d"
+        },
+        {
+          "path": "src/data/fats/raw/sbs_ebs_totals.json",
+          "sha256": "7c6d1865a6081e2cc129776b3aed40393bea1a90c1ec2abe1a0b34078d3ef056"
+        },
+        {
+          "path": "src/data/fats/raw/sbs_hist_totals.json",
+          "sha256": "be50716fde1c2f5b068e1a7b0197f495bc5d0526ab76dfc2396322aed62a8253"
+        }
+      ],
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "8dd28980d68e52f0d41b29b30978364c4b227ade3db17a5ed68986f56ecd9def",
+        "reason": "Separately approved first public mirror of only the exact admitted normalized inward-FATS bytes; no additions to the v2.0 ZIP."
+      }
     }
   ]
 }

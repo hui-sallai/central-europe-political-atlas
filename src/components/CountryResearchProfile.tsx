@@ -7,6 +7,7 @@ import {useLocale} from '@/i18n/LocaleProvider';
 import {InstitutionalProfile} from "./InstitutionComparison";
 import {ResearchTimeSeriesChart} from './ResearchTimeSeriesChart';
 import {CountryModelSnapshot} from './CountryModelSnapshot';
+import {FatsActivityContext} from "./FatsActivityContext";
 import {CountryFdiStructure} from "./CountryFdiStructure";
 import {CountryObservationValue} from './CountryObservationValue';
 import {SerbiaPublicFinancePanel} from './SerbiaPublicFinancePanel';
@@ -57,6 +58,7 @@ export function CountryResearchProfile({country,electionHistory,electionDates,th
    </div>
 </section>
   <CountryFdiStructure key={country.slug} country={country.slug} locale={locale}/>
+  <FatsActivityContext key={"fats-"+country.slug} countries={[{id:country.slug,name}]} context="country" locale={locale}/>
   <div className="mt-7 grid items-start gap-5 lg:grid-cols-2">
    <section id="institutions" className="editorial-panel p-5 scroll-mt-28"><h2 className="text-xl font-semibold">{t('政治制度','Political institutions')}</h2><InstitutionalProfile country={country} history={electionDates}/><Link className="mt-3 inline-block underline" href={prefix+'/politics/?'+new URLSearchParams({institution_countries:comparisonSlugs.join(',')})+'#institutions'}>{t('比较各国政治制度','Compare political institutions')}</Link></section>
    <section id="elections" className="editorial-panel p-5 scroll-mt-28"><h2 className="text-xl font-semibold">{t('议会选举与历史','Parliamentary election history')}</h2><div className="mt-3">{electionHistory}</div></section>
