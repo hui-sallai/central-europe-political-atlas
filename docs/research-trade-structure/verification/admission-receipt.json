@@ -1,0 +1,101 @@
+{
+  "schema_version": "atlas-trade-admission-receipt-v1",
+  "run_id": "eurostat-comext-products-20261201",
+  "unit": "eurostat-comext-products",
+  "mode": "eurostat-comext-products",
+  "planned_at": "2026-12-01T07:27:52.135Z",
+  "applied_at": "2026-12-01T07:28:17.919Z",
+  "repository_head_at_plan": "ed1bdba7f14f29cb3ecb74c42d978ad9de441e99",
+  "plan_sha256": "964b26ab412d7cb4198f5faa7455fe03253794eb577abd3a809c3876e1f38b0a",
+  "ledger_entry": 12,
+  "previous_entry_sha256": "b71e2033972105f95b8b1225abbf79a52e3d6da84ac808e3ba6c8050b76b1913",
+  "ledger_sha256_at_admission": "8dc9e26154d882fa1811be9cf94a7d3d11c5378b961955f7a12ab4d76c232309",
+  "files": [
+    {
+      "file": "src/data/trade/trade_manifest.json",
+      "change": "added",
+      "new_sha256": "5be4708328fd6f5769c023c575bb1694a308770aca6701aaa9d46efad320d60b"
+    },
+    {
+      "file": "src/data/trade/trade_product_observations.json",
+      "change": "added",
+      "new_sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6"
+    }
+  ],
+  "stores": [
+    {
+      "path": "src/data/trade/trade_product_observations.json",
+      "kind": "trade_products",
+      "tolerance": {
+        "relative": 0.02,
+        "absolute": 0.3
+      },
+      "series": 29924,
+      "new_observations": 681686,
+      "revisions": 0,
+      "revisions_beyond_tolerance": 0,
+      "deletions": 0
+    }
+  ],
+  "formal_model_impact": "none",
+  "stage_validators": [
+    {
+      "command": "node scripts/trade-structure-research/refresh-admission.mjs --check-present",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/fats-research/refresh-admission.mjs --check-present",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm data-coverage:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm var:readiness-validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm baseline-definition:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-extension:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-monthly:validate",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm serbia-audit:validate",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/historical-annual/build-single-vintage-reference.mjs --check",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-annual:validate",
+      "status": "pass"
+    },
+    {
+      "command": "node scripts/fdi-research/build-fdi-store.mjs --check",
+      "status": "pass"
+    },
+    {
+      "command": "pnpm historical-regional:validate",
+      "status": "pass"
+    }
+  ],
+  "stop_conditions_accepted": {
+    "new_series": 29924,
+    "other": 0
+  },
+  "post_apply": "refresh-admission.mjs --check-present failed only on the then-unregistered ledger pin (expected); after registering 8dc9e261… both --check-admitted and --check-present pass",
+  "not_approved": [
+    "public mirror",
+    "exporter change",
+    "presentation"
+  ]
+}

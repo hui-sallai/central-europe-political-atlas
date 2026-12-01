@@ -57,9 +57,11 @@ export function compareFiles(canonical, staged) {
 const sourceRef = (doc, record) => (doc.series_sources ?? doc.sources ?? []).find((s) => s.source_ref === record.source_ref) ?? {};
 
 import { fatsRefreshRecords } from "../fats-research/refresh-store-adapter.mjs";
+import { tradeRefreshRecords } from "../trade-structure-research/refresh-store-adapter.mjs";
 
 export const ADAPTERS = {
   fats: fatsRefreshRecords,
+  trade_products: tradeRefreshRecords,
   hf: (doc) => doc.records.map((r) => ({
     key: r.observation_id, series: `${r.country}:${r.indicator}`, country: r.country, indicator: r.indicator, dataset: r.source_dataset, source: r.source,
     period: r.period, value: r.value, unit: r.unit, definition: [r.definition_version, r.classification_version, r.index_reference, r.seasonal_adjustment, r.transformation].join("|"),

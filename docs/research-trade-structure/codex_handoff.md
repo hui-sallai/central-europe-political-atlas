@@ -2,14 +2,16 @@
 
 For the Data Explorer, the ten country research profiles, the Trade Network Workbench, the FDI and production networks
 workspace and the industrial-policy / external-exposure workspaces. No new dashboard or standalone workspace. Do not
-implement before the owner admits the store; this task makes no frontend change.
+implement presentation before the owner approves it separately; the store itself is admitted (2026-12-01).
 
 ## 0. Preconditions
 
-1. **Not admitted.** Candidate: `.tmp-trade/candidate/trade_product_observations.json` (rebuild with
-   `node scripts/trade-structure-research/build-trade-store.mjs`; hash in `admission_proposal.json`). After approval it
-   would become `src/data/trade/trade_product_observations.json` through a refresh unit `eurostat-comext-products`
-   (store kind `trade_products`, annual). Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`.
+1. **Admitted 2026-12-01** (run `eurostat-comext-products-20261201`): `src/data/trade/trade_product_observations.json`
+   (sha256 `f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6`) and `src/data/trade/trade_manifest.json`
+   (sources, rights conditions, bilingual disclosure). Refresh unit `eurostat-comext-products`, store kind `trade_products`,
+   annual. There is **no public mirror** (`public/research-data/` has no trade file); a mirror and any presentation each need a
+   separate owner decision. Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`. The public refresh
+   history shows this run by store totals only (no per-series list), like FATS.
 2. Read it through a new read-only accessor in `src/lib/` (display-only; same pattern as the FATS accessor). The admitted
    TOTAL network (`src/data/network/**`, `networkEngine.ts`, which is hash-frozen) is not changed and not merged with
    this store: different source (Comtrade USD vs Comext EUR), different partner set, different years.

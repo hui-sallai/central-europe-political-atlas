@@ -197,6 +197,11 @@ test("preservation: election stores and economic data are unchanged by this iter
       refreshed.set(mirror, digest);
     }
   }
+  // Comext product trade (owner approval 2026-12-01, run eurostat-comext-products-20261201): store, manifest and the ledger
+  // at admission only; no public mirror is approved, so any public trade file stays unexplained.
+  const trade = refreshes.find((r) => r.run_id === "eurostat-comext-products-20261201" && r.status === "owner_approved");
+  assert.ok(trade, "eurostat-comext-products-20261201");
+  for (const f of trade.files) refreshed.set(f.path, f.sha256);
   const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

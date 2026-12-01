@@ -1,0 +1,51 @@
+{
+  "schema_version": "atlas-trade-first-ingestion-review-v1",
+  "unit": "eurostat-comext-products",
+  "run_id": "eurostat-comext-products-20261201",
+  "source_manifest_sha256": "23c616194927535bb762ad1c2499daa7298103f03960df1026012007efd7d58f",
+  "candidate_sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6",
+  "files": [
+    {
+      "path": "src/data/trade/trade_manifest.json",
+      "bytes": 36385,
+      "sha256": "5be4708328fd6f5769c023c575bb1694a308770aca6701aaa9d46efad320d60b"
+    },
+    {
+      "path": "src/data/trade/trade_product_observations.json",
+      "bytes": 21909713,
+      "sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6"
+    }
+  ],
+  "governance": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "scope_module": "docs/political-data/source-closure/data-refresh-amendments.mjs",
+    "verification": "eurostat-comext-products: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)",
+    "proposed_new_path_scope": [
+      "src/data/trade/trade_manifest.json",
+      "src/data/trade/trade_product_observations.json"
+    ],
+    "allowed_existing_change": "src/data/data-refresh/refresh_ledger.jsonl",
+    "formal_model_input_change_allowed": false,
+    "frozen_snapshot_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "research_gate_change_allowed": false,
+    "release_version_change_allowed": false,
+    "mirror_publication_allowed": false,
+    "exporter_change_allowed": false,
+    "presentation_allowed": false
+  },
+  "ledger_proposal": {
+    "schema_version": "data-refresh-ledger-entry-v1",
+    "tool_version": "data-refresh-v1",
+    "run_id": "eurostat-comext-products-20261201",
+    "mode": "eurostat-comext-products",
+    "previous_entry_sha256": "b71e2033972105f95b8b1225abbf79a52e3d6da84ac808e3ba6c8050b76b1913",
+    "previous_file_sha256": "8af682a4efaa93a38dfbe7c915a84f72d9def38aa869322017425559e934f96b",
+    "unit": "eurostat-comext-products",
+    "revised": 0,
+    "deleted": 0,
+    "numerical_new_records": 681686,
+    "formal_model_impact": "none"
+  }
+}

@@ -1,9 +1,16 @@
-# Product-level merchandise trade — research layer (staged, not admitted)
+# Product-level merchandise trade — research layer (bounded store admitted 2026-12-01)
 
 Owner brief 2026-12-01 ("International trade structure, product specialisation and industrial exposure"). Research branch
 `research/claude-product-trade-structure`, based on main `8ded272` (PR #15 merged; FATS store and mirror `3cd4b256…`,
 FDI store and mirror `976a4b0b…`, both re-verified against production). The data are staged only. No file under `src/data/**`
 or `public/research-data/**` changes, and the admitted TOTAL-goods network is not refreshed. No estimator is run.
+
+**Admission (owner approval 2026-12-01, "批准纳入候选数据库").** The bounded candidate was admitted through the official refresh
+pipeline as run `eurostat-comext-products-20261201` (unit `eurostat-comext-products`, store kind `trade_products`): exactly
+`src/data/trade/trade_product_observations.json` (681,686 rows, sha256 `f5328570…`) and `src/data/trade/trade_manifest.json`
+(sha256 `5be47083…`), rebuilt offline from the hash-pinned archive in `raw/`, plus ledger entry 12 (ledger at admission
+`8dc9e261…`, plan `964b26ab…`). The raw responses stay in `raw/`; the manifest points to them. No public mirror, exporter change
+or presentation is approved. Evidence: `verification/canonical-admission-plan.json`, `verification/admission-receipt.json`.
 
 ## 1. What existed and what this layer adds
 
@@ -104,8 +111,8 @@ UN Comtrade product data was **not** acquired. The host of its current terms is 
 ## 6. Store, admission proposal and handoff
 
 - **Full staged store** (gitignored): `.tmp-trade/trade_staged_observations.json`, 1,813,182 rows, sha256 `6b3b99e6…`.
-- **Bounded candidate** (`admission_proposal.json`, status `proposed_not_approved`): `.tmp-trade/candidate/trade_product_observations.json`, 681,686 rows, 21.9 MB, sha256 `f5328570…`. It would become refresh unit `eurostat-comext-products`, store kind `trade_products`.
-- **Public mirror:** none proposed. If one is approved, splitting it by reporter is recommended.
+- **Admitted store** (`admission_proposal.json`, status `owner_approved_admitted`): `src/data/trade/trade_product_observations.json`, 681,686 rows, 21.9 MB, sha256 `f5328570…` — the exact candidate bytes; refresh unit `eurostat-comext-products`, store kind `trade_products`, run `eurostat-comext-products-20261201`. Verify with `node scripts/trade-structure-research/refresh-admission.mjs --check-admitted`.
+- **Public mirror:** not approved. If one is approved, splitting it by reporter is recommended.
 - **Codex integration:** `codex_handoff.md` covers Data Explorer, country profiles, Trade Network Workbench (beside, not inside, the admitted network), the FDI and production networks workspace, and the industrial-policy and exposure workspaces.
 
 ## 7. Readiness and gaps
@@ -143,6 +150,19 @@ The validation log is in section 9.
 | `pnpm tooling:test` | 660 tests: 656 pass, 0 fail, 4 skipped |
 | `pnpm data-coverage:validate`, `historical-annual:validate`, `ui-language:qa` | pass |
 | `node scripts/security/check-public-secrets.mjs` | pass |
+
+**Admission validation (2026-12-01, after owner approval):**
+
+| Command | Result |
+|---|---|
+| `data-refresh/plan.mjs --mode eurostat-comext-products --offline --run eurostat-comext-products-20261201` | formal model impact none; no unregistered side effect; coverage re-audit not needed; all 12 stage validators pass; only stops: 29,924 `new_series` (first ingestion) |
+| `data-refresh/apply.mjs --accept-stop "<owner instruction 2026-12-01>"` | 2 files added; ledger entry 12; 11/12 post-apply validators pass, the trade check failing only on the not-yet-registered ledger pin, then registered |
+| `refresh-admission.mjs --check-admitted` / `--check-present` | pass — both files rebuilt offline, approval, ledger receipt |
+| `python3 -I validate_trade.py` | 23/23 pass (new `admission_scope`); mutation (one byte appended to the manifest) → `admission_scope` fails; file restored |
+| `node --test tests/tooling/*.test.mjs` | 665 tests: 661 pass, 0 fail, 4 skipped (5 new trade admission tests) |
+| `pnpm lint` / `pnpm typecheck` | 0 errors (3 pre-existing warnings) / pass |
+| export + research package + `pnpm build:site` + `release:validate` + `legal-security:validate --full` | 0 blocking failures; exports unchanged; 0 legal failures; no per-series trade identifiers in `out/` |
+| `tests/ui/data-refresh-provenance.spec.ts` (served from this build) | 6/6 pass |
 
 Limitations: the validator re-derives results from the same archived responses; it cannot detect an error in Eurostat's
 publication. Retrieval times are those recorded at acquisition. The SORS comparison is ratio-based because the national table

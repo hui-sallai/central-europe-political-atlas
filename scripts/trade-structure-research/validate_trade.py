@@ -366,8 +366,44 @@ check("proposal_raw_hashes", pr and all(manifest["queries"][q]["raw_sha256"] == 
 base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 changed = set(subprocess.run(["git", "diff", "--name-only", base], cwd=ROOT, capture_output=True, text=True).stdout.split())
 changed |= {l[3:] for l in subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()}
-outside = sorted(p for p in changed if not p.startswith(ALLOWED_CHANGES) and not (p.startswith("docs/") and p.endswith("/" + BACKLOG_FILE) and p.count("/") == 2))
+# Owner approval 2026-12-01 of the admission proposal adds exactly one refresh run. Its governance and test files are an
+# explicit list; its data files must carry the exact hashes of the owner_approved register record (checked below).
+ADMISSION_RUN = "eurostat-comext-products-20261201"
+ADMISSION_CODE = {
+    ".claude/hooks/research-data-writers.json", "docs/legal-security/data_refresh_amendments.json",
+    "docs/political-data/source-closure/data-refresh-amendments.mjs", "scripts/data-refresh/apply.mjs",
+    "scripts/data-refresh/lib.mjs", "scripts/data-refresh/units.mjs", "src/lib/refreshProvenance.ts",
+    "tests/tooling/data-refresh-amendments.test.mjs", "tests/tooling/institutions-registry.test.mjs",
+    "tests/tooling/refresh-provenance.test.mjs", "tests/tooling/trade-refresh-admission.test.mjs",
+    "tests/ui/data-refresh-provenance.spec.ts",
+}
+LEDGER = "src/data/data-refresh/refresh_ledger.jsonl"
+register = json.loads((ROOT / "docs/legal-security/data_refresh_amendments.json").read_text())
+approved = [r for r in register["refreshes"] if r["run_id"] == ADMISSION_RUN and r["status"] == "owner_approved"]
+admission_data = {f["path"]: f["sha256"] for f in approved[0]["files"]} if len(approved) == 1 else {}
+outside = sorted(p for p in changed if not p.startswith(ALLOWED_CHANGES) and not (p.startswith("docs/") and p.endswith("/" + BACKLOG_FILE) and p.count("/") == 2)
+                 and not (admission_data and (p in ADMISSION_CODE or p in admission_data)))
 check("frozen_boundaries", not outside, ", ".join(outside[:8]))
+
+# 14. admission scope: exactly the approved trade files at their hashes, the ledger as it stood at admission, no public copy
+if admission_data:
+    problems = []
+    for path_, digest in admission_data.items():
+        if path_ == LEDGER:
+            lines = (ROOT / LEDGER).read_text().rstrip("\n").split("\n")
+            idx = [i for i, l in enumerate(lines) if json.loads(l).get("run_id") == ADMISSION_RUN]
+            if len(idx) != 1 or sha(("\n".join(lines[: idx[0] + 1]) + "\n").encode()) != digest:
+                problems.append("ledger at admission")
+        elif sha((ROOT / path_).read_bytes()) != digest:
+            problems.append(path_)
+    trade_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src/data/trade").rglob("*") if p.is_file())
+    if trade_files != sorted(p for p in admission_data if p.startswith("src/data/trade/")):
+        problems.append("unexpected src/data/trade content")
+    if prop["candidate_store"]["sha256"] != admission_data.get("src/data/trade/trade_product_observations.json"):
+        problems.append("admitted store differs from the proposal")
+    if any(p.startswith("public/") and "trade" in p for p in changed):
+        problems.append("public trade file without mirror approval")
+    check("admission_scope", not problems, ", ".join(problems) or f"{ADMISSION_RUN}: {len(admission_data)} exact files")
 
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:

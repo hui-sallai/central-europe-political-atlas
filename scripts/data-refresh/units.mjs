@@ -6,8 +6,19 @@
 // the Serbia audit + mapping registry). Adding a source family is a separate, owner-approved change.
 
 import { firstIngestionPaths } from "../fats-research/refresh-admission.mjs";
+import { firstIngestionPaths as tradeFirstIngestionPaths } from "../trade-structure-research/refresh-admission.mjs";
 
 export const UNITS = {
+  // Owner approval 2026-12-01 ("批准纳入候选数据库", docs/research-trade-structure/admission_proposal.json): the bounded Comext
+  // product-trade candidate as a new descriptive store. One offline first ingestion from the hash-pinned research archive.
+  "eurostat-comext-products": {
+    label: "Eurostat Comext merchandise trade by product (HS chapters and reviewed subheadings, CPA 2.2, BEC Rev.4), annual", family: "Eurostat",
+    command: ["node", "scripts/trade-structure-research/refresh-admission.mjs"], offline: { flag: "--offline" },
+    stores: [{ path: "src/data/trade/trade_product_observations.json", kind: "trade_products" }],
+    manifest: "src/data/trade/trade_manifest.json", writeSet: tradeFirstIngestionPaths, modelLinked: [],
+    validators: ["node scripts/trade-structure-research/refresh-admission.mjs --check-present"],
+    note: "One bounded, offline first ingestion. No live or automatic annual refresh, public mirror or presentation is authorized.",
+  },
   "eurostat-fats": {
     label: "Eurostat inward FATS, annual descriptive enterprise activity", family: "Eurostat",
     command: ["node", "scripts/fats-research/refresh-admission.mjs"], offline: { flag: "--offline" },
@@ -152,6 +163,7 @@ export const MODES = {
   "single-vintage-reference": ["single-vintage-reference"],
   "eurostat-fdi": ["eurostat-fdi"],
   "eurostat-fats": ["eurostat-fats"],
+  "eurostat-comext-products": ["eurostat-comext-products"],
   "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
 };
 

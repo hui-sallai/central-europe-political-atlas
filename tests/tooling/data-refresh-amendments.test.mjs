@@ -48,6 +48,17 @@ test('the approved runs pin exactly their files at their current hashes and matc
     ['fats',38234,233362,0,0],
   );
   assert.deepEqual(DATA_REFRESH_RUNS[fats.run_id].paths.filter((p) => !newPathAllowed(fats.run_id, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
+  // 2026-12-01: first ingestion of the bounded Comext product-trade candidate (owner approval of
+  // docs/research-trade-structure/admission_proposal.json): exactly the store and its manifest; raw responses stay archived in docs/.
+  const trade = ledger.find((e) => e.run_id === 'eurostat-comext-products-20261201');
+  assert.deepEqual(trade.units.map((u) => u.unit), ['eurostat-comext-products']);
+  assert.deepEqual(trade.units[0].files.map((f) => [f.file, f.change]), [['src/data/trade/trade_manifest.json', 'added'], ['src/data/trade/trade_product_observations.json', 'added']]);
+  assert.equal(trade.units[0].files.find((f) => f.file.endsWith('trade_product_observations.json')).new_sha256, 'f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6');
+  assert.deepEqual(
+    ['kind','series','new_observations','revisions','deletions'].map((k) => trade.units[0].stores[0][k]),
+    ['trade_products',29924,681686,0,0],
+  );
+  assert.deepEqual(DATA_REFRESH_RUNS[trade.run_id].paths.filter((p) => !newPathAllowed(trade.run_id, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
   assert.deepEqual(DATA_REFRESH_RUNS['eurostat-fdi-20261128'].paths.filter((p) => !newPathAllowed('eurostat-fdi-20261128', p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
   assert.deepEqual(DATA_REFRESH_RUNS['single-vintage-reference-20261116'].paths.filter((p) => newPathAllowed('single-vintage-reference-20261116', p)), ['public/research-data/annual_single_vintage_reference.json', 'src/data/historical/annual_single_vintage_reference.json']);
   assert.deepEqual(DATA_REFRESH_RUNS['serbia-mfin-20261115'].paths.filter((p) => newPathAllowed('serbia-mfin-20261115', p)), ['public/research-data/serbia/serbia_public_finance_mfin.json', 'src/data/serbia/raw/mfin_bilten_2026_08_table1.extract.json', 'src/data/serbia/serbia_public_finance_mfin.json']);
@@ -106,16 +117,23 @@ test('historical recovery: new files only within the declared scope, at exact ha
   const rec = records().find((r) => r.run_id === 'historical-recovery-20261110');
   const { added } = approvedDataRefreshFiles(records());
   assert.ok(added.size > 0);
-  const fatsRun = 'eurostat-fats-20261130';
+  const fatsRun = 'eurostat-fats-20261130', tradeRun = 'eurostat-comext-products-20261201';
   for (const [p] of added) {
     if (p.startsWith('src/data/fats/')) {
       assert.ok(DATA_REFRESH_RUNS[fatsRun].paths.includes(p) && newPathAllowed(fatsRun, p), p);
       assert.equal(newPathAllowed(rec.run_id, p), false, 'historical recovery cannot create FATS data');
+      assert.equal(newPathAllowed(tradeRun, p), false, 'trade cannot create FATS data');
+    } else if (p.startsWith('src/data/trade/')) {
+      assert.ok(DATA_REFRESH_RUNS[tradeRun].paths.includes(p) && newPathAllowed(tradeRun, p), p);
+      assert.equal(newPathAllowed(rec.run_id, p), false, 'historical recovery cannot create trade data');
+      assert.equal(newPathAllowed(fatsRun, p), false, 'FATS cannot create trade data');
     } else {
       assert.ok(NEW_PATH_SCOPE.some((re) => re.test(p)), p);
       assert.equal(newPathAllowed(fatsRun, p), false, 'FATS cannot create other approved data');
+      assert.equal(newPathAllowed(tradeRun, p), false, 'trade cannot create other approved data');
     }
   }
+  for (const outside of ['public/research-data/trade_product_observations.json', 'src/data/trade/raw/x.json', 'src/data/network/x.json']) assert.equal(newPathAllowed(tradeRun, outside), false, outside);
   const newFile = [...added.keys()][0], hash = added.get(newFile);
   const run = (file, h, recs = records()) => checkFrozenFiles({ baselineFiles: {}, currentFiles: [file], hashOf: () => h, amendments: [], dataRefreshes: recs });
   assert.equal(run(newFile, hash).ok, true);
