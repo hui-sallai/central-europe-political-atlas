@@ -394,9 +394,39 @@ MIRROR_CODE = {
 syncs = json.loads((ROOT / "docs/legal-security/export_mirror_sync_records.json").read_text())["syncs"]
 mirror_records = [r for r in syncs if r["sync_id"] == MIRROR_SYNC and r["status"] == "owner_approved"]
 mirror_data = {f["path"]: f["sha256"] for f in mirror_records[0]["files"]} if admission_data and len(mirror_records) == 1 else {}
+# Integration can use only the separately owner-approved, hash-pinned presentation set.
+# With no arguments the research-stage check retains its original boundary.
+integration_paths = set()
+if sys.argv[1:] == ["--integration"]:
+    presentation_id = "codex-comext-product-research-presentation"
+    records = json.loads((ROOT / "docs/legal-security/ui_governance_amendments.json").read_text())["amendments"]
+    presentation = [r for r in records if r["amendment_id"] == presentation_id and r["status"] == "owner_approved"]
+    flags = ("canonical_data_change_allowed", "public_research_data_change_allowed",
+             "political_data_change_allowed", "model_change_allowed", "release_change_allowed")
+    valid_record = len(presentation) == 1 and presentation[0].get("baseline") == "e64a2991ee623939182c534e781ea1cbd1654f17"
+    if valid_record:
+        files = presentation[0].get("files", [])
+        valid_record = bool(files) and all(presentation[0].get(flag) is False for flag in flags)
+        for item in files:
+            path = item["path"]
+            if (not re.fullmatch(r"src/(components|lib)/[A-Za-z0-9]+\.tsx?", path)
+                    or path.endswith("Engine.ts") or path.endswith("Transforms.ts")
+                    or item["classification"] not in ("DATA_PRESENTATION", "SOURCE_ATTRIBUTION_UI", "METHODOLOGY_PRESENTATION")
+                    or not (ROOT / path).is_file() or sha((ROOT / path).read_bytes()) != item["sha256"]):
+                valid_record = False
+                break
+        if valid_record:
+            integration_paths.update(item["path"] for item in files)
+    check("approved_integration_presentation", valid_record, presentation_id)
+    integration_paths.update(("tests/ui/trade-product-context.spec.ts", "tests/ui/trade-product-explorer.spec.ts",
+                              "tests/tooling/trade-product-research.test.mjs"))
+elif sys.argv[1:]:
+    raise SystemExit("usage: validate_trade.py [--integration]")
+
 outside = sorted(p for p in changed if not p.startswith(ALLOWED_CHANGES) and not (p.startswith("docs/") and p.endswith("/" + BACKLOG_FILE) and p.count("/") == 2)
                  and not (admission_data and (p in ADMISSION_CODE or p in admission_data))
-                 and not (mirror_data and (p in MIRROR_CODE or p in mirror_data)))
+                 and not (mirror_data and (p in MIRROR_CODE or p in mirror_data))
+                 and p not in integration_paths)
 check("frozen_boundaries", not outside, ", ".join(outside[:8]))
 
 # 14. admission scope: exactly the approved trade files at their hashes, the ledger as it stood at admission, no unapproved public copy

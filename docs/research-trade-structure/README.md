@@ -2,8 +2,7 @@
 
 Owner brief 2026-12-01 ("International trade structure, product specialisation and industrial exposure"). Research branch
 `research/claude-product-trade-structure`, based on main `8ded272` (PR #15 merged; FATS store and mirror `3cd4b256…`,
-FDI store and mirror `976a4b0b…`, both re-verified against production). The data are staged only. No file under `src/data/**`
-or `public/research-data/**` changes, and the admitted TOTAL-goods network is not refreshed. No estimator is run.
+FDI store and mirror `976a4b0b…`, both re-verified against production). The original research commit staged the data. The owner subsequently admitted the bounded Comext store and its public mirror. The existing TOTAL-goods network retains its original source and vintage.
 
 **Admission (owner approval 2026-12-01, "批准纳入候选数据库").** The bounded candidate was admitted through the official refresh
 pipeline as run `eurostat-comext-products-20261201` (unit `eurostat-comext-products`, store kind `trade_products`): exactly

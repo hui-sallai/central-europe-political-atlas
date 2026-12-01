@@ -114,9 +114,9 @@
       "id": "FDI-5",
       "issue": "FDI activity shares sensitive to holding/head-office classification",
       "owner": "Claude (data)",
-      "status": "open",
-      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). 2026-11-30: inward FATS acquired and staged (docs/research-fats/; 702,964 observations, candidate store 269,447); foreign-controlled value added and employment by NACE now available as a complementary measure, pending admission.",
-      "next": "Owner decision on docs/research-fats/admission_proposal.json; then Codex integration (docs/research-fats/codex_handoff.md)."
+      "status": "addressed_within_admitted_scope",
+      "this_iteration": "Identified 2026-11-28 in the FDI core research iteration (docs/research-fdi/gaps_and_future_research.md). 2026-11-30: inward FATS acquired and staged (docs/research-fats/; 702,964 observations, candidate store 269,447); foreign-controlled value added and employment by NACE now available as a complementary measure, pending admission. Production PR #15 integrated the approved inward FATS evidence. Researchers can compare enterprise employment and value added by the reviewed NACE populations.",
+      "next": "Use the recorded strict and qualified population checks. Holding-company classifications in FDI still require their own interpretation."
     },
     {
       "id": "FDI-6",
@@ -279,5 +279,11 @@
       "next": "Bounded CN8 extract for named strategic codes after scope approval."
     }
   ],
-  "updated_on": "2026-12-01"
+  "updated_on": "2026-12-01",
+  "product_trade_integration": {
+    "research_baseline": "e64a2991ee623939182c534e781ea1cbd1654f17",
+    "scope": "Bounded Comext product structure, source-qualified comparisons and same-year FDI/FATS context.",
+    "status": "local_presentation_candidate",
+    "open_limitations": "TRADE-1 through TRADE-9 remain open. World-reference RCA, ownership-linked exports, value-added trade and GVC measures require separate evidence and rights decisions."
+  }
 }

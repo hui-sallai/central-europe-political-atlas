@@ -1,4 +1,5 @@
 "use client";
+import { TradeProductContext } from "./TradeProductContext";
 import { useEffect, useState } from "react";
 import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 import { NotebookCollect } from "./NotebookCollect";
@@ -132,5 +133,7 @@ export function TradeNetworkWorkbench({countries,initialCountry}:{countries:Coun
         <p>{t("贸易集中度不等于经济风险；中国份额不等于政治依赖；网络位置不等于政治影响。","Trade concentration is not economic risk; China share is not political dependence; network position is not political influence.")}</p><p>schema: {schema} · {t("数据包生成日期（非来源发布时间）","Pack generated (not source publication date)")}: {pack?.generated_at}</p>
       </div></details>
     </>:null}
+    {restored && selectionValid && <TradeProductContext kind="network" locale={locale}
+      countries={reporters.map(id=>({id,name:name(id)}))} fixedYear={year} flow={flow}/>}
   </div>;
 }

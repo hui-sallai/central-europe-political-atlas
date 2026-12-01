@@ -1,4 +1,5 @@
 "use client";
+import { TradeProductContext } from "./TradeProductContext";
 
 import { useEffect, useMemo, useState } from "react";
 import { localeNumber, type Locale } from "@/i18n/config";
@@ -74,6 +75,18 @@ export function FatsActivityContext({countries,locale,context}:{countries:Countr
     },()=>{if(active)setFailed(true);});
     return ()=>{active=false;};
   },[open,country,fiscal,attempt]);
+  useEffect(()=>{
+    if (!fiscal) return;
+    const revealTrade = () => {
+      if (location.hash === "#capital-control-trade") {
+        const panel = document.getElementById("foreign-enterprise-activity") as HTMLDetailsElement | null;
+        if (panel) panel.open = true;
+      }
+    };
+    revealTrade();
+    window.addEventListener("hashchange", revealTrade);
+    return () => window.removeEventListener("hashchange", revealTrade);
+  },[fiscal]);
   const selection={framework,industry:total,measure:"employment" as const};
   const codes=store && country ? fatsControllers(store,selection,[country]) : [];
   const validController=codes.includes(controller)?controller:"";
@@ -95,7 +108,9 @@ export function FatsActivityContext({countries,locale,context}:{countries:Countr
         <option value="">{t("Choose a controlling economy","选择控制经济体")}</option>{codes.map(code=><option key={code} value={code}>{code} · {store.manifest.tables[framework==="ifats_ebs"?"fats_ctrl":"fats_g1b_08"]?.controlling_economies[code]?.label ?? code}</option>)}</select></label>
       {controllerObs&&<p data-controller-share><a className="underline" href={fatsExplorerHref(locale,{...selection,controller:validController,countries:[country],year})}>{t("Employment under this ultimate controller / all foreign-controlled employment","该最终控制者所属企业就业人数 / 全部外国控制企业就业人数")}</a> · {controllerObs.share==null?"—":localeNumber(controllerObs.share,locale,{maximumFractionDigits:2})+"%"}<Source observation={controllerObs} store={store} locale={locale}/></p>}
       <p className={notice}>{t("Coverage is a selected subset. Country groups overlap and cannot be added. Availability depends on the year and source cell.","仅覆盖选定经济体。经济体分组存在重叠，不得加总。可用性取决于年份和来源单元格。")}</p>
-      {fiscal&&investment&&<Investment store={investment} country={country} year={year} economy={validController} locale={locale}/>}
+      {fiscal&&investment&&<><Investment store={investment} country={country} year={year} economy={validController} locale={locale}/>
+        <TradeProductContext kind="investment" locale={locale} countries={[{id:country,name:selectedCountry?.name ?? country}]}
+          fixedYear={year} bridge={{fats:store,fdi:investment,controller:validController}}/></>}
       <p className={notice}>{store.manifest.disclosure[locale]}</p>
     </>}</>}</div>}
   </details>;
