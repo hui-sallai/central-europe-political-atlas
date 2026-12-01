@@ -1,0 +1,2982 @@
+{
+ "generated_from": ".tmp-gvc/candidate/gvc_observations.json",
+ "store_sha256_note": "see docs/research-gvc/store_summary.json",
+ "years": [
+  2010,
+  2019,
+  2024
+ ],
+ "sections": {
+  "residual": {
+   "rule": "(gross exports − DVA − FVA) / gross exports, Atlas check of published cells",
+   "total_economy": {
+    "checks": 135,
+    "min_pct": 2.3,
+    "max_pct": 6.3
+   },
+   "industries": {
+    "checks": 4050,
+    "min_pct": -2.5,
+    "max_pct": 18.9
+   }
+  },
+  "participation": [
+   {
+    "2010": {
+     "backward": 25.2,
+     "forward": 18.5,
+     "overall": 43.7,
+     "dva_share_published": 71.1
+    },
+    "2019": {
+     "backward": 23,
+     "forward": 19.7,
+     "overall": 42.7,
+     "dva_share_published": 73.6
+    },
+    "2024": {
+     "backward": 22.9,
+     "forward": 21.5,
+     "overall": 44.4,
+     "dva_share_published": 73.9
+    },
+    "geo": "DE"
+   },
+   {
+    "2010": {
+     "backward": 34.4,
+     "forward": 18.4,
+     "overall": 52.8,
+     "dva_share_published": 63.2
+    },
+    "2019": {
+     "backward": 37.3,
+     "forward": 17.5,
+     "overall": 54.8,
+     "dva_share_published": 60.2
+    },
+    "2024": {
+     "backward": 38.7,
+     "forward": 17.5,
+     "overall": 56.2,
+     "dva_share_published": 59
+    },
+    "geo": "AT"
+   },
+   {
+    "2010": {
+     "backward": 31,
+     "forward": 18.4,
+     "overall": 49.5,
+     "dva_share_published": 66
+    },
+    "2019": {
+     "backward": 29.9,
+     "forward": 19.1,
+     "overall": 49,
+     "dva_share_published": 66.7
+    },
+    "2024": {
+     "backward": 30.3,
+     "forward": 19.8,
+     "overall": 50.2,
+     "dva_share_published": 66.7
+    },
+    "geo": "PL"
+   },
+   {
+    "2010": {
+     "backward": 43.4,
+     "forward": 15,
+     "overall": 58.4,
+     "dva_share_published": 53.4
+    },
+    "2019": {
+     "backward": 43.7,
+     "forward": 14.6,
+     "overall": 58.3,
+     "dva_share_published": 52.9
+    },
+    "2024": {
+     "backward": 42.7,
+     "forward": 14.9,
+     "overall": 57.6,
+     "dva_share_published": 53.9
+    },
+    "geo": "CZ"
+   },
+   {
+    "2010": {
+     "backward": 48,
+     "forward": 15,
+     "overall": 63,
+     "dva_share_published": 48.9
+    },
+    "2019": {
+     "backward": 52.5,
+     "forward": 13.2,
+     "overall": 65.7,
+     "dva_share_published": 44.1
+    },
+    "2024": {
+     "backward": 51.1,
+     "forward": 13.8,
+     "overall": 64.9,
+     "dva_share_published": 45.7
+    },
+    "geo": "SK"
+   },
+   {
+    "2010": {
+     "backward": 54.4,
+     "forward": 11,
+     "overall": 65.4,
+     "dva_share_published": 42.5
+    },
+    "2019": {
+     "backward": 52.5,
+     "forward": 12.1,
+     "overall": 64.6,
+     "dva_share_published": 43.9
+    },
+    "2024": {
+     "backward": 50.4,
+     "forward": 12.9,
+     "overall": 63.3,
+     "dva_share_published": 46.1
+    },
+    "geo": "HU"
+   },
+   {
+    "2010": {
+     "backward": 38.4,
+     "forward": 15.2,
+     "overall": 53.6,
+     "dva_share_published": 58.5
+    },
+    "2019": {
+     "backward": 38.2,
+     "forward": 17.1,
+     "overall": 55.3,
+     "dva_share_published": 58.5
+    },
+    "2024": {
+     "backward": 36.5,
+     "forward": 20.2,
+     "overall": 56.7,
+     "dva_share_published": 60.6
+    },
+    "geo": "SI"
+   },
+   {
+    "2010": {
+     "backward": 20.6,
+     "forward": 18.7,
+     "overall": 39.3,
+     "dva_share_published": 74.3
+    },
+    "2019": {
+     "backward": 22.1,
+     "forward": 20.3,
+     "overall": 42.4,
+     "dva_share_published": 72.6
+    },
+    "2024": {
+     "backward": 23.6,
+     "forward": 20.6,
+     "overall": 44.2,
+     "dva_share_published": 71.6
+    },
+    "geo": "HR"
+   },
+   {
+    "2010": {
+     "backward": 23.1,
+     "forward": 19.1,
+     "overall": 42.2,
+     "dva_share_published": 71.8
+    },
+    "2019": {
+     "backward": 25.8,
+     "forward": 19.6,
+     "overall": 45.4,
+     "dva_share_published": 69.2
+    },
+    "2024": {
+     "backward": 24.3,
+     "forward": 20.6,
+     "overall": 44.8,
+     "dva_share_published": 71.3
+    },
+    "geo": "RO"
+   }
+  ],
+  "fva_origin": [
+   {
+    "2010": {
+     "DE": null,
+     "EU27_2020": 10.5,
+     "NEU27_2020": 14.8,
+     "CN": 1.1,
+     "US": 2,
+     "JP": 0.9,
+     "KR": 0.3,
+     "UK": 1.6,
+     "RU": 1.1
+    },
+    "2019": {
+     "DE": null,
+     "EU27_2020": 9.7,
+     "NEU27_2020": 13.3,
+     "CN": 1.3,
+     "US": 2.4,
+     "JP": 0.6,
+     "KR": 0.2,
+     "UK": 1.3,
+     "RU": 1
+    },
+    "2024": {
+     "DE": null,
+     "EU27_2020": 10,
+     "NEU27_2020": 12.9,
+     "CN": 1.3,
+     "US": 2.6,
+     "JP": 0.4,
+     "KR": 0.2,
+     "UK": 1.2,
+     "RU": 0.2
+    },
+    "geo": "DE"
+   },
+   {
+    "2010": {
+     "DE": 10,
+     "EU27_2020": 20.4,
+     "NEU27_2020": 14,
+     "CN": 0.8,
+     "US": 1.5,
+     "JP": 0.7,
+     "KR": 0.2,
+     "UK": 1,
+     "RU": 1.1
+    },
+    "2019": {
+     "DE": 10.3,
+     "EU27_2020": 22.1,
+     "NEU27_2020": 15.2,
+     "CN": 1.5,
+     "US": 2.1,
+     "JP": 0.6,
+     "KR": 0.3,
+     "UK": 1.3,
+     "RU": 1.1
+    },
+    "2024": {
+     "DE": 10.2,
+     "EU27_2020": 23.1,
+     "NEU27_2020": 15.6,
+     "CN": 1.6,
+     "US": 2.2,
+     "JP": 0.5,
+     "KR": 0.3,
+     "UK": 1.1,
+     "RU": 0.4
+    },
+    "geo": "AT"
+   },
+   {
+    "2010": {
+     "DE": 6,
+     "EU27_2020": 15.6,
+     "NEU27_2020": 15.4,
+     "CN": 1.7,
+     "US": 1.5,
+     "JP": 0.8,
+     "KR": 0.6,
+     "UK": 1.1,
+     "RU": 2.8
+    },
+    "2019": {
+     "DE": 5.6,
+     "EU27_2020": 14.5,
+     "NEU27_2020": 15.5,
+     "CN": 2.3,
+     "US": 1.6,
+     "JP": 0.6,
+     "KR": 0.5,
+     "UK": 1.1,
+     "RU": 2.3
+    },
+    "2024": {
+     "DE": 5.1,
+     "EU27_2020": 13.9,
+     "NEU27_2020": 16.4,
+     "CN": 2.5,
+     "US": 2,
+     "JP": 0.5,
+     "KR": 0.6,
+     "UK": 1,
+     "RU": 0.4
+    },
+    "geo": "PL"
+   },
+   {
+    "2010": {
+     "DE": 9.3,
+     "EU27_2020": 22.9,
+     "NEU27_2020": 20.4,
+     "CN": 3.1,
+     "US": 1.8,
+     "JP": 1.4,
+     "KR": 0.8,
+     "UK": 1.2,
+     "RU": 2.7
+    },
+    "2019": {
+     "DE": 10.4,
+     "EU27_2020": 24.5,
+     "NEU27_2020": 19.2,
+     "CN": 3.6,
+     "US": 2,
+     "JP": 1,
+     "KR": 1,
+     "UK": 1.2,
+     "RU": 2.2
+    },
+    "2024": {
+     "DE": 8.6,
+     "EU27_2020": 23.5,
+     "NEU27_2020": 19.2,
+     "CN": 3.3,
+     "US": 2.2,
+     "JP": 0.8,
+     "KR": 1,
+     "UK": 1.1,
+     "RU": 1
+    },
+    "geo": "CZ"
+   },
+   {
+    "2010": {
+     "DE": 8,
+     "EU27_2020": 25.2,
+     "NEU27_2020": 22.8,
+     "CN": 2.2,
+     "US": 1.6,
+     "JP": 1.5,
+     "KR": 3.1,
+     "UK": 1.2,
+     "RU": 4.2
+    },
+    "2019": {
+     "DE": 9.9,
+     "EU27_2020": 30.2,
+     "NEU27_2020": 22.3,
+     "CN": 3.4,
+     "US": 1.9,
+     "JP": 0.9,
+     "KR": 2.3,
+     "UK": 1.5,
+     "RU": 3.6
+    },
+    "2024": {
+     "DE": 8.5,
+     "EU27_2020": 28.8,
+     "NEU27_2020": 22.3,
+     "CN": 3.2,
+     "US": 1.9,
+     "JP": 0.6,
+     "KR": 1.7,
+     "UK": 1.5,
+     "RU": 2.8
+    },
+    "geo": "SK"
+   },
+   {
+    "2010": {
+     "DE": 9.9,
+     "EU27_2020": 26.8,
+     "NEU27_2020": 27.6,
+     "CN": 4.1,
+     "US": 3.2,
+     "JP": 2.2,
+     "KR": 1.8,
+     "UK": 1.6,
+     "RU": 3.4
+    },
+    "2019": {
+     "DE": 11.1,
+     "EU27_2020": 29.6,
+     "NEU27_2020": 22.9,
+     "CN": 3.6,
+     "US": 2.9,
+     "JP": 1.3,
+     "KR": 1.1,
+     "UK": 1.6,
+     "RU": 2.5
+    },
+    "2024": {
+     "DE": 9.9,
+     "EU27_2020": 28.9,
+     "NEU27_2020": 21.5,
+     "CN": 3.9,
+     "US": 2.8,
+     "JP": 0.8,
+     "KR": 1.1,
+     "UK": 1.4,
+     "RU": 1.7
+    },
+    "geo": "HU"
+   },
+   {
+    "2010": {
+     "DE": 5.6,
+     "EU27_2020": 21.7,
+     "NEU27_2020": 16.7,
+     "CN": 1.5,
+     "US": 1.7,
+     "JP": 0.7,
+     "KR": 0.5,
+     "UK": 1,
+     "RU": 1.6
+    },
+    "2019": {
+     "DE": 5,
+     "EU27_2020": 19.7,
+     "NEU27_2020": 18.5,
+     "CN": 2.5,
+     "US": 1.8,
+     "JP": 0.6,
+     "KR": 0.5,
+     "UK": 1,
+     "RU": 1.6
+    },
+    "2024": {
+     "DE": 4.3,
+     "EU27_2020": 17.1,
+     "NEU27_2020": 19.4,
+     "CN": 2.8,
+     "US": 1.7,
+     "JP": 0.4,
+     "KR": 0.4,
+     "UK": 0.7,
+     "RU": 0.5
+    },
+    "geo": "SI"
+   },
+   {
+    "2010": {
+     "DE": 2.1,
+     "EU27_2020": 9.3,
+     "NEU27_2020": 11.4,
+     "CN": 0.9,
+     "US": 1,
+     "JP": 0.3,
+     "KR": 0.2,
+     "UK": 0.6,
+     "RU": 1.4
+    },
+    "2019": {
+     "DE": 2.5,
+     "EU27_2020": 11.2,
+     "NEU27_2020": 10.9,
+     "CN": 1.1,
+     "US": 1,
+     "JP": 0.2,
+     "KR": 0.2,
+     "UK": 0.6,
+     "RU": 1.1
+    },
+    "2024": {
+     "DE": 2.4,
+     "EU27_2020": 11.7,
+     "NEU27_2020": 11.9,
+     "CN": 1.1,
+     "US": 1.4,
+     "JP": 0.2,
+     "KR": 0.1,
+     "UK": 0.5,
+     "RU": 0.6
+    },
+    "geo": "HR"
+   },
+   {
+    "2010": {
+     "DE": 3.2,
+     "EU27_2020": 11.9,
+     "NEU27_2020": 11.1,
+     "CN": 1,
+     "US": 0.9,
+     "JP": 0.4,
+     "KR": 0.2,
+     "UK": 0.8,
+     "RU": 1.2
+    },
+    "2019": {
+     "DE": 3.9,
+     "EU27_2020": 13.4,
+     "NEU27_2020": 12.4,
+     "CN": 1.5,
+     "US": 1,
+     "JP": 0.4,
+     "KR": 0.2,
+     "UK": 1.2,
+     "RU": 1.4
+    },
+    "2024": {
+     "DE": 3.2,
+     "EU27_2020": 12.3,
+     "NEU27_2020": 12,
+     "CN": 1.6,
+     "US": 1.2,
+     "JP": 0.2,
+     "KR": 0.2,
+     "UK": 0.7,
+     "RU": 0.5
+    },
+    "geo": "RO"
+   }
+  ],
+  "industry": [
+   {
+    "geo": "DE",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 664544,
+      "share_of_total_gross_exports": 75.9,
+      "dva_share": 67.9,
+      "fva_DE": null,
+      "fva_CN": 1.3,
+      "fva_non_EU": 16.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 987632,
+      "share_of_total_gross_exports": 68.4,
+      "dva_share": 69.8,
+      "fva_DE": null,
+      "fva_CN": 1.6,
+      "fva_non_EU": 14.9
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 42639,
+      "share_of_total_gross_exports": 4.9,
+      "dva_share": 73.7,
+      "fva_DE": null,
+      "fva_CN": 2.4,
+      "fva_non_EU": 15.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 70048,
+      "share_of_total_gross_exports": 4.9,
+      "dva_share": 79.5,
+      "fva_DE": null,
+      "fva_CN": 1.7,
+      "fva_non_EU": 10.5
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 43995,
+      "share_of_total_gross_exports": 5,
+      "dva_share": 72.7,
+      "fva_DE": null,
+      "fva_CN": 1.9,
+      "fva_non_EU": 14.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 68107,
+      "share_of_total_gross_exports": 4.7,
+      "dva_share": 70.5,
+      "fva_DE": null,
+      "fva_CN": 2.9,
+      "fva_non_EU": 14.2
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 110416,
+      "share_of_total_gross_exports": 12.6,
+      "dva_share": 73.4,
+      "fva_DE": null,
+      "fva_CN": 1.3,
+      "fva_non_EU": 13.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 166207,
+      "share_of_total_gross_exports": 11.5,
+      "dva_share": 74.1,
+      "fva_DE": null,
+      "fva_CN": 1.6,
+      "fva_non_EU": 12
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 142135,
+      "share_of_total_gross_exports": 16.2,
+      "dva_share": 66.7,
+      "fva_DE": null,
+      "fva_CN": 1.2,
+      "fva_non_EU": 14.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 181911,
+      "share_of_total_gross_exports": 12.6,
+      "dva_share": 72.3,
+      "fva_DE": null,
+      "fva_CN": 1.6,
+      "fva_non_EU": 12.3
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 75654,
+      "share_of_total_gross_exports": 8.6,
+      "dva_share": 63.8,
+      "fva_DE": null,
+      "fva_CN": 1,
+      "fva_non_EU": 18.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 107932,
+      "share_of_total_gross_exports": 7.5,
+      "dva_share": 62.1,
+      "fva_DE": null,
+      "fva_CN": 1.6,
+      "fva_non_EU": 19
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 39378,
+      "share_of_total_gross_exports": 4.5,
+      "dva_share": 52.4,
+      "fva_DE": null,
+      "fva_CN": 1.2,
+      "fva_non_EU": 25.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 61288,
+      "share_of_total_gross_exports": 4.2,
+      "dva_share": 51.1,
+      "fva_DE": null,
+      "fva_CN": 1.8,
+      "fva_non_EU": 25.9
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 189166,
+      "share_of_total_gross_exports": 21.6,
+      "dva_share": 81.4,
+      "fva_DE": null,
+      "fva_CN": 0.5,
+      "fva_non_EU": 9.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 418323,
+      "share_of_total_gross_exports": 29,
+      "dva_share": 82.9,
+      "fva_DE": null,
+      "fva_CN": 0.6,
+      "fva_non_EU": 8.6
+     }
+    }
+   },
+   {
+    "geo": "AT",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 86741,
+      "share_of_total_gross_exports": 72.5,
+      "dva_share": 56.4,
+      "fva_DE": 12.3,
+      "fva_CN": 1,
+      "fva_non_EU": 16.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 150744,
+      "share_of_total_gross_exports": 67.1,
+      "dva_share": 50,
+      "fva_DE": 12.8,
+      "fva_CN": 2.2,
+      "fva_non_EU": 18.9
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 3524,
+      "share_of_total_gross_exports": 2.9,
+      "dva_share": 66.4,
+      "fva_DE": 9.3,
+      "fva_CN": 1.4,
+      "fva_non_EU": 14
+     },
+     "2024": {
+      "gross_exports_mio_eur": 9483,
+      "share_of_total_gross_exports": 4.2,
+      "dva_share": 53.5,
+      "fva_DE": 13.2,
+      "fva_CN": 3.5,
+      "fva_non_EU": 17.7
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 6701,
+      "share_of_total_gross_exports": 5.6,
+      "dva_share": 64.8,
+      "fva_DE": 10.2,
+      "fva_CN": 1.2,
+      "fva_non_EU": 13.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 9420,
+      "share_of_total_gross_exports": 4.2,
+      "dva_share": 53.7,
+      "fva_DE": 12.1,
+      "fva_CN": 2.9,
+      "fva_non_EU": 17.7
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 12027,
+      "share_of_total_gross_exports": 10,
+      "dva_share": 60.8,
+      "fva_DE": 12.7,
+      "fva_CN": 1,
+      "fva_non_EU": 13.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 22581,
+      "share_of_total_gross_exports": 10,
+      "dva_share": 54,
+      "fva_DE": 13,
+      "fva_CN": 2.1,
+      "fva_non_EU": 15.9
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 9337,
+      "share_of_total_gross_exports": 7.8,
+      "dva_share": 45.4,
+      "fva_DE": 19,
+      "fva_CN": 1.3,
+      "fva_non_EU": 15.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 14401,
+      "share_of_total_gross_exports": 6.4,
+      "dva_share": 36.4,
+      "fva_DE": 18.8,
+      "fva_CN": 3.4,
+      "fva_non_EU": 21
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 9016,
+      "share_of_total_gross_exports": 7.5,
+      "dva_share": 34.1,
+      "fva_DE": 19.7,
+      "fva_CN": 1.3,
+      "fva_non_EU": 25.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 13184,
+      "share_of_total_gross_exports": 5.9,
+      "dva_share": 37.2,
+      "fva_DE": 16.1,
+      "fva_CN": 2.2,
+      "fva_non_EU": 24.7
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 8589,
+      "share_of_total_gross_exports": 7.2,
+      "dva_share": 49.9,
+      "fva_DE": 12.8,
+      "fva_CN": 0.8,
+      "fva_non_EU": 20.2
+     },
+     "2024": {
+      "gross_exports_mio_eur": 15749,
+      "share_of_total_gross_exports": 7,
+      "dva_share": 39.6,
+      "fva_DE": 14.8,
+      "fva_CN": 1.6,
+      "fva_non_EU": 23.9
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 28064,
+      "share_of_total_gross_exports": 23.4,
+      "dva_share": 82.6,
+      "fva_DE": 3.8,
+      "fva_CN": 0.3,
+      "fva_non_EU": 6.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 63757,
+      "share_of_total_gross_exports": 28.4,
+      "dva_share": 78.9,
+      "fva_DE": 4.7,
+      "fva_CN": 0.6,
+      "fva_non_EU": 7.7
+     }
+    }
+   },
+   {
+    "geo": "PL",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 84486,
+      "share_of_total_gross_exports": 63.4,
+      "dva_share": 57.3,
+      "fva_DE": 7.9,
+      "fva_CN": 2.3,
+      "fva_non_EU": 19.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 225888,
+      "share_of_total_gross_exports": 58.5,
+      "dva_share": 56.9,
+      "fva_DE": 6.9,
+      "fva_CN": 3.5,
+      "fva_non_EU": 21.6
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 6373,
+      "share_of_total_gross_exports": 4.8,
+      "dva_share": 40.2,
+      "fva_DE": 8.9,
+      "fva_CN": 8.6,
+      "fva_non_EU": 34.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 9082,
+      "share_of_total_gross_exports": 2.4,
+      "dva_share": 42.8,
+      "fva_DE": 7.6,
+      "fva_CN": 12.5,
+      "fva_non_EU": 34.3
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 6095,
+      "share_of_total_gross_exports": 4.6,
+      "dva_share": 53.5,
+      "fva_DE": 9,
+      "fva_CN": 3.5,
+      "fva_non_EU": 20.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 22097,
+      "share_of_total_gross_exports": 5.7,
+      "dva_share": 49.7,
+      "fva_DE": 8.9,
+      "fva_CN": 6.5,
+      "fva_non_EU": 24.1
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 5275,
+      "share_of_total_gross_exports": 4,
+      "dva_share": 64.6,
+      "fva_DE": 7.5,
+      "fva_CN": 1.9,
+      "fva_non_EU": 14.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 12852,
+      "share_of_total_gross_exports": 3.3,
+      "dva_share": 62.4,
+      "fva_DE": 7.3,
+      "fva_CN": 3.5,
+      "fva_non_EU": 16.7
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 15393,
+      "share_of_total_gross_exports": 11.5,
+      "dva_share": 51.6,
+      "fva_DE": 11.3,
+      "fva_CN": 2.3,
+      "fva_non_EU": 17.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 36845,
+      "share_of_total_gross_exports": 9.5,
+      "dva_share": 49.6,
+      "fva_DE": 10.2,
+      "fva_CN": 4.3,
+      "fva_non_EU": 21.5
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 5340,
+      "share_of_total_gross_exports": 4,
+      "dva_share": 52.9,
+      "fva_DE": 9.6,
+      "fva_CN": 1.2,
+      "fva_non_EU": 20.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 13225,
+      "share_of_total_gross_exports": 3.4,
+      "dva_share": 52,
+      "fva_DE": 7.9,
+      "fva_CN": 2.5,
+      "fva_non_EU": 24.7
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 4334,
+      "share_of_total_gross_exports": 3.3,
+      "dva_share": 51.9,
+      "fva_DE": 8.1,
+      "fva_CN": 1.4,
+      "fva_non_EU": 21.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 9059,
+      "share_of_total_gross_exports": 2.3,
+      "dva_share": 46.6,
+      "fva_DE": 8.1,
+      "fva_CN": 2.6,
+      "fva_non_EU": 27.9
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 37890,
+      "share_of_total_gross_exports": 28.4,
+      "dva_share": 81.7,
+      "fva_DE": 2.3,
+      "fva_CN": 0.5,
+      "fva_non_EU": 8.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 134625,
+      "share_of_total_gross_exports": 34.9,
+      "dva_share": 81.6,
+      "fva_DE": 2.3,
+      "fva_CN": 0.9,
+      "fva_non_EU": 8.5
+     }
+    }
+   },
+   {
+    "geo": "CZ",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 72303,
+      "share_of_total_gross_exports": 79.6,
+      "dva_share": 48.1,
+      "fva_DE": 10.7,
+      "fva_CN": 3.7,
+      "fva_non_EU": 22.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 150178,
+      "share_of_total_gross_exports": 78.8,
+      "dva_share": 47.9,
+      "fva_DE": 9.9,
+      "fva_CN": 3.8,
+      "fva_non_EU": 21.8
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 9103,
+      "share_of_total_gross_exports": 10,
+      "dva_share": 28.5,
+      "fva_DE": 11.6,
+      "fva_CN": 15.3,
+      "fva_non_EU": 44.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 12807,
+      "share_of_total_gross_exports": 6.7,
+      "dva_share": 41.2,
+      "fva_DE": 9.4,
+      "fva_CN": 9.5,
+      "fva_non_EU": 32.3
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 5210,
+      "share_of_total_gross_exports": 5.7,
+      "dva_share": 49.6,
+      "fva_DE": 11.3,
+      "fva_CN": 4.1,
+      "fva_non_EU": 21.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 12495,
+      "share_of_total_gross_exports": 6.6,
+      "dva_share": 49.9,
+      "fva_DE": 9.4,
+      "fva_CN": 5,
+      "fva_non_EU": 22
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 6510,
+      "share_of_total_gross_exports": 7.2,
+      "dva_share": 56.2,
+      "fva_DE": 10.1,
+      "fva_CN": 2.2,
+      "fva_non_EU": 17.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 12644,
+      "share_of_total_gross_exports": 6.6,
+      "dva_share": 54.4,
+      "fva_DE": 9.5,
+      "fva_CN": 3.3,
+      "fva_non_EU": 17.8
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 19788,
+      "share_of_total_gross_exports": 21.8,
+      "dva_share": 45.7,
+      "fva_DE": 13.8,
+      "fva_CN": 2.4,
+      "fva_non_EU": 19
+     },
+     "2024": {
+      "gross_exports_mio_eur": 53932,
+      "share_of_total_gross_exports": 28.3,
+      "dva_share": 39.6,
+      "fva_DE": 12.7,
+      "fva_CN": 4.1,
+      "fva_non_EU": 23
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 3552,
+      "share_of_total_gross_exports": 3.9,
+      "dva_share": 42.4,
+      "fva_DE": 10.7,
+      "fva_CN": 1.3,
+      "fva_non_EU": 23.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 6492,
+      "share_of_total_gross_exports": 3.4,
+      "dva_share": 38.4,
+      "fva_DE": 7.7,
+      "fva_CN": 1.7,
+      "fva_non_EU": 36.3
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 4119,
+      "share_of_total_gross_exports": 4.5,
+      "dva_share": 42.4,
+      "fva_DE": 8.6,
+      "fva_CN": 1.4,
+      "fva_non_EU": 27.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 4141,
+      "share_of_total_gross_exports": 2.2,
+      "dva_share": 41.7,
+      "fva_DE": 8.8,
+      "fva_CN": 2.1,
+      "fva_non_EU": 25.1
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 13129,
+      "share_of_total_gross_exports": 14.5,
+      "dva_share": 75.3,
+      "fva_DE": 3.6,
+      "fva_CN": 0.8,
+      "fva_non_EU": 10.2
+     },
+     "2024": {
+      "gross_exports_mio_eur": 31539,
+      "share_of_total_gross_exports": 16.5,
+      "dva_share": 77.4,
+      "fva_DE": 3.4,
+      "fva_CN": 1.1,
+      "fva_non_EU": 8.9
+     }
+    }
+   },
+   {
+    "geo": "SK",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 38472,
+      "share_of_total_gross_exports": 84.3,
+      "dva_share": 42.9,
+      "fva_DE": 9.1,
+      "fva_CN": 2.6,
+      "fva_non_EU": 25.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 76429,
+      "share_of_total_gross_exports": 80.4,
+      "dva_share": 38.6,
+      "fva_DE": 10,
+      "fva_CN": 3.8,
+      "fva_non_EU": 25.2
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 5816,
+      "share_of_total_gross_exports": 12.7,
+      "dva_share": 30.7,
+      "fva_DE": 8.4,
+      "fva_CN": 7.7,
+      "fva_non_EU": 41.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 3028,
+      "share_of_total_gross_exports": 3.2,
+      "dva_share": 34.4,
+      "fva_DE": 8.2,
+      "fva_CN": 8.1,
+      "fva_non_EU": 38.2
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 2153,
+      "share_of_total_gross_exports": 4.7,
+      "dva_share": 45.1,
+      "fva_DE": 10.1,
+      "fva_CN": 3.7,
+      "fva_non_EU": 23
+     },
+     "2024": {
+      "gross_exports_mio_eur": 5181,
+      "share_of_total_gross_exports": 5.5,
+      "dva_share": 41.2,
+      "fva_DE": 9.4,
+      "fva_CN": 5.4,
+      "fva_non_EU": 24
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 2132,
+      "share_of_total_gross_exports": 4.7,
+      "dva_share": 56.3,
+      "fva_DE": 7,
+      "fva_CN": 1.7,
+      "fva_non_EU": 16.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 6421,
+      "share_of_total_gross_exports": 6.8,
+      "dva_share": 42.7,
+      "fva_DE": 9.5,
+      "fva_CN": 3.7,
+      "fva_non_EU": 22.3
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 11097,
+      "share_of_total_gross_exports": 24.3,
+      "dva_share": 33.6,
+      "fva_DE": 15.5,
+      "fva_CN": 2.2,
+      "fva_non_EU": 23.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 34226,
+      "share_of_total_gross_exports": 36,
+      "dva_share": 30.8,
+      "fva_DE": 13.1,
+      "fva_CN": 4.5,
+      "fva_non_EU": 25.6
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 1547,
+      "share_of_total_gross_exports": 3.4,
+      "dva_share": 39.8,
+      "fva_DE": 7.1,
+      "fva_CN": 1.1,
+      "fva_non_EU": 24.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 1881,
+      "share_of_total_gross_exports": 2,
+      "dva_share": 43.5,
+      "fva_DE": 8.3,
+      "fva_CN": 2,
+      "fva_non_EU": 22.5
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 3549,
+      "share_of_total_gross_exports": 7.8,
+      "dva_share": 44.4,
+      "fva_DE": 6,
+      "fva_CN": 1.1,
+      "fva_non_EU": 25.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 4446,
+      "share_of_total_gross_exports": 4.7,
+      "dva_share": 33.7,
+      "fva_DE": 7.5,
+      "fva_CN": 2.4,
+      "fva_non_EU": 33
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 5429,
+      "share_of_total_gross_exports": 11.9,
+      "dva_share": 83.7,
+      "fva_DE": 1.7,
+      "fva_CN": 0.4,
+      "fva_non_EU": 6.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 14440,
+      "share_of_total_gross_exports": 15.2,
+      "dva_share": 78.6,
+      "fva_DE": 2.4,
+      "fva_CN": 0.8,
+      "fva_non_EU": 7.9
+     }
+    }
+   },
+   {
+    "geo": "HU",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 54518,
+      "share_of_total_gross_exports": 77.1,
+      "dva_share": 33.8,
+      "fva_DE": 11.9,
+      "fva_CN": 5.2,
+      "fva_non_EU": 32.2
+     },
+     "2024": {
+      "gross_exports_mio_eur": 100557,
+      "share_of_total_gross_exports": 73.2,
+      "dva_share": 36.6,
+      "fva_DE": 12.2,
+      "fva_CN": 4.9,
+      "fva_non_EU": 25.3
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 15869,
+      "share_of_total_gross_exports": 22.5,
+      "dva_share": 14.9,
+      "fva_DE": 11.4,
+      "fva_CN": 12.8,
+      "fva_non_EU": 52.7
+     },
+     "2024": {
+      "gross_exports_mio_eur": 11653,
+      "share_of_total_gross_exports": 8.5,
+      "dva_share": 28.4,
+      "fva_DE": 12.7,
+      "fva_CN": 10.1,
+      "fva_non_EU": 35.1
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 3033,
+      "share_of_total_gross_exports": 4.3,
+      "dva_share": 32.4,
+      "fva_DE": 12.6,
+      "fva_CN": 4.3,
+      "fva_non_EU": 28.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 12473,
+      "share_of_total_gross_exports": 9.1,
+      "dva_share": 32.5,
+      "fva_DE": 12,
+      "fva_CN": 5.4,
+      "fva_non_EU": 27.5
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 3910,
+      "share_of_total_gross_exports": 5.5,
+      "dva_share": 55,
+      "fva_DE": 8.3,
+      "fva_CN": 1.3,
+      "fva_non_EU": 20
+     },
+     "2024": {
+      "gross_exports_mio_eur": 6917,
+      "share_of_total_gross_exports": 5,
+      "dva_share": 41.2,
+      "fva_DE": 11.7,
+      "fva_CN": 4.4,
+      "fva_non_EU": 22.4
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 12329,
+      "share_of_total_gross_exports": 17.4,
+      "dva_share": 29.3,
+      "fva_DE": 20.3,
+      "fva_CN": 3.1,
+      "fva_non_EU": 23.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 30590,
+      "share_of_total_gross_exports": 22.3,
+      "dva_share": 24.6,
+      "fva_DE": 17.8,
+      "fva_CN": 5.8,
+      "fva_non_EU": 26.7
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 2395,
+      "share_of_total_gross_exports": 3.4,
+      "dva_share": 36.7,
+      "fva_DE": 8.4,
+      "fva_CN": 1.2,
+      "fva_non_EU": 31.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 4853,
+      "share_of_total_gross_exports": 3.5,
+      "dva_share": 37.7,
+      "fva_DE": 9.5,
+      "fva_CN": 2.6,
+      "fva_non_EU": 27
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 1627,
+      "share_of_total_gross_exports": 2.3,
+      "dva_share": 34.1,
+      "fva_DE": 9.1,
+      "fva_CN": 1.2,
+      "fva_non_EU": 30
+     },
+     "2024": {
+      "gross_exports_mio_eur": 2305,
+      "share_of_total_gross_exports": 1.7,
+      "dva_share": 35,
+      "fva_DE": 10,
+      "fva_CN": 2.7,
+      "fva_non_EU": 24.2
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 13173,
+      "share_of_total_gross_exports": 18.6,
+      "dva_share": 72.1,
+      "fva_DE": 3.2,
+      "fva_CN": 0.7,
+      "fva_non_EU": 12.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 30702,
+      "share_of_total_gross_exports": 22.3,
+      "dva_share": 72.7,
+      "fva_DE": 3.7,
+      "fva_CN": 1.1,
+      "fva_non_EU": 10.9
+     }
+    }
+   },
+   {
+    "geo": "SI",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 14279,
+      "share_of_total_gross_exports": 74,
+      "dva_share": 53.4,
+      "fva_DE": 6.6,
+      "fva_CN": 1.8,
+      "fva_non_EU": 18.7
+     },
+     "2024": {
+      "gross_exports_mio_eur": 25851,
+      "share_of_total_gross_exports": 67.4,
+      "dva_share": 54.4,
+      "fva_DE": 5.4,
+      "fva_CN": 3.6,
+      "fva_non_EU": 22.7
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 406,
+      "share_of_total_gross_exports": 2.1,
+      "dva_share": 65.4,
+      "fva_DE": 4.3,
+      "fva_CN": 3.2,
+      "fva_non_EU": 16.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 702,
+      "share_of_total_gross_exports": 1.8,
+      "dva_share": 61.1,
+      "fva_DE": 4.2,
+      "fva_CN": 6.9,
+      "fva_non_EU": 21.5
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 1756,
+      "share_of_total_gross_exports": 9.1,
+      "dva_share": 52.7,
+      "fva_DE": 6.8,
+      "fva_CN": 2.7,
+      "fva_non_EU": 20
+     },
+     "2024": {
+      "gross_exports_mio_eur": 3738,
+      "share_of_total_gross_exports": 9.7,
+      "dva_share": 52.9,
+      "fva_DE": 5.4,
+      "fva_CN": 4.9,
+      "fva_non_EU": 23.7
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 1016,
+      "share_of_total_gross_exports": 5.3,
+      "dva_share": 54.8,
+      "fva_DE": 6.1,
+      "fva_CN": 1.7,
+      "fva_non_EU": 18.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 2524,
+      "share_of_total_gross_exports": 6.6,
+      "dva_share": 55,
+      "fva_DE": 6.5,
+      "fva_CN": 3.2,
+      "fva_non_EU": 19.3
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 2295,
+      "share_of_total_gross_exports": 11.9,
+      "dva_share": 37.4,
+      "fva_DE": 9.8,
+      "fva_CN": 2,
+      "fva_non_EU": 21.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 3225,
+      "share_of_total_gross_exports": 8.4,
+      "dva_share": 41.8,
+      "fva_DE": 10.3,
+      "fva_CN": 4.7,
+      "fva_non_EU": 24.2
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 930,
+      "share_of_total_gross_exports": 4.8,
+      "dva_share": 45.4,
+      "fva_DE": 8.6,
+      "fva_CN": 1.7,
+      "fva_non_EU": 23.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 1307,
+      "share_of_total_gross_exports": 3.4,
+      "dva_share": 47.3,
+      "fva_DE": 3.8,
+      "fva_CN": 5.3,
+      "fva_non_EU": 35.8
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 836,
+      "share_of_total_gross_exports": 4.3,
+      "dva_share": 39.3,
+      "fva_DE": 8.7,
+      "fva_CN": 1.7,
+      "fva_non_EU": 25.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 2287,
+      "share_of_total_gross_exports": 6,
+      "dva_share": 41,
+      "fva_DE": 7.1,
+      "fva_CN": 3.2,
+      "fva_non_EU": 25.1
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 3803,
+      "share_of_total_gross_exports": 19.7,
+      "dva_share": 74.6,
+      "fva_DE": 2.3,
+      "fva_CN": 0.6,
+      "fva_non_EU": 10.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 9401,
+      "share_of_total_gross_exports": 24.5,
+      "dva_share": 74.3,
+      "fva_DE": 1.8,
+      "fva_CN": 1.1,
+      "fva_non_EU": 12.2
+     }
+    }
+   },
+   {
+    "geo": "HR",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 2939,
+      "share_of_total_gross_exports": 35.7,
+      "dva_share": 66.7,
+      "fva_DE": 3,
+      "fva_CN": 1.3,
+      "fva_non_EU": 16
+     },
+     "2024": {
+      "gross_exports_mio_eur": 5292,
+      "share_of_total_gross_exports": 28.3,
+      "dva_share": 59.7,
+      "fva_DE": 3.7,
+      "fva_CN": 1.8,
+      "fva_non_EU": 17.5
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 75,
+      "share_of_total_gross_exports": 0.9,
+      "dva_share": 71.1,
+      "fva_DE": 2.9,
+      "fva_CN": 2.4,
+      "fva_non_EU": 13.7
+     },
+     "2024": {
+      "gross_exports_mio_eur": 65,
+      "share_of_total_gross_exports": 0.3,
+      "dva_share": 65.2,
+      "fva_DE": 4,
+      "fva_CN": 2.4,
+      "fva_non_EU": 12.8
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 196,
+      "share_of_total_gross_exports": 2.4,
+      "dva_share": 65.6,
+      "fva_DE": 3.7,
+      "fva_CN": 1.9,
+      "fva_non_EU": 14.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 446,
+      "share_of_total_gross_exports": 2.4,
+      "dva_share": 56.8,
+      "fva_DE": 5,
+      "fva_CN": 2.8,
+      "fva_non_EU": 15.7
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 136,
+      "share_of_total_gross_exports": 1.7,
+      "dva_share": 71.3,
+      "fva_DE": 3.2,
+      "fva_CN": 1.2,
+      "fva_non_EU": 11.6
+     },
+     "2024": {
+      "gross_exports_mio_eur": 265,
+      "share_of_total_gross_exports": 1.4,
+      "dva_share": 57.7,
+      "fva_DE": 5,
+      "fva_CN": 2.5,
+      "fva_non_EU": 15.1
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 34,
+      "share_of_total_gross_exports": 0.4,
+      "dva_share": 58.4,
+      "fva_DE": 5.6,
+      "fva_CN": 1.2,
+      "fva_non_EU": 14.9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 65,
+      "share_of_total_gross_exports": 0.3,
+      "dva_share": 39,
+      "fva_DE": 9.5,
+      "fva_CN": 3,
+      "fva_non_EU": 19.3
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 178,
+      "share_of_total_gross_exports": 2.2,
+      "dva_share": 57,
+      "fva_DE": 4.9,
+      "fva_CN": 1.2,
+      "fva_non_EU": 18.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 147,
+      "share_of_total_gross_exports": 0.8,
+      "dva_share": 47.7,
+      "fva_DE": 5.8,
+      "fva_CN": 1.9,
+      "fva_non_EU": 20.5
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 52,
+      "share_of_total_gross_exports": 0.6,
+      "dva_share": 53.5,
+      "fva_DE": 4,
+      "fva_CN": 1.5,
+      "fva_non_EU": 22.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 129,
+      "share_of_total_gross_exports": 0.7,
+      "dva_share": 44.9,
+      "fva_DE": 5.5,
+      "fva_CN": 2.2,
+      "fva_non_EU": 23.1
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 4254,
+      "share_of_total_gross_exports": 51.7,
+      "dva_share": 80.5,
+      "fva_DE": 1.5,
+      "fva_CN": 0.6,
+      "fva_non_EU": 7.7
+     },
+     "2024": {
+      "gross_exports_mio_eur": 10953,
+      "share_of_total_gross_exports": 58.5,
+      "dva_share": 78.9,
+      "fva_DE": 1.7,
+      "fva_CN": 0.7,
+      "fva_non_EU": 8.3
+     }
+    }
+   },
+   {
+    "geo": "RO",
+    "C": {
+     "2010": {
+      "gross_exports_mio_eur": 24021,
+      "share_of_total_gross_exports": 66.4,
+      "dva_share": 70.1,
+      "fva_DE": 3.5,
+      "fva_CN": 1.1,
+      "fva_non_EU": 12.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 54257,
+      "share_of_total_gross_exports": 48.5,
+      "dva_share": 62,
+      "fva_DE": 4.2,
+      "fva_CN": 2.1,
+      "fva_non_EU": 16.6
+     }
+    },
+    "C26": {
+     "2010": {
+      "gross_exports_mio_eur": 2341,
+      "share_of_total_gross_exports": 6.5,
+      "dva_share": 82.1,
+      "fva_DE": 2.4,
+      "fva_CN": 1.2,
+      "fva_non_EU": 7.4
+     },
+     "2024": {
+      "gross_exports_mio_eur": 2037,
+      "share_of_total_gross_exports": 1.8,
+      "dva_share": 64.4,
+      "fva_DE": 4.8,
+      "fva_CN": 2.6,
+      "fva_non_EU": 14.6
+     }
+    },
+    "C27": {
+     "2010": {
+      "gross_exports_mio_eur": 2784,
+      "share_of_total_gross_exports": 7.7,
+      "dva_share": 78.3,
+      "fva_DE": 3.1,
+      "fva_CN": 1.1,
+      "fva_non_EU": 8.3
+     },
+     "2024": {
+      "gross_exports_mio_eur": 7116,
+      "share_of_total_gross_exports": 6.4,
+      "dva_share": 63.8,
+      "fva_DE": 4.3,
+      "fva_CN": 2.3,
+      "fva_non_EU": 14.8
+     }
+    },
+    "C28": {
+     "2010": {
+      "gross_exports_mio_eur": 1803,
+      "share_of_total_gross_exports": 5,
+      "dva_share": 65.1,
+      "fva_DE": 4.5,
+      "fva_CN": 1.5,
+      "fva_non_EU": 13.7
+     },
+     "2024": {
+      "gross_exports_mio_eur": 3588,
+      "share_of_total_gross_exports": 3.2,
+      "dva_share": 61.4,
+      "fva_DE": 4.4,
+      "fva_CN": 2.4,
+      "fva_non_EU": 16.6
+     }
+    },
+    "C29": {
+     "2010": {
+      "gross_exports_mio_eur": 3369,
+      "share_of_total_gross_exports": 9.3,
+      "dva_share": 68.1,
+      "fva_DE": 4.8,
+      "fva_CN": 1.2,
+      "fva_non_EU": 11.1
+     },
+     "2024": {
+      "gross_exports_mio_eur": 14248,
+      "share_of_total_gross_exports": 12.7,
+      "dva_share": 58.8,
+      "fva_DE": 5.3,
+      "fva_CN": 2.6,
+      "fva_non_EU": 16.6
+     }
+    },
+    "C20": {
+     "2010": {
+      "gross_exports_mio_eur": 1441,
+      "share_of_total_gross_exports": 4,
+      "dva_share": 50.5,
+      "fva_DE": 5.8,
+      "fva_CN": 1.4,
+      "fva_non_EU": 19.5
+     },
+     "2024": {
+      "gross_exports_mio_eur": 1977,
+      "share_of_total_gross_exports": 1.8,
+      "dva_share": 52.8,
+      "fva_DE": 5,
+      "fva_CN": 2.2,
+      "fva_non_EU": 20.3
+     }
+    },
+    "C24": {
+     "2010": {
+      "gross_exports_mio_eur": 3194,
+      "share_of_total_gross_exports": 8.8,
+      "dva_share": 61.4,
+      "fva_DE": 2.8,
+      "fva_CN": 1,
+      "fva_non_EU": 20.8
+     },
+     "2024": {
+      "gross_exports_mio_eur": 3360,
+      "share_of_total_gross_exports": 3,
+      "dva_share": 39.9,
+      "fva_DE": 4.3,
+      "fva_CN": 2.4,
+      "fva_non_EU": 32.7
+     }
+    },
+    "G-U": {
+     "2010": {
+      "gross_exports_mio_eur": 9218,
+      "share_of_total_gross_exports": 25.5,
+      "dva_share": 74.6,
+      "fva_DE": 3,
+      "fva_CN": 0.9,
+      "fva_non_EU": 9
+     },
+     "2024": {
+      "gross_exports_mio_eur": 51336,
+      "share_of_total_gross_exports": 45.9,
+      "dva_share": 80.7,
+      "fva_DE": 2.2,
+      "fva_CN": 1.1,
+      "fva_non_EU": 7.4
+     }
+    }
+   }
+  ],
+  "destination": [
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": null,
+      "dva_in_exports": null,
+      "dva_in_final_use": null
+     },
+     "EU27_2020": {
+      "gross_exports": 48.5,
+      "dva_in_exports": 48.4,
+      "dva_in_final_use": 40.6
+     },
+     "NEU27_2020": {
+      "gross_exports": 51.5,
+      "dva_in_exports": 51.6,
+      "dva_in_final_use": 59.4
+     },
+     "US": {
+      "gross_exports": 8.5,
+      "dva_in_exports": 8.7,
+      "dva_in_final_use": 11.3
+     },
+     "CN": {
+      "gross_exports": 4.7,
+      "dva_in_exports": 4.7,
+      "dva_in_final_use": 5.3
+     },
+     "UK": {
+      "gross_exports": 5.8,
+      "dva_in_exports": 5.8,
+      "dva_in_final_use": 6.4
+     },
+     "RU": {
+      "gross_exports": 2.4,
+      "dva_in_exports": 2.4,
+      "dva_in_final_use": 2.6
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": null,
+      "dva_in_exports": null,
+      "dva_in_final_use": null
+     },
+     "EU27_2020": {
+      "gross_exports": 48.2,
+      "dva_in_exports": 48.1,
+      "dva_in_final_use": 37.5
+     },
+     "NEU27_2020": {
+      "gross_exports": 51.8,
+      "dva_in_exports": 51.9,
+      "dva_in_final_use": 62.5
+     },
+     "US": {
+      "gross_exports": 9.8,
+      "dva_in_exports": 9.9,
+      "dva_in_final_use": 13.9
+     },
+     "CN": {
+      "gross_exports": 7.3,
+      "dva_in_exports": 7.3,
+      "dva_in_final_use": 8.4
+     },
+     "UK": {
+      "gross_exports": 4.6,
+      "dva_in_exports": 4.6,
+      "dva_in_final_use": 5.4
+     },
+     "RU": {
+      "gross_exports": 0.5,
+      "dva_in_exports": 0.5,
+      "dva_in_final_use": 0.8
+     }
+    },
+    "geo": "DE"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 29.9,
+      "dva_in_exports": 29.6,
+      "dva_in_final_use": 22.1
+     },
+     "EU27_2020": {
+      "gross_exports": 64.8,
+      "dva_in_exports": 64.1,
+      "dva_in_final_use": 54.2
+     },
+     "NEU27_2020": {
+      "gross_exports": 35.2,
+      "dva_in_exports": 35.9,
+      "dva_in_final_use": 45.8
+     },
+     "US": {
+      "gross_exports": 4,
+      "dva_in_exports": 3.9,
+      "dva_in_final_use": 6.7
+     },
+     "CN": {
+      "gross_exports": 2.2,
+      "dva_in_exports": 2.2,
+      "dva_in_final_use": 3.3
+     },
+     "UK": {
+      "gross_exports": 2.6,
+      "dva_in_exports": 2.6,
+      "dva_in_final_use": 3.8
+     },
+     "RU": {
+      "gross_exports": 1.9,
+      "dva_in_exports": 2,
+      "dva_in_final_use": 2.4
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 27.6,
+      "dva_in_exports": 27.8,
+      "dva_in_final_use": 22
+     },
+     "EU27_2020": {
+      "gross_exports": 62,
+      "dva_in_exports": 61.4,
+      "dva_in_final_use": 50.5
+     },
+     "NEU27_2020": {
+      "gross_exports": 38,
+      "dva_in_exports": 38.6,
+      "dva_in_final_use": 49.5
+     },
+     "US": {
+      "gross_exports": 5.6,
+      "dva_in_exports": 5.4,
+      "dva_in_final_use": 9.3
+     },
+     "CN": {
+      "gross_exports": 3.9,
+      "dva_in_exports": 3.7,
+      "dva_in_final_use": 5.5
+     },
+     "UK": {
+      "gross_exports": 2.5,
+      "dva_in_exports": 2.5,
+      "dva_in_final_use": 3.5
+     },
+     "RU": {
+      "gross_exports": 0.6,
+      "dva_in_exports": 0.6,
+      "dva_in_final_use": 0.9
+     }
+    },
+    "geo": "AT"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 22.7,
+      "dva_in_exports": 22.8,
+      "dva_in_final_use": 18.2
+     },
+     "EU27_2020": {
+      "gross_exports": 66.3,
+      "dva_in_exports": 65.7,
+      "dva_in_final_use": 55.7
+     },
+     "NEU27_2020": {
+      "gross_exports": 33.7,
+      "dva_in_exports": 34.3,
+      "dva_in_final_use": 44.3
+     },
+     "US": {
+      "gross_exports": 2.3,
+      "dva_in_exports": 2.4,
+      "dva_in_final_use": 5.1
+     },
+     "CN": {
+      "gross_exports": 1.2,
+      "dva_in_exports": 1.2,
+      "dva_in_final_use": 2.3
+     },
+     "UK": {
+      "gross_exports": 5.8,
+      "dva_in_exports": 5.7,
+      "dva_in_final_use": 6.5
+     },
+     "RU": {
+      "gross_exports": 3.6,
+      "dva_in_exports": 3.4,
+      "dva_in_final_use": 3.5
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 19.5,
+      "dva_in_exports": 19.2,
+      "dva_in_final_use": 16.7
+     },
+     "EU27_2020": {
+      "gross_exports": 63,
+      "dva_in_exports": 62.7,
+      "dva_in_final_use": 51.1
+     },
+     "NEU27_2020": {
+      "gross_exports": 37,
+      "dva_in_exports": 37.3,
+      "dva_in_final_use": 48.9
+     },
+     "US": {
+      "gross_exports": 4.8,
+      "dva_in_exports": 5.2,
+      "dva_in_final_use": 8.8
+     },
+     "CN": {
+      "gross_exports": 1.9,
+      "dva_in_exports": 1.9,
+      "dva_in_final_use": 3.9
+     },
+     "UK": {
+      "gross_exports": 6.1,
+      "dva_in_exports": 6.1,
+      "dva_in_final_use": 6.7
+     },
+     "RU": {
+      "gross_exports": 0.6,
+      "dva_in_exports": 0.6,
+      "dva_in_final_use": 0.8
+     }
+    },
+    "geo": "PL"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 26.6,
+      "dva_in_exports": 25.9,
+      "dva_in_final_use": 20.3
+     },
+     "EU27_2020": {
+      "gross_exports": 72.8,
+      "dva_in_exports": 72,
+      "dva_in_final_use": 61.3
+     },
+     "NEU27_2020": {
+      "gross_exports": 27.2,
+      "dva_in_exports": 28,
+      "dva_in_final_use": 38.7
+     },
+     "US": {
+      "gross_exports": 2.4,
+      "dva_in_exports": 2.6,
+      "dva_in_final_use": 5
+     },
+     "CN": {
+      "gross_exports": 1.2,
+      "dva_in_exports": 1.3,
+      "dva_in_final_use": 2.4
+     },
+     "UK": {
+      "gross_exports": 4.8,
+      "dva_in_exports": 4.5,
+      "dva_in_final_use": 5.5
+     },
+     "RU": {
+      "gross_exports": 3.2,
+      "dva_in_exports": 3.3,
+      "dva_in_final_use": 3.6
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 23.3,
+      "dva_in_exports": 22.4,
+      "dva_in_final_use": 19.9
+     },
+     "EU27_2020": {
+      "gross_exports": 68.3,
+      "dva_in_exports": 67.2,
+      "dva_in_final_use": 56.7
+     },
+     "NEU27_2020": {
+      "gross_exports": 31.7,
+      "dva_in_exports": 32.8,
+      "dva_in_final_use": 43.3
+     },
+     "US": {
+      "gross_exports": 3.6,
+      "dva_in_exports": 4,
+      "dva_in_final_use": 7.4
+     },
+     "CN": {
+      "gross_exports": 2.7,
+      "dva_in_exports": 2.8,
+      "dva_in_final_use": 4.4
+     },
+     "UK": {
+      "gross_exports": 5.4,
+      "dva_in_exports": 5,
+      "dva_in_final_use": 5.8
+     },
+     "RU": {
+      "gross_exports": 0.5,
+      "dva_in_exports": 0.5,
+      "dva_in_final_use": 0.7
+     }
+    },
+    "geo": "CZ"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 15,
+      "dva_in_exports": 15.3,
+      "dva_in_final_use": 14.5
+     },
+     "EU27_2020": {
+      "gross_exports": 76.1,
+      "dva_in_exports": 76.2,
+      "dva_in_final_use": 64.6
+     },
+     "NEU27_2020": {
+      "gross_exports": 23.9,
+      "dva_in_exports": 23.8,
+      "dva_in_final_use": 35.4
+     },
+     "US": {
+      "gross_exports": 2,
+      "dva_in_exports": 1.9,
+      "dva_in_final_use": 4.3
+     },
+     "CN": {
+      "gross_exports": 2.3,
+      "dva_in_exports": 2.1,
+      "dva_in_final_use": 3
+     },
+     "UK": {
+      "gross_exports": 3.6,
+      "dva_in_exports": 3.2,
+      "dva_in_final_use": 4.5
+     },
+     "RU": {
+      "gross_exports": 4.5,
+      "dva_in_exports": 4.2,
+      "dva_in_final_use": 4.3
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 14.9,
+      "dva_in_exports": 14.6,
+      "dva_in_final_use": 14.7
+     },
+     "EU27_2020": {
+      "gross_exports": 66,
+      "dva_in_exports": 66.8,
+      "dva_in_final_use": 55.4
+     },
+     "NEU27_2020": {
+      "gross_exports": 34,
+      "dva_in_exports": 33.2,
+      "dva_in_final_use": 44.6
+     },
+     "US": {
+      "gross_exports": 5.5,
+      "dva_in_exports": 4.9,
+      "dva_in_final_use": 8.1
+     },
+     "CN": {
+      "gross_exports": 5.5,
+      "dva_in_exports": 5,
+      "dva_in_final_use": 6.3
+     },
+     "UK": {
+      "gross_exports": 5.5,
+      "dva_in_exports": 4.9,
+      "dva_in_final_use": 5.8
+     },
+     "RU": {
+      "gross_exports": 0.5,
+      "dva_in_exports": 0.6,
+      "dva_in_final_use": 0.8
+     }
+    },
+    "geo": "SK"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 20.3,
+      "dva_in_exports": 19.3,
+      "dva_in_final_use": 15.4
+     },
+     "EU27_2020": {
+      "gross_exports": 65.1,
+      "dva_in_exports": 65.6,
+      "dva_in_final_use": 56.7
+     },
+     "NEU27_2020": {
+      "gross_exports": 34.9,
+      "dva_in_exports": 34.4,
+      "dva_in_final_use": 43.3
+     },
+     "US": {
+      "gross_exports": 3.6,
+      "dva_in_exports": 4,
+      "dva_in_final_use": 6.4
+     },
+     "CN": {
+      "gross_exports": 1.9,
+      "dva_in_exports": 1.8,
+      "dva_in_final_use": 2.8
+     },
+     "UK": {
+      "gross_exports": 5.4,
+      "dva_in_exports": 4.4,
+      "dva_in_final_use": 5.2
+     },
+     "RU": {
+      "gross_exports": 3,
+      "dva_in_exports": 2.5,
+      "dva_in_final_use": 2.9
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 19.1,
+      "dva_in_exports": 17.4,
+      "dva_in_final_use": 15.5
+     },
+     "EU27_2020": {
+      "gross_exports": 64.5,
+      "dva_in_exports": 62.5,
+      "dva_in_final_use": 52.5
+     },
+     "NEU27_2020": {
+      "gross_exports": 35.5,
+      "dva_in_exports": 37.5,
+      "dva_in_final_use": 47.5
+     },
+     "US": {
+      "gross_exports": 5.7,
+      "dva_in_exports": 5.9,
+      "dva_in_final_use": 9.4
+     },
+     "CN": {
+      "gross_exports": 3.1,
+      "dva_in_exports": 2.9,
+      "dva_in_final_use": 4.6
+     },
+     "UK": {
+      "gross_exports": 4.6,
+      "dva_in_exports": 4.4,
+      "dva_in_final_use": 5.1
+     },
+     "RU": {
+      "gross_exports": 0.5,
+      "dva_in_exports": 0.6,
+      "dva_in_final_use": 0.9
+     }
+    },
+    "geo": "HU"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 14.7,
+      "dva_in_exports": 13.8,
+      "dva_in_final_use": 11.9
+     },
+     "EU27_2020": {
+      "gross_exports": 67,
+      "dva_in_exports": 65.8,
+      "dva_in_final_use": 57.4
+     },
+     "NEU27_2020": {
+      "gross_exports": 33,
+      "dva_in_exports": 34.2,
+      "dva_in_final_use": 42.6
+     },
+     "US": {
+      "gross_exports": 1.9,
+      "dva_in_exports": 2,
+      "dva_in_final_use": 4.4
+     },
+     "CN": {
+      "gross_exports": 0.8,
+      "dva_in_exports": 0.8,
+      "dva_in_final_use": 1.9
+     },
+     "UK": {
+      "gross_exports": 2.4,
+      "dva_in_exports": 2.4,
+      "dva_in_final_use": 3.3
+     },
+     "RU": {
+      "gross_exports": 3.2,
+      "dva_in_exports": 3.5,
+      "dva_in_final_use": 3.7
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 11.6,
+      "dva_in_exports": 10.9,
+      "dva_in_final_use": 11.2
+     },
+     "EU27_2020": {
+      "gross_exports": 61.1,
+      "dva_in_exports": 59.8,
+      "dva_in_final_use": 51.3
+     },
+     "NEU27_2020": {
+      "gross_exports": 38.9,
+      "dva_in_exports": 40.2,
+      "dva_in_final_use": 48.7
+     },
+     "US": {
+      "gross_exports": 2.9,
+      "dva_in_exports": 3,
+      "dva_in_final_use": 7.8
+     },
+     "CN": {
+      "gross_exports": 1.6,
+      "dva_in_exports": 1.6,
+      "dva_in_final_use": 3.7
+     },
+     "UK": {
+      "gross_exports": 2,
+      "dva_in_exports": 2,
+      "dva_in_final_use": 3.2
+     },
+     "RU": {
+      "gross_exports": 3.3,
+      "dva_in_exports": 3.2,
+      "dva_in_final_use": 3.3
+     }
+    },
+    "geo": "SI"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 8.7,
+      "dva_in_exports": 8.8,
+      "dva_in_final_use": 8.7
+     },
+     "EU27_2020": {
+      "gross_exports": 53.2,
+      "dva_in_exports": 53.3,
+      "dva_in_final_use": 46.7
+     },
+     "NEU27_2020": {
+      "gross_exports": 46.8,
+      "dva_in_exports": 46.7,
+      "dva_in_final_use": 53.3
+     },
+     "US": {
+      "gross_exports": 2.9,
+      "dva_in_exports": 3,
+      "dva_in_final_use": 5.6
+     },
+     "CN": {
+      "gross_exports": 0.8,
+      "dva_in_exports": 0.8,
+      "dva_in_final_use": 2
+     },
+     "UK": {
+      "gross_exports": 3.1,
+      "dva_in_exports": 3.2,
+      "dva_in_final_use": 3.9
+     },
+     "RU": {
+      "gross_exports": 1.9,
+      "dva_in_exports": 1.9,
+      "dva_in_final_use": 2.2
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 9.7,
+      "dva_in_exports": 9.9,
+      "dva_in_final_use": 9.6
+     },
+     "EU27_2020": {
+      "gross_exports": 53.2,
+      "dva_in_exports": 53.4,
+      "dva_in_final_use": 44.5
+     },
+     "NEU27_2020": {
+      "gross_exports": 46.8,
+      "dva_in_exports": 46.6,
+      "dva_in_final_use": 55.5
+     },
+     "US": {
+      "gross_exports": 3.8,
+      "dva_in_exports": 4,
+      "dva_in_final_use": 7.5
+     },
+     "CN": {
+      "gross_exports": 1.6,
+      "dva_in_exports": 1.6,
+      "dva_in_final_use": 3.7
+     },
+     "UK": {
+      "gross_exports": 4.2,
+      "dva_in_exports": 4.3,
+      "dva_in_final_use": 4.9
+     },
+     "RU": {
+      "gross_exports": 0.6,
+      "dva_in_exports": 0.6,
+      "dva_in_final_use": 1
+     }
+    },
+    "geo": "HR"
+   },
+   {
+    "2010": {
+     "DE": {
+      "gross_exports": 12.9,
+      "dva_in_exports": 12.8,
+      "dva_in_final_use": 11.2
+     },
+     "EU27_2020": {
+      "gross_exports": 60.7,
+      "dva_in_exports": 60.9,
+      "dva_in_final_use": 52.7
+     },
+     "NEU27_2020": {
+      "gross_exports": 39.3,
+      "dva_in_exports": 39.1,
+      "dva_in_final_use": 47.3
+     },
+     "US": {
+      "gross_exports": 2.2,
+      "dva_in_exports": 2.2,
+      "dva_in_final_use": 4.7
+     },
+     "CN": {
+      "gross_exports": 1.4,
+      "dva_in_exports": 1.4,
+      "dva_in_final_use": 2.4
+     },
+     "UK": {
+      "gross_exports": 3.3,
+      "dva_in_exports": 3.4,
+      "dva_in_final_use": 4.6
+     },
+     "RU": {
+      "gross_exports": 2.7,
+      "dva_in_exports": 2.8,
+      "dva_in_final_use": 3.1
+     }
+    },
+    "2024": {
+     "DE": {
+      "gross_exports": 13.5,
+      "dva_in_exports": 13.4,
+      "dva_in_final_use": 12.2
+     },
+     "EU27_2020": {
+      "gross_exports": 56.9,
+      "dva_in_exports": 56.5,
+      "dva_in_final_use": 46.4
+     },
+     "NEU27_2020": {
+      "gross_exports": 43.1,
+      "dva_in_exports": 43.5,
+      "dva_in_final_use": 53.6
+     },
+     "US": {
+      "gross_exports": 4.5,
+      "dva_in_exports": 4.8,
+      "dva_in_final_use": 8.4
+     },
+     "CN": {
+      "gross_exports": 3.7,
+      "dva_in_exports": 3.5,
+      "dva_in_final_use": 5.3
+     },
+     "UK": {
+      "gross_exports": 5.5,
+      "dva_in_exports": 5.5,
+      "dva_in_final_use": 6
+     },
+     "RU": {
+      "gross_exports": 0.1,
+      "dva_in_exports": 0.1,
+      "dva_in_final_use": 0.4
+     }
+    },
+    "geo": "RO"
+   }
+  ],
+  "exposure": [
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 3,
+     "CN": 1.6,
+     "UK": 1.9,
+     "CH": 1.6,
+     "RU": 0.8,
+     "TR": 0.5,
+     "JP": 0.6,
+     "KR": 0.5
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 3.7,
+     "CN": 2.8,
+     "UK": 2,
+     "CH": 1.4,
+     "RU": 0.6,
+     "TR": 0.5,
+     "JP": 0.7,
+     "KR": 0.5
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 3.8,
+     "CN": 2.5,
+     "UK": 1.7,
+     "CH": 1.6,
+     "RU": 0.2,
+     "TR": 0.6,
+     "JP": 0.6,
+     "KR": 0.5
+    },
+    "geo": "DE"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 2,
+     "CN": 1.1,
+     "UK": 1.2,
+     "CH": 1.8,
+     "RU": 0.8,
+     "TR": 0.5,
+     "JP": 0.5,
+     "KR": 0.4
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.7,
+     "CN": 2,
+     "UK": 1.4,
+     "CH": 1.8,
+     "RU": 0.7,
+     "TR": 0.4,
+     "JP": 0.7,
+     "KR": 0.4
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 2.8,
+     "CN": 1.8,
+     "UK": 1.2,
+     "CH": 1.8,
+     "RU": 0.3,
+     "TR": 0.5,
+     "JP": 0.5,
+     "KR": 0.4
+    },
+    "geo": "AT"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 1.4,
+     "CN": 0.7,
+     "UK": 2,
+     "CH": 1.2,
+     "RU": 1.1,
+     "TR": 0.5,
+     "JP": 0.3,
+     "KR": 0.3
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.6,
+     "CN": 1.4,
+     "UK": 2.7,
+     "CH": 1.3,
+     "RU": 0.9,
+     "TR": 0.4,
+     "JP": 0.5,
+     "KR": 0.3
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 3.1,
+     "CN": 1.5,
+     "UK": 2.6,
+     "CH": 1.4,
+     "RU": 0.3,
+     "TR": 0.6,
+     "JP": 0.4,
+     "KR": 0.3
+    },
+    "geo": "PL"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 1.7,
+     "CN": 0.9,
+     "UK": 2.1,
+     "CH": 1,
+     "RU": 1.4,
+     "TR": 0.6,
+     "JP": 0.4,
+     "KR": 0.3
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.4,
+     "CN": 1.8,
+     "UK": 2.3,
+     "CH": 0.9,
+     "RU": 1.1,
+     "TR": 0.6,
+     "JP": 0.6,
+     "KR": 0.3
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 2.6,
+     "CN": 1.7,
+     "UK": 2.3,
+     "CH": 1.1,
+     "RU": 0.3,
+     "TR": 0.8,
+     "JP": 0.5,
+     "KR": 0.3
+    },
+    "geo": "CZ"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 1.6,
+     "CN": 1.2,
+     "UK": 1.8,
+     "CH": 0.9,
+     "RU": 1.8,
+     "TR": 0.8,
+     "JP": 0.3,
+     "KR": 0.3
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.7,
+     "CN": 2.6,
+     "UK": 2.2,
+     "CH": 1,
+     "RU": 1.1,
+     "TR": 0.5,
+     "JP": 0.5,
+     "KR": 0.4
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 3,
+     "CN": 2.5,
+     "UK": 2.5,
+     "CH": 1.1,
+     "RU": 0.3,
+     "TR": 0.8,
+     "JP": 0.5,
+     "KR": 0.4
+    },
+    "geo": "SK"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 2.3,
+     "CN": 1.1,
+     "UK": 2.1,
+     "CH": 0.9,
+     "RU": 1.1,
+     "TR": 0.7,
+     "JP": 0.9,
+     "KR": 0.5
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.9,
+     "CN": 1.8,
+     "UK": 2.1,
+     "CH": 0.9,
+     "RU": 0.8,
+     "TR": 0.5,
+     "JP": 0.7,
+     "KR": 0.4
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 3.4,
+     "CN": 1.8,
+     "UK": 2.1,
+     "CH": 1,
+     "RU": 0.3,
+     "TR": 0.7,
+     "JP": 0.6,
+     "KR": 0.3
+    },
+    "geo": "HU"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 1.6,
+     "CN": 0.8,
+     "UK": 1.4,
+     "CH": 1.2,
+     "RU": 1.5,
+     "TR": 0.7,
+     "JP": 0.3,
+     "KR": 0.3
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 2.3,
+     "CN": 1.7,
+     "UK": 1.4,
+     "CH": 2.2,
+     "RU": 1,
+     "TR": 0.6,
+     "JP": 0.6,
+     "KR": 0.4
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 3.1,
+     "CN": 1.6,
+     "UK": 1.4,
+     "CH": 4.1,
+     "RU": 1.4,
+     "TR": 0.8,
+     "JP": 0.5,
+     "KR": 0.3
+    },
+    "geo": "SI"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 0.9,
+     "CN": 0.3,
+     "UK": 0.7,
+     "CH": 0.5,
+     "RU": 0.4,
+     "TR": 0.2,
+     "JP": 0.3,
+     "KR": 0.2
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 1.2,
+     "CN": 0.6,
+     "UK": 1.1,
+     "CH": 0.6,
+     "RU": 0.2,
+     "TR": 0.2,
+     "JP": 0.5,
+     "KR": 0.1
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 1.4,
+     "CN": 0.7,
+     "UK": 1,
+     "CH": 0.7,
+     "RU": 0.2,
+     "TR": 0.2,
+     "JP": 0.3,
+     "KR": 0.2
+    },
+    "geo": "HR"
+   },
+   {
+    "2010": {
+     "EU27_2020": null,
+     "US": 1.1,
+     "CN": 0.6,
+     "UK": 1.1,
+     "CH": 0.6,
+     "RU": 0.8,
+     "TR": 1.4,
+     "JP": 0.3,
+     "KR": 0.3
+    },
+    "2019": {
+     "EU27_2020": null,
+     "US": 1.8,
+     "CN": 1.3,
+     "UK": 1.8,
+     "CH": 0.7,
+     "RU": 0.4,
+     "TR": 0.9,
+     "JP": 0.5,
+     "KR": 0.3
+    },
+    "2024": {
+     "EU27_2020": null,
+     "US": 2.1,
+     "CN": 1.4,
+     "UK": 1.7,
+     "CH": 0.8,
+     "RU": 0.1,
+     "TR": 0.8,
+     "JP": 0.5,
+     "KR": 0.3
+    },
+    "geo": "RO"
+   },
+   {
+    "2010": {
+     "EU27_2020": 10.8,
+     "US": null,
+     "CN": null,
+     "UK": null,
+     "CH": null,
+     "RU": null,
+     "TR": null,
+     "JP": null,
+     "KR": null
+    },
+    "2019": {
+     "EU27_2020": 15.3,
+     "US": null,
+     "CN": null,
+     "UK": null,
+     "CH": null,
+     "RU": null,
+     "TR": null,
+     "JP": null,
+     "KR": null
+    },
+    "2024": {
+     "EU27_2020": 14.9,
+     "US": null,
+     "CN": null,
+     "UK": null,
+     "CH": null,
+     "RU": null,
+     "TR": null,
+     "JP": null,
+     "KR": null
+    },
+    "geo": "RS"
+   }
+  ],
+  "serbia_fgtex_counterparts": [
+   "EU27_2020"
+  ],
+  "dva_final_use_gdp": [
+   {
+    "2010": 25.2,
+    "2019": 26.9,
+    "2024": 25.8,
+    "geo": "DE"
+   },
+   {
+    "2010": 28,
+    "2019": 29.4,
+    "2024": 29.1,
+    "geo": "AT"
+   },
+   {
+    "2010": 26.6,
+    "2019": 33.1,
+    "2024": 32.8,
+    "geo": "PL"
+   },
+   {
+    "2010": 32.4,
+    "2019": 35,
+    "2024": 33.9,
+    "geo": "CZ"
+   },
+   {
+    "2010": 34.7,
+    "2019": 36.7,
+    "2024": 35.8,
+    "geo": "SK"
+   },
+   {
+    "2010": 33.9,
+    "2019": 35.2,
+    "2024": 34.2,
+    "geo": "HU"
+   },
+   {
+    "2010": 34.8,
+    "2019": 38.7,
+    "2024": 37.7,
+    "geo": "SI"
+   },
+   {
+    "2010": 14.9,
+    "2019": 16.8,
+    "2024": 17.9,
+    "geo": "HR"
+   },
+   {
+    "2010": 21.4,
+    "2019": 25.9,
+    "2024": 23.8,
+    "geo": "RO"
+   }
+  ]
+ }
+}
