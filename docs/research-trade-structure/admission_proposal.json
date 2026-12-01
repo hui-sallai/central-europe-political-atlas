@@ -102,5 +102,25 @@
     },
     "raw_archive": "stays in docs/research-trade-structure/raw (referenced by the manifest, not copied)",
     "verification": "node scripts/trade-structure-research/refresh-admission.mjs --check-admitted; python3 -I scripts/trade-structure-research/validate_trade.py"
+  },
+  "mirror_decision": {
+    "approved_on": "2026-12-01",
+    "instruction": "批准公开镜像",
+    "choices": {
+      "format": "one byte-identical copy (per-reporter split not chosen)",
+      "exporter": "minimal exact-hash change approved",
+      "attribution": "separate attribution file derived from the admitted manifest"
+    },
+    "sync_id": "eurostat-comext-products-first-mirror",
+    "exporter_sha256": "986f0477ffac0ba21c91b8fceb9f72dbb2c0002150a09775f10cccbde98a1e59",
+    "public_files": {
+      "public/research-data/trade_product_observations.json": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6",
+      "public/research-data/trade_product_attribution.json": "f945b0725dc63b94701d4e6aa44a3a51df0d91ce14bf440dd025ea18ed837227"
+    },
+    "not_included": [
+      "v2.0 research ZIP",
+      "runtime file",
+      "presentation"
+    ]
   }
 }

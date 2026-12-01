@@ -9,8 +9,9 @@ implement presentation before the owner approves it separately; the store itself
 1. **Admitted 2026-12-01** (run `eurostat-comext-products-20261201`): `src/data/trade/trade_product_observations.json`
    (sha256 `f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6`) and `src/data/trade/trade_manifest.json`
    (sources, rights conditions, bilingual disclosure). Refresh unit `eurostat-comext-products`, store kind `trade_products`,
-   annual. There is **no public mirror** (`public/research-data/` has no trade file); a mirror and any presentation each need a
-   separate owner decision. Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`. The public refresh
+   annual. Public mirror approved 2026-12-01: `public/research-data/trade_product_observations.json` (byte-identical to
+   the store) and `public/research-data/trade_product_attribution.json` (Eurostat citation, per-extract access dates). Any
+   UI that shows these data must show that attribution. Presentation still needs a separate owner decision. Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`. The public refresh
    history shows this run by store totals only (no per-series list), like FATS.
 2. Read it through a new read-only accessor in `src/lib/` (display-only; same pattern as the FATS accessor). The admitted
    TOTAL network (`src/data/network/**`, `networkEngine.ts`, which is hash-frozen) is not changed and not merged with
@@ -18,7 +19,7 @@ implement presentation before the owner approves it separately; the store itself
 3. Columnar decode: `columns[i] in dictionaries ? dictionaries[columns[i]][row[i]] : row[i]`. Stable id:
    `query_id:reporter:partner:product:flow(1|2):indicator:period`. Query-level metadata (dataset, classification,
    retrieval time, dataset update, raw digest, rights decision) is in `queries`.
-4. A public mirror needs its own exact-hash owner decision (pattern of the FDI/FATS mirrors).
+4. The public mirror is approved and exporter-pinned; do not change `scripts/export-research-data.mjs` without a new exact-hash exporter approval.
 
 ## 1. Series computed in the accessor (never stored)
 

@@ -9,8 +9,24 @@ or `public/research-data/**` changes, and the admitted TOTAL-goods network is no
 pipeline as run `eurostat-comext-products-20261201` (unit `eurostat-comext-products`, store kind `trade_products`): exactly
 `src/data/trade/trade_product_observations.json` (681,686 rows, sha256 `f5328570…`) and `src/data/trade/trade_manifest.json`
 (sha256 `5be47083…`), rebuilt offline from the hash-pinned archive in `raw/`, plus ledger entry 12 (ledger at admission
-`8dc9e261…`, plan `964b26ab…`). The raw responses stay in `raw/`; the manifest points to them. No public mirror, exporter change
-or presentation is approved. Evidence: `verification/canonical-admission-plan.json`, `verification/admission-receipt.json`.
+`8dc9e261…`, plan `964b26ab…`). The raw responses stay in `raw/`; the manifest points to them. Evidence: `verification/canonical-admission-plan.json`, `verification/admission-receipt.json`.
+
+**Public mirror (owner approval 2026-12-01, "批准公开镜像").** The owner chose one byte-identical copy rather than a
+per-reporter split, approved the minimal exporter change, and chose a separate attribution file because the store carries no
+Eurostat citation. `scripts/export-research-data.mjs` (pinned `986f0477…` in the admission record) now writes exactly
+`public/research-data/trade_product_observations.json` (= admitted store, `f5328570…`) and
+`public/research-data/trade_product_attribution.json` (`f945b072…`: source notice in English and Chinese, terms URL,
+dataset codes, and the access and dataset-update time of each of the 17 extracts; no archive paths). Both are pinned in
+`export_mirror_sync_records.json` (`eurostat-comext-products-first-mirror`). The FATS exporter gate now accepts the latest
+owner-approved exporter pin and still requires the FATS run's own exporter approval. Not in the v2.0 ZIP; no runtime file
+and no presentation, which still needs a separate decision. The store's internal `status` field keeps its research-stage
+value `candidate_not_admitted` because the bytes are frozen; the attribution file states the admission.
+
+**Correction (2026-12-01).** The admission commit `e9bf4d4` changed the governed presentation file
+`src/lib/refreshProvenance.ts` (trade run summarised by store totals) without a UI approval, so the deploy checkpoint
+`political-source-closure:validate --checkpoint` failed on this branch. It was never deployed. The owner then approved
+that exact file (`2dba04e2…`, UI amendment `trade-refresh-history-summary-2026-12-01`); the checkpoint passes. Without the
+change the refresh history would grow from 0.67 MB to 8.2 MB.
 
 ## 1. What existed and what this layer adds
 
@@ -112,7 +128,7 @@ UN Comtrade product data was **not** acquired. The host of its current terms is 
 
 - **Full staged store** (gitignored): `.tmp-trade/trade_staged_observations.json`, 1,813,182 rows, sha256 `6b3b99e6…`.
 - **Admitted store** (`admission_proposal.json`, status `owner_approved_admitted`): `src/data/trade/trade_product_observations.json`, 681,686 rows, 21.9 MB, sha256 `f5328570…` — the exact candidate bytes; refresh unit `eurostat-comext-products`, store kind `trade_products`, run `eurostat-comext-products-20261201`. Verify with `node scripts/trade-structure-research/refresh-admission.mjs --check-admitted`.
-- **Public mirror:** not approved. If one is approved, splitting it by reporter is recommended.
+- **Public mirror:** approved 2026-12-01 as one byte-identical copy plus an attribution file (see the top of this file). Verify with `python3 -I scripts/trade-structure-research/validate_trade.py` (`mirror_scope`).
 - **Codex integration:** `codex_handoff.md` covers Data Explorer, country profiles, Trade Network Workbench (beside, not inside, the admitted network), the FDI and production networks workspace, and the industrial-policy and exposure workspaces.
 
 ## 7. Readiness and gaps
@@ -163,6 +179,20 @@ The validation log is in section 9.
 | `pnpm lint` / `pnpm typecheck` | 0 errors (3 pre-existing warnings) / pass |
 | export + research package + `pnpm build:site` + `release:validate` + `legal-security:validate --full` | 0 blocking failures; exports unchanged; 0 legal failures; no per-series trade identifiers in `out/` |
 | `tests/ui/data-refresh-provenance.spec.ts` (served from this build) | 6/6 pass |
+
+**Mirror validation (2026-12-01, after owner approval):**
+
+| Command | Result |
+|---|---|
+| `node scripts/export-research-data.mjs` | writes exactly the two approved files; every other export unchanged |
+| exporter with one byte appended | refuses to export (exporter-pin gate); restored to `986f0477…` |
+| `python3 -I validate_trade.py` | 24/24 pass (new `mirror_scope`) |
+| `node --test tests/tooling/*.test.mjs` | 668 tests: 664 pass, 0 fail, 4 skipped (3 new trade-mirror tests; mutations of either file, the store, the manifest or the record fail closed) |
+| `pnpm lint` / `pnpm typecheck` | 0 errors (3 pre-existing warnings) / pass |
+| `political-source-closure:validate --checkpoint` | pass (after the refreshProvenance.ts approval) |
+| `research-export:check` | pass, 1,041 files, 0 differing |
+| research package + `pnpm build:site` + `release:validate` + `legal-security:validate --full` | 0 blocking failures; 0 legal failures; both files in `out/research-data/` at their pinned hashes; not in the ZIP; no page or bundle references them |
+| `security:scan` | pass |
 
 Limitations: the validator re-derives results from the same archived responses; it cannot detect an error in Eurostat's
 publication. Retrieval times are those recorded at acquisition. The SORS comparison is ratio-based because the national table

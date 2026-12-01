@@ -198,10 +198,15 @@ test("preservation: election stores and economic data are unchanged by this iter
     }
   }
   // Comext product trade (owner approval 2026-12-01, run eurostat-comext-products-20261201): store, manifest and the ledger
-  // at admission only; no public mirror is approved, so any public trade file stays unexplained.
+  // at admission. Its first public mirror (owner approval 2026-12-01) is the byte-identical store plus one attribution file,
+  // each at the exact hash of the mirror-sync record; the store copy must also equal the admitted store.
   const trade = refreshes.find((r) => r.run_id === "eurostat-comext-products-20261201" && r.status === "owner_approved");
   assert.ok(trade, "eurostat-comext-products-20261201");
   for (const f of trade.files) refreshed.set(f.path, f.sha256);
+  const tradeSync = read(MIRROR_SYNC_FILE).syncs.filter((r) => r.sync_id === "eurostat-comext-products-first-mirror" && r.status === "owner_approved");
+  assert.equal(tradeSync.length, 1);
+  assert.equal(tradeSync[0].files.find((f) => f.path === "public/research-data/trade_product_observations.json").sha256, refreshed.get("src/data/trade/trade_product_observations.json"));
+  for (const f of tradeSync[0].files) refreshed.set(f.path, f.sha256);
   const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

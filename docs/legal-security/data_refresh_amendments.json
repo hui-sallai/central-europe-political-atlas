@@ -1082,7 +1082,14 @@
       "political_data_change_allowed": false,
       "model_change_allowed": false,
       "research_gate_change_allowed": false,
-      "release_version_change_allowed": false
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "986f0477ffac0ba21c91b8fceb9f72dbb2c0002150a09775f10cccbde98a1e59",
+        "reason": "Emit only the approved byte-identical product-trade mirror and its attribution file; FATS exporter gate generalised to the latest approved exporter pin. No ZIP additions.",
+        "approved_on": "2026-12-01",
+        "approved_by": "Owner chat approval 2026-12-01 \"批准公开镜像\", with the owner's follow-up choices the same day: one byte-identical copy of the admitted store, the minimal exact-hash exporter change, and a separate attribution file derived from the admitted manifest. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线."
+      }
     }
   ]
 }

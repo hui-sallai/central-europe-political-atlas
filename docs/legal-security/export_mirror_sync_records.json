@@ -337,6 +337,28 @@
       "status": "owner_approved",
       "approved_by": "Owner, separate explicit approval of the exact normalized inward-FATS mirror, exporter, and first-mirror checker on 2026-11-30.",
       "reason": "First public byte mirror of the admitted eurostat-fats-20261130 observation store. This covers only the normalized file, with reference-only EGI changes and unmatched historical SBS cells."
+    },
+    {
+      "sync_id": "eurostat-comext-products-first-mirror",
+      "verification": "research-export:check",
+      "canonical_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_version_change_allowed": false,
+      "new_research_decision": false,
+      "files": [
+        {
+          "path": "public/research-data/trade_product_observations.json",
+          "sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6"
+        },
+        {
+          "path": "public/research-data/trade_product_attribution.json",
+          "sha256": "f945b0725dc63b94701d4e6aa44a3a51df0d91ce14bf440dd025ea18ed837227"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-01 \"批准公开镜像\", with the owner's follow-up choices the same day: one byte-identical copy of the admitted store, the minimal exact-hash exporter change, and a separate attribution file derived from the admitted manifest. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线.",
+      "reason": "First public mirror of the admitted eurostat-comext-products-20261201 store (byte-identical) plus its Eurostat attribution, source notice and per-extract access dates, which the store itself does not carry."
     }
   ]
 }

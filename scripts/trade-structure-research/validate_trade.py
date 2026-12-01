@@ -376,16 +376,30 @@ ADMISSION_CODE = {
     "tests/tooling/data-refresh-amendments.test.mjs", "tests/tooling/institutions-registry.test.mjs",
     "tests/tooling/refresh-provenance.test.mjs", "tests/tooling/trade-refresh-admission.test.mjs",
     "tests/ui/data-refresh-provenance.spec.ts",
+    # Owner approval 2026-12-01 of the exact refreshProvenance.ts hash (UI amendment trade-refresh-history-summary-2026-12-01).
+    "docs/legal-security/ui_governance_amendments.json",
 }
 LEDGER = "src/data/data-refresh/refresh_ledger.jsonl"
 register = json.loads((ROOT / "docs/legal-security/data_refresh_amendments.json").read_text())
 approved = [r for r in register["refreshes"] if r["run_id"] == ADMISSION_RUN and r["status"] == "owner_approved"]
 admission_data = {f["path"]: f["sha256"] for f in approved[0]["files"]} if len(approved) == 1 else {}
+# Owner approval 2026-12-01 ("批准公开镜像") of the first public mirror: one exact store copy, one attribution file and the
+# minimal exporter change. Its code files are an explicit list; its public files must carry the sync record's hashes.
+MIRROR_SYNC = "eurostat-comext-products-first-mirror"
+MIRROR_CODE = {
+    "docs/legal-security/export_mirror_sync_records.json", "docs/political-data/source-closure/ui-amendments.mjs",
+    "scripts/export-research-data.mjs", "scripts/trade-structure-research/trade-attribution.mjs",
+    "tests/tooling/trade-mirror.test.mjs", "tests/tooling/ui-amendment.test.mjs",
+}
+syncs = json.loads((ROOT / "docs/legal-security/export_mirror_sync_records.json").read_text())["syncs"]
+mirror_records = [r for r in syncs if r["sync_id"] == MIRROR_SYNC and r["status"] == "owner_approved"]
+mirror_data = {f["path"]: f["sha256"] for f in mirror_records[0]["files"]} if admission_data and len(mirror_records) == 1 else {}
 outside = sorted(p for p in changed if not p.startswith(ALLOWED_CHANGES) and not (p.startswith("docs/") and p.endswith("/" + BACKLOG_FILE) and p.count("/") == 2)
-                 and not (admission_data and (p in ADMISSION_CODE or p in admission_data)))
+                 and not (admission_data and (p in ADMISSION_CODE or p in admission_data))
+                 and not (mirror_data and (p in MIRROR_CODE or p in mirror_data)))
 check("frozen_boundaries", not outside, ", ".join(outside[:8]))
 
-# 14. admission scope: exactly the approved trade files at their hashes, the ledger as it stood at admission, no public copy
+# 14. admission scope: exactly the approved trade files at their hashes, the ledger as it stood at admission, no unapproved public copy
 if admission_data:
     problems = []
     for path_, digest in admission_data.items():
@@ -401,9 +415,27 @@ if admission_data:
         problems.append("unexpected src/data/trade content")
     if prop["candidate_store"]["sha256"] != admission_data.get("src/data/trade/trade_product_observations.json"):
         problems.append("admitted store differs from the proposal")
-    if any(p.startswith("public/") and "trade" in p for p in changed):
+    if any(p.startswith("public/") and "trade" in p and p not in mirror_data for p in changed):
         problems.append("public trade file without mirror approval")
     check("admission_scope", not problems, ", ".join(problems) or f"{ADMISSION_RUN}: {len(admission_data)} exact files")
+
+# 15. mirror scope: exactly the approved public pair, the store copy byte-identical to the admitted store, and the
+# exporter equal to the pin carried by the admission record
+if mirror_data:
+    problems = []
+    store_path = "src/data/trade/trade_product_observations.json"
+    public_trade = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "public").rglob("*trade_product*") if p.is_file())
+    if public_trade != sorted(mirror_data):
+        problems.append("unexpected public trade files")
+    for path_, digest in mirror_data.items():
+        if not (ROOT / path_).is_file() or sha((ROOT / path_).read_bytes()) != digest:
+            problems.append(path_)
+    if mirror_data.get("public/research-data/trade_product_observations.json") != admission_data.get(store_path):
+        problems.append("store copy is not the admitted store")
+    pin = approved[0].get("export_script_pin") or {}
+    if pin.get("path") != "scripts/export-research-data.mjs" or sha((ROOT / pin["path"]).read_bytes()) != pin.get("sha256"):
+        problems.append("exporter differs from its approved pin")
+    check("mirror_scope", not problems, ", ".join(problems) or f"{MIRROR_SYNC}: {len(mirror_data)} exact public files")
 
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:
