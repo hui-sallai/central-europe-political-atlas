@@ -1,0 +1,59 @@
+{
+  "schema_version": "atlas-trade-rights-assessment-v1",
+  "assessed_on": "2026-12-01",
+  "scope_note": "Research-stage assessment for this staged layer only. The global registries (docs/legal-security/source_rights_registry.json, network_acquisition_registry.json) are not changed. Any public presentation or mirror needs its own owner decision.",
+  "assessments": [
+    {
+      "id": "rights-eurostat-comext-2026-12-01",
+      "source": "Eurostat Comext (DS-059341, DS-059366, DS-059328) and the Comext metadata pages",
+      "registry_record": "src-eurostat (reuse_right cleared_with_conditions; automated_acquisition cleared)",
+      "host": {"host": "ec.europa.eu", "registry_status": "allowed", "automation_allowed": true, "paths_used": ["/eurostat/api/comext/dissemination/statistics/1.0/data/", "/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/", "/eurostat/cache/metadata/", "/eurostat/api/dissemination/catalogue/toc/txt", "/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/ (naio_10_fgte, naio_10_fgtex structures, readiness only)"]},
+      "acquisition_method": "official public API, one request per registered query, honest user agent, 1.5–2 s pause between requests, no authentication",
+      "operative_terms": {
+        "evidence": "docs/research-fats/raw/evidence/eurostat_copyright_notice.txt (text capture, sha256 0596793fe5b312a7b45785ce4ecae24c5aebbcbd551cce9264c1dbfb6ddbcfcc, captured 2026-11-30 for the FATS layer; same notice)",
+        "general_reuse": "Reuse of statistical data for commercial or non-commercial purposes is authorised provided the source is acknowledged (Commission Decision 2011/833/EU).",
+        "modification_and_translation": "Modifications to data and translations must be stated clearly; a disclaimer of Eurostat's non-responsibility is required.",
+        "commercial_exceptions_relevant_here": [
+          "Data for countries other than EU, EFTA and official acceding/candidate countries may not be reused commercially. All ten Atlas reporters are EU Member States or an official candidate country (Serbia); partner codes such as US, CN, KR, JP are partners in trade declared by these reporters.",
+          "Trade declared by Liechtenstein and Switzerland under HS, SITC, BEC: not acquired (Switzerland appears only as a partner of Atlas reporters)."
+        ],
+        "third_party": "No third-party rights notice is attached to DS-059341, DS-059366 or DS-059328. Serbia is listed among the enlargement reporting countries since 2002 (Eurostat ext_go_detail_sims, reference area); its national metadata (ext_go_detail_esms_rs) states that SORS sends data to Eurostat on the special trade system."
+      },
+      "decisions": {
+        "local_research_use": "cleared",
+        "raw_response_retention": "cleared_with_conditions — gzip archives of the unmodified responses kept in the research branch with exact hashes; attribution in manifest",
+        "normalized_reuse": "cleared_with_conditions — attribution, modification disclosure, non-responsibility notice",
+        "derived_indicators": "cleared_with_conditions — shares, balances, concentration and specialisation indices are Atlas calculations and must be labelled as such",
+        "public_visualisation": "cleared_with_conditions — requires owner admission and presentation approval",
+        "as_is_download": "not proposed in this task; a public mirror needs a separate exact-hash owner decision",
+        "commercial": "not relevant (non-commercial Atlas); the candidate-country and partner rules above would permit it for this scope"
+      },
+      "required_notice_zh": "来源：Eurostat（Comext DS-059341、DS-059366、DS-059328，访问日期 2026-12-01）。份额、差额、集中度和专业化指数为本站计算，中文译名为本站翻译；Eurostat 对本站的计算和翻译不承担责任。",
+      "required_notice_en": "Source: Eurostat (Comext DS-059341, DS-059366, DS-059328, accessed 2026-12-01). Shares, balances, concentration and specialisation indices are Atlas calculations; labels are the Atlas's translation. Eurostat bears no responsibility for them."
+    },
+    {
+      "id": "rights-sors-opendata-2026-12-01",
+      "source": "SORS open data 1701IND01 (External trade of goods, national totals)",
+      "registry_record": "src-sors (reuse_right cleared_with_conditions; raw_redistribution cleared_with_conditions; verified 2026-11-27)",
+      "host": {"host": "opendata.stat.gov.rs", "registry_status": "allowed", "automation_allowed": true},
+      "acquisition_method": "one request to the published JSON endpoint recorded in src/data/serbia/serbia_official_data_source_audit.json",
+      "decisions": {"local_research_use": "cleared", "raw_response_retention": "cleared_with_conditions", "normalized_reuse": "cleared_with_conditions", "derived_indicators": "cleared_with_conditions", "public_visualisation": "reference only in this task"},
+      "required_attribution": "Source: Statistical Office of the Republic of Serbia; retrieval date and download address stated; modifications marked."
+    },
+    {
+      "id": "rights-un-comtrade-product-level-2026-12-01",
+      "source": "UN Comtrade product-level (HS) data",
+      "registry_record": "src-un-comtrade (normalized_republication cleared_noncommercial; raw_redistribution not_cleared; bulk/as-is extraction needs Premium subscription; any new as-is download needs review)",
+      "host": {"host": "comtradeapi.un.org", "registry_status": "allowed_licence_review_due", "terms_host": "uncomtrade.org", "terms_host_status": "not registered — cannot be read under the network access policy"},
+      "finding": "The current operative terms (FAQ on use and re-dissemination) could not be re-verified in this task because their host is not registered, and the registry marks the API host's licence review as due. The existing record covers a not-for-profit visualisation of TOTAL-goods figures; it does not establish that a new downloadable product-level database is permitted.",
+      "decision": "No product-level Comtrade data acquired. Comtrade is also not needed for the ten Atlas reporters, which Eurostat Comext covers on one definition. World-reference RCA (which would need world exports by product) remains blocked pending (1) owner registration of the terms host, (2) a reviewed reading of the operative terms and API limits, (3) an explicit decision on retention and publication scope.",
+      "status": "blocked_pending_owner_review"
+    },
+    {
+      "id": "rights-oecd-tiva-figaro-readiness-2026-12-01",
+      "source": "OECD TiVA / ICIO; Eurostat FIGARO (naio_10_fcp_*, naio_10_fgte, naio_10_fgtex)",
+      "finding": "Readiness assessment only. FIGARO is Eurostat data under the same reuse policy (structures of naio_10_fgte and naio_10_fgtex read; no data acquired). OECD data are registered as CC BY 4.0 from July 2024 with raw redistribution not cleared and licence review due; no OECD request was made.",
+      "decision": "No acquisition. A value-added layer requires a separate scope approval."
+    }
+  ]
+}

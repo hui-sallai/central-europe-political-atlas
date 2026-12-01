@@ -49,7 +49,7 @@ test('wildcard paths, missing sha256, OTHER classification and data_change_allow
 test('the committed amendment lists exact hashes for presentation files only', () => {
   const { problems, approved } = approvedUiFiles(record.amendments);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 279); // Exact paths in the committed presentation amendments.
+  assert.equal(approved.size, 287); // Exact paths in the committed presentation amendments.
   assert.equal(approved.has('src/components/HomeResearchDiscovery.tsx'), true);
   for (const [p] of approved) assert.ok(p === "src/i18n/config.ts" || /^src\/(app|components|lib)\//.test(p));
 });
@@ -125,7 +125,7 @@ test('committed mirror-sync records list the public mirrors with exact hashes', 
   const rec = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/export_mirror_sync_records.json'), 'utf8'));
   const { approved, problems } = approvedMirrorFiles(rec.syncs);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 44); // Includes the separately approved first FATS mirror.
+  assert.equal(approved.size, 46); // Includes the first FATS mirror and the product-trade store copy plus attribution file.
 });
 
 // Owner-approved private-evidence rule (2026-10-05)

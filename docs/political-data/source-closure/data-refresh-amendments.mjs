@@ -306,6 +306,15 @@ export const DATA_REFRESH_RUNS = {
       'src/data/fats/raw/sbs_hist_totals.json',
     ],
   },
+  'eurostat-comext-products-20261201': {
+    approved_on: '2026-12-01', unit: 'eurostat-comext-products', allow_new_paths: true,
+    verification: 'eurostat-comext-products: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/trade/trade_manifest.json',
+      'src/data/trade/trade_product_observations.json',
+    ],
+  },
 };
 // A run may add new files only if it declares allow_new_paths, and only within these descriptive locations., and only within these descriptive locations.
 export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|regional)\/full\/[^/*?[\]{}]+\.(json|csv)$/, /^src\/data\/data-coverage\/historical_recovery_inventory\.json$/, /^public\/research-data\/historical_recovery_inventory\.json$/,
@@ -317,6 +326,7 @@ export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|reg
   /^src\/data\/fdi\/fdi_(observations|manifest)\.json$/, /^src\/data\/fdi\/raw\/(pos|flow)_(aggregate|partner|activity)\.json$/, /^src\/data\/fdi\/raw\/(indicators|bmd3_pos|bmd3_flow)\.json$/];
 export const newPathAllowed = (runId, file) => {
   if (runId === 'eurostat-fats-20261130') return file.startsWith('src/data/fats/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
+  if (runId === 'eurostat-comext-products-20261201') return file.startsWith('src/data/trade/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   return Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
 };
 const flags = ['formal_model_input_change_allowed', 'frozen_snapshot_change_allowed', 'political_data_change_allowed', 'model_change_allowed', 'research_gate_change_allowed', 'release_version_change_allowed'];

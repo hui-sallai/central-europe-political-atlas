@@ -1,0 +1,10 @@
+"                        Symmetric input-output table at basic prices (product by product)"	"naio_10_cp1700"	"dataset"	"19.11.2026"	"30.09.2026"	"1990"	"2024"	7478408
+"                        EU inter-country input-output table at basic prices, product by product (2022 and onwards)"	"naio_10_fcp_ip4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	33182100
+"                        EU inter-country input-output table at basic prices, industry by industry (2022 and onwards)"	"naio_10_fcp_ii4"	"dataset"	"20.07.2026"	"20.07.2026"	"2022"	"2024"	33182100
+"                        Exports by industry (FIGARO application)"	"naio_10_fgte"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	1803255
+"                        Trading partner exposure (FIGARO application)"	"naio_10_fgtex"	"dataset"	"20.07.2026"	"20.07.2026"	"2010"	"2024"	780390
+"                        Share of European Union EU27 (from 2020) in the World Trade"	"ext_lt_introeu27_2020"	"dataset"	"13.11.2026"	"20.03.2026"	"2002"	"2025"	13632
+"                            International trade, by reporting country, total product"	"tet00002"	"table"	"13.11.2026"	"20.03.2026"	"2014"	"2025"	972
+"                        International trade of EFTA and enlargement countries"	"ext_lt_intercc"	"dataset"	"13.11.2026"	"20.03.2026"	"2002"	"2025"	29133
+"                    EU27 (from 2020) trade by SITC product group"	"ext_st_eu27_2020sitc"	"dataset"	"13.11.2026"	"13.11.2026"	"2002-01"	"2026-09"	6419315
+"                Trade by NACE Rev. 2 activity sector"	"ext_tec09"	"dataset"	"03.11.2026"	"30.04.2026"	"2012"	"2024"	519419

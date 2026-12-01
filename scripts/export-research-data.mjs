@@ -1,6 +1,7 @@
 import { buildProvenance, LOCAL_PROVENANCE, PROVENANCE_FILE } from "./release/release-provenance.mjs";
-import { fatsFirstMirror, firstFatsMirrorApproved, MIRROR_SYNC_FILE } from "../docs/political-data/source-closure/ui-amendments.mjs";
+import { fatsFirstMirror, firstFatsMirrorApproved, firstTradeMirrorApproved, MIRROR_SYNC_FILE, tradeFirstMirror } from "../docs/political-data/source-closure/ui-amendments.mjs";
 import { DATA_REFRESH_FILE } from "../docs/political-data/source-closure/data-refresh-amendments.mjs";
+import { buildTradeAttribution } from "./trade-structure-research/trade-attribution.mjs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -2129,20 +2130,42 @@ const varCountryJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalD
 const varLagJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_lag_characterization_${name}.json`), "utf8"));
 const varBootstrapJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_selection_bootstrap_${name}.json`), "utf8"));
 const varResidualJson = (name) => JSON.parse(fs.readFileSync(path.join(canonicalDataDir, "macro", `var_residual_diagnostic_${name}.json`), "utf8"));
-// First normalized FATS mirror. Publication, the exporter and canonical admission have distinct approvals.
+// First-publication mirrors. Publication, the exporter and canonical admission have distinct approvals. Each mirror run
+// must carry its own exporter approval, and this script must equal the most recently approved exporter pin.
+const mirrorSyncRecords = JSON.parse(fs.readFileSync(path.join(projectRoot, MIRROR_SYNC_FILE), "utf8")).syncs;
+const approvedRefreshRecords = JSON.parse(fs.readFileSync(path.join(projectRoot, DATA_REFRESH_FILE), "utf8")).refreshes;
+const sha256Hex = content => createHash("sha256").update(content).digest("hex");
+const exporterApprovedFor = (runId) => {
+  const pinned = approvedRefreshRecords.filter(r => r.status === "owner_approved" && r.export_script_pin);
+  const latest = pinned.map((r, i) => [r, i]).sort(([a, i], [b, j]) => a.approved_on.localeCompare(b.approved_on) || i - j).at(-1)?.[0].export_script_pin;
+  return pinned.some(r => r.run_id === runId) && latest?.path === "scripts/export-research-data.mjs" &&
+    latest.sha256 === sha256Hex(fs.readFileSync(fileURLToPath(import.meta.url)));
+};
+// First normalized FATS mirror.
 {
-  const { syncs } = JSON.parse(fs.readFileSync(path.join(projectRoot, MIRROR_SYNC_FILE), "utf8"));
-  const { refreshes } = JSON.parse(fs.readFileSync(path.join(projectRoot, DATA_REFRESH_FILE), "utf8"));
   const bytes = fs.readFileSync(path.join(projectRoot, fatsFirstMirror.source));
-  const hash = content => createHash("sha256").update(content).digest("hex");
-  const exporterPin = refreshes.find(r => r.run_id === fatsFirstMirror.run)?.export_script_pin;
-  if (!firstFatsMirrorApproved(syncs, refreshes, hash(bytes)) ||
-      exporterPin?.path !== "scripts/export-research-data.mjs" ||
-      exporterPin.sha256 !== hash(fs.readFileSync(fileURLToPath(import.meta.url)))) {
+  if (!firstFatsMirrorApproved(mirrorSyncRecords, approvedRefreshRecords, sha256Hex(bytes)) || !exporterApprovedFor(fatsFirstMirror.run)) {
     throw new Error("Missing or mismatched exact first-publication approval for inward FATS");
   }
   execFileSync(process.execPath, [path.join(projectRoot, "scripts/fats-research/refresh-admission.mjs"), "--check-admitted"]);
   fs.writeFileSync(path.join(projectRoot, fatsFirstMirror.mirror), bytes);
+}
+// First product-trade mirror: the byte-identical admitted store and an attribution file taken from the admitted manifest.
+// No ZIP entry, no runtime file and no presentation.
+{
+  const t = tradeFirstMirror;
+  const bytes = fs.readFileSync(path.join(projectRoot, t.source));
+  const manifestBytes = fs.readFileSync(path.join(projectRoot, t.manifest));
+  if (!firstTradeMirrorApproved(mirrorSyncRecords, approvedRefreshRecords, sha256Hex(bytes), sha256Hex(manifestBytes)) || !exporterApprovedFor(t.run)) {
+    throw new Error("Missing or mismatched exact first-publication approval for product trade");
+  }
+  execFileSync(process.execPath, [path.join(projectRoot, "scripts/trade-structure-research/refresh-admission.mjs"), "--check-admitted"]);
+  const attributionBytes = buildTradeAttribution({ storeBytes: bytes, manifestBytes, storeSha256: t.sourceSha256, mirrorPath: t.mirror });
+  if (sha256Hex(attributionBytes) !== t.attributionSha256) {
+    throw new Error("Product-trade attribution differs from its approved bytes");
+  }
+  fs.writeFileSync(path.join(projectRoot, t.mirror), bytes);
+  fs.writeFileSync(path.join(projectRoot, t.attribution), attributionBytes);
 }
 // Keep the admitted FDI store byte-identical, outside the application bundle.
 {

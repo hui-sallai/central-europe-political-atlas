@@ -1,0 +1,27 @@
+{
+  "note": "Text captures (tags removed, whitespace collapsed) of Eurostat metadata pages; the original HTML is not archived. Each record gives the hash of the original HTML response and of the archived capture.",
+  "retrieved_at": "2026-12-01",
+  "files": [
+    {
+      "file": "comext_ext_go_detail_sims.txt",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm",
+      "html_sha256": "17a6e0e2f4b8c03dbd3dd8d2acee7d7b4da2bd81e3b90de32faa3e3901636a29",
+      "capture_sha256": "1135faa48a011cf2c5d8a78645ee1ea843bb5d61872e549e69a55367df837891",
+      "used_for": "reporter set (enlargement countries since 2002), partner definitions, FOB/CIF valuation, special trade system, revision policy (final by October of the following year), metadata last update 24 November 2026"
+    },
+    {
+      "file": "comext_ext_go_detail_esms_rs.txt",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/EN/ext_go_detail_esms_rs.htm",
+      "html_sha256": "38910132a06724b607bb08d2c006d2649ea43cdb233e321476ae3ae349456b24",
+      "capture_sha256": "7a63bb7e4108405e2dd02ea0f9e46e6df4577b1fb63c5cf360ec11a9d7483f67",
+      "used_for": "Serbia: special trade system transmitted to Eurostat from January 2010, national publication on the general trade system, CIF/FOB valuation, CN8 product classification; metadata last updated 12 September 2013"
+    },
+    {
+      "file": "catalogue_toc_extract.tsv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
+      "html_sha256": "0dbc15b6ea42ca10f20e68766e38fb2979f46779587c05b0171196df7efbe54e",
+      "capture_sha256": "a4729c70f673e1851bdef26c524988a992ea11dca0a232a1a8ef4e89f713a586",
+      "used_for": "FIGARO and long-term trade table availability (readiness assessment only)"
+    }
+  ]
+}

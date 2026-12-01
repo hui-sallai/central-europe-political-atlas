@@ -1,0 +1,52 @@
+{
+  "schema_version": "atlas-comext-mobile-screenshot-review-v1",
+  "status": "pending_owner_approval",
+  "candidate_commit": "e7bd3f98cd15985d4402c122e6bc4d901e2a392f",
+  "research_baseline": "e64a2991ee623939182c534e781ea1cbd1654f17",
+  "scope": "Six existing 390 × 844 Data Explorer baselines. The new Comext tab wraps to its own line and shifts the controls below on mobile.",
+  "existing_max_diff_pixel_ratio": 0.01,
+  "files": [
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/data.png",
+      "before_sha256": "5cf81eb56bcd2a7579e9d6a726bf6fb10169a4a92c55fbb9023f3310a37f3592",
+      "proposed_sha256": "12871fbf0c964bcecec68a39da72b7fc8444411bfb53bd6f35112749f3a48721",
+      "diff_sha256": "1b274fa979e82126d0a19114526b928e811caefaf5149ff098c1a72e866e67fb",
+      "different_pixels": 9351
+    },
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-dark.png",
+      "before_sha256": "4c162dabd090b9e8e0198da15199a1b21fb9c958d4293da661cc5ba5b9980a06",
+      "proposed_sha256": "6e262d995e22ccf053be2f49a3d709ed9217e57a89e52dd78a95ac5f3f2b1062",
+      "diff_sha256": "e4b86049e492dcf303e45cb31d341357a81ef901a24af230984c75f82aa37f31",
+      "different_pixels": 5045
+    },
+    {
+      "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-light.png",
+      "before_sha256": "f67cf95e31252ef729eafb59db9b5e62956a1abf90f1dce62125bc47c1879431",
+      "proposed_sha256": "0b833670cd2b57f6b979168808e7c8614ecb81f227dd1765fad1aa9384172a43",
+      "diff_sha256": "8d8d59e7870fdab88efb87fecd647d4f104b2ad8cb54c2bd21d7de3d810f10ea",
+      "different_pixels": 4998
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/data.png",
+      "before_sha256": "116b4763c77dd000c881e4aefff90e2329326e0a36af1596532dc3e2402485c5",
+      "proposed_sha256": "62d859396015fc5534723c669dd23002806b513796a4c510ae7f6604288d2aad",
+      "diff_sha256": "e5c57c7c0d4a141f0dfb9dad217e13dc92addb4964ebeb5f6892020685a6d91c",
+      "different_pixels": 8777
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-data-dark.png",
+      "before_sha256": "0a9db1ffc1037cf464ec820b1b0ba3cd6fa92e3b27e996d9999b639e8ba7d4f4",
+      "proposed_sha256": "ff7a19034229d330a5a73bbae5a64f94ea9179713eafd87b5a52e39decee6130",
+      "diff_sha256": "da4ae21c08b733db423be4b2dce2862619c48d26ae6af3fa4a5c360ea99fa54b",
+      "different_pixels": 3737
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-data-light.png",
+      "before_sha256": "e8056e7c417f7adcd082c4bb354f5cc3fab28a5b4820e562c70f6ad1ea22c23b",
+      "proposed_sha256": "dd1f510d4108b3a9e77cf913681914c7b1d3790c1276890f922d4b1b4144f38a",
+      "diff_sha256": "6ef552661473d76067e3b2939398600a12329856bafcedf2e0d630bfb4724122",
+      "different_pixels": 3748
+    }
+  ]
+}

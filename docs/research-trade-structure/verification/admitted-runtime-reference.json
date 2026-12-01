@@ -1,0 +1,135 @@
+{
+  "source_sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6",
+  "counts": {
+    "bridge_employment_definition_or_population_mismatch": 187,
+    "bridge_employment_qualified_parent_only": 128,
+    "bridge_employment_strict": 1131,
+    "bridge_employment_unavailable": 354,
+    "bridge_value_added_definition_or_population_mismatch": 212,
+    "bridge_value_added_qualified_parent_only": 128,
+    "bridge_value_added_strict": 1088,
+    "bridge_value_added_unavailable": 372,
+    "calculable_atlas10_rca": 15320,
+    "calculable_eu27_rca": 20644,
+    "chapter_sum_exceeds_total": 3,
+    "eligible_reporter_year_flows": 464,
+    "partner_sum_exceeds_world": 0,
+    "published_chapters_exceed_total": 128,
+    "published_reporter_year_flows": 474,
+    "query_ids": 681686,
+    "structural_change_calculable": 881,
+    "structural_change_inconsistent_coverage": 9,
+    "unique_dataset_coordinates": 656812,
+    "zeroes": 644
+  },
+  "checks": {
+    "atlas10_rca": {
+      "count": 23040,
+      "sha256": "af9232acf6ee4290f0127f36f0c0c9b40e2eded8b29683950170c29018f573a9"
+    },
+    "atlas10_rca_reporter_weight": {
+      "count": 23040,
+      "sha256": "564901fe9e7494b51fe7e2e388fd1f9982236dcd2f5704895102f22477df9043"
+    },
+    "balances/bec4": {
+      "count": 4314,
+      "sha256": "0b3f3ab5387f79fccc165b9e20d2f7c2a45f61ed980c800389e4da2128d92d0d"
+    },
+    "balances/cpa": {
+      "count": 21151,
+      "sha256": "251db1cc10dc42478d545d8240eb68eca28c1761a74b65260f0e474e3d007272"
+    },
+    "balances/hs2": {
+      "count": 23188,
+      "sha256": "3531b80e680b652ff8ab407421f77c5e84bb582672c77e25c4b61009870b8f35"
+    },
+    "balances/hs46": {
+      "count": 8939,
+      "sha256": "c1fae5f4a9d9d45a68de121239b1af5f06fee6d01c96b30d7fb5ec2693d93ccd"
+    },
+    "bridge_activity": {
+      "count": 1800,
+      "sha256": "eb292b42cdb924f287830899a9e0dd1b639b991577f6a0748a5118a5f3116b45"
+    },
+    "bridge_employment": {
+      "count": 1800,
+      "sha256": "1a265b76d27d1c6483cb9fd247eff27166f44215f6ad3182a2dcbfcd740ae9cb"
+    },
+    "bridge_value_added": {
+      "count": 1800,
+      "sha256": "02272e7f2fd949c0c240a06d7cec453243b41e22ed48217054708973552d5171"
+    },
+    "eu27_rca": {
+      "count": 23040,
+      "sha256": "542fb66601ec02c79ddf10385c1717cc5d37a990f928435959f85c0df65bdafd"
+    },
+    "eu27_rca_reporter_weight": {
+      "count": 23040,
+      "sha256": "32d6164782b861583e573dea814c71c21d54950c5e288d299ed11c3fd5003b21"
+    },
+    "gates": {
+      "count": 480,
+      "sha256": "6b1ab94af23363f3bb0ee9c1c76a9ab3faefcb1e4d361338e7560928f460e42f"
+    },
+    "partner_hhi/bec4": {
+      "count": 8634,
+      "sha256": "bfe7499a727b72a0faf546fbcc12d96247e0348b714fd31f54903f48c29d9fe3"
+    },
+    "partner_hhi/cpa": {
+      "count": 42474,
+      "sha256": "7b05cb26382175c736bdeacc59a981abc8e358b12ec5dbbdf9531097a6ece99e"
+    },
+    "partner_hhi/hs2": {
+      "count": 46375,
+      "sha256": "4055dbd6a83e31d68b06716168af7a9a87d51bb2a3efa89ccfb8ccdf1bf2e246"
+    },
+    "partner_hhi/hs46": {
+      "count": 17923,
+      "sha256": "e4f1a5493f9648ea661b515a21f89da95a2a8b01c658e8ef4f19d54a3062da49"
+    },
+    "partner_shares/bec4": {
+      "count": 40714,
+      "sha256": "ff168705b6385f8dfc11497d07a4418d329c205e79d5396a42b23577cf0a511a"
+    },
+    "partner_shares/cpa": {
+      "count": 132443,
+      "sha256": "1ccb3c6f71521e81a5775790b5a2ff718152686a44d5b92bf2f7317d81cf2e0f"
+    },
+    "partner_shares/hs2": {
+      "count": 205214,
+      "sha256": "d6f2b85865d01eae1aa0713f8ccc4fa3ea1c70336789786e03e83725c563d40a"
+    },
+    "partner_shares/hs46": {
+      "count": 106756,
+      "sha256": "888c338bf331d5806f3f1f50a7ff67970febf3f9c3eb5371f432de370012ccd0"
+    },
+    "product_hhi": {
+      "count": 480,
+      "sha256": "ef0bd791a54893625f2548d2e68c98910d379b65a8d135bb98b7798fe3bb8e87"
+    },
+    "shares/bec4": {
+      "count": 8634,
+      "sha256": "ce9288f8d1dd3d6e1a5fd219ba51af346492d1fb9eff84283e15358fd68ac7a0"
+    },
+    "shares/cpa": {
+      "count": 42474,
+      "sha256": "cdbd2bfd7a6cd65145704de7c169bea554d793c676ce6e4929270d1e3ce34a1b"
+    },
+    "shares/hs2": {
+      "count": 46375,
+      "sha256": "e9512995cb7983eed57b4653c9dfc894a77425780d98b4a862fda9f279c2042e"
+    },
+    "shares/hs46": {
+      "count": 17923,
+      "sha256": "42f82d7f65f99bbfd4248869196801b8a6665b8507ec21fcd9b700265324241d"
+    },
+    "structural_change": {
+      "count": 5520,
+      "sha256": "0f2fd74fa1604e52f118894a2d93a7f856b9f9fedfb6f0cf296b956176ee18bb"
+    },
+    "unit_values": {
+      "count": 17923,
+      "sha256": "c9ad705e05431957050ad95cab64382a52969e284076b17009df06d9872e54c8"
+    }
+  }
+}

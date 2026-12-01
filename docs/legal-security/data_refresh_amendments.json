@@ -1052,6 +1052,44 @@
         "sha256": "8dd28980d68e52f0d41b29b30978364c4b227ade3db17a5ed68986f56ecd9def",
         "reason": "Separately approved first public mirror of only the exact admitted normalized inward-FATS bytes; no additions to the v2.0 ZIP."
       }
+    },
+    {
+      "run_id": "eurostat-comext-products-20261201",
+      "status": "owner_approved",
+      "approved_on": "2026-12-01",
+      "approved_by": "Owner instruction of 2026-12-01 (“批准纳入候选数据库”) approving docs/research-trade-structure/admission_proposal.json: the bounded Comext product-trade candidate (681,686 rows, sha256 f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6) and its source manifest as a new descriptive store, the linked ledger append and the listed exclusions. Public mirror and presentation are not approved.",
+      "unit": "eurostat-comext-products",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eurostat-comext-products: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)",
+      "ledger_plan_sha256": "964b26ab412d7cb4198f5faa7455fe03253794eb577abd3a809c3876e1f38b0a",
+      "summary": "First bounded Eurostat Comext product-trade descriptive store (HS chapters and 38 reviewed subheadings, CPA 2.2, BEC Rev.4; ten Atlas reporters plus the EU27 reference reporters) rebuilt offline from the hash-pinned research archive. Raw responses stay in docs/research-trade-structure/raw.",
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "8dc9e26154d882fa1811be9cf94a7d3d11c5378b961955f7a12ab4d76c232309"
+        },
+        {
+          "path": "src/data/trade/trade_manifest.json",
+          "sha256": "5be4708328fd6f5769c023c575bb1694a308770aca6701aaa9d46efad320d60b"
+        },
+        {
+          "path": "src/data/trade/trade_product_observations.json",
+          "sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6"
+        }
+      ],
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "986f0477ffac0ba21c91b8fceb9f72dbb2c0002150a09775f10cccbde98a1e59",
+        "reason": "Emit only the approved byte-identical product-trade mirror and its attribution file; FATS exporter gate generalised to the latest approved exporter pin. No ZIP additions.",
+        "approved_on": "2026-12-01",
+        "approved_by": "Owner chat approval 2026-12-01 \"批准公开镜像\", with the owner's follow-up choices the same day: one byte-identical copy of the admitted store, the minimal exact-hash exporter change, and a separate attribution file derived from the admitted manifest. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线."
+      }
     }
   ]
 }

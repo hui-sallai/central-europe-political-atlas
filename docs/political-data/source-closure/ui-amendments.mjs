@@ -91,6 +91,33 @@ export function firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, actualSource
     sourcePins.added.get(source) === sha256 && mirrorPins.approved.get(mirror) === sha256;
 }
 
+// First product-trade publication (owner approval 2026-12-01, "批准公开镜像"): the byte-identical admitted store plus one
+// attribution file derived from the admitted manifest, because the store itself carries no Eurostat citation.
+export const tradeFirstMirror = Object.freeze({
+  source: 'src/data/trade/trade_product_observations.json',
+  sourceSha256: 'f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6',
+  manifest: 'src/data/trade/trade_manifest.json',
+  manifestSha256: '5be4708328fd6f5769c023c575bb1694a308770aca6701aaa9d46efad320d60b',
+  mirror: 'public/research-data/trade_product_observations.json',
+  attribution: 'public/research-data/trade_product_attribution.json',
+  attributionSha256: 'f945b0725dc63b94701d4e6aa44a3a51df0d91ce14bf440dd025ea18ed837227',
+  run: 'eurostat-comext-products-20261201',
+  sync: 'eurostat-comext-products-first-mirror',
+});
+
+export function firstTradeMirrorApproved(mirrorSyncs, dataRefreshes, actualSource, actualManifest) {
+  const t = tradeFirstMirror;
+  const publication = mirrorSyncs.filter(r => r.sync_id === t.sync);
+  const admission = dataRefreshes.filter(r => r.run_id === t.run);
+  if (actualSource !== t.sourceSha256 || actualManifest !== t.manifestSha256 || admission.length !== 1 ||
+      publication.length !== 1 || publication[0].files?.length !== 2) return false;
+  const sourcePins = approvedDataRefreshFiles(admission);
+  const mirrorPins = approvedMirrorFiles(publication);
+  return sourcePins.problems.length === 0 && mirrorPins.problems.length === 0 &&
+    sourcePins.added.get(t.source) === t.sourceSha256 && sourcePins.added.get(t.manifest) === t.manifestSha256 &&
+    mirrorPins.approved.get(t.mirror) === t.sourceSha256 && mirrorPins.approved.get(t.attribution) === t.attributionSha256;
+}
+
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
 export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
@@ -115,6 +142,14 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
         firstFatsMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(source));
       if (!ok) failures.push('Inward FATS mirror needs its own approval and exact admitted source bytes');
       else if (baseHash !== fatsFirstMirror.sha256) amended.push(name);
+      continue;
+    }
+    if (name === tradeFirstMirror.mirror || name === tradeFirstMirror.attribution) {
+      const t = tradeFirstMirror, expected = name === t.mirror ? t.sourceSha256 : t.attributionSha256;
+      const ok = current.has(t.source) && current.has(t.manifest) && hashOf(name) === expected &&
+        firstTradeMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(t.source), hashOf(t.manifest));
+      if (!ok) failures.push('Product-trade mirror needs its own approval and exact admitted source bytes');
+      else if (baseHash !== expected) amended.push(name);
       continue;
     }
     if (name === 'package.json' && baseHash) continue; // compared field-by-field by the checkpoint

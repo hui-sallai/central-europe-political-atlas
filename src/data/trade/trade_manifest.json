@@ -1,0 +1,257 @@
+{
+  "schema_version": "atlas-trade-manifest-v1",
+  "unit": "eurostat-comext-products",
+  "first_run": "eurostat-comext-products-20261201",
+  "data_type": "merchandise_trade_by_product",
+  "descriptive_only": true,
+  "research_snapshot": "ed1bdba7f14f29cb3ecb74c42d978ad9de441e99",
+  "source_manifest": {
+    "path": "docs/research-trade-structure/raw/manifest.json",
+    "sha256": "23c616194927535bb762ad1c2499daa7298103f03960df1026012007efd7d58f"
+  },
+  "normalized_store": {
+    "path": "src/data/trade/trade_product_observations.json",
+    "sha256": "f53285707e7b6386027952285e840c9d1df4fafc68f3d9ddf65af1a350d096c6",
+    "bytes": 21909713,
+    "records": 681686,
+    "note": "Immutable admitted bytes. The internal status field keeps its research-stage value; admission is recorded by the register and the ledger."
+  },
+  "admission_authority": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "ledger": "src/data/data-refresh/refresh_ledger.jsonl",
+    "proposal": "docs/research-trade-structure/admission_proposal.json",
+    "note": "Admission requires the owner-approved exact hashes and the linked apply receipt."
+  },
+  "public_mirror": "not approved (separate owner decision; per-reporter split recommended)",
+  "presentation": "not approved (separate owner decision; see docs/research-trade-structure/codex_handoff.md)",
+  "excluded_from_admission": [
+    "SORS 1701IND01 (reference only)",
+    "country-partner rows of non-focus HS chapters (staged research only)",
+    "strategic rows for partners AT FR IT NL RU TW (staged research only)",
+    "CPA three-digit rows for DE CN US (staged research only)",
+    "all derived results (shares, RCA, concentration, bridges): computed, never stored as observations"
+  ],
+  "source_conditions": {
+    "publisher": "Eurostat",
+    "rights_decision": "rights-eurostat-comext-2026-12-01",
+    "registry_record": "src-eurostat (reuse_right cleared_with_conditions; automated_acquisition cleared)",
+    "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "attribution": "Cite Eurostat, the Comext dataset code (DS-059341, DS-059366 or DS-059328) and the access date of the extract.",
+    "modifications": "The Atlas selected a subset of Comext cells and computes descriptive shares and indices. Eurostat bears no responsibility for the Atlas calculations or translations.",
+    "exceptions": "Confidential trade stays inside the not-elsewhere-specified codes and is never reconstructed. Serbian data are transmitted by SORS; the special trade system applies from 2010."
+  },
+  "disclosure": {
+    "en": "Source: Eurostat Comext. Cite the dataset code and the access date of this extract. The Atlas selects and arranges the records, calculates descriptive shares and supplies its own translations; Eurostat bears no responsibility for those changes or translations. Official original-language definitions prevail. Confidential trade is not disclosed and must not be inferred.",
+    "zh-CN": "来源为欧盟统计局 Comext 数据库。引用时请注明数据集代码及本次提取的访问日期。Atlas 选取并编排记录、计算描述性占比并提供译文；欧盟统计局不对这些修改或译文负责。统计定义以官方原文为准。保密贸易不披露，也不得反推。"
+  },
+  "semantics": {
+    "flow": "Exports: Comext flow 2, FOB-type statistical value. Imports: flow 1, CIF-type statistical value.",
+    "partner": "Exports by last known destination; extra-EU imports by origin; intra-EU imports by consignment. Import partner shares are not shares by country of production.",
+    "aggregates": "WORLD, INT_EU27_2020 and EXT_EU27_2020 are aggregates and are never added to member partners.",
+    "classification": "HS chapters and subheadings follow the CN of the reference year; HS editions 2002, 2007, 2012, 2017 and 2022 are crossed without correspondence weights. CPA 2.2 and BEC Rev.4 are Eurostat's own product groupings.",
+    "serbia": "Serbia (reporter XS) is kept from 2005; only 2010+ is cross-country eligible (special trade system).",
+    "eligibility": "A reporter-year-flow enters cross-country product shares only if the chapter sum is within ±0.5% of TOTAL and chapter 99 is at most 5%.",
+    "missing": "Absent cells are absent; nothing is zero-filled. Published zeros are kept as zeros."
+  },
+  "structures": {
+    "DS-059341": {
+      "name": "International trade of EU and non-EU countries since 2002 by HS2-4-6",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059341/latest?references=descendants&detail=referencepartial",
+      "retrieved_at": "2026-11-30T23:01:28.340Z",
+      "update_data": "2026-11-13T11:00:00+0100",
+      "raw_file": "docs/research-trade-structure/raw/structure_DS-059341.xml.gz",
+      "sha256": "74a397e8ec9e4345903ab9a97c0ec221716167b1416af18be3ac52e9129a3f17",
+      "archive_sha256": "2a230fffab73bbe08218673f51900dc75c07e8de4f4ec922242a6168c47d5351"
+    },
+    "DS-059366": {
+      "name": "International trade of EU and non-EU countries since 2002 by CPA 2.2",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059366/latest?references=descendants&detail=referencepartial",
+      "retrieved_at": "2026-11-30T23:01:30.324Z",
+      "update_data": "2026-11-13T11:00:00+0100",
+      "raw_file": "docs/research-trade-structure/raw/structure_DS-059366.xml.gz",
+      "sha256": "9917a2c9653a237a79898e79f702d65c5a4a66ddf99e6efe2cfe05545cb75545",
+      "archive_sha256": "6a03bb8642839cee6eefbf705e0be71700ffee2f31531d4439e11fe2d4281202"
+    },
+    "DS-059328": {
+      "name": "EU trade since 2002 by BEC/rev.4",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/DS-059328/latest?references=descendants&detail=referencepartial",
+      "retrieved_at": "2026-11-30T23:01:32.043Z",
+      "update_data": "2026-11-13T11:00:00+0100",
+      "raw_file": "docs/research-trade-structure/raw/structure_DS-059328.xml.gz",
+      "sha256": "94cf965f4b7f65845ecd7e83bb3ef2dfe7bc81d6531a917fe74f02952bedf612",
+      "archive_sha256": "636d82ef158e7a7122ba1a0d4fe5cafef4bf92e7c1af5c938a1e763b8279a5cb"
+    }
+  },
+  "sources": [
+    {
+      "dataset": "DS-059341:hs2_bilateral_DE",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=DE&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:36.243Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "bc1e749db1c0a91f1f4922cc4a9c2afe6eb64a3a1accee32f37df43063631340",
+      "archive_sha256": "4537600817673932ab229c172b68e9165ee981e56883c50c83925d3c095c11b4",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_DE.json.gz",
+      "cells": 116003
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_AT",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=AT&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:40.559Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "48b08618a79d4a3eb879174172ddbf053ec1bbc979538129f096a2997c5468e0",
+      "archive_sha256": "eee91498afaab7c2337f524d222f07b535de60c5cea34710cc2a24449cfdbc96",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_AT.json.gz",
+      "cells": 112091
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_PL",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=PL&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=CZ&partner=SK&partner=HU&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:44.616Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "6854aab87d07445f0aa2bc67f00fbce25460b218f7500d6e47e3e62065f1f8a0",
+      "archive_sha256": "bb729c9ba49416e6dae9bcf8a0199c38689a64adb39f4f6da37b166a2a7dee9a",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_PL.json.gz",
+      "cells": 109919
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_CZ",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=CZ&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=SK&partner=HU&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:49.711Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "0a79d8df0ec27191a0dedd57f9997e9edf989bbb87e194c956bcd0e93de8256e",
+      "archive_sha256": "8b64c7eb0a541eadcadf70b9ff808ef28a31a55b94438b3ed237d417289b473b",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_CZ.json.gz",
+      "cells": 108853
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_SK",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=SK&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=HU&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:53.786Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "6b5d4057218247e567b43a0e9c8990edadecc1218e752e362eaf94b4bf75c0fc",
+      "archive_sha256": "bc45dfbe76ea22705acb9966b13a8a3329af73c1c1bbde9a2625a22f65c76d92",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_SK.json.gz",
+      "cells": 99686
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_HU",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=HU&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=SI&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:01:57.946Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "7516061eb68d9d069640022efc1691611c9d0945731f403492e6e45d0aafdfb1",
+      "archive_sha256": "4a39324c0b0eea2ba8bb44b33afced0143d0f9c96c56fc5e3053f3354d998910",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_HU.json.gz",
+      "cells": 107616
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_SI",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=SI&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=HR&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:02:01.961Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "b6b2ddc12788dca068b86c2fcfcc3ed3a4457db9bce84ab8b1e9f639837bb547",
+      "archive_sha256": "ae636adaaa6eb7248ce530bf50b065a14b8a911210627e7b85249ec6d8775c75",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_SI.json.gz",
+      "cells": 100357
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_HR",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=HR&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=SI&partner=RO&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:02:05.516Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "8b726b290448831e85ec512c034c1fc11ae5c5abc216842f0efd65345740452c",
+      "archive_sha256": "d9cb60ce24e803eddd347d300bffff9a4467762d23f9274559b8323fcdf26519",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_HR.json.gz",
+      "cells": 95338
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_RO",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=RO&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=SI&partner=HR&partner=XS&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:05:13.537Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "a4f450a6cfe84eaab2f8ff418f2d5cde32d8103d662d3dc4bfaca5ade86c25fa",
+      "archive_sha256": "5d40ac06596df76cdffee6f4a69ea67fca35cea585185ddbdb3c166839d56ef4",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_RO.json.gz",
+      "cells": 100018
+    },
+    {
+      "dataset": "DS-059341:hs2_bilateral_XS",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=XS&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=PL&partner=CZ&partner=SK&partner=HU&partner=SI&partner=HR&partner=RO&partner=GB&partner=CH&partner=TR&partner=RU&partner=HK&partner=TW&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:07:08.128Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "64a540206ba5eb4a123d52bc0601c0f64500d70b253266e2f9d7c84dc0ec2238",
+      "archive_sha256": "9e594418b0c9b3ee63de8f0c9a2c7b906cab23d8709a14f540899e19b49f5854",
+      "raw_file": "docs/research-trade-structure/raw/hs2_bilateral_XS.json.gz",
+      "cells": 84602
+    },
+    {
+      "dataset": "DS-059341:strategic_imports_1",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=DE&reporter=AT&reporter=PL&reporter=CZ&reporter=SK&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=RU&partner=TW&product=8703&product=870380&product=8704&product=8708&product=8407&product=8408&product=8507&product=850760&product=850780&product=850790&product=8501&product=8504&product=8536&product=8537&product=8544&product=8471&product=8473&product=8517&product=8528&product=8541&product=8542&product=8411&product=8413&product=8414&product=8429&product=8481&product=8483&product=3002&product=3004&product=3901&product=7208&product=7403&product=7601&product=2701&product=2709&product=2710&product=2711&product=2716&product=TOTAL&flow=1&indicators=VALUE_EUR&indicators=QUANTITY_KG",
+      "retrieved_at": "2026-11-30T23:07:53.219Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "cd8d94bed422c19b5ecf0590ee278ef0baa9766b053e1c7284f5992f21020493",
+      "archive_sha256": "349c5313d6d81ae87bd01f0ab6a69dd8cb17686bbdb43598e7220fba7adbbfc6",
+      "raw_file": "docs/research-trade-structure/raw/strategic_imports_1.json.gz",
+      "cells": 113556
+    },
+    {
+      "dataset": "DS-059341:strategic_exports_1",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=DE&reporter=AT&reporter=PL&reporter=CZ&reporter=SK&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=RU&partner=TW&product=8703&product=870380&product=8704&product=8708&product=8407&product=8408&product=8507&product=850760&product=850780&product=850790&product=8501&product=8504&product=8536&product=8537&product=8544&product=8471&product=8473&product=8517&product=8528&product=8541&product=8542&product=8411&product=8413&product=8414&product=8429&product=8481&product=8483&product=3002&product=3004&product=3901&product=7208&product=7403&product=7601&product=2701&product=2709&product=2710&product=2711&product=2716&product=TOTAL&flow=2&indicators=VALUE_EUR&indicators=QUANTITY_KG",
+      "retrieved_at": "2026-11-30T23:08:31.919Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "8df3da7b2af1d418648d260f0b81659fa0a9f7851737ed954cbb5ceaa38e02e2",
+      "archive_sha256": "35d3cd984cbe644b744ec429b2cc0e8213326cc2d0196aa533b2a843905ae825",
+      "raw_file": "docs/research-trade-structure/raw/strategic_exports_1.json.gz",
+      "cells": 109620
+    },
+    {
+      "dataset": "DS-059341:strategic_imports_2",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=HU&reporter=SI&reporter=HR&reporter=RO&reporter=XS&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=RU&partner=TW&product=8703&product=870380&product=8704&product=8708&product=8407&product=8408&product=8507&product=850760&product=850780&product=850790&product=8501&product=8504&product=8536&product=8537&product=8544&product=8471&product=8473&product=8517&product=8528&product=8541&product=8542&product=8411&product=8413&product=8414&product=8429&product=8481&product=8483&product=3002&product=3004&product=3901&product=7208&product=7403&product=7601&product=2701&product=2709&product=2710&product=2711&product=2716&product=TOTAL&flow=1&indicators=VALUE_EUR&indicators=QUANTITY_KG",
+      "retrieved_at": "2026-11-30T23:09:03.825Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "cb07d06ba589452e9a7f07c557474b01924d2f05ea18beed17d1b4dd4e26f545",
+      "archive_sha256": "ad2233cfa1d64ef1b81b2e86451f0c3535c24df3e48d78c5931019e07792619b",
+      "raw_file": "docs/research-trade-structure/raw/strategic_imports_2.json.gz",
+      "cells": 110080
+    },
+    {
+      "dataset": "DS-059341:strategic_exports_2",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=HU&reporter=SI&reporter=HR&reporter=RO&reporter=XS&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=AT&partner=FR&partner=IT&partner=NL&partner=US&partner=CN&partner=KR&partner=JP&partner=RU&partner=TW&product=8703&product=870380&product=8704&product=8708&product=8407&product=8408&product=8507&product=850760&product=850780&product=850790&product=8501&product=8504&product=8536&product=8537&product=8544&product=8471&product=8473&product=8517&product=8528&product=8541&product=8542&product=8411&product=8413&product=8414&product=8429&product=8481&product=8483&product=3002&product=3004&product=3901&product=7208&product=7403&product=7601&product=2701&product=2709&product=2710&product=2711&product=2716&product=TOTAL&flow=2&indicators=VALUE_EUR&indicators=QUANTITY_KG",
+      "retrieved_at": "2026-11-30T23:09:27.504Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "8f97a441866c487d9c74e12ac6ae3baff148f98d2a0b7b2272f09c971d5006ce",
+      "archive_sha256": "18a2bdb0c9a4bb66d603c711a569cd40693bd950e29f8ae6c7619bc377a74b8a",
+      "raw_file": "docs/research-trade-structure/raw/strategic_exports_2.json.gz",
+      "cells": 93926
+    },
+    {
+      "dataset": "DS-059341:hs2_eu27_reference",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059341?lang=en&freq=A&reporter=AT&reporter=BE&reporter=BG&reporter=CY&reporter=CZ&reporter=DE&reporter=DK&reporter=EE&reporter=ES&reporter=FI&reporter=FR&reporter=GR&reporter=HR&reporter=HU&reporter=IE&reporter=IT&reporter=LT&reporter=LU&reporter=LV&reporter=MT&reporter=NL&reporter=PL&reporter=PT&reporter=RO&reporter=SE&reporter=SI&reporter=SK&partner=WORLD&product=01&product=02&product=03&product=04&product=05&product=06&product=07&product=08&product=09&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=21&product=22&product=23&product=24&product=25&product=26&product=27&product=28&product=29&product=30&product=31&product=32&product=33&product=34&product=35&product=36&product=37&product=38&product=39&product=40&product=41&product=42&product=43&product=44&product=45&product=46&product=47&product=48&product=49&product=50&product=51&product=52&product=53&product=54&product=55&product=56&product=57&product=58&product=59&product=60&product=61&product=62&product=63&product=64&product=65&product=66&product=67&product=68&product=69&product=70&product=71&product=72&product=73&product=74&product=75&product=76&product=78&product=79&product=80&product=81&product=82&product=83&product=84&product=85&product=86&product=87&product=88&product=89&product=90&product=91&product=92&product=93&product=94&product=95&product=96&product=97&product=99&product=TOTAL&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:16:08.478Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "73a7ec4c01e0d246edfc56cb24c537a29154932bde24f0a1df90d72fea8c09a5",
+      "archive_sha256": "030546ce71151b910eb0e5795a1bd37cfd5f00e7748e56a1895098aecac107b2",
+      "raw_file": "docs/research-trade-structure/raw/hs2_eu27_reference.json.gz",
+      "cells": 63230
+    },
+    {
+      "dataset": "DS-059366:cpa_structure",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059366?lang=en&freq=A&reporter=DE&reporter=AT&reporter=PL&reporter=CZ&reporter=SK&reporter=HU&reporter=SI&reporter=HR&reporter=RO&reporter=XS&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=CN&partner=US&product=01&product=02&product=03&product=05&product=06&product=07&product=08&product=10&product=11&product=12&product=13&product=14&product=15&product=16&product=17&product=18&product=19&product=20&product=201&product=202&product=203&product=204&product=205&product=206&product=20X&product=21&product=211&product=212&product=21X&product=22&product=221&product=222&product=22X&product=23&product=24&product=241&product=242&product=243&product=244&product=245&product=24X&product=25&product=251&product=252&product=253&product=254&product=255&product=256&product=259&product=25X&product=26&product=261&product=262&product=263&product=264&product=265&product=266&product=267&product=26X&product=27&product=271&product=272&product=273&product=274&product=275&product=279&product=27X&product=28&product=281&product=282&product=283&product=284&product=289&product=28X&product=29&product=291&product=292&product=293&product=29X&product=30&product=301&product=302&product=303&product=304&product=309&product=30X&product=31&product=32&product=35&product=37&product=38&product=58&product=59&product=71&product=74&product=90&product=91&product=96&product=TOTAL&product=XX&product=XXX&product=XXXX&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:16:41.122Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "f400951fd07606006682ee51078b31dd17f8f00478d3d9babafb627046bf5587",
+      "archive_sha256": "1fb3b2d0ea24faf533384dc12a04b669d274ea78aa67f0ff008e2fa7021d9b0b",
+      "raw_file": "docs/research-trade-structure/raw/cpa_structure.json.gz",
+      "cells": 238939
+    },
+    {
+      "dataset": "DS-059328:bec4_enduse",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059328?lang=en&freq=A&reporter=DE&reporter=AT&reporter=PL&reporter=CZ&reporter=SK&reporter=HU&reporter=SI&reporter=HR&reporter=RO&reporter=XS&partner=WORLD&partner=INT_EU27_2020&partner=EXT_EU27_2020&partner=DE&partner=CN&partner=US&flow=1&flow=2&indicators=VALUE_EUR",
+      "retrieved_at": "2026-11-30T23:16:55.755Z",
+      "dataset_updated_at": "2026-11-13T11:00:00+0100",
+      "sha256": "e16bbfea2bf0d52eb0cdbd85b75bc0caa5aacb349559f9b7815f540d9ef09053",
+      "archive_sha256": "e1f0ed035140dc7172eed2aa78d795066e9deb225a5d3f8a218118ce978cbc48",
+      "raw_file": "docs/research-trade-structure/raw/bec4_enduse.json.gz",
+      "cells": 49348
+    }
+  ]
+}
