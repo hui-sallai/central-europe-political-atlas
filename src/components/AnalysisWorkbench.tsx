@@ -26,7 +26,7 @@ const PanelEconometricsWorkbench = dynamic(() => import("@/components/PanelEcono
   loading: () => <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载面板工作区…</p>,
 });
 const TradeNetworkWorkbench = dynamic(() => import("@/components/TradeNetworkWorkbench").then((module) => module.TradeNetworkWorkbench), {
-  loading: () => <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载贸易网络工作区…</p>,
+  loading: () => <LocalizedContent><p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载贸易网络工作区…</p></LocalizedContent>,
 });
 const EventWindowWorkbench = dynamic(() => import("@/components/EventWindowWorkbench").then((module) => module.EventWindowWorkbench), {
   loading: () => <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载事件窗口工作区…</p>,
