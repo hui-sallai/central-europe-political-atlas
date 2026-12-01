@@ -17,9 +17,9 @@ Eurostat citation. `scripts/export-research-data.mjs` (pinned `986f0477…` in t
 `public/research-data/trade_product_attribution.json` (`f945b072…`: source notice in English and Chinese, terms URL,
 dataset codes, and the access and dataset-update time of each of the 17 extracts; no archive paths). Both are pinned in
 `export_mirror_sync_records.json` (`eurostat-comext-products-first-mirror`). The FATS exporter gate now accepts the latest
-owner-approved exporter pin and still requires the FATS run's own exporter approval. Not in the v2.0 ZIP; no runtime file
-and no presentation in this branch. Presentation was approved in principle on 2026-12-01 ("批准展示") for Codex to
-implement from `codex_handoff.md`; its exact UI file hashes need owner approval before merge. The store's internal `status` field keeps its research-stage
+owner-approved exporter pin and still requires the FATS run's own exporter approval. The v2.0 ZIP excludes the Comext mirror.
+
+**Local presentation integration.** The Data Explorer, ten country profiles, TOTAL trade-network workbench and related research workspaces read the admitted Comext mirror on demand. See the [independent methodological checks](verification/runtime-method-corrections.md). The research branch recorded presentation approval in principle on 2026-12-01 ("批准展示"). The integration's exact presentation hashes require a separate owner decision. The store's internal `status` field keeps its research-stage
 value `candidate_not_admitted` because the bytes are frozen; the attribution file states the admission.
 
 **Correction (2026-12-01).** The admission commit `e9bf4d4` changed the governed presentation file
