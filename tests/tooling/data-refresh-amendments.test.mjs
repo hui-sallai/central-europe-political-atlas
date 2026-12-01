@@ -59,6 +59,17 @@ test('the approved runs pin exactly their files at their current hashes and matc
     ['trade_products',29924,681686,0,0],
   );
   assert.deepEqual(DATA_REFRESH_RUNS[trade.run_id].paths.filter((p) => !newPathAllowed(trade.run_id, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
+  // 2026-12-02: first ingestion of the bounded FIGARO value-added candidate (owner approval of item A of
+  // docs/research-gvc/admission_proposal.json): exactly the store and its manifest; raw responses stay archived in docs/.
+  const gvc = ledger.find((e) => e.run_id === 'eurostat-figaro-gvc-20261202');
+  assert.deepEqual(gvc.units.map((u) => u.unit), ['eurostat-figaro-gvc']);
+  assert.deepEqual(gvc.units[0].files.map((f) => [f.file, f.change]), [['src/data/gvc/gvc_figaro_observations.json', 'added'], ['src/data/gvc/gvc_manifest.json', 'added']]);
+  assert.equal(gvc.units[0].files.find((f) => f.file.endsWith('gvc_figaro_observations.json')).new_sha256, '598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe');
+  assert.deepEqual(
+    ['kind','series','new_observations','revisions','deletions'].map((k) => gvc.units[0].stores[0][k]),
+    ['gvc_value_added',35691,535365,0,0],
+  );
+  assert.deepEqual(DATA_REFRESH_RUNS[gvc.run_id].paths.filter((p) => !newPathAllowed(gvc.run_id, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
   assert.deepEqual(DATA_REFRESH_RUNS['eurostat-fdi-20261128'].paths.filter((p) => !newPathAllowed('eurostat-fdi-20261128', p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
   assert.deepEqual(DATA_REFRESH_RUNS['single-vintage-reference-20261116'].paths.filter((p) => newPathAllowed('single-vintage-reference-20261116', p)), ['public/research-data/annual_single_vintage_reference.json', 'src/data/historical/annual_single_vintage_reference.json']);
   assert.deepEqual(DATA_REFRESH_RUNS['serbia-mfin-20261115'].paths.filter((p) => newPathAllowed('serbia-mfin-20261115', p)), ['public/research-data/serbia/serbia_public_finance_mfin.json', 'src/data/serbia/raw/mfin_bilten_2026_08_table1.extract.json', 'src/data/serbia/serbia_public_finance_mfin.json']);
@@ -117,9 +128,13 @@ test('historical recovery: new files only within the declared scope, at exact ha
   const rec = records().find((r) => r.run_id === 'historical-recovery-20261110');
   const { added } = approvedDataRefreshFiles(records());
   assert.ok(added.size > 0);
-  const fatsRun = 'eurostat-fats-20261130', tradeRun = 'eurostat-comext-products-20261201';
+  const fatsRun = 'eurostat-fats-20261130', tradeRun = 'eurostat-comext-products-20261201', gvcRun = 'eurostat-figaro-gvc-20261202';
   for (const [p] of added) {
-    if (p.startsWith('src/data/fats/')) {
+    if (!p.startsWith('src/data/gvc/')) assert.equal(newPathAllowed(gvcRun, p), false, 'GVC cannot create other approved data');
+    if (p.startsWith('src/data/gvc/')) {
+      assert.ok(DATA_REFRESH_RUNS[gvcRun].paths.includes(p) && newPathAllowed(gvcRun, p), p);
+      for (const other of [rec.run_id, fatsRun, tradeRun]) assert.equal(newPathAllowed(other, p), false, `${other} cannot create GVC data`);
+    } else if (p.startsWith('src/data/fats/')) {
       assert.ok(DATA_REFRESH_RUNS[fatsRun].paths.includes(p) && newPathAllowed(fatsRun, p), p);
       assert.equal(newPathAllowed(rec.run_id, p), false, 'historical recovery cannot create FATS data');
       assert.equal(newPathAllowed(tradeRun, p), false, 'trade cannot create FATS data');
@@ -134,6 +149,7 @@ test('historical recovery: new files only within the declared scope, at exact ha
     }
   }
   for (const outside of ['public/research-data/trade_product_observations.json', 'src/data/trade/raw/x.json', 'src/data/network/x.json']) assert.equal(newPathAllowed(tradeRun, outside), false, outside);
+  for (const outside of ['public/research-data/gvc_figaro_observations.json', 'src/data/gvc/raw/x.json', 'src/data/gvc/other.json', 'src/data/trade/x.json']) assert.equal(newPathAllowed(gvcRun, outside), false, outside);
   const newFile = [...added.keys()][0], hash = added.get(newFile);
   const run = (file, h, recs = records()) => checkFrozenFiles({ baselineFiles: {}, currentFiles: [file], hashOf: () => h, amendments: [], dataRefreshes: recs });
   assert.equal(run(newFile, hash).ok, true);

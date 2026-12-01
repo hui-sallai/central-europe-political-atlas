@@ -18,6 +18,7 @@ import { FORBIDDEN_TARGETS, STAGE_VALIDATORS, UNITS } from "./units.mjs";
 
 import { authorizeFirstIngestion } from "../fats-research/refresh-admission.mjs";
 import { authorizeFirstIngestion as authorizeTradeIngestion } from "../trade-structure-research/refresh-admission.mjs";
+import { authorizeFirstIngestion as authorizeGvcIngestion } from "../gvc-research/refresh-admission.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -52,6 +53,7 @@ if (!selected.length) { console.log("Nothing to apply (no unit with changes sele
 for (const u of selected) {
   if (u.unit === "eurostat-fats") authorizeFirstIngestion(root, stage, plan, u, acceptStop);
   if (u.unit === "eurostat-comext-products") authorizeTradeIngestion(root, stage, plan, u, acceptStop);
+  if (u.unit === "eurostat-figaro-gvc") authorizeGvcIngestion(root, stage, plan, u, acceptStop);
   if (UNITS[u.unit].blocked) fail(`${u.unit} is blocked: ${UNITS[u.unit].blocked}`);
   if (u.run.status !== "ok") fail(`${u.unit}: acquisition ${u.run.status}`);
   if (u.proposed_action === "hold_for_owner_review" && !acceptStop) fail(`${u.unit} is held for owner review:\n  ${u.stops.join("\n  ")}\nPass --accept-stop "<owner decision>" only after the owner has reviewed and accepted these points.`);

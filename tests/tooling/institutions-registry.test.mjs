@@ -207,6 +207,12 @@ test("preservation: election stores and economic data are unchanged by this iter
   assert.equal(tradeSync.length, 1);
   assert.equal(tradeSync[0].files.find((f) => f.path === "public/research-data/trade_product_observations.json").sha256, refreshed.get("src/data/trade/trade_product_observations.json"));
   for (const f of tradeSync[0].files) refreshed.set(f.path, f.sha256);
+  // FIGARO value added (owner approval 2026-12-02, run eurostat-figaro-gvc-20261202): store, manifest and the ledger at
+  // admission only. No public mirror is approved.
+  const gvc = refreshes.find((r) => r.run_id === "eurostat-figaro-gvc-20261202" && r.status === "owner_approved");
+  assert.ok(gvc, "eurostat-figaro-gvc-20261202");
+  for (const f of gvc.files) refreshed.set(f.path, f.sha256);
+  assert.equal(changed.some((f) => f.startsWith("public/research-data/gvc")), false, "no GVC public mirror is approved");
   const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

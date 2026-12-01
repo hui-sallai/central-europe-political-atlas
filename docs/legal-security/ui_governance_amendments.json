@@ -6085,6 +6085,25 @@
       "created_at": "2026-12-02",
       "approved_by": "Owner approved this exact NationalComparisonWorkspace.tsx hash on 2026-12-02 to preserve a product-trade research URL while the annual comparison initializes.",
       "proposal_sha256": "7d3a7b3caa761f9bced6a7fa9b02d25f0d5ac11c7e16ac86ce4bac92192a25fa"
+    },
+    {
+      "amendment_id": "gvc-refresh-history-summary-2026-12-02",
+      "baseline": "cf7a18b9f01476194e5ba89af13b3f756e87c3ea",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "64b5cb981eb8c35bb1ef8e6029ac31e2bdc2bec32d9691f8b755c733043b628b",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-02 of this exact hash: the /data refresh history summarises the admitted FIGARO value-added run (eurostat-figaro-gvc-20261202) by store totals instead of listing its 35,691 series, and labels it annual, as for FATS and Comext. Presentation of the GVC data itself is not approved.",
+      "created_at": "2026-12-02"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
  "schema_version": "atlas-gvc-admission-proposal-v1",
- "status": "proposed",
+ "status": "owner_approved_admitted_item_A",
  "prepared_on": "2026-12-02",
  "decision_required_from": "owner",
- "authorizes_nothing": "Proposal only. Nothing is admitted, mirrored or presented until the owner approves this exact scope in chat.",
+ "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission) on 2026-12-02; see `decision`. Items B (public mirror) and C (presentation) remain unapproved.",
  "single_decision": "Per the 2026-12-02 brief, data admission, public mirror and presentation are requested together. One approval covers items A, B and C below, each at the exact hashes produced by the admission run; any deviation needs a new decision.",
  "unit": "eurostat-figaro-gvc",
  "store_kind": "gvc_value_added",
@@ -22,12 +22,18 @@
   "scope": "6 FIGARO application tables (fggvcm, fgdm, fgte, fgfoem, fgdf, fgtex); reporters DE AT PL CZ SK HU SI HR RO (+ RS for fgtex); 2010–2024; 31 industries; 26 counterparts (fgtex: its 24 partners)"
  },
  "A_data_admission": {
-  "canonical_paths": ["src/data/gvc/gvc_figaro_observations.json", "src/data/gvc/gvc_manifest.json"],
+  "canonical_paths": [
+   "src/data/gvc/gvc_figaro_observations.json",
+   "src/data/gvc/gvc_manifest.json"
+  ],
   "method": "official refresh plan/apply as for eurostat-comext-products-20261201; store byte-identical to the candidate; manifest carries sources, rights conditions, bilingual disclosure, semantics",
   "raw_archive": "stays in docs/research-gvc/raw/ (not copied to src/data)"
  },
  "B_public_mirror": {
-  "files": ["public/research-data/gvc_figaro_observations.json (byte-identical to the admitted store)", "public/research-data/gvc_figaro_attribution.json (Eurostat citation, table codes, per-query access times, disclosure)"],
+  "files": [
+   "public/research-data/gvc_figaro_observations.json (byte-identical to the admitted store)",
+   "public/research-data/gvc_figaro_attribution.json (Eurostat citation, table codes, per-query access times, disclosure)"
+  ],
   "exporter": "scripts/export-research-data.mjs gains a GVC block like the trade block; this needs a new exact-hash exporter pin on the GVC refresh record (the trade pin 986f0477… is superseded as 'latest approved exporter' by design)",
   "zip": "not added to the research ZIP"
  },
@@ -52,6 +58,25 @@
  },
  "required_notice_en": "Source: Eurostat, FIGARO application tables (naio_10_fggvcm, naio_10_fgdm, naio_10_fgte, naio_10_fgfoem, naio_10_fgdf, naio_10_fgtex), release of 20 July 2026, accessed 2026-12-02. Shares beyond the published percentages are Atlas calculations; labels are the Atlas's translation. Eurostat bears no responsibility for them.",
  "required_notice_zh": "来源：Eurostat FIGARO 应用表（naio_10_fggvcm、naio_10_fgdm、naio_10_fgte、naio_10_fgfoem、naio_10_fgdf、naio_10_fgtex），2026 年 7 月 20 日发布版本，访问日期 2026-12-02。除官方公布的百分比外，其余比例为本站计算，中文译名为本站翻译；Eurostat 对此不承担责任。",
- "frozen_boundaries_preserved": ["no src/data, public/research-data or UI file changed on this branch", "admitted FDI, FATS and Comext stores unchanged", "TOTAL Comtrade network unchanged", "global rights and network registries unchanged"],
- "validation_run": ["acquire-figaro-gvc.mjs --check (byte-identical rebuild)", "analyze-gvc.mjs (DVA ratio reproduces Eurostat's published %; residual ranges reported)", "political-source-closure:validate --checkpoint", "eslint on the new scripts"]
+ "frozen_boundaries_preserved": [
+  "no src/data, public/research-data or UI file changed on this branch",
+  "admitted FDI, FATS and Comext stores unchanged",
+  "TOTAL Comtrade network unchanged",
+  "global rights and network registries unchanged"
+ ],
+ "validation_run": [
+  "acquire-figaro-gvc.mjs --check (byte-identical rebuild)",
+  "analyze-gvc.mjs (DVA ratio reproduces Eurostat's published %; residual ranges reported)",
+  "political-source-closure:validate --checkpoint",
+  "eslint on the new scripts"
+ ],
+ "decision": {
+  "approved_on": "2026-12-02",
+  "instruction": "批准纳入候选数据库",
+  "scope": "item A only: src/data/gvc/gvc_figaro_observations.json (sha256 598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe) and src/data/gvc/gvc_manifest.json (sha256 522437e70c9064c2184f53aa4d69b07af3035dd67e61c6fa230931568ea3312b), run eurostat-figaro-gvc-20261202, ledger entry 13 (plan 2d2db23514e9dd566916542aff890ba97e7ac6d0e5a056196d77178af1d51a84, ledger at admission 05897e86567623621082aff67f60a64c3c5894806bb95aa746be27d6da1155c9)",
+  "not_approved": [
+   "B_public_mirror",
+   "C_presentation"
+  ]
+ }
 }

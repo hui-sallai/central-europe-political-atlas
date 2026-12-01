@@ -1,0 +1,51 @@
+{
+  "schema_version": "atlas-gvc-first-ingestion-review-v1",
+  "unit": "eurostat-figaro-gvc",
+  "run_id": "eurostat-figaro-gvc-20261202",
+  "source_manifest_sha256": "87f08e9e7658c3e79f956bdce235029b133a07d835f81af8f886f69985a12f14",
+  "candidate_sha256": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe",
+  "files": [
+    {
+      "path": "src/data/gvc/gvc_figaro_observations.json",
+      "bytes": 5598017,
+      "sha256": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe"
+    },
+    {
+      "path": "src/data/gvc/gvc_manifest.json",
+      "bytes": 62187,
+      "sha256": "522437e70c9064c2184f53aa4d69b07af3035dd67e61c6fa230931568ea3312b"
+    }
+  ],
+  "governance": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "scope_module": "docs/political-data/source-closure/data-refresh-amendments.mjs",
+    "verification": "eurostat-figaro-gvc: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)",
+    "proposed_new_path_scope": [
+      "src/data/gvc/gvc_figaro_observations.json",
+      "src/data/gvc/gvc_manifest.json"
+    ],
+    "allowed_existing_change": "src/data/data-refresh/refresh_ledger.jsonl",
+    "formal_model_input_change_allowed": false,
+    "frozen_snapshot_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "research_gate_change_allowed": false,
+    "release_version_change_allowed": false,
+    "mirror_publication_allowed": false,
+    "exporter_change_allowed": false,
+    "presentation_allowed": false
+  },
+  "ledger_proposal": {
+    "schema_version": "data-refresh-ledger-entry-v1",
+    "tool_version": "data-refresh-v1",
+    "run_id": "eurostat-figaro-gvc-20261202",
+    "mode": "eurostat-figaro-gvc",
+    "previous_entry_sha256": "aaeba889af2a78be81353ca4c5ae7d01f3af312f5f0909b6186166d1583e2468",
+    "previous_file_sha256": "8dc9e26154d882fa1811be9cf94a7d3d11c5378b961955f7a12ab4d76c232309",
+    "unit": "eurostat-figaro-gvc",
+    "revised": 0,
+    "deleted": 0,
+    "numerical_new_records": 535365,
+    "formal_model_impact": "none"
+  }
+}

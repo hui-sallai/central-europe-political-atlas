@@ -1090,6 +1090,37 @@
         "approved_on": "2026-12-01",
         "approved_by": "Owner chat approval 2026-12-01 \"批准公开镜像\", with the owner's follow-up choices the same day: one byte-identical copy of the admitted store, the minimal exact-hash exporter change, and a separate attribution file derived from the admitted manifest. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线."
       }
+    },
+    {
+      "run_id": "eurostat-figaro-gvc-20261202",
+      "status": "owner_approved",
+      "approved_on": "2026-12-02",
+      "approved_by": "Owner instruction of 2026-12-02 (“批准纳入候选数据库”) approving item A of docs/research-gvc/admission_proposal.json: the bounded FIGARO value-added candidate (535,365 published cells in 35,691 series, sha256 598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe) and its source manifest as a new descriptive store, the linked ledger append and the listed exclusions. Public mirror (item B) and presentation (item C) are not approved.",
+      "unit": "eurostat-figaro-gvc",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eurostat-figaro-gvc: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)",
+      "ledger_plan_sha256": "2d2db23514e9dd566916542aff890ba97e7ac6d0e5a056196d77178af1d51a84",
+      "summary": "First bounded Eurostat FIGARO value-added descriptive store (six published application tables: GVC participation, domestic and foreign value added in exports, gross exports at basic prices, domestic value added in foreign final use, trading partner exposure; nine EU Atlas reporters plus Serbia in fgtex; 2010–2024) rebuilt offline from the hash-pinned research archive. Raw responses stay in docs/research-gvc/raw.",
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "05897e86567623621082aff67f60a64c3c5894806bb95aa746be27d6da1155c9"
+        },
+        {
+          "path": "src/data/gvc/gvc_figaro_observations.json",
+          "sha256": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe"
+        },
+        {
+          "path": "src/data/gvc/gvc_manifest.json",
+          "sha256": "522437e70c9064c2184f53aa4d69b07af3035dd67e61c6fa230931568ea3312b"
+        }
+      ],
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false
     }
   ]
 }

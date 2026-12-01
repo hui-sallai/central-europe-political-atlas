@@ -2,6 +2,7 @@
   "schema_version": "research-data-writers-v1",
   "purpose": "Backstop for .claude/hooks/lib/research-data-guard.mjs. `writers` are scripts known to write canonical research stores or research outputs under src/data/** or public/research-data/**; running them (directly, via pnpm, or spawned by a dispatcher) always asks the owner, even where static analysis cannot see the write target. `read_only` are validators that import writer modules but were reviewed and do not write (the static scan would otherwise ask). Entries are matched by repository path, not by name pattern.",
   "writers": [
+    { "script": "scripts/gvc-research/refresh-admission.mjs", "writes": ["src/data/gvc/* (official planner stage only)"] },
     { "script": "scripts/trade-structure-research/refresh-admission.mjs", "writes": ["src/data/trade/* (official planner stage only)"] },
     { "script": "scripts/fats-research/refresh-admission.mjs", "writes": ["src/data/fats/* (official planner stage only)"] },
     { "script": "scripts/acquire-eurostat-monthly.mjs", "writes": ["src/data/high-frequency/*", "src/data/analysis/var_readiness.json", "public/research-data/high_frequency_runtime.json"] },

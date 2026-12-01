@@ -1,11 +1,11 @@
 # Codex handoff — FIGARO value-added layer (integration into existing surfaces only)
 
-**Precondition:** the owner has approved `admission_proposal.json`, and the admission run has written:
+**Status (2026-12-02):** the store is admitted (run `eurostat-figaro-gvc-20261202`):
 - `src/data/gvc/gvc_figaro_observations.json`;
-- `src/data/gvc/gvc_manifest.json`;
-- the approved public mirror.
+- `src/data/gvc/gvc_manifest.json`, which holds the sources, rights conditions, bilingual disclosure and semantics.
 
-Until then, nothing here may be implemented.
+The public mirror (item B) and the presentation (item C) are **not approved**. Nothing here may be implemented until
+the owner approves item C. Runtime code never reads `docs/research-gvc/` or `.tmp-gvc/`.
 
 Every new or changed UI file needs its exact sha256 in a `ui_governance_amendments.json` record before merge. Run
 `pnpm political-source-closure:validate --checkpoint` before reporting. Do not edit the exporter or the frozen stores.

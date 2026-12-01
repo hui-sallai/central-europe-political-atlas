@@ -1,8 +1,14 @@
 # Global value chains and trade in value added — FIGARO research layer (2026-12-02)
 
-Status: **staged candidate, not admitted.** This branch writes nothing under `src/data/**`, `public/research-data/**`
-or UI code. The admission, the public mirror and the presentation are requested together in
-[`admission_proposal.json`](admission_proposal.json).
+Status: **store admitted 2026-12-02** (owner: "批准纳入候选数据库", item A of
+[`admission_proposal.json`](admission_proposal.json)), as refresh run `eurostat-figaro-gvc-20261202`.
+
+- **Admitted files:**
+  - `src/data/gvc/gvc_figaro_observations.json`: the reviewed candidate bytes, sha256 `598e0546…`.
+  - `src/data/gvc/gvc_manifest.json`: sha256 `522437e7…`.
+- **Ledger:** entry 13 (plan `2d2db235…`, ledger at admission `05897e86…`).
+- **Check:** `node scripts/gvc-research/refresh-admission.mjs --check-admitted`.
+- **Not approved:** the public mirror (item B) and the presentation (item C). Nothing under `public/research-data/**` is written.
 
 ## 1. Source and scope
 
@@ -30,7 +36,7 @@ The reproducible candidate store, `.tmp-gvc/candidate/gvc_observations.json`:
 - 535,365 published cells in 35,691 series.
 - 5,598,017 bytes, sha256 `598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe`.
 - Layout: series rows, one value per year.
-- Built by `node scripts/gvc-research/acquire-figaro-gvc.mjs --offline` from 54 gzip-archived API responses in `raw/` (3.9 MB; manifest sha256 `87f08e9e…`).
+- Built by `node scripts/gvc-research/acquire-figaro-gvc.mjs --offline` from 55 gzip-archived API responses in `raw/` (3.9 MB; manifest sha256 `87f08e9e…`).
 - `--check` rebuilds the store and fails on any hash difference.
 
 The cells carry no observation flags. The panel is complete (the same 35,691 cells in every year) and contains 600 published zeros.
