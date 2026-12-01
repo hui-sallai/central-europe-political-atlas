@@ -6045,6 +6045,26 @@
       "created_at": "2026-12-01",
       "approved_by": "Owner approved the fourteen exact presentation hashes and the unique-path count of 287 on 2026-12-01.",
       "proposal_sha256": "059e2cdf37745428e10287533f54e945343a6edb76829df27bdb79fb224bf524"
+    },
+    {
+      "amendment_id": "codex-comext-network-loading-locale",
+      "baseline": "0e556759958010b599a917f19eaf9d79ed89a7c7",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "fc3af56afec5005948fa99b2bfbe20577a0eeeb0d4a5ff25536d867867467f25",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-01",
+      "approved_by": "Owner approved the exact hash for the bilingual trade-network loading callback on 2026-12-01.",
+      "proposal_sha256": "5696b8532636cdd02a0d6036bae94b9c6ac7a48d6b358702891f6802262b83c4"
     }
   ]
 }

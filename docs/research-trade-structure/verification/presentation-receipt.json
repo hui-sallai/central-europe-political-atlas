@@ -14,5 +14,15 @@
     "count": 6,
     "scope": "Existing mobile Data Explorer PNGs for macOS and Linux, Chinese light and English light/dark."
   },
-  "production_authority": "Separate owner authorization is required for remote publication, merge and deployment."
+  "production_authority": "Separate owner authorization is required for remote publication, merge and deployment.",
+  "trade_network_loading_locale": {
+    "proposal_sha256": "5696b8532636cdd02a0d6036bae94b9c6ac7a48d6b358702891f6802262b83c4",
+    "exact_file": {
+      "path": "src/components/AnalysisWorkbench.tsx",
+      "sha256": "fc3af56afec5005948fa99b2bfbe20577a0eeeb0d4a5ff25536d867867467f25",
+      "classification": "DATA_PRESENTATION"
+    },
+    "decision": "Owner explicitly approved the supplemental file hash on 2026-12-01.",
+    "unique_approved_paths": 287
+  }
 }
