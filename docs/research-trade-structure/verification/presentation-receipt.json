@@ -1,0 +1,18 @@
+{
+  "schema_version": "atlas-comext-review-receipt-v1",
+  "status": "owner_approved",
+  "decision_date": "2026-12-01",
+  "presentation": {
+    "proposal_sha256": "059e2cdf37745428e10287533f54e945343a6edb76829df27bdb79fb224bf524",
+    "registered_at": "e7bd3f98cd15985d4402c122e6bc4d901e2a392f",
+    "exact_presentation_files": 14,
+    "unique_approved_paths": 287
+  },
+  "mobile_screenshots": {
+    "proposal_sha256": "81da2b8af7f12d2857c1ba52e628d604a93b54044f648edf9984e532d8e99470",
+    "approved_by": "Owner approved the six exact screenshot replacements in the reviewed proposal.",
+    "count": 6,
+    "scope": "Existing mobile Data Explorer PNGs for macOS and Linux, Chinese light and English light/dark."
+  },
+  "production_authority": "Separate owner authorization is required for remote publication, merge and deployment."
+}

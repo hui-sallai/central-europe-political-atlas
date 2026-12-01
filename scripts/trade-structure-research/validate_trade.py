@@ -418,6 +418,27 @@ if sys.argv[1:] == ["--integration"]:
         if valid_record:
             integration_paths.update(item["path"] for item in files)
     check("approved_integration_presentation", valid_record, presentation_id)
+
+    # The mobile reference images have their own approval, independent of the UI pins.
+    screenshot_proposal = OUT / "verification/mobile-screenshot-proposal.json"
+    screenshot_receipt = json.loads((OUT / "verification/presentation-receipt.json").read_text())
+    approved_proposal_sha = "81da2b8af7f12d2857c1ba52e628d604a93b54044f648edf9984e532d8e99470"
+    valid_screens = (screenshot_receipt.get("status") == "owner_approved"
+                     and screenshot_receipt.get("mobile_screenshots", {}).get("proposal_sha256") == approved_proposal_sha
+                     and sha(screenshot_proposal.read_bytes()) == approved_proposal_sha)
+    screen_paths = set()
+    if valid_screens:
+        for item in json.loads(screenshot_proposal.read_bytes())["files"]:
+            path = item["path"]
+            target = ROOT / path
+            if not target.is_file() or sha(target.read_bytes()) != item["proposed_sha256"]:
+                valid_screens = False
+                break
+            screen_paths.add(path)
+    check("approved_mobile_screenshots", valid_screens and len(screen_paths) == 6,
+          "six pinned mobile Data Explorer PNGs; existing thresholds")
+    if valid_screens and len(screen_paths) == 6:
+        integration_paths.update(screen_paths)
     integration_paths.update(("tests/ui/trade-product-context.spec.ts", "tests/ui/trade-product-explorer.spec.ts",
                               "tests/tooling/trade-product-research.test.mjs"))
 elif sys.argv[1:]:
