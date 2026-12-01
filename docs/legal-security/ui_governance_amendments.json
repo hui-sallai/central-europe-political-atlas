@@ -5960,6 +5960,91 @@
       "status": "owner_approved",
       "approved_by": "Owner chat approval 2026-12-01 of this exact hash: the /data refresh history summarises the admitted product-trade run (eurostat-comext-products-20261201) by store totals instead of listing its 29,924 series, as for FATS. Corrects the admission commit e9bf4d4, which changed this governed file without a UI approval. Presentation of the trade data itself is not approved.",
       "created_at": "2026-12-01"
+    },
+    {
+      "amendment_id": "codex-comext-product-research-presentation",
+      "baseline": "e64a2991ee623939182c534e781ea1cbd1654f17",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/CountryResearchProfile.tsx",
+          "sha256": "06f56d70ece33a788650ea909054525f6f8d24e7329c082398d9fa10f5a7d05d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "19dda95a096cd13711619bc16657704374fb9b4e24df28710b10dbebe20ddedc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FatsActivityContext.tsx",
+          "sha256": "cd49180300d9977f44d565ee27936d0ba665970cb9937d4294702bbcb95570f6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchWorkspace.tsx",
+          "sha256": "16e3ec00bb044f4497566181467a4e3a21984993ecf626fca639f4972a9d04ca",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "6481ab8ea5b8ba97ea1fe4548e7d61a48c4e6c508e5cb2297c6f95ed69be934e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeNetworkWorkbench.tsx",
+          "sha256": "ccc574dbc2a3d30319b26a3521eac0236ec2f8f5fc2ff080cd182225d5aa9acb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeProductContext.tsx",
+          "sha256": "7e4a5d9ed1f43d416a90011f6ada724fff82ad45a4dd65e2d513b45dadf6ce25",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeProductContextBody.tsx",
+          "sha256": "8e3d4a7962b7cab287f3a6b595f5604353daf21fb4f1c03b31fe633e0589d094",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeProductExplorer.tsx",
+          "sha256": "672c9f243839c3a62c409836510f7ba26ad6f55bba7c82ec95b741b31bd2e030",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeProductSources.tsx",
+          "sha256": "d2243236c3001a4905377255d8b3e98f2d022535dc199ba2f8e1e112b3610836",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/lib/tradeProductContext.ts",
+          "sha256": "1aaf390d567df8daef18eaa464e15de0232e5ee221369d7ddc585f7674af5561",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/tradeProductLabels.ts",
+          "sha256": "0188d7d16f31066f6ed9afd2a2cfe63f3bc005e3ee55bdc88d1b9fb3b736bde8",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/tradeProductResearch.ts",
+          "sha256": "607a2da8ff5295e62f63b2bc2fc118651759248d1ed5f0583fc7ecfba58d4872",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/lib/tradeProductStore.ts",
+          "sha256": "86cd7dc5ba8eb04e4f1ea5091966947784884f7712f9a3227b766291933f4d77",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-01",
+      "approved_by": "Owner approved the fourteen exact presentation hashes and the unique-path count of 287 on 2026-12-01.",
+      "proposal_sha256": "059e2cdf37745428e10287533f54e945343a6edb76829df27bdb79fb224bf524"
     }
   ]
 }
