@@ -4,6 +4,35 @@ const mirror = "/research-data/trade_product_observations.json";
 for (const en of [true,false]) {
   const prefix = en ? "/en" : "";
   const locale = en ? "en" : "zh";
+  test(`Trade network loading notice follows the page language (${locale})`, async ({page})=>{
+    let releaseChunk!: () => void;
+    let markRequested!: () => void;
+    const requested = new Promise<void>(resolve => { markRequested = resolve; });
+    const held = new Promise<void>(resolve => { releaseChunk = resolve; });
+    await page.route("**/_next/static/chunks/*.js", async route => {
+      const response = await route.fetch();
+      const body = await response.body();
+      // The marker identifies this workbench across content-hashed production builds.
+      if (body.includes("data-trade-workbench")) {
+        markRequested();
+        await held;
+      }
+      await route.fulfill({response, body});
+    });
+
+    try {
+      await page.goto(prefix+"/models/?skill=network_dependency", {waitUntil:"domcontentloaded"});
+      await requested;
+      const notice = page.getByText(/^(正在加载贸易网络工作区…|Loading trade-network workspace…)$/);
+      await expect(notice).toBeVisible();
+      await expect(notice).toHaveText(en ? "Loading trade-network workspace…" : "正在加载贸易网络工作区…");
+      await expect(page.locator("[data-trade-workbench]")).toHaveCount(0);
+    } finally {
+      releaseChunk();
+    }
+    await expect(page.locator("[data-trade-workbench]")).toBeVisible();
+  });
+
   test(`Product trade in country and TOTAL network views (${locale})`, async ({page})=>{
     const requests:string[]=[];
     page.on("request",r=>{if(r.url().endsWith(mirror))requests.push(r.url());});

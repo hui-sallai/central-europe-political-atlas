@@ -419,6 +419,21 @@ if sys.argv[1:] == ["--integration"]:
             integration_paths.update(item["path"] for item in files)
     check("approved_integration_presentation", valid_record, presentation_id)
 
+    # The separately reviewed trade-network fallback is part of an older protected component.
+    loading_proposal = OUT / "verification/trade-network-loading-proposal.json"
+    loading_path = "src/components/AnalysisWorkbench.tsx"
+    loading_digest = "5696b8532636cdd02a0d6036bae94b9c6ac7a48d6b358702891f6802262b83c4"
+    valid_loading = False
+    if sha(loading_proposal.read_bytes()) == loading_digest:
+        requested = json.loads(loading_proposal.read_bytes())["presentation"]
+        matching = [r for r in records if r.get("amendment_id") == requested["amendment_id"]]
+        valid_loading = (len(matching) == 1 and matching[0].get("status") == "owner_approved"
+                         and all(matching[0].get(k) == v for k, v in requested.items())
+                         and sha((ROOT / loading_path).read_bytes()) == requested["files"][0]["sha256"])
+    check("approved_trade_loading_locale", valid_loading, loading_path)
+    if valid_loading:
+        integration_paths.add(loading_path)
+
     # The mobile reference images have their own approval, independent of the UI pins.
     screenshot_proposal = OUT / "verification/mobile-screenshot-proposal.json"
     screenshot_receipt = json.loads((OUT / "verification/presentation-receipt.json").read_text())

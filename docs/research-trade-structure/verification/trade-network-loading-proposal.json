@@ -1,0 +1,30 @@
+{
+  "schema_version": "atlas-comext-loading-presentation-review-v1",
+  "status": "pending_owner_approval",
+  "candidate_commit": "6162e73edfa5af0cd159ddd2fd46b90ff9c6f7c6",
+  "prior_sha256": "da6bf1d9c40a53c31f66373a5f6bd86d6d5b37bdd6f60bc7daf289619064833e",
+  "prior_presentation_proposal_sha256": "059e2cdf37745428e10287533f54e945343a6edb76829df27bdb79fb224bf524",
+  "purpose": "Render the existing approved trade-network loading message through the locale adapter inside its dynamic loading callback. The English regression observed the Chinese label twice before the workbench mounted.",
+  "presentation": {
+    "amendment_id": "codex-comext-network-loading-locale",
+    "baseline": "0e556759958010b599a917f19eaf9d79ed89a7c7",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "fc3af56afec5005948fa99b2bfbe20577a0eeeb0d4a5ff25536d867867467f25",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "governance": {
+    "current_register_sha256": "a103784f4d5c6ad90a5de07b05dbb09d68293455c1a1f6108b7670a66311294c",
+    "unique_paths_before": 287,
+    "unique_paths_after": 287
+  },
+  "scope": "One existing loading message only. Existing screenshot pins, product definitions, frozen data and network calculations carry forward."
+}
