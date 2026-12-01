@@ -436,10 +436,10 @@ if sys.argv[1:] == ["--integration"]:
 
     # The mobile reference images have their own approval, independent of the UI pins.
     screenshot_proposal = OUT / "verification/mobile-screenshot-proposal.json"
-    screenshot_receipt = json.loads((OUT / "verification/presentation-receipt.json").read_text())
+    review_receipt = json.loads((OUT / "verification/presentation-receipt.json").read_text())
     approved_proposal_sha = "81da2b8af7f12d2857c1ba52e628d604a93b54044f648edf9984e532d8e99470"
-    valid_screens = (screenshot_receipt.get("status") == "owner_approved"
-                     and screenshot_receipt.get("mobile_screenshots", {}).get("proposal_sha256") == approved_proposal_sha
+    valid_screens = (review_receipt.get("status") == "owner_approved"
+                     and review_receipt.get("mobile_screenshots", {}).get("proposal_sha256") == approved_proposal_sha
                      and sha(screenshot_proposal.read_bytes()) == approved_proposal_sha)
     screen_paths = set()
     if valid_screens:
@@ -454,6 +454,28 @@ if sys.argv[1:] == ["--integration"]:
           "six pinned mobile Data Explorer PNGs; existing thresholds")
     if valid_screens and len(screen_paths) == 6:
         integration_paths.update(screen_paths)
+
+    # The annual comparison may yield to a product-trade URL only at its separately approved file hash.
+    link_proposal = OUT / "verification/national-comparison-product-link-proposal.json"
+    link_digest = "7d3a7b3caa761f9bced6a7fa9b02d25f0d5ac11c7e16ac86ce4bac92192a25fa"
+    link_path = "src/components/NationalComparisonWorkspace.tsx"
+    link_receipt = review_receipt.get("preserve_product_research_links", {})
+    valid_link = False
+    if link_proposal.is_file() and sha(link_proposal.read_bytes()) == link_digest:
+        requested = json.loads(link_proposal.read_bytes())["presentation"]
+        matching = [r for r in records if r.get("amendment_id") == requested["amendment_id"]]
+        valid_link = (len(matching) == 1 and matching[0].get("status") == "owner_approved"
+                      and matching[0].get("proposal_sha256") == link_digest
+                      and all(matching[0].get(k) == v for k, v in requested.items())
+                      and review_receipt.get("status") == "owner_approved"
+                      and link_receipt.get("proposal_sha256") == link_digest
+                      and link_receipt.get("exact_file") == requested["files"][0]
+                      and (ROOT / link_path).is_file()
+                      and sha((ROOT / link_path).read_bytes()) == requested["files"][0]["sha256"])
+    check("approved_product_link_preservation", valid_link, link_path)
+    if valid_link:
+        integration_paths.add(link_path)
+
     integration_paths.update(("tests/ui/trade-product-context.spec.ts", "tests/ui/trade-product-explorer.spec.ts",
                               "tests/tooling/trade-product-research.test.mjs"))
 elif sys.argv[1:]:

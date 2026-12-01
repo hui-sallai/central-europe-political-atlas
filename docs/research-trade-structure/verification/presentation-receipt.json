@@ -24,5 +24,16 @@
     },
     "decision": "Owner explicitly approved the supplemental file hash on 2026-12-01.",
     "unique_approved_paths": 287
+  },
+  "preserve_product_research_links": {
+    "proposal_sha256": "7d3a7b3caa761f9bced6a7fa9b02d25f0d5ac11c7e16ac86ce4bac92192a25fa",
+    "exact_file": {
+      "path": "src/components/NationalComparisonWorkspace.tsx",
+      "sha256": "164985cafba39299f81e69f1fbb06606aa1a0eb36cdbfb55d1dfad958d08c31a",
+      "classification": "DATA_PRESENTATION"
+    },
+    "decision_date": "2026-12-02",
+    "decision": "Owner approved the specified file hash and authorized release after acceptance.",
+    "unique_approved_paths": 287
   }
 }

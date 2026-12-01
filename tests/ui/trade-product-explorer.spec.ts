@@ -37,6 +37,42 @@ for (const en of [true,false]) {
     await page.reload();await expect(row.locator("td").first()).toContainText("86.5063");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   });
+  test(name+" pending annual comparison cannot overwrite a trade link", async ({page}) => {
+    const annualUrl = prefix+"/data/?tab=annual";
+    const tradeUrl = trade+"&cls=hs46&product=850760&geo=hungary,czechia&year=2010";
+    const historyUrl = "**/research-data/annual_history_runtime.json";
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    await page.route(historyUrl, async route => { await held; await route.continue(); }, {times:1});
+    const pending = page.waitForRequest(historyUrl);
+    const annualCountry = page.locator("[data-national-comparison]").getByRole("checkbox", {
+      name:en?"Hungary":"匈牙利", exact:true,
+    });
+    try {
+      await page.goto(annualUrl);
+      await pending;
+      await expect(annualCountry).toBeDisabled();
+      // Reproduce the cold-link ordering: the address belongs to trade before the annual request settles.
+      await page.evaluate(url => History.prototype.replaceState.call(history, history.state, "", url), tradeUrl);
+    } finally {
+      release();
+    }
+    await expect(annualCountry).toBeEnabled();
+    await page.evaluate(() => dispatchEvent(new PopStateEvent("popstate", {state:history.state})));
+    const panel = page.locator("[data-product-trade-explorer]");
+    await expect(panel.getByRole("combobox",{name:en?"Product code":"商品代码",exact:true})).toHaveValue("850760");
+    await expect(panel.getByRole("combobox",{name:en?"Reference year":"参照年份",exact:true})).toHaveValue("2010");
+    for (const country of ["hungary","czechia"]) {
+      await expect(panel.locator(`[data-product-result="${country}"] td`).first()).toHaveText("—");
+    }
+    expect(new URL(page.url()).pathname+new URL(page.url()).search).toBe(tradeUrl);
+
+    await page.goto(annualUrl);
+    await annualCountry.check();
+    await expect(page).toHaveURL(url => url.searchParams.get("compare_countries")==="hungary" &&
+      url.searchParams.get("compare_frequency")==="annual");
+  });
+
   test(name+" product comparisons keep unavailable periods and incompatible scopes explicit",async({page})=>{
     await page.goto(trade+"&cls=hs46&product=850760&flow=x&partner=WORLD&metric=product_share&geo=hungary,czechia&year=2010");
     const panel=page.locator("[data-product-trade-explorer]");
