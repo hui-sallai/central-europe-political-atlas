@@ -1,0 +1,27 @@
+{
+  "status": "pending_owner_approval",
+  "production_baseline": "33eac7f5ab3001f5610d28320376aca6a5ff1a0d",
+  "prior_sha256": "004c30434029669a8f8f98b56754e1fb0e90bc6c0c26e561ced9da6460dd377d",
+  "purpose": "When the current URL requests the product-trade tab, prevent the national comparison component from writing its own annual selection into the trade URL during initialization.",
+  "presentation": {
+    "amendment_id": "codex-comext-preserve-product-research-links",
+    "baseline": "33eac7f5ab3001f5610d28320376aca6a5ff1a0d",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "164985cafba39299f81e69f1fbb06606aa1a0eb36cdbfb55d1dfad958d08c31a",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "governance": {
+    "current_register_sha256": "43cd81848b46978e5b13802faccf2a90876476702eadd32bc90eff6050fa510d",
+    "unique_paths_before": 287,
+    "unique_paths_after": 287
+  }
+}

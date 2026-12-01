@@ -6065,6 +6065,26 @@
       "created_at": "2026-12-01",
       "approved_by": "Owner approved the exact hash for the bilingual trade-network loading callback on 2026-12-01.",
       "proposal_sha256": "5696b8532636cdd02a0d6036bae94b9c6ac7a48d6b358702891f6802262b83c4"
+    },
+    {
+      "amendment_id": "codex-comext-preserve-product-research-links",
+      "baseline": "33eac7f5ab3001f5610d28320376aca6a5ff1a0d",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "164985cafba39299f81e69f1fbb06606aa1a0eb36cdbfb55d1dfad958d08c31a",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-02",
+      "approved_by": "Owner approved this exact NationalComparisonWorkspace.tsx hash on 2026-12-02 to preserve a product-trade research URL while the annual comparison initializes.",
+      "proposal_sha256": "7d3a7b3caa761f9bced6a7fa9b02d25f0d5ac11c7e16ac86ce4bac92192a25fa"
     }
   ]
 }
