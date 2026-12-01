@@ -1,5 +1,6 @@
 "use client";
 import { TradeProductContext } from "./TradeProductContext";
+import { FigaroOriginNetwork } from "./FigaroOriginNetwork";
 import { useEffect, useState } from "react";
 import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 import { NotebookCollect } from "./NotebookCollect";
@@ -135,5 +136,7 @@ export function TradeNetworkWorkbench({countries,initialCountry}:{countries:Coun
     </>:null}
     {restored && selectionValid && <TradeProductContext kind="network" locale={locale}
       countries={reporters.map(id=>({id,name:name(id)}))} fixedYear={year} flow={flow}/>}
+    {restored && selectionValid && <FigaroOriginNetwork locale={locale} referenceYear={year}
+      reporters={countries.filter(item => reporters.includes(item.slug)).map(item => ({ iso2: item.iso2, name: name(item.slug) }))}/>}
   </div>;
 }
