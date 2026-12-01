@@ -1,9 +1,9 @@
 {
  "schema_version": "atlas-gvc-admission-proposal-v1",
- "status": "owner_approved_admitted_item_A",
+ "status": "owner_approved_A_B_C",
  "prepared_on": "2026-12-02",
  "decision_required_from": "owner",
- "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission) on 2026-12-02; see `decision`. Items B (public mirror) and C (presentation) remain unapproved.",
+ "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A on 2026-12-02 and items B and C later the same day; see `decision`, `mirror_decision` and `presentation_decision`. Merge and deployment are not covered.",
  "single_decision": "Per the 2026-12-02 brief, data admission, public mirror and presentation are requested together. One approval covers items A, B and C below, each at the exact hashes produced by the admission run; any deviation needs a new decision.",
  "unit": "eurostat-figaro-gvc",
  "store_kind": "gvc_value_added",
@@ -74,9 +74,25 @@
   "approved_on": "2026-12-02",
   "instruction": "批准纳入候选数据库",
   "scope": "item A only: src/data/gvc/gvc_figaro_observations.json (sha256 598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe) and src/data/gvc/gvc_manifest.json (sha256 522437e70c9064c2184f53aa4d69b07af3035dd67e61c6fa230931568ea3312b), run eurostat-figaro-gvc-20261202, ledger entry 13 (plan 2d2db23514e9dd566916542aff890ba97e7ac6d0e5a056196d77178af1d51a84, ledger at admission 05897e86567623621082aff67f60a64c3c5894806bb95aa746be27d6da1155c9)",
-  "not_approved": [
-   "B_public_mirror",
-   "C_presentation"
-  ]
+  "not_approved": [],
+  "note": "Items B and C were approved separately the same day; see mirror_decision and presentation_decision."
+ },
+ "mirror_decision": {
+  "approved_on": "2026-12-02",
+  "instruction": "do it (approving items B and C)",
+  "files": {
+   "public/research-data/gvc_figaro_observations.json": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe",
+   "public/research-data/gvc_figaro_attribution.json": "fec4691e1ad969e3a9baa43b534c9fca32bed4210cec0192e337d6a482099a76"
+  },
+  "sync_id": "eurostat-figaro-gvc-first-mirror",
+  "exporter_pin": "scripts/export-research-data.mjs 541aa3827b5aae4fb12dcd307252237ef51360101a105fba23bc1a153b8d2ef0 (on the eurostat-figaro-gvc-20261202 refresh record)",
+  "attribution_builder": "scripts/gvc-research/gvc-attribution.mjs",
+  "zip": "not added"
+ },
+ "presentation_decision": {
+  "approved_on": "2026-12-02",
+  "instruction": "do it (approving items B and C)",
+  "scope": "approved in principle; Codex implements from docs/research-gvc/codex_handoff.md",
+  "condition": "every new or changed UI file needs an exact-hash ui_governance_amendments record approved by the owner before merge; merge and deployment need separate owner instructions"
  }
 }

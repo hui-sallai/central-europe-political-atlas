@@ -359,6 +359,28 @@
       "status": "owner_approved",
       "approved_by": "Owner chat approval 2026-12-01 \"批准公开镜像\", with the owner's follow-up choices the same day: one byte-identical copy of the admitted store, the minimal exact-hash exporter change, and a separate attribution file derived from the admitted manifest. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线.",
       "reason": "First public mirror of the admitted eurostat-comext-products-20261201 store (byte-identical) plus its Eurostat attribution, source notice and per-extract access dates, which the store itself does not carry."
+    },
+    {
+      "sync_id": "eurostat-figaro-gvc-first-mirror",
+      "verification": "research-export:check",
+      "canonical_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_version_change_allowed": false,
+      "new_research_decision": false,
+      "files": [
+        {
+          "path": "public/research-data/gvc_figaro_observations.json",
+          "sha256": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe"
+        },
+        {
+          "path": "public/research-data/gvc_figaro_attribution.json",
+          "sha256": "fec4691e1ad969e3a9baa43b534c9fca32bed4210cec0192e337d6a482099a76"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-02 (\"do it\") of items B and C of docs/research-gvc/admission_proposal.json: one byte-identical copy of the admitted FIGARO value-added store and a separate attribution file derived from the admitted manifest, with the exact-hash exporter change. No ZIP entry or runtime file. Push and deployment still require a separate 推送上线.",
+      "reason": "First public mirror of the admitted eurostat-figaro-gvc-20261202 store (byte-identical) plus its Eurostat attribution, source notice and per-query access dates, which the store itself does not carry."
     }
   ]
 }

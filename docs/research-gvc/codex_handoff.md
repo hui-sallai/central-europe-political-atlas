@@ -4,8 +4,13 @@
 - `src/data/gvc/gvc_figaro_observations.json`;
 - `src/data/gvc/gvc_manifest.json`, which holds the sources, rights conditions, bilingual disclosure and semantics.
 
-The public mirror (item B) and the presentation (item C) are **not approved**. Nothing here may be implemented until
-the owner approves item C. Runtime code never reads `docs/research-gvc/` or `.tmp-gvc/`.
+The public mirror is approved and published (2026-12-02):
+- `public/research-data/gvc_figaro_observations.json`: byte-identical to the store.
+- `public/research-data/gvc_figaro_attribution.json`: Eurostat citation, table codes and per-query access times.
+
+Any UI that shows these data must show that attribution. The presentation (item C) is **approved in principle** for
+Codex to implement from this handoff. Runtime code never reads `docs/research-gvc/` or `.tmp-gvc/`. Do not change
+`scripts/export-research-data.mjs` (exact-hash exporter pin `541aa382…`).
 
 Every new or changed UI file needs its exact sha256 in a `ui_governance_amendments.json` record before merge. Run
 `pnpm political-source-closure:validate --checkpoint` before reporting. Do not edit the exporter or the frozen stores.

@@ -1120,7 +1120,14 @@
       "political_data_change_allowed": false,
       "model_change_allowed": false,
       "research_gate_change_allowed": false,
-      "release_version_change_allowed": false
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "541aa3827b5aae4fb12dcd307252237ef51360101a105fba23bc1a153b8d2ef0",
+        "reason": "Separately approved first public mirror of only the exact admitted FIGARO value-added bytes plus their attribution file; no additions to the v2.0 ZIP. Supersedes 986f0477… as the latest approved exporter; the FATS and Comext blocks are unchanged.",
+        "approved_on": "2026-12-02",
+        "approved_by": "Owner chat approval 2026-12-02 (\"do it\", approving items B and C of docs/research-gvc/admission_proposal.json; item B names this exporter change)."
+      }
     }
   ]
 }

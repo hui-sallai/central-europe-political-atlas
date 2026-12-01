@@ -8,7 +8,11 @@ Status: **store admitted 2026-12-02** (owner: "批准纳入候选数据库", ite
   - `src/data/gvc/gvc_manifest.json`: sha256 `522437e7…`.
 - **Ledger:** entry 13 (plan `2d2db235…`, ledger at admission `05897e86…`).
 - **Check:** `node scripts/gvc-research/refresh-admission.mjs --check-admitted`.
-- **Not approved:** the public mirror (item B) and the presentation (item C). Nothing under `public/research-data/**` is written.
+- **Public mirror (item B, approved 2026-12-02):** `public/research-data/gvc_figaro_observations.json` (byte-identical
+  to the store) and `public/research-data/gvc_figaro_attribution.json` (sha256 `fec4691e…`, built by
+  `scripts/gvc-research/gvc-attribution.mjs`). Sync `eurostat-figaro-gvc-first-mirror`; exporter pin `541aa382…`. Not in the ZIP.
+- **Presentation (item C, approved in principle 2026-12-02):** Codex implements it from `codex_handoff.md`. Each UI file
+  needs its own exact-hash approval before merge.
 
 ## 1. Source and scope
 

@@ -1,7 +1,8 @@
 import { buildProvenance, LOCAL_PROVENANCE, PROVENANCE_FILE } from "./release/release-provenance.mjs";
-import { fatsFirstMirror, firstFatsMirrorApproved, firstTradeMirrorApproved, MIRROR_SYNC_FILE, tradeFirstMirror } from "../docs/political-data/source-closure/ui-amendments.mjs";
+import { fatsFirstMirror, firstFatsMirrorApproved, firstGvcMirrorApproved, firstTradeMirrorApproved, gvcFirstMirror, MIRROR_SYNC_FILE, tradeFirstMirror } from "../docs/political-data/source-closure/ui-amendments.mjs";
 import { DATA_REFRESH_FILE } from "../docs/political-data/source-closure/data-refresh-amendments.mjs";
 import { buildTradeAttribution } from "./trade-structure-research/trade-attribution.mjs";
+import { buildGvcAttribution } from "./gvc-research/gvc-attribution.mjs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -2163,6 +2164,23 @@ const exporterApprovedFor = (runId) => {
   const attributionBytes = buildTradeAttribution({ storeBytes: bytes, manifestBytes, storeSha256: t.sourceSha256, mirrorPath: t.mirror });
   if (sha256Hex(attributionBytes) !== t.attributionSha256) {
     throw new Error("Product-trade attribution differs from its approved bytes");
+  }
+  fs.writeFileSync(path.join(projectRoot, t.mirror), bytes);
+  fs.writeFileSync(path.join(projectRoot, t.attribution), attributionBytes);
+}
+// First FIGARO value-added mirror: the byte-identical admitted store and an attribution file taken from the admitted
+// manifest. No ZIP entry, no runtime file and no presentation.
+{
+  const t = gvcFirstMirror;
+  const bytes = fs.readFileSync(path.join(projectRoot, t.source));
+  const manifestBytes = fs.readFileSync(path.join(projectRoot, t.manifest));
+  if (!firstGvcMirrorApproved(mirrorSyncRecords, approvedRefreshRecords, sha256Hex(bytes), sha256Hex(manifestBytes)) || !exporterApprovedFor(t.run)) {
+    throw new Error("Missing or mismatched exact first-publication approval for FIGARO value added");
+  }
+  execFileSync(process.execPath, [path.join(projectRoot, "scripts/gvc-research/refresh-admission.mjs"), "--check-admitted"]);
+  const attributionBytes = buildGvcAttribution({ storeBytes: bytes, manifestBytes, storeSha256: t.sourceSha256, mirrorPath: t.mirror });
+  if (sha256Hex(attributionBytes) !== t.attributionSha256) {
+    throw new Error("FIGARO value-added attribution differs from its approved bytes");
   }
   fs.writeFileSync(path.join(projectRoot, t.mirror), bytes);
   fs.writeFileSync(path.join(projectRoot, t.attribution), attributionBytes);

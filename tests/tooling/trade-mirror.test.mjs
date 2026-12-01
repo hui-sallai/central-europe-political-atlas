@@ -34,12 +34,14 @@ test("committed trade mirror equals the admitted store and the derived attributi
   assert(!/raw\/|\/Users\//.test(attribution.toString()), "no local or archive paths in the public file");
 });
 
-test("the exporter is pinned by the trade admission record and is the latest approved exporter", () => {
+test("the trade admission record keeps its own exporter approval and the current exporter is the latest approved one", () => {
   const pin = refreshes.find((r) => r.run_id === t.run).export_script_pin;
   assert.equal(pin.path, "scripts/export-research-data.mjs");
-  assert.equal(sha(fs.readFileSync(pin.path)), pin.sha256);
-  const latest = refreshes.filter((r) => r.status === "owner_approved" && r.export_script_pin).map((r) => r.approved_on).sort().at(-1);
-  assert.equal(latest, "2026-12-01");
+  assert.equal(pin.sha256, "986f0477ffac0ba21c91b8fceb9f72dbb2c0002150a09775f10cccbde98a1e59");
+  // 2026-12-02: the FIGARO mirror approval pins a later exporter, which supersedes this one as the latest approved exporter.
+  const pinned = refreshes.map((r, i) => [r, i]).filter(([r]) => r.status === "owner_approved" && r.export_script_pin);
+  const latest = pinned.sort(([a, i], [b, j]) => a.approved_on.localeCompare(b.approved_on) || i - j).at(-1)[0].export_script_pin;
+  assert.equal(sha(fs.readFileSync(latest.path)), latest.sha256);
   assert(refreshes.find((r) => r.run_id === "eurostat-fats-20261130").export_script_pin, "FATS keeps its own exporter approval");
 });
 

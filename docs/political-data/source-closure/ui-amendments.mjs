@@ -118,6 +118,33 @@ export function firstTradeMirrorApproved(mirrorSyncs, dataRefreshes, actualSourc
     mirrorPins.approved.get(t.mirror) === t.sourceSha256 && mirrorPins.approved.get(t.attribution) === t.attributionSha256;
 }
 
+// First FIGARO value-added publication (owner approval 2026-12-02 of item B of docs/research-gvc/admission_proposal.json):
+// the byte-identical admitted store plus one attribution file derived from the admitted manifest.
+export const gvcFirstMirror = Object.freeze({
+  source: 'src/data/gvc/gvc_figaro_observations.json',
+  sourceSha256: '598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe',
+  manifest: 'src/data/gvc/gvc_manifest.json',
+  manifestSha256: '522437e70c9064c2184f53aa4d69b07af3035dd67e61c6fa230931568ea3312b',
+  mirror: 'public/research-data/gvc_figaro_observations.json',
+  attribution: 'public/research-data/gvc_figaro_attribution.json',
+  attributionSha256: 'fec4691e1ad969e3a9baa43b534c9fca32bed4210cec0192e337d6a482099a76',
+  run: 'eurostat-figaro-gvc-20261202',
+  sync: 'eurostat-figaro-gvc-first-mirror',
+});
+
+export function firstGvcMirrorApproved(mirrorSyncs, dataRefreshes, actualSource, actualManifest) {
+  const t = gvcFirstMirror;
+  const publication = mirrorSyncs.filter(r => r.sync_id === t.sync);
+  const admission = dataRefreshes.filter(r => r.run_id === t.run);
+  if (actualSource !== t.sourceSha256 || actualManifest !== t.manifestSha256 || admission.length !== 1 ||
+      publication.length !== 1 || publication[0].files?.length !== 2) return false;
+  const sourcePins = approvedDataRefreshFiles(admission);
+  const mirrorPins = approvedMirrorFiles(publication);
+  return sourcePins.problems.length === 0 && mirrorPins.problems.length === 0 &&
+    sourcePins.added.get(t.source) === t.sourceSha256 && sourcePins.added.get(t.manifest) === t.manifestSha256 &&
+    mirrorPins.approved.get(t.mirror) === t.sourceSha256 && mirrorPins.approved.get(t.attribution) === t.attributionSha256;
+}
+
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
 export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
@@ -149,6 +176,14 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
       const ok = current.has(t.source) && current.has(t.manifest) && hashOf(name) === expected &&
         firstTradeMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(t.source), hashOf(t.manifest));
       if (!ok) failures.push('Product-trade mirror needs its own approval and exact admitted source bytes');
+      else if (baseHash !== expected) amended.push(name);
+      continue;
+    }
+    if (name === gvcFirstMirror.mirror || name === gvcFirstMirror.attribution) {
+      const t = gvcFirstMirror, expected = name === t.mirror ? t.sourceSha256 : t.attributionSha256;
+      const ok = current.has(t.source) && current.has(t.manifest) && hashOf(name) === expected &&
+        firstGvcMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(t.source), hashOf(t.manifest));
+      if (!ok) failures.push('FIGARO value-added mirror needs its own approval and exact admitted source bytes');
       else if (baseHash !== expected) amended.push(name);
       continue;
     }
