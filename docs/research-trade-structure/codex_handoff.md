@@ -1,8 +1,15 @@
 # Codex handoff — product-level trade layer (integration into existing surfaces only)
 
 For the Data Explorer, the ten country research profiles, the Trade Network Workbench, the FDI and production networks
-workspace and the industrial-policy / external-exposure workspaces. No new dashboard or standalone workspace. Do not
-implement presentation before the owner approves it separately; the store itself is admitted (2026-12-01).
+workspace and the industrial-policy / external-exposure workspaces. No new dashboard or standalone workspace.
+
+**Status (2026-12-01):** store admitted, public mirror published on the research branch, and presentation **approved in
+principle** by the owner ("批准展示"), to be implemented by Codex from this handoff. The approval does not cover any file
+in advance: every new or changed UI file (`src/app/**`, `src/components/**`, `src/lib/**`) must be listed with its exact
+sha256 in a new `docs/legal-security/ui_governance_amendments.json` record and approved by the owner before merge, as for
+the inward-FATS presentation (`codex-inward-fats-presentation-2026-11-30`). Run `pnpm political-source-closure:validate
+--checkpoint` before reporting; the deploy workflow runs it. Do not change `scripts/export-research-data.mjs` (exact-hash
+exporter pin `986f0477…`) or the hash-frozen TOTAL trade network.
 
 ## 0. Preconditions
 
@@ -11,7 +18,7 @@ implement presentation before the owner approves it separately; the store itself
    (sources, rights conditions, bilingual disclosure). Refresh unit `eurostat-comext-products`, store kind `trade_products`,
    annual. Public mirror approved 2026-12-01: `public/research-data/trade_product_observations.json` (byte-identical to
    the store) and `public/research-data/trade_product_attribution.json` (Eurostat citation, per-extract access dates). Any
-   UI that shows these data must show that attribution. Presentation still needs a separate owner decision. Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`. The public refresh
+   UI that shows these data must show that attribution (source notice, dataset code, access date). Runtime code never reads `docs/research-trade-structure/` or `.tmp-trade/`. The public refresh
    history shows this run by store totals only (no per-series list), like FATS.
 2. Read it through a new read-only accessor in `src/lib/` (display-only; same pattern as the FATS accessor). The admitted
    TOTAL network (`src/data/network/**`, `networkEngine.ts`, which is hash-frozen) is not changed and not merged with

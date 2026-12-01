@@ -122,5 +122,17 @@
       "runtime file",
       "presentation"
     ]
+  },
+  "presentation_decision": {
+    "approved_on": "2026-12-01",
+    "instruction": "批准展示",
+    "scope": "approval in principle; implementation by Codex from docs/research-trade-structure/codex_handoff.md",
+    "implementer": "Codex (owner choice 2026-12-01)",
+    "exact_ui_hashes": "not yet approved; each UI file needs an exact-hash ui_governance_amendments.json record approved by the owner before merge",
+    "conditions": [
+      "show the Eurostat attribution from public/research-data/trade_product_attribution.json",
+      "exporter and TOTAL trade network unchanged",
+      "descriptive only; no model input"
+    ]
   }
 }
