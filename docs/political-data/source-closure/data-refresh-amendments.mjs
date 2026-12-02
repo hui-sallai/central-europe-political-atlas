@@ -315,6 +315,15 @@ export const DATA_REFRESH_RUNS = {
       'src/data/trade/trade_product_observations.json',
     ],
   },
+  'eurostat-figaro-gvc-20261202': {
+    approved_on: '2026-12-02', unit: 'eurostat-figaro-gvc', allow_new_paths: true,
+    verification: 'eurostat-figaro-gvc: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission.mjs --check-admitted)',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/gvc/gvc_figaro_observations.json',
+      'src/data/gvc/gvc_manifest.json',
+    ],
+  },
 };
 // A run may add new files only if it declares allow_new_paths, and only within these descriptive locations., and only within these descriptive locations.
 export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|regional)\/full\/[^/*?[\]{}]+\.(json|csv)$/, /^src\/data\/data-coverage\/historical_recovery_inventory\.json$/, /^public\/research-data\/historical_recovery_inventory\.json$/,
@@ -327,6 +336,7 @@ export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|reg
 export const newPathAllowed = (runId, file) => {
   if (runId === 'eurostat-fats-20261130') return file.startsWith('src/data/fats/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   if (runId === 'eurostat-comext-products-20261201') return file.startsWith('src/data/trade/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
+  if (runId === 'eurostat-figaro-gvc-20261202') return file.startsWith('src/data/gvc/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   return Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
 };
 const flags = ['formal_model_input_change_allowed', 'frozen_snapshot_change_allowed', 'political_data_change_allowed', 'model_change_allowed', 'research_gate_change_allowed', 'release_version_change_allowed'];

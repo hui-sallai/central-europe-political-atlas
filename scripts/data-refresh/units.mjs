@@ -7,8 +7,19 @@
 
 import { firstIngestionPaths } from "../fats-research/refresh-admission.mjs";
 import { firstIngestionPaths as tradeFirstIngestionPaths } from "../trade-structure-research/refresh-admission.mjs";
+import { firstIngestionPaths as gvcFirstIngestionPaths } from "../gvc-research/refresh-admission.mjs";
 
 export const UNITS = {
+  // Owner approval 2026-12-02 ("批准纳入候选数据库", docs/research-gvc/admission_proposal.json item A): the bounded FIGARO
+  // value-added candidate as a new descriptive store. One offline first ingestion from the hash-pinned research archive.
+  "eurostat-figaro-gvc": {
+    label: "Eurostat FIGARO application tables (value added in exports, GVC participation, partner exposure), annual", family: "Eurostat",
+    command: ["node", "scripts/gvc-research/refresh-admission.mjs"], offline: { flag: "--offline" },
+    stores: [{ path: "src/data/gvc/gvc_figaro_observations.json", kind: "gvc_value_added" }],
+    manifest: "src/data/gvc/gvc_manifest.json", writeSet: gvcFirstIngestionPaths, modelLinked: [],
+    validators: ["node scripts/gvc-research/refresh-admission.mjs --check-present"],
+    note: "One bounded, offline first ingestion. No live or automatic annual refresh, public mirror or presentation is authorized.",
+  },
   // Owner approval 2026-12-01 ("批准纳入候选数据库", docs/research-trade-structure/admission_proposal.json): the bounded Comext
   // product-trade candidate as a new descriptive store. One offline first ingestion from the hash-pinned research archive.
   "eurostat-comext-products": {
@@ -164,6 +175,7 @@ export const MODES = {
   "eurostat-fdi": ["eurostat-fdi"],
   "eurostat-fats": ["eurostat-fats"],
   "eurostat-comext-products": ["eurostat-comext-products"],
+  "eurostat-figaro-gvc": ["eurostat-figaro-gvc"],
   "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
 };
 

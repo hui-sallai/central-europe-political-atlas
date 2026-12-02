@@ -6085,6 +6085,95 @@
       "created_at": "2026-12-02",
       "approved_by": "Owner approved this exact NationalComparisonWorkspace.tsx hash on 2026-12-02 to preserve a product-trade research URL while the annual comparison initializes.",
       "proposal_sha256": "7d3a7b3caa761f9bced6a7fa9b02d25f0d5ac11c7e16ac86ce4bac92192a25fa"
+    },
+    {
+      "amendment_id": "gvc-refresh-history-summary-2026-12-02",
+      "baseline": "cf7a18b9f01476194e5ba89af13b3f756e87c3ea",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "64b5cb981eb8c35bb1ef8e6029ac31e2bdc2bec32d9691f8b755c733043b628b",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-02 of this exact hash: the /data refresh history summarises the admitted FIGARO value-added run (eurostat-figaro-gvc-20261202) by store totals instead of listing its 35,691 series, and labels it annual, as for FATS and Comext. Presentation of the GVC data itself is not approved.",
+      "created_at": "2026-12-02"
+    },
+    {
+      "amendment_id": "codex-figaro-gvc-research-presentation",
+      "baseline": "b0fd1f51061ccc773313e2fb69e49e20f73d29ca",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/CountryResearchProfile.tsx",
+          "sha256": "2d8e284dcdd69436a8b718dad25b0cbc4d1c47a0dd3f2eff9acf9b3932a99ffc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "5a2e8194f4ba364898912aa8a5d9521d21999268837cf2b080de04671f0cc6f1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FigaroContext.tsx",
+          "sha256": "5ec82e6d035e5905659a24b12461668f96b0a4cf446ca0b4fe6e89fcc19a5d6e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FigaroExplorer.tsx",
+          "sha256": "e65cb70cd1b02a61be1bf3f26654052bd0f95060a1a235c8d88b5358dc955a5a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FigaroOriginNetwork.tsx",
+          "sha256": "ea16ba0230521bcfe4c3d19eec320709617d7fbc29092da64bf6c33d3572b6d0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FigaroSectorEvidence.tsx",
+          "sha256": "32cd57312a23c561c362506bced3994ef05d3856c0c0633f7357ee6bf54a4a89",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FigaroShared.tsx",
+          "sha256": "4a7da3ad5f3273db761f4b07c9e011e6dbe893dd1520b930d5e068bb09b52193",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "b900754c30fde2e35b848115781cf99194b7f26565579c2b600718a358f86a3c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "aab586fc7d51e2903fd7bb871a3b0d616743cc22885bcff9516d9fb656625edf",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeNetworkWorkbench.tsx",
+          "sha256": "9d15295742df71233e8d9df084c867324d41383f4e18efbb8fbac2514bf7137a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/figaroResearch.ts",
+          "sha256": "99fe0c488add9e48ec4a679cb85188e7e5bc27d7591074bd1c2feb30e73fb9d8",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-02",
+      "approved_by": "Owner replied “提交部署” to the consolidated PR #18 proposal for eleven presentation hashes, the 287 to 293 count, two mobile baselines and release.",
+      "proposal_sha256": "0a61cc43b03564c5fb265f5b85073f80d928f27fd2dfc2d59461eed2c3eda552"
     }
   ]
 }

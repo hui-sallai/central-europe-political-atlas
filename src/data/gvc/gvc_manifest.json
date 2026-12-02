@@ -1,0 +1,646 @@
+{
+  "schema_version": "atlas-gvc-manifest-v1",
+  "unit": "eurostat-figaro-gvc",
+  "first_run": "eurostat-figaro-gvc-20261202",
+  "data_type": "trade_in_value_added",
+  "descriptive_only": true,
+  "research_snapshot": "cf7a18b9f01476194e5ba89af13b3f756e87c3ea",
+  "source_manifest": {
+    "path": "docs/research-gvc/raw/manifest.json",
+    "sha256": "87f08e9e7658c3e79f956bdce235029b133a07d835f81af8f886f69985a12f14"
+  },
+  "normalized_store": {
+    "path": "src/data/gvc/gvc_figaro_observations.json",
+    "sha256": "598e05465d5a6b8db6b2d4a5a0ab8861ef6b866906eb45c8f3c32488aae721fe",
+    "bytes": 5598017,
+    "cells": 535365,
+    "series": 35691,
+    "note": "Immutable admitted bytes. The internal status field keeps its research-stage value; admission is recorded by the register and the ledger."
+  },
+  "admission_authority": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "ledger": "src/data/data-refresh/refresh_ledger.jsonl",
+    "proposal": "docs/research-gvc/admission_proposal.json",
+    "note": "Admission requires the owner-approved exact hashes and the linked apply receipt."
+  },
+  "public_mirror": "not approved (item B of the proposal; separate owner decision)",
+  "presentation": "not approved (item C of the proposal; see docs/research-gvc/codex_handoff.md)",
+  "excluded_from_admission": [
+    "FIGARO input-output and supply-use matrices (naio_10_fcp_*): not acquired",
+    "industries and counterparts outside the bounded scope (staged research only, not acquired)",
+    "all derived results (DVA/FVA shares, destination shares, residual checks): computed, never stored as observations"
+  ],
+  "source_conditions": {
+    "publisher": "Eurostat",
+    "rights_decision": "rights-eurostat-figaro-2026-12-02",
+    "registry_record": "src-eurostat (reuse_right cleared_with_conditions; automated_acquisition cleared; third_party_rights_possible true)",
+    "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "attribution": "Cite Eurostat, the FIGARO table code (naio_10_fggvcm, naio_10_fgdm, naio_10_fgte, naio_10_fgfoem, naio_10_fgdf or naio_10_fgtex), the release of 20 July 2026 and the access date of the extract.",
+    "modifications": "The Atlas selected a subset of published FIGARO cells and computes descriptive ratios. Eurostat bears no responsibility for the Atlas calculations or translations.",
+    "exceptions": "Non-EU economies in FIGARO are modelled by Eurostat; the source registry flags possible third-party rights for commercial reuse. Serbia is published only as an fgtex reporter (exposure to the EU27 aggregate) and as a counterpart."
+  },
+  "disclosure": {
+    "en": "Source: Eurostat, FIGARO application tables (naio_10_fggvcm, naio_10_fgdm, naio_10_fgte, naio_10_fgfoem, naio_10_fgdf, naio_10_fgtex), release of 20 July 2026, accessed 2026-12-02. Shares beyond the published percentages are Atlas calculations; labels are the Atlas's translation. Eurostat bears no responsibility for them.",
+    "zh-CN": "来源：Eurostat FIGARO 应用表（naio_10_fggvcm、naio_10_fgdm、naio_10_fgte、naio_10_fgfoem、naio_10_fgdf、naio_10_fgtex），2026 年 7 月 20 日发布版本，访问日期 2026-12-02。除官方公布的百分比外，其余比例为本站计算，中文译名为本站翻译；Eurostat 对此不承担责任。"
+  },
+  "semantics": {
+    "value_added_vs_gross": "Value added (fgdm, fgfoem, fgdf, fgtex, fggvcm) is not gross trade. fgte is gross exports at basic prices (national accounts, goods and services), not Comext merchandise trade (FOB/CIF, goods only).",
+    "model": "Every value is published by Eurostat. The Atlas runs no input-output model and stores no derived ratio; ratios are computed at display time from published cells and labelled as Atlas calculations.",
+    "industry": "fgdm, fgfoem and fgte classify by exporting industry; fgdf and fgtex by industry of origin of the value added.",
+    "residual": "Gross exports minus DVA minus FVA leaves an unpublished residual (2.3–6.3% of gross exports for the total economy, 2010–2024).",
+    "revisions": "The latest year (2024) is Eurostat's first T-2 estimate; T-3 and T-4 are revised annually (ESMS 17.1).",
+    "missing": "Unpublished cells are null and stay absent; nothing is zero-filled. Published zeros are kept as zeros."
+  },
+  "tables": {
+    "naio_10_fggvcm": {
+      "label": "Global value chain participation - EU country perspective (FIGARO application)",
+      "counterpart_dimension": null,
+      "fixed": {},
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    },
+    "naio_10_fgdm": {
+      "label": "Domestic value added in exports - EU country perspective (FIGARO application)",
+      "counterpart_dimension": "c_imp",
+      "fixed": {},
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    },
+    "naio_10_fgte": {
+      "label": "Exports by industry (FIGARO application)",
+      "counterpart_dimension": "c_imp",
+      "fixed": {},
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    },
+    "naio_10_fgfoem": {
+      "label": "Foreign value added in exports by country of origin and exporting country - EU country perspective (FIGARO application)",
+      "counterpart_dimension": "c_orig",
+      "fixed": {
+        "c_imp": "TOTAL"
+      },
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    },
+    "naio_10_fgdf": {
+      "label": "Domestic value added in foreign final use by industry of origin (FIGARO application)",
+      "counterpart_dimension": "c_dest",
+      "fixed": {},
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    },
+    "naio_10_fgtex": {
+      "label": "Trading partner exposure (FIGARO application)",
+      "counterpart_dimension": "partner",
+      "fixed": {},
+      "dataset_updated_at": "2026-07-20T11:00:00+0200"
+    }
+  },
+  "sources": [
+    {
+      "dataset": "naio_10_fggvcm:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=DE",
+      "retrieved_at": "2026-12-01T22:10:00.807Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "fe788d7a3da6a442b5a3a5eb886a6aaf94d5fcefe749ad76512e73a2657ead8c",
+      "archive_sha256": "d0e2c25e6d85f872436c13e8dd1fc02f4bd5635857e7674cbd1b84825925a883",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_DE.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=AT",
+      "retrieved_at": "2026-12-01T22:10:01.041Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "f173cdf087990ebeca45b013d6f4901794d238315f678fe61d76f40d1b38f118",
+      "archive_sha256": "b9719692d3a3d4f51dae56784e12c980692f7f4790b99ec41395c50022d1a3c8",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_AT.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=PL",
+      "retrieved_at": "2026-12-01T22:10:01.145Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "6af33e852be12d472c16a672d95e3c34d8ca730e0ad8738c855cef0f4c23f55f",
+      "archive_sha256": "42f073d1c2b2667e41147a8f7865f272823b1a092a9337576e0e3561a60cb86c",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_PL.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=CZ",
+      "retrieved_at": "2026-12-01T22:10:01.259Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "f0c301c8b8604942bac1caca0b91c03dfe07a0fcec3c6f34561b99208806acb5",
+      "archive_sha256": "207086d627ae6850f9641f067c01bbb956fdfe7caac8eec48ed8ac12b19ea048",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_CZ.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=SK",
+      "retrieved_at": "2026-12-01T22:10:01.504Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "d691b049c4adc89fca3c027b4fe2c8b9198d6e62f978b6405ca76fed79bdd9e8",
+      "archive_sha256": "f544587ebcada7e98b1d964a88904a449812e4453b955d4584f5d2a48f3422f8",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_SK.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=HU",
+      "retrieved_at": "2026-12-01T22:10:02.276Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "c95d7be4ce16702f32afb4eefc5128ce83e208267cd9224ab20683bc18edb00e",
+      "archive_sha256": "325daba184e7997feacefb37ed5f020a1f86a4e010705cb791d76830ed9f5a9e",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_HU.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=SI",
+      "retrieved_at": "2026-12-01T22:10:02.378Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "645581b9f9900ca358513241aa66d87e03e596ab5700ada42fe6b1d04a3909ec",
+      "archive_sha256": "78664fb4ad2e186d0f2353f34da9f57168aeb2e0108a1e3fa5deba7a9b5e43be",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_SI.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=HR",
+      "retrieved_at": "2026-12-01T22:10:02.569Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "58ccd8aee517a4e886071c58ca51e8cb420c8d367694182e826615912237f45b",
+      "archive_sha256": "cd7fb1113613f9f8161e0497f79a9db7ef106e798c8508d31b144114e58e204f",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_HR.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fggvcm:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fggvcm?lang=EN&geo=RO",
+      "retrieved_at": "2026-12-01T22:10:02.715Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "bab472e692e88bfc34f7710c422ef452ff9ca195312a2aed3803022dfa4aa640",
+      "archive_sha256": "b4e12da9f361fbe0511ccb79683422396703d8c0e1a23d7270fcca2c545bd81c",
+      "raw_file": "docs/research-gvc/raw/naio_10_fggvcm_RO.json.gz",
+      "cells": 45
+    },
+    {
+      "dataset": "naio_10_fgdm:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=DE&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:05.538Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "a4507e91e130d7a78a6d15fe2955e6f6efb20e895a2ba46059628cb09505060f",
+      "archive_sha256": "9811da32d74a8236f9ac43ee5b2675376f99be1c3c270a1271f471c3e55f11e6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_DE.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=AT&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:09.917Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "87f72af833f37f632f817c7e134b8f79f53b357dd56fb1518592ce7c024f90c8",
+      "archive_sha256": "7e17a5ca1ce9dd12ef63338a9e28deb1655efccd65e4b49303df7cb35f5a292a",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_AT.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=PL&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:19.105Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "c09898717517af848b6b25b5933d5ae07646a3ddb11c87189890436a1d6427b7",
+      "archive_sha256": "b729f0f16afe0831274907f1d487471013793f220a461069088dc35fbc64814d",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_PL.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=CZ&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:22.815Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "1dd9ef31e6b857433c22d78219be564c911f45c8543c14b59ca75b66e5f9434b",
+      "archive_sha256": "d65c77042d81481c9f7ca1bce03c649db427997af45bf0a980f095569ae59479",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_CZ.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=SK&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:26.253Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "1313dab4cd278e72a8f9423d13d9fbad04218b31dbb479d6184f3c76ba728406",
+      "archive_sha256": "b73d19d1c959ddfb8adaa4ce2f973066539d6fac8ced713676dfdb05da6550ef",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_SK.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=HU&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:28.839Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "f289d36a1308ede80bf7e7efee1be29b7b5d121ce915a376cb9afbc318c87267",
+      "archive_sha256": "d1b792564621d9c16fcfef4311e460de5a03d6881c371b1d0ed9aacda7506298",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_HU.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=SI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:31.176Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "e2971dc77c685f088f61c98f8c4d1db5dc9d77173fc59a5ba54b9ea4a5a34056",
+      "archive_sha256": "0de170331c074521876709079e9f018f86ab0343efc43fd1dd4aaf3b34525bcb",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_SI.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=HR&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:33.195Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "325f3287960285b48dcee4572bea28ae78637f3fb0ede973ff72f77d481b19db",
+      "archive_sha256": "4bdf1ee7939b9135f3a48763fefbb0a8cf1b7c8b1214ed64fdddfcc5d324a7f6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_HR.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgdm:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdm?lang=EN&geo=RO&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:35.704Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "621f297aa4f117cbc4537c09b9d2fff264f992554bbfbb370b50c0c550a9b2f5",
+      "archive_sha256": "ef6727630cf6c8ba695788747d753598fe93fb990bb76b26934362f32fa04d43",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdm_RO.json.gz",
+      "cells": 12000
+    },
+    {
+      "dataset": "naio_10_fgte:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=DE&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:39.054Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "8c568973008fdb5b1b14a9bd2f928df96025a41f76d3e8b26c70a16ed4c81089",
+      "archive_sha256": "4276ddfb9ede6b291393c38806242f47e41793e75e7ec22fbc2e6d2bb2ef3944",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_DE.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=AT&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:40.484Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "82a33d0173fdaee557e7de3fdb6795c6b7cd1095021ab339583fd4b6a9656edb",
+      "archive_sha256": "0428801146aa8161af2f6241c8564e739337d8e338596b8eefc7257f80024bf8",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_AT.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=PL&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:41.951Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "1e3864942440875d9158517987ff2dd6818f3fc02b0f4c9bd7b835650523afc0",
+      "archive_sha256": "154a931ca0ce7becd369b1ddc28d841ed1b94ddd0d0335d95b76b0bf876bdd9a",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_PL.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=CZ&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:42.898Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "ca4d523ea563aa8c688da92bd327b9796a408273b263d1b439691b00beb34a47",
+      "archive_sha256": "129a0a46726b4c021ad36e6110302a5ddca6e30f5fc2a9e75da00611ec94e0d1",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_CZ.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=SK&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:43.915Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "215e516c7ef93ac53729169b8f81ba348de07fd67e0e00619b777ad5b65a0c98",
+      "archive_sha256": "2f9f5d1b435b68f9d7f00c82631f1278745b722eebbd007e6974a4e403a6593d",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_SK.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=HU&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:45.600Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "700dccafaeaefd82c7d178a7d35259778714f4f7ada2ec6d2ad02656e575574a",
+      "archive_sha256": "b9e8ceb1f23868b177be58f5d64bacad33f977374a4e7955c1f5a48da1520841",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_HU.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=SI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:47.062Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "d7439a7cf627e7526c0ddc73586c06115f198b291bc8976bad2116ac3b33ad9c",
+      "archive_sha256": "78890f3ab380ac1ddd86e0cbc34ddd2b6c8b0293d0b335e97bbc592fc13c0175",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_SI.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=HR&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:48.181Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "ebd9a43c3fcc17e56e1df5364afd7ba29b1a5698d59894b38476cfb9abceeaf1",
+      "archive_sha256": "2e14ccd40bc1bf11df20746da2a0866fc5e5a2c340fe4a7cc1e91d4b996b9f09",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_HR.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgte:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgte?lang=EN&geo=RO&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_imp=TOTAL&c_imp=EU27_2020&c_imp=NEU27_2020&c_imp=WRL_REST&c_imp=DE&c_imp=AT&c_imp=PL&c_imp=CZ&c_imp=SK&c_imp=HU&c_imp=SI&c_imp=HR&c_imp=RO&c_imp=RS&c_imp=FR&c_imp=IT&c_imp=NL&c_imp=US&c_imp=CN&c_imp=JP&c_imp=KR&c_imp=UK&c_imp=CH&c_imp=RU&c_imp=TR&c_imp=IN",
+      "retrieved_at": "2026-12-01T22:10:49.423Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "790e31bf511f28acaab1e0917a960cb0a57f4aacb85b2a27f5a0924e46178dfd",
+      "archive_sha256": "f210aa6666ee65a5cd3f7adeb11db31dc8b16046b4c86c748bc91c6ca38eb957",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgte_RO.json.gz",
+      "cells": 11985
+    },
+    {
+      "dataset": "naio_10_fgfoem:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=DE&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:10:53.288Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "5c2d5b9025ae016c40cc44a31d3013ff50c52c763dbfe065b9ca688508449706",
+      "archive_sha256": "f289b699cebade6a40f55f70a73e7f63cf9f3d21d95eaeb7e288036c77b2202e",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_DE.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=AT&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:10:54.837Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "35540ac3fb1f091ad4cc18bd714df720a273952a8bddf8172a5a12bbbbcdaaaa",
+      "archive_sha256": "4a08240bd7d60f7fd4d43528d70b8fc2e8cc25bba9dcc9177bd0a9286676b623",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_AT.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=PL&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:10:56.517Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "8277dde943c4871f14887d8017d2c28c08f369bdb5816aaf5be53c1d05bf3c1d",
+      "archive_sha256": "caedbf22824896af025eaa066d1b2742c7adc8c282f7cf73f5a2777dec3c1546",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_PL.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=CZ&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:10:58.411Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "04d87435de59d1bdcc9cac3c1abaf8b10bd436dffcbbd5755135cdf3188b9331",
+      "archive_sha256": "0b03db2ac3b43b9637ca6682808e3ce2d21a2e9b6570e1146044cc04114ea167",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_CZ.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=SK&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:11:00.044Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "5ebf8c4ee559b503a16df4ba9eb3a74a8204a061fcea777535cb72611d654331",
+      "archive_sha256": "1eda80223440097847fd3697bc664a1458000bb4569b610f383e83dd0d60da86",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_SK.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=HU&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:11:02.583Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "8835d3c39aee231142f0554b6cf0a1803867f590643adbb9be43bb526bc14fdc",
+      "archive_sha256": "6bae7251ffca35462d71706b018040be82583aec5c3eb3c15fe6ddc56dac9f05",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_HU.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=SI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:11:05.474Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "9c3a9e8f36e9e004ba436120bfde9d3817ab9329647bba32b7ce051c66ee7928",
+      "archive_sha256": "72ebd6f402832e6701ed7cc4fe1d0d933f48ad5ce397b31a0151fe953e41c102",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_SI.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=HR&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:11:08.368Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "8248105bd3f9891834f9dfa2b806c9480dce2bf423ac0044ccc2d5333f254b19",
+      "archive_sha256": "dae0cb47dcac0a4c7f020ae898af6cb66d2067263b35969cbabd4b38ee05969b",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_HR.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgfoem:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgfoem?lang=EN&geo=RO&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_orig=TOTAL&c_orig=EU27_2020&c_orig=NEU27_2020&c_orig=WRL_REST&c_orig=DE&c_orig=AT&c_orig=PL&c_orig=CZ&c_orig=SK&c_orig=HU&c_orig=SI&c_orig=HR&c_orig=RO&c_orig=RS&c_orig=FR&c_orig=IT&c_orig=NL&c_orig=US&c_orig=CN&c_orig=JP&c_orig=KR&c_orig=UK&c_orig=CH&c_orig=RU&c_orig=TR&c_orig=IN&c_imp=TOTAL",
+      "retrieved_at": "2026-12-01T22:11:10.002Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "b6d51311ae1ac995410dd134ce82936df7c86c96b18d5e536b277186f136cdc4",
+      "archive_sha256": "7a356c900c3441a321a701b36d015fab6a72da8e3d71ac1d37fe63d2f6ab1ecc",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgfoem_RO.json.gz",
+      "cells": 11640
+    },
+    {
+      "dataset": "naio_10_fgdf:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=DE&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:13.442Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "77f1ca5038fb698933534a9b5bfb8115510026ef01b80dcf616e02f2fc90dc83",
+      "archive_sha256": "86eb0454316cbbb830678a033ba21247b72339bda27aab198c2bbee7ced1ea09",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_DE.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=AT&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:14.896Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "869b23267bf91cc56726a555b284c7b572d185b1fe65fb513bdf69d744357fca",
+      "archive_sha256": "08d1b9118165548141c3279c83538f4454375d189a5afa4f6f02d1e052ff75d3",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_AT.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=PL&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:16.459Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "f41bdf32f80fce67eada54667fbbfb56749103a680bdffbb309ba197a7beb1c3",
+      "archive_sha256": "dd3684e98e08a90f641e0b507d4ab93f90b4fa97ccb12e1b85291bd53691457e",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_PL.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=CZ&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:17.732Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "6f20b117868cd70f8af1483058109859517089e1785ef0b44edef020cb4edfea",
+      "archive_sha256": "44ff60fe9e6269228cc5fe362e361e5b41a04b619ccc94c9c2c2383d3468fab6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_CZ.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=SK&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:20.893Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "d99caa816d0d755dc220d7739b5d81d3a7c27ff4f721938c430428081e076031",
+      "archive_sha256": "bfa1560882e57685fc337c2ba4a6c770921bffe490338288aa33d70e8e2b1705",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_SK.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=HU&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:22.178Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "4cb8b881a5910c867ee7199b7d27d3c53cd076200827462ea07071a28567f3de",
+      "archive_sha256": "cbc840faa5ba2e4576705d7907c575777a933948f9c2f3435150a1eb7cadba48",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_HU.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=SI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:23.583Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "d75d35760f3428eef65fa8c321d1dbf18d5cb715f11bbfb15f8d8efbf6306f80",
+      "archive_sha256": "5af0e366070244abbf30476d19e8abfa20fe049bf87d80bac9fd9c7be1148e65",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_SI.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=HR&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:24.597Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "dd3633fa8da690b66241678e126ff40931dd25b316b2f177f0eeaac4bbaa598b",
+      "archive_sha256": "01b32e997ee20aaa435894b0ad99b1e3e82a8f6a1bb2f230892b89d11f6c1320",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_HR.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgdf:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgdf?lang=EN&geo=RO&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N&c_dest=TOTAL&c_dest=EU27_2020&c_dest=NEU27_2020&c_dest=WRL_REST&c_dest=DE&c_dest=AT&c_dest=PL&c_dest=CZ&c_dest=SK&c_dest=HU&c_dest=SI&c_dest=HR&c_dest=RO&c_dest=RS&c_dest=FR&c_dest=IT&c_dest=NL&c_dest=US&c_dest=CN&c_dest=JP&c_dest=KR&c_dest=UK&c_dest=CH&c_dest=RU&c_dest=TR&c_dest=IN",
+      "retrieved_at": "2026-12-01T22:11:26.171Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "06334f48626995248ffb1cb962f5ae6a972afb9f6485bae79a00cb6c1da69ef3",
+      "archive_sha256": "44fdd919c7a7c157cdde1693cd847f3323428cff37e7a2960eb276575ded9ef8",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgdf_RO.json.gz",
+      "cells": 12375
+    },
+    {
+      "dataset": "naio_10_fgtex:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=DE&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:27.795Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "52d2ff0124990ee3ab6a0a583aeb4707eb925879def01f5c4ee5df25e6038a6a",
+      "archive_sha256": "24a1fe22263417a119ce2af2109cb91e3df00020dbbbc5b3f57bcd1d02f47c85",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_DE.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=AT&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:29.097Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "3c8ccd3d192e5a83ab5d89777f107d43f270759774384bb1401be481553147a2",
+      "archive_sha256": "13e9cb51f4c5c053e9e9640fa11320bd6b5c6c2d45d8304d1fe3b15229f43f64",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_AT.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=PL&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:30.643Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "b60acd4f713d3713c3cfaf0df0cf633d0123f0b1320018666c2713780a4803a7",
+      "archive_sha256": "8ed2f4a564a7de8090dc0f6a6095ceee64e90855672542c588edfea8bf6e46df",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_PL.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=CZ&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:31.624Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "914a5d80172da5d8b9b113a0a1252e66f527acb797db547cfe9a0ff39ae59fc9",
+      "archive_sha256": "f03755ac1af215fda5bce37ff90eacb1b77db05b5a198375f4f78038da07da9d",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_CZ.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=SK&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:32.708Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "9dedaae0de1c7a7f2f42bc43da755c7fa26ddc86709fd92d7c4fb2310599ad03",
+      "archive_sha256": "538da33393dac9d0e98e70e797d3a10b71f503d2d564dca39e72eab5fcd06856",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_SK.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=HU&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:33.836Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "6143eefc9febb72499e094a75e217ebff7ebd16c56c7ad8430ce4274b756ef59",
+      "archive_sha256": "c2f6ce0b53d734607541fdd2d7cdc7aec32046f9c80d7a5b867ce27b5d9b3842",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_HU.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=SI&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:35.008Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "222f25c064f33dcd02952ee2ba25789bcfa9e8a49a06eeccf74a05138d00a0ec",
+      "archive_sha256": "b876e9454c60de6d201be728efbf3a7fbcb5c4c0b6813640996d3a3a0e0621b6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_SI.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=HR&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:36.044Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "6fc62368ac3a174ef129fa2b8ed6d34b8ad9ff67ffb7dbcb4ef68636704733ae",
+      "archive_sha256": "ed78e06d3902f2fe9e68cb1f95420748626989408909d3cc80c909de44b9e0d6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_HR.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=RO&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:37.165Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "818b5c9cb599a8bcf7565c2284589223d75b0191300159cdc05103c5eccce073",
+      "archive_sha256": "542bbef571a0b139a0719b11f7283e4692c0eeb9c480b9dd37a1c9957dee349e",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_RO.json.gz",
+      "cells": 11385
+    },
+    {
+      "dataset": "naio_10_fgtex:RS",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_fgtex?lang=EN&geo=RS&nace_r2=TOTAL&nace_r2=A&nace_r2=B&nace_r2=B-E&nace_r2=C&nace_r2=C10-C12&nace_r2=C13-C15&nace_r2=C16&nace_r2=C17&nace_r2=C18&nace_r2=C19&nace_r2=C20&nace_r2=C21&nace_r2=C22&nace_r2=C23&nace_r2=C24&nace_r2=C25&nace_r2=C26&nace_r2=C27&nace_r2=C28&nace_r2=C29&nace_r2=C30&nace_r2=C31_C32&nace_r2=C33&nace_r2=D35&nace_r2=F&nace_r2=G-U&nace_r2=G-I&nace_r2=J&nace_r2=K&nace_r2=M_N",
+      "retrieved_at": "2026-12-01T22:11:37.587Z",
+      "dataset_updated_at": "2026-07-20T11:00:00+0200",
+      "sha256": "8e79568252298bfe2ffb29c0f8f073d480fd8e47ab028eb03c7fe21b3419d2c8",
+      "archive_sha256": "3b89d713951d577002cc8ce80a8a227d8d88ad979392778d577f8e53e27a65c6",
+      "raw_file": "docs/research-gvc/raw/naio_10_fgtex_RS.json.gz",
+      "cells": 495
+    }
+  ]
+}
