@@ -1,8 +1,9 @@
 import { buildProvenance, LOCAL_PROVENANCE, PROVENANCE_FILE } from "./release/release-provenance.mjs";
-import { fatsFirstMirror, firstFatsMirrorApproved, firstGvcMirrorApproved, firstTradeMirrorApproved, gvcFirstMirror, MIRROR_SYNC_FILE, tradeFirstMirror } from "../docs/political-data/source-closure/ui-amendments.mjs";
+import { energyFundingFirstMirror, fatsFirstMirror, firstEnergyFundingMirrorApproved, firstFatsMirrorApproved, firstGvcMirrorApproved, firstTradeMirrorApproved, gvcFirstMirror, MIRROR_SYNC_FILE, tradeFirstMirror } from "../docs/political-data/source-closure/ui-amendments.mjs";
 import { DATA_REFRESH_FILE } from "../docs/political-data/source-closure/data-refresh-amendments.mjs";
 import { buildTradeAttribution } from "./trade-structure-research/trade-attribution.mjs";
 import { buildGvcAttribution } from "./gvc-research/gvc-attribution.mjs";
+import { buildEnergyFundingAttribution } from "./energy-funding-research/energy-funding-attribution.mjs";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -2183,6 +2184,27 @@ const exporterApprovedFor = (runId) => {
     throw new Error("FIGARO value-added attribution differs from its approved bytes");
   }
   fs.writeFileSync(path.join(projectRoot, t.mirror), bytes);
+  fs.writeFileSync(path.join(projectRoot, t.attribution), attributionBytes);
+}
+// First energy and EU-funding mirror: the two byte-identical admitted stores and one attribution file taken from both
+// admitted manifests. No ZIP entry, no runtime file and no presentation.
+{
+  const t = energyFundingFirstMirror;
+  const bytes = Object.fromEntries(Object.keys(t.sources).map((p) => [p, fs.readFileSync(path.join(projectRoot, p))]));
+  const hashes = Object.fromEntries(Object.entries(bytes).map(([p, b]) => [p, sha256Hex(b)]));
+  if (!firstEnergyFundingMirrorApproved(mirrorSyncRecords, approvedRefreshRecords, hashes) || !t.runs.every((run) => exporterApprovedFor(run))) {
+    throw new Error("Missing or mismatched exact first-publication approval for energy and EU funding");
+  }
+  for (const unit of ["energy", "funding"]) execFileSync(process.execPath, [path.join(projectRoot, `scripts/energy-funding-research/refresh-admission-${unit}.mjs`), "--check-admitted"]);
+  const part = (store, manifest, mirrorPath) => ({ storeBytes: bytes[store], manifestBytes: bytes[manifest], mirrorPath });
+  const attributionBytes = buildEnergyFundingAttribution({
+    energy: part("src/data/energy/energy_observations.json", "src/data/energy/energy_manifest.json", "public/research-data/energy_observations.json"),
+    funding: part("src/data/eu-funding/eu_funding_observations.json", "src/data/eu-funding/eu_funding_manifest.json", "public/research-data/eu_funding_observations.json"),
+  });
+  if (sha256Hex(attributionBytes) !== t.attributionSha256) {
+    throw new Error("Energy and EU-funding attribution differs from its approved bytes");
+  }
+  for (const [mirror, source] of Object.entries(t.mirrors)) fs.writeFileSync(path.join(projectRoot, mirror), bytes[source]);
   fs.writeFileSync(path.join(projectRoot, t.attribution), attributionBytes);
 }
 // Keep the admitted FDI store byte-identical, outside the application bundle.

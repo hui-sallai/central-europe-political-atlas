@@ -35,13 +35,14 @@ test("committed GVC mirror equals the admitted store and the derived attribution
   assert(!/raw\/|\/Users\//.test(attribution.toString()), "no local or archive paths in the public file");
 });
 
-test("the exporter is pinned by the GVC admission record and is the latest approved exporter", () => {
+test("the GVC admission record keeps its own exporter approval and the current exporter is the latest approved one", () => {
   const pin = refreshes.find((r) => r.run_id === t.run).export_script_pin;
   assert.equal(pin.path, "scripts/export-research-data.mjs");
-  assert.equal(sha(fs.readFileSync(pin.path)), pin.sha256);
+  assert.equal(pin.sha256, "541aa3827b5aae4fb12dcd307252237ef51360101a105fba23bc1a153b8d2ef0");
+  // 2026-12-03: the energy and EU-funding mirror approval pins a later exporter, which supersedes this one.
   const pinned = refreshes.map((r, i) => [r, i]).filter(([r]) => r.status === "owner_approved" && r.export_script_pin);
   const latest = pinned.sort(([a, i], [b, j]) => a.approved_on.localeCompare(b.approved_on) || i - j).at(-1)[0].export_script_pin;
-  assert.equal(latest.sha256, pin.sha256);
+  assert.equal(sha(fs.readFileSync(latest.path)), latest.sha256);
   for (const run of ["eurostat-fats-20261130", "eurostat-comext-products-20261201"]) assert(refreshes.find((r) => r.run_id === run).export_script_pin, run + " keeps its own exporter approval");
 });
 

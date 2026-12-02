@@ -332,8 +332,8 @@
         "zh": "能源依赖与能源转型"
       },
       "description": {
-        "en": "Energy-balance dependency, retail electricity prices and consumer energy-price inflation, read alongside documented energy-security measures, price regulation and transition investments. Physical quantities, shares, prices and policy announcements are kept as separate kinds of evidence.",
-        "zh": "能源平衡依赖度、零售电价和居民能源价格通胀，与有记录的能源安全措施、价格管制和转型投资对照阅读。实物量、比重、价格和政策公告作为不同类型的证据分开保存。"
+        "en": "How dependent is each country on imported energy? Explore the fuels used by industry, electricity generation and reported gas suppliers alongside prices and documented transition policies.",
+        "zh": "各国在多大程度上依赖进口能源？查看工业用能、发电结构与申报的天然气来源，并对照能源价格和有据可查的转型政策。"
       },
       "countries": [
         "poland",
@@ -413,35 +413,15 @@
           }
         }
       ],
-      "pending_indicators": [
-        {
-          "indicator_id": "gas_import_dependency",
-          "reason": {
-            "en": "Defined in the indicator registry with no admitted observations.",
-            "zh": "指标库已有定义，但没有已收录观测值。"
-          }
-        }
-      ],
+      "pending_indicators": [],
       "not_held": [
         {
-          "en": "Electricity generation by source (generation mix)",
-          "zh": "按电源划分的发电量（发电结构）"
+          "en": "The energy tables lack storage levels, monthly gas imports and the origins of imported oil and coal.",
+          "zh": "能源表缺少储气量、月度天然气进口及石油和煤炭的进口来源。"
         },
         {
-          "en": "Renewable energy shares",
-          "zh": "可再生能源占比"
-        },
-        {
-          "en": "Energy intensity and final energy consumption",
-          "zh": "能源强度和终端能源消费"
-        },
-        {
-          "en": "Gas imports by supplier country and gas storage levels",
-          "zh": "按供应国划分的天然气进口和储气水平"
-        },
-        {
-          "en": "Monetary value of energy imports",
-          "zh": "能源进口货值"
+          "en": "The energy balance gives physical quantities. Import costs require separate price and trade evidence.",
+          "zh": "能源平衡表记录实物量。进口成本需另查价格和贸易证据。"
         }
       ],
       "event_types": [
@@ -463,8 +443,8 @@
       ],
       "limitations": [
         {
-          "en": "Import dependency is a physical energy-balance ratio; it does not distinguish suppliers and is not a measure of import costs.",
-          "zh": "进口依赖度是能源平衡的实物比率，不区分供应来源，也不衡量进口成本。"
+          "en": "Import dependency compares net imports with gross available energy. Unidentified suppliers leave Russia’s share uncertain.",
+          "zh": "进口依赖度是净进口量占可用能源总量的比重。天然气供应来源不明时，俄罗斯的份额可能无法确定。"
         },
         {
           "en": "Electricity prices and HICP energy reflect wholesale markets, taxes and regulation together; a single measure cannot be isolated in them.",
@@ -487,8 +467,8 @@
         "zh": "欧盟资金与经济发展"
       },
       "description": {
-        "en": "EU financial instruments represented in admitted records — the Recovery and Resilience Facility and its REPowerEU chapters, rural-development funds, the SAFE defence instrument and rule-of-law conditionality — recorded stage by stage, with public-finance and regional series as context only.",
-        "zh": "已收录记录中涉及的欧盟金融工具——复苏与韧性基金及其 REPowerEU 章节、农村发展基金、SAFE 国防工具和法治条件机制——逐阶段记录，公共财政和区域序列只作背景。"
+        "en": "Trace cohesion funding from allocations through project selection, declared expenditure and payments. Compare government receipts under the Recovery and Resilience Facility (RRF) with documented policy stages. Serbia’s pre-accession and shared cross-border allocations have separate coverage.",
+        "zh": "分阶段查看凝聚政策的资金分配、项目遴选、申报支出和付款。对照复苏与韧性基金（RRF）的政府收款与政策文件记录。塞尔维亚的入盟前援助和跨境计划共同额度单独列示。"
       },
       "countries": [
         "poland",
@@ -548,31 +528,15 @@
           }
         }
       ],
-      "pending_indicators": [
-        {
-          "indicator_id": "eu_funds_received",
-          "reason": {
-            "en": "Defined in the indicator registry with no admitted observations; programme amounts at different stages are not a single series.",
-            "zh": "指标库已有定义但无已收录观测值；不同阶段的计划金额不构成单一序列。"
-          }
-        }
-      ],
+      "pending_indicators": [],
       "not_held": [
         {
-          "en": "Cohesion-policy allocations, payments and absorption by programme",
-          "zh": "按计划划分的凝聚政策额度、付款和吸收"
+          "en": "Commission RRF decisions are documented individually. A continuous decision series and project-level expenditure and completion records are unavailable.",
+          "zh": "委员会的 RRF 决定按文件逐项记录。连续的决定序列、单个项目的支出和完工记录仍缺失。"
         },
         {
-          "en": "Recovery and Resilience Facility disbursements as a time series",
-          "zh": "复苏与韧性基金拨付的时间序列"
-        },
-        {
-          "en": "Expenditure and completion data for funded projects",
-          "zh": "受资助项目的支出和完成数据"
-        },
-        {
-          "en": "IPA pre-accession funds for Serbia",
-          "zh": "塞尔维亚的 IPA 入盟前援助资金"
+          "en": "Serbia’s IPA payments are unavailable. IPA III has no national allocation envelope.",
+          "zh": "塞尔维亚的 IPA 付款记录缺失。IPA III 未设国别额度。"
         }
       ],
       "event_types": [
@@ -594,8 +558,8 @@
       ],
       "limitations": [
         {
-          "en": "No series of EU funds received is held; amounts exist only as stage-specific records.",
-          "zh": "Atlas 不持有欧盟资金收入序列；金额只以分阶段记录存在。"
+          "en": "Each funding stage has its own accounting basis. Adding the stages would double count funding. Regionalised annual payments and cumulative programme payments have different coverage.",
+          "zh": "各资金阶段的核算口径不同，相加会重复计算。按地区分配的年度付款与计划累计付款的覆盖范围也不同。"
         },
         {
           "en": "How RRF grants are recorded in government revenue follows Eurostat's statistical guidance on the facility, which the Atlas has not admitted; a disbursement date is not assumed to be the date a transfer enters government accounts.",

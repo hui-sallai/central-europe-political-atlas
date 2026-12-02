@@ -91,10 +91,25 @@ test('evidence windows copy stored observations and never fill gaps', () => {
   assert.equal(hu.status, 'pre_event_only');
 });
 
-test('coverage matrix covers ten countries × four themes and marks Serbia EU funding not applicable rather than zero', () => {
-  assert.equal(clean.index.coverage_matrix.length, 40);
-  const rs = clean.index.coverage_matrix.find((r) => r.country === 'serbia' && r.theme_id === 'eu_funding_development');
-  assert.equal(rs.theme_applicable, false);
+test('coverage distinguishes statistical funding stages from documents and Serbia’s pre-accession programmes', () => {
+  const matrix = clean.index.coverage_matrix;
+  assert.equal(matrix.length, 40);
+  for (const row of matrix.filter(r => r.theme_id === 'energy_dependency_transition')) {
+    assert.ok(row.admitted_research_groups.includes('energy_import_dependency_gas'));
+    assert.ok(row.admitted_research_groups.includes('reported_gas_imports'));
+    assert.ok(!row.evidence_missing.includes('gas_import_dependency'));
+  }
+  const funding = matrix.filter(r => r.theme_id === 'eu_funding_development');
+  assert.equal(funding.reduce((count, r) => count + r.funding_records, 0), 27);
+  for (const row of funding.filter(r => r.country !== 'serbia')) {
+    assert.ok(row.admitted_research_groups.includes('rrf_receipt'));
+    assert.ok(row.admitted_research_groups.includes('cohesion_annual_payments'));
+    assert.ok(row.admitted_research_groups.includes('cohesion_cumulative_payments'));
+  }
+  const rs = funding.find(r => r.country === 'serbia');
+  assert.equal(rs.theme_applicable, true);
+  assert.equal(rs.historical_observations, true);
+  assert.deepEqual(rs.admitted_research_groups, ['ipa2_serbia_indicative', 'interreg_shared_allocation']);
   assert.ok(rs.note.en.includes('not applicable'));
   assert.equal(clean.index.funding_applicability.find((r) => r.country === 'serbia').programmes.RRF, 'not_applicable');
   assert.equal(clean.index.funding_applicability.find((r) => r.country === 'germany').programmes.RRF, 'applicable_no_admitted_record');

@@ -6174,6 +6174,110 @@
       "created_at": "2026-12-02",
       "approved_by": "Owner replied “提交部署” to the consolidated PR #18 proposal for eleven presentation hashes, the 287 to 293 count, two mobile baselines and release.",
       "proposal_sha256": "0a61cc43b03564c5fb265f5b85073f80d928f27fd2dfc2d59461eed2c3eda552"
+    },
+    {
+      "amendment_id": "energy-funding-refresh-history-summary-2026-12-02",
+      "baseline": "9dcf208514a45157cc06aec0b23103b3d3cf17be",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "17c1c75b2dc834c3d89bc202def8a1d517aad6538c87150b7d4e436f3e241985",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-02 of this exact hash: the /data refresh history summarises the admitted energy (eurostat-energy-20261202) and EU-funding (eu-funding-20261202) runs by store totals instead of listing their 6,143 and 2,277 series, labelled annual and annual / reporting cycle. Presentation of the energy and funding data itself is not approved.",
+      "created_at": "2026-12-02"
+    },
+    {
+      "amendment_id": "codex-energy-eu-funding-research-presentation",
+      "baseline": "d0bbb1076284d4db0794002cb1572fd7fd668941",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/CountryResearchProfile.tsx",
+          "sha256": "78fd6a668d4522654b9e9f92b6c2d7182fa96b14c65ed29f97478f4f566b1c87",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "687a1f69bbd4d6474f345997ddcb4c82f8f93e28d9cb982f7680c08ed69e3994",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EnergyFundingContext.tsx",
+          "sha256": "8e13773d7ae3abc44a2a4edfd19bdfebfeb8d19823599e53c71e0282b5384f9b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EnergyIndustry.tsx",
+          "sha256": "e40fd1889a3c5ae7f76d73cfef5c3bab563e82c013bfc0789f5d9030b3d8948e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EnergyResearch.tsx",
+          "sha256": "a68ddd5f8008ecbf54b7b60006305b5edd710b57a9d6cef2903016f2559db7f1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/FundingResearch.tsx",
+          "sha256": "5b7de68a42e4c514545cfa086a7a859ede877eaa782827a82267f9d9f230e292",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "923f5aaa231a64d1555b35bbfce836c5696c30482e85e6e6b5c743de6ecd1ea8",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicExplorer.tsx",
+          "sha256": "05886b348287c68fa2c740aacb346a69c84f5f14cbe17b162756bf9dc84693af",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "0e227a99c082fd94c9068a48af619f2f75d43d8caeb16bd0f8964441eab8f1de",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/energyResearch.ts",
+          "sha256": "6b228cfe2e6a29bbfd74a048bddb96886e80e2ba759aefc2f561528e22dc92fa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/fundingResearch.ts",
+          "sha256": "a42bca38b9ddc00bb21e0e894d37c54550720069e0485b2e85609413834198f7",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/cases.json",
+          "sha256": "1c7b9f0c02156674adb761eb99aacc48b729a6b3a4225ddf93e9839801cc8f40",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/thematic_index.json",
+          "sha256": "a057d373546a11c4a442f152b83a8f3f331d8b40f50c5aa8d5915ce787f4aa91",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/research-themes/themes.json",
+          "sha256": "5088f8c7cc12294aff8343b827198012254953aa3a5b4488831a87ab1094575d",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-03",
+      "approved_by": "Owner approved the exact PR #19 proposal, including fourteen presentation hashes, the count of 299, four English desktop baselines and release after checks.",
+      "proposal_sha256": "bf394c4fc32f104095dffcaee0f0e50307c0f891b3e31243253936debc5bdd03"
     }
   ]
 }

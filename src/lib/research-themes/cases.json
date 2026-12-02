@@ -1060,8 +1060,8 @@
           "zh": "斯洛伐克在相同定义下仅作背景展示，不是对照组。"
         },
         {
-          "en": "Annual energy indicators end in 2024 and monthly HICP energy in July 2026.",
-          "zh": "年度能源指标止于 2024 年，月度 HICP 能源止于 2026 年 7 月。"
+          "en": "The annual indicators in this case window end in 2024 and the monthly HICP energy series ends in July 2026. The separate electricity renewables series extends to 2025.",
+          "zh": "本案例窗口中的年度指标止于 2024 年，月度 HICP 能源序列止于 2026 年 7 月。另列的电力可再生能源占比序列延伸至 2025 年。"
         }
       ],
       "links": [
@@ -1213,8 +1213,8 @@
       ],
       "windows": [],
       "window_blocker": {
-        "en": "No quantitative event window is shown: no series of EU funds received is held, and public-finance aggregates cannot reveal individual transfers. The case is documentary.",
-        "zh": "不展示定量事件窗口：Atlas 未持有欧盟资金收入序列，公共财政总量也无法显示单笔转移支付。本案例为文献性研究。"
+        "en": "Eurostat records annual RRF receipts of general government. These totals cannot date or isolate a transfer linked to an individual decision, so this documentary case has no quantitative event window.",
+        "zh": "Eurostat 按年记录广义政府的 RRF 收款。年度合计无法确定单项决定对应的转账日期和金额，因此本文件案例不设定量事件窗口。"
       },
       "regional": [],
       "findings": [

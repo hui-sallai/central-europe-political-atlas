@@ -19,7 +19,8 @@
       "status": "partially_addressed",
       "this_iteration": "coverage_matrix in src/lib/research-themes/thematic_index.json records, per country and theme, admitted versus defined indicators and the missing ones; Serbia EU funding is not_applicable rather than zero.",
       "next": "UI integration (Codex) and public export; energy-mix and gas-dependency items stay open.",
-      "iteration_2026_11_28": "FDI positions, outward flows, instrument, SPE, partner (immediate/ultimate) and activity FDI acquired from Eurostat (bop_fdi6_pos/flow/ind, BPM5 *_r2) and STAGED in docs/research-fdi/ (40,351 records, not admitted). Admission awaits the owner decision in docs/research-fdi/admission_proposal.json. ADMITTED the same day after the owner's approval: src/data/fdi/ via refresh unit eurostat-fdi (run eurostat-fdi-20261128)."
+      "iteration_2026_11_28": "FDI positions, outward flows, instrument, SPE, partner (immediate/ultimate) and activity FDI acquired from Eurostat (bop_fdi6_pos/flow/ind, BPM5 *_r2) and STAGED in docs/research-fdi/ (40,351 records, not admitted). Admission awaits the owner decision in docs/research-fdi/admission_proposal.json. ADMITTED the same day after the owner's approval: src/data/fdi/ via refresh unit eurostat-fdi (run eurostat-fdi-20261128).",
+      "iteration_2026_12_02": "Energy mix, electricity mix, renewables, import dependency by fuel, gas imports by origin, industrial energy use (Eurostat; 10 countries incl. Serbia, 1990–2024) and EU funding stages (Cohesion Open Data Platform 1989–2026, Eurostat RRF 2020–2025, Serbia IPA II 2014–2020) acquired and STAGED in docs/research-energy-funding/ (not admitted). Admission awaits the owner decision in docs/research-energy-funding/admission_proposal.json."
     },
     {
       "id": "C",
@@ -277,9 +278,65 @@
       "status": "open",
       "this_iteration": "Identified 2026-12-01 in the product-level trade structure research iteration (docs/research-trade-structure/gaps_and_future_research.md).",
       "next": "Bounded CN8 extract for named strategic codes after scope approval."
+    },
+    {
+      "id": "ENERGY-1",
+      "issue": "Gas import origin not identifiable for AT (all not specified) and PL from 2023 (regional aggregates); SI/RO/HR report border or trading countries",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Not fillable from Eurostat; national regulator data would need a host decision."
+    },
+    {
+      "id": "ENERGY-2",
+      "issue": "No oil or coal imports by origin; no monthly gas data",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "nrg_ti_oil / nrg_ti_sff and nrg_103m after a scope decision."
+    },
+    {
+      "id": "ENERGY-3",
+      "issue": "Serbia renewable share for 2025 not yet published",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Next SHARES release."
+    },
+    {
+      "id": "FUND-1",
+      "issue": "Historic annual cohesion payments end in 2022; 2021–2027 payments only as cumulative year-end snapshots",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Annual differences are derivable but not stored; next tc55-7ysv update."
+    },
+    {
+      "id": "FUND-2",
+      "issue": "No pre-accession funds (PHARE, ISPA, SAPARD) before Member State accession",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Commission historic documents after a host and scope decision."
+    },
+    {
+      "id": "FUND-3",
+      "issue": "Commission RRF payment decisions not available as a series (scoreboard uses an interactive engine)",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Keep document-level records; Eurostat gov_rrf_fa covers receipts."
+    },
+    {
+      "id": "FUND-4",
+      "issue": "IPA III has no country envelope; Serbia IPA annual action programmes and payments not acquired",
+      "owner": "Claude (data)",
+      "status": "open",
+      "this_iteration": "Identified 2026-12-02 in the energy and EU funding core research iteration (docs/research-energy-funding/README.md §5).",
+      "next": "Owner-approved manual reading of named annual action programme decisions."
     }
   ],
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-02",
   "product_trade_integration": {
     "research_baseline": "e64a2991ee623939182c534e781ea1cbd1654f17",
     "scope": "Bounded Comext product structure, source-qualified comparisons and same-year FDI/FATS context.",

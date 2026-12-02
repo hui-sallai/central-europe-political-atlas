@@ -1,0 +1,53 @@
+{
+  "schema_version": "atlas-energy-funding-first-ingestion-review-v1",
+  "unit": "eurostat-energy",
+  "run_id": "eurostat-energy-20261202",
+  "source_manifests": {
+    "docs/research-energy-funding/raw/eurostat/manifest.json": "655dd07de1fe93adf0f5dacf176621afcd8732e517e2a1e2fcac28942f29967e"
+  },
+  "candidate_sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+  "files": [
+    {
+      "path": "src/data/energy/energy_manifest.json",
+      "bytes": 36381,
+      "sha256": "1c4b60f17c5d4d409e09cbed3542f8ed1947e8407df10df5c83b8d46d708ead0"
+    },
+    {
+      "path": "src/data/energy/energy_observations.json",
+      "bytes": 1031443,
+      "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0"
+    }
+  ],
+  "governance": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "scope_module": "docs/political-data/source-closure/data-refresh-amendments.mjs",
+    "verification": "eurostat-energy: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission-energy.mjs --check-admitted)",
+    "proposed_new_path_scope": [
+      "src/data/energy/energy_manifest.json",
+      "src/data/energy/energy_observations.json"
+    ],
+    "allowed_existing_change": "src/data/data-refresh/refresh_ledger.jsonl",
+    "formal_model_input_change_allowed": false,
+    "frozen_snapshot_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "research_gate_change_allowed": false,
+    "release_version_change_allowed": false,
+    "mirror_publication_allowed": false,
+    "exporter_change_allowed": false,
+    "presentation_allowed": false
+  },
+  "ledger_proposal": {
+    "schema_version": "data-refresh-ledger-entry-v1",
+    "tool_version": "data-refresh-v1",
+    "run_id": "eurostat-energy-20261202",
+    "mode": "eurostat-energy",
+    "previous_entry_sha256": "bc95a48cec2f644df0cbcb7c639a167e9348f739d91d3c28b535cd34a7c40703",
+    "previous_file_sha256": "05897e86567623621082aff67f60a64c3c5894806bb95aa746be27d6da1155c9",
+    "unit": "eurostat-energy",
+    "revised": 0,
+    "deleted": 0,
+    "numerical_new_records": 212849,
+    "formal_model_impact": "none"
+  }
+}

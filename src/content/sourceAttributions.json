@@ -157,6 +157,26 @@
       "zh": "来源：捷克统计局（Český statistický úřad，ČSÚ）volby.gov.cz 开放数据；依 ČSÚ 使用条款采用 CC BY 4.0 许可",
       "licence_url": "https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu",
       "zh_translation_notice": null
+    },
+    {
+      "id": "cohesion-open-data",
+      "registry_source_id": "src-cohesion-open-data",
+      "match": "cohesiondata\\.ec\\.europa\\.eu|Cohesion Open Data",
+      "match_flags": "i",
+      "en": "Source: European Commission, Cohesion Open Data Platform (CC0 1.0)",
+      "zh": "来源：European Commission Cohesion Open Data Platform（CC0 1.0）",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "zh_translation_notice": null
+    },
+    {
+      "id": "commission-enlargement-ipa",
+      "registry_source_id": "src-commission-enlargement-ipa",
+      "match": "enlargement\\.ec\\.europa\\.eu|Indicative Strategy Paper",
+      "match_flags": "i",
+      "en": "Source: European Commission, Revised Indicative Strategy Paper for Serbia (2014-2020), C(2018) 5064 (reuse authorised with source acknowledgement)",
+      "zh": "来源：European Commission《塞尔维亚指示性战略文件（2014–2020）修订版》C(2018) 5064（按来源注明条件再利用）",
+      "licence_url": "https://commission.europa.eu/legal-notice_en",
+      "zh_translation_notice": null
     }
   ]
 }

@@ -217,6 +217,19 @@ test("preservation: election stores and economic data are unchanged by this iter
   assert.equal(gvcSync.length, 1);
   assert.equal(gvcSync[0].files.find((f) => f.path === "public/research-data/gvc_figaro_observations.json").sha256, refreshed.get("src/data/gvc/gvc_figaro_observations.json"));
   for (const f of gvcSync[0].files) refreshed.set(f.path, f.sha256);
+  // Energy and EU funding (owner approval 2026-12-02, runs eurostat-energy-20261202 then eu-funding-20261202): stores,
+  // manifests and the ledger at admission (the later funding pin is the current ledger). Their first public mirror (owner
+  // approval 2026-12-03) is the two byte-identical stores plus one attribution file, at the exact hashes of the sync record.
+  for (const run of ["eurostat-energy-20261202", "eu-funding-20261202"]) {
+    const rec = refreshes.find((r) => r.run_id === run && r.status === "owner_approved");
+    assert.ok(rec, run);
+    for (const f of rec.files) refreshed.set(f.path, f.sha256);
+  }
+  const energySync = read(MIRROR_SYNC_FILE).syncs.filter((r) => r.sync_id === "energy-eu-funding-first-mirror" && r.status === "owner_approved");
+  assert.equal(energySync.length, 1);
+  assert.equal(energySync[0].files.find((f) => f.path === "public/research-data/energy_observations.json").sha256, refreshed.get("src/data/energy/energy_observations.json"));
+  assert.equal(energySync[0].files.find((f) => f.path === "public/research-data/eu_funding_observations.json").sha256, refreshed.get("src/data/eu-funding/eu_funding_observations.json"));
+  for (const f of energySync[0].files) refreshed.set(f.path, f.sha256);
   const unexplained = changed.filter((f) => !((/^(src\/data|public\/research-data)\/political\/(croatia|slovenia|romania|austria|hungary|czechia|germany)\//.test(f) && admitted.get(f) === sha(f)) || refreshed.get(f) === sha(f)));
   assert.deepEqual(unexplained, [], `data files changed since ${BASE}`);
 });

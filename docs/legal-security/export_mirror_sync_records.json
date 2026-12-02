@@ -381,6 +381,32 @@
       "status": "owner_approved",
       "approved_by": "Owner chat approval 2026-12-02 (\"do it\") of items B and C of docs/research-gvc/admission_proposal.json: one byte-identical copy of the admitted FIGARO value-added store and a separate attribution file derived from the admitted manifest, with the exact-hash exporter change. No ZIP entry or runtime file. Push and deployment still require a separate 推送上线.",
       "reason": "First public mirror of the admitted eurostat-figaro-gvc-20261202 store (byte-identical) plus its Eurostat attribution, source notice and per-query access dates, which the store itself does not carry."
+    },
+    {
+      "sync_id": "energy-eu-funding-first-mirror",
+      "verification": "research-export:check",
+      "canonical_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_version_change_allowed": false,
+      "new_research_decision": false,
+      "files": [
+        {
+          "path": "public/research-data/energy_observations.json",
+          "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0"
+        },
+        {
+          "path": "public/research-data/eu_funding_observations.json",
+          "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38"
+        },
+        {
+          "path": "public/research-data/energy_funding_attribution.json",
+          "sha256": "5f1d0e04ddd4c883c61e186f5c07ef7f4ad2b0ef326f0b99717266c0bff58056"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-03 (\"批准公开镜像\") of item B of docs/research-energy-funding/admission_proposal.json: one byte-identical copy of each admitted store (energy, EU funding) and one attribution file derived from both admitted manifests, with the exact-hash exporter change. No ZIP entry, runtime file or presentation. Push and deployment still require a separate 推送上线.",
+      "reason": "First public mirror of the admitted eurostat-energy-20261202 and eu-funding-20261202 stores (byte-identical) plus their attribution, source notice, stage boundaries and per-extract access dates, which the stores themselves do not carry."
     }
   ]
 }

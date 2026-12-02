@@ -59,11 +59,14 @@ const sourceRef = (doc, record) => (doc.series_sources ?? doc.sources ?? []).fin
 import { fatsRefreshRecords } from "../fats-research/refresh-store-adapter.mjs";
 import { tradeRefreshRecords } from "../trade-structure-research/refresh-store-adapter.mjs";
 import { gvcRefreshRecords } from "../gvc-research/refresh-store-adapter.mjs";
+import { energyRefreshRecords, fundingRefreshRecords } from "../energy-funding-research/refresh-store-adapter.mjs";
 
 export const ADAPTERS = {
   fats: fatsRefreshRecords,
   trade_products: tradeRefreshRecords,
   gvc_value_added: gvcRefreshRecords,
+  energy_balance: energyRefreshRecords,
+  eu_funding_stages: fundingRefreshRecords,
   hf: (doc) => doc.records.map((r) => ({
     key: r.observation_id, series: `${r.country}:${r.indicator}`, country: r.country, indicator: r.indicator, dataset: r.source_dataset, source: r.source,
     period: r.period, value: r.value, unit: r.unit, definition: [r.definition_version, r.classification_version, r.index_reference, r.seasonal_adjustment, r.transformation].join("|"),

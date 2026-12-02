@@ -145,6 +145,41 @@ export function firstGvcMirrorApproved(mirrorSyncs, dataRefreshes, actualSource,
     mirrorPins.approved.get(t.mirror) === t.sourceSha256 && mirrorPins.approved.get(t.attribution) === t.attributionSha256;
 }
 
+// First energy and EU-funding publication (owner approval 2026-12-03, "批准公开镜像", of item B of
+// docs/research-energy-funding/admission_proposal.json): the two byte-identical admitted stores plus one attribution file
+// derived from both admitted manifests.
+export const energyFundingFirstMirror = Object.freeze({
+  sources: Object.freeze({
+    'src/data/energy/energy_observations.json': '71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0',
+    'src/data/energy/energy_manifest.json': '1c4b60f17c5d4d409e09cbed3542f8ed1947e8407df10df5c83b8d46d708ead0',
+    'src/data/eu-funding/eu_funding_observations.json': '9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38',
+    'src/data/eu-funding/eu_funding_manifest.json': '61bbdac6f2aa8c92ee0738e8f6d9ab2524338e6e60b22e2375462623e942d00b',
+  }),
+  mirrors: Object.freeze({
+    'public/research-data/energy_observations.json': 'src/data/energy/energy_observations.json',
+    'public/research-data/eu_funding_observations.json': 'src/data/eu-funding/eu_funding_observations.json',
+  }),
+  attribution: 'public/research-data/energy_funding_attribution.json',
+  attributionSha256: '5f1d0e04ddd4c883c61e186f5c07ef7f4ad2b0ef326f0b99717266c0bff58056',
+  runs: Object.freeze(['eurostat-energy-20261202', 'eu-funding-20261202']),
+  sync: 'energy-eu-funding-first-mirror',
+});
+
+// actualSources: {canonical path -> sha256 of the current bytes}.
+export function firstEnergyFundingMirrorApproved(mirrorSyncs, dataRefreshes, actualSources) {
+  const t = energyFundingFirstMirror;
+  const publication = mirrorSyncs.filter(r => r.sync_id === t.sync);
+  const admission = dataRefreshes.filter(r => t.runs.includes(r.run_id));
+  if (Object.entries(t.sources).some(([p, h]) => actualSources[p] !== h) || admission.length !== t.runs.length ||
+      publication.length !== 1 || publication[0].files?.length !== 3) return false;
+  const sourcePins = approvedDataRefreshFiles(admission);
+  const mirrorPins = approvedMirrorFiles(publication);
+  return sourcePins.problems.length === 0 && mirrorPins.problems.length === 0 &&
+    Object.entries(t.sources).every(([p, h]) => sourcePins.added.get(p) === h) &&
+    Object.entries(t.mirrors).every(([m, s]) => mirrorPins.approved.get(m) === t.sources[s]) &&
+    mirrorPins.approved.get(t.attribution) === t.attributionSha256;
+}
+
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
 export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
@@ -184,6 +219,14 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
       const ok = current.has(t.source) && current.has(t.manifest) && hashOf(name) === expected &&
         firstGvcMirrorApproved(mirrorSyncs, dataRefreshes, hashOf(t.source), hashOf(t.manifest));
       if (!ok) failures.push('FIGARO value-added mirror needs its own approval and exact admitted source bytes');
+      else if (baseHash !== expected) amended.push(name);
+      continue;
+    }
+    if (name in energyFundingFirstMirror.mirrors || name === energyFundingFirstMirror.attribution) {
+      const t = energyFundingFirstMirror, expected = name === t.attribution ? t.attributionSha256 : t.sources[t.mirrors[name]];
+      const sources = Object.fromEntries(Object.keys(t.sources).map(p => [p, current.has(p) ? hashOf(p) : null]));
+      const ok = hashOf(name) === expected && firstEnergyFundingMirrorApproved(mirrorSyncs, dataRefreshes, sources);
+      if (!ok) failures.push('Energy and EU-funding mirror needs its own approval and exact admitted source bytes');
       else if (baseHash !== expected) amended.push(name);
       continue;
     }

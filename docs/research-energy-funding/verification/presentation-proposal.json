@@ -1,0 +1,134 @@
+{
+  "status": "pending_owner_approval",
+  "production_baseline": "df1b5248b1c9f52dce34081acdeebaa39199418f",
+  "research_baseline": "d0bbb1076284d4db0794002cb1572fd7fd668941",
+  "candidate_commit": "29926581ede8ae24de8f3a4b9a985c9f0ee71561",
+  "branch": "research/codex-energy-funding-integration",
+  "presentation": {
+    "amendment_id": "codex-energy-eu-funding-research-presentation",
+    "baseline": "d0bbb1076284d4db0794002cb1572fd7fd668941",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/CountryResearchProfile.tsx",
+        "sha256": "78fd6a668d4522654b9e9f92b6c2d7182fa96b14c65ed29f97478f4f566b1c87",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "687a1f69bbd4d6474f345997ddcb4c82f8f93e28d9cb982f7680c08ed69e3994",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EnergyFundingContext.tsx",
+        "sha256": "8e13773d7ae3abc44a2a4edfd19bdfebfeb8d19823599e53c71e0282b5384f9b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EnergyIndustry.tsx",
+        "sha256": "e40fd1889a3c5ae7f76d73cfef5c3bab563e82c013bfc0789f5d9030b3d8948e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EnergyResearch.tsx",
+        "sha256": "a68ddd5f8008ecbf54b7b60006305b5edd710b57a9d6cef2903016f2559db7f1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/FundingResearch.tsx",
+        "sha256": "5b7de68a42e4c514545cfa086a7a859ede877eaa782827a82267f9d9f230e292",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "923f5aaa231a64d1555b35bbfce836c5696c30482e85e6e6b5c743de6ecd1ea8",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicExplorer.tsx",
+        "sha256": "05886b348287c68fa2c740aacb346a69c84f5f14cbe17b162756bf9dc84693af",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "0e227a99c082fd94c9068a48af619f2f75d43d8caeb16bd0f8964441eab8f1de",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/energyResearch.ts",
+        "sha256": "6b228cfe2e6a29bbfd74a048bddb96886e80e2ba759aefc2f561528e22dc92fa",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/fundingResearch.ts",
+        "sha256": "a42bca38b9ddc00bb21e0e894d37c54550720069e0485b2e85609413834198f7",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/research-themes/cases.json",
+        "sha256": "1c7b9f0c02156674adb761eb99aacc48b729a6b3a4225ddf93e9839801cc8f40",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/research-themes/thematic_index.json",
+        "sha256": "a057d373546a11c4a442f152b83a8f3f331d8b40f50c5aa8d5915ce787f4aa91",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/research-themes/themes.json",
+        "sha256": "5088f8c7cc12294aff8343b827198012254953aa3a5b4488831a87ab1094575d",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "governance_register": {
+    "path": "docs/legal-security/ui_governance_amendments.json",
+    "permitted_edit_if_approved": "Append the exact presentation amendment and record the owner decision."
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "before_sha256": "12a6fb5d064f57299934e571ff741c468df1b5b5be1fc15bf6984a824e1e8540",
+    "proposed_sha256": "52e860ccf686ce52b8001d3d1818f67f27bbdb74890bd2040ed45705c6e51ed0",
+    "unique_approved_paths_before": 293,
+    "unique_approved_paths_if_authorized": 299
+  },
+  "screenshots": {
+    "scope": "Four English desktop Data Explorer images at 1440 x 900, in light and dark mode on macOS and Linux. The added Energy and EU funding links occupy a second navigation line, moving the controls below it. Chinese desktop and both mobile editions passed the existing comparisons.",
+    "existing_max_diff_pixel_ratio": 0.01,
+    "files": [
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-light.png",
+        "before_sha256": "950e3c3a72b67ec817bdf37c90ff59594b8f0d901417e4d83cedbdbcf1b73b72",
+        "proposed_sha256": "9cb0755b88aa062be0fe3f7e607ad7dd21dab74f6bf40e417989e6afed91f9c0",
+        "diff_sha256": "779b3fdddceb0ae64f1f54d7267b4acdf9982932c79e0ce502bece43fda224b6",
+        "different_pixels": 23196
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-dark.png",
+        "before_sha256": "e90645946f09e07047216cca281988435df32b9d136527a181931f5012ee8b12",
+        "proposed_sha256": "623fd3c3c5a488baa9a2f92afeb9d76b50d1eb24eb5d7e2335d4ec9269d6e46b",
+        "diff_sha256": "fe2992e13bcff9942f6332890a1c32bb52e124e5ebf8cb4b021e9d7ab8c9a011",
+        "different_pixels": 23587
+      },
+      {
+        "path": "tests/ui/__screenshots__/linux/desktop-1440/en-data-light.png",
+        "before_sha256": "7b1e15bb1a628a99cc1569c33faf8a1fa6c6ddf6be382d2cd1e7c4b05237ee54",
+        "proposed_sha256": "6c26d2fb87b68807ffc3e2fb53743d0e34a9e9f12b1997c3953156e50ec984fd",
+        "diff_sha256": "913953cb162747105adea8a13a9d9ac215e4f5842b412584114279af8f8dca46",
+        "different_pixels": 25458
+      },
+      {
+        "path": "tests/ui/__screenshots__/linux/desktop-1440/en-data-dark.png",
+        "before_sha256": "f0ad1350fc914d33d9f4db0a621108a117ef40cc52e37b0c267296f056c1de55",
+        "proposed_sha256": "30fd6f30391cbcfbff05f3c1f06f5a53721a10ec9d079c0158132037e1014388",
+        "diff_sha256": "18abb973fbe7c89f6aa5d1085a154e55e1bcf731c7beffeeae811ca770a14f0f",
+        "different_pixels": 26014
+      }
+    ]
+  },
+  "release_decision": "If authorized, merge the reviewed integration and deploy through the normal production workflow."
+}

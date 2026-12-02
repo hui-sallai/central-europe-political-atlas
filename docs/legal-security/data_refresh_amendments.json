@@ -1128,6 +1128,82 @@
         "approved_on": "2026-12-02",
         "approved_by": "Owner chat approval 2026-12-02 (\"do it\", approving items B and C of docs/research-gvc/admission_proposal.json; item B names this exporter change)."
       }
+    },
+    {
+      "run_id": "eurostat-energy-20261202",
+      "status": "owner_approved",
+      "approved_on": "2026-12-02",
+      "approved_by": "Owner instruction of 2026-12-02 (“批准纳入候选数据库”) approving item A of docs/research-energy-funding/admission_proposal.json: the bounded energy candidate (212,849 published cells in 6,143 series, sha256 71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0) and the bounded EU-funding candidate (16,281 cells in 2,277 series, sha256 9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38), each with its source manifest, as new descriptive stores, the linked ledger appends and the listed exclusions. Public mirror (item B) and presentation (item C) are not approved.",
+      "unit": "eurostat-energy",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eurostat-energy: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission-energy.mjs --check-admitted)",
+      "ledger_plan_sha256": "6b3349d08554f49ea09bf477f9f0ece2d5a7a6628ffe7b4850359408dd15670b",
+      "summary": "First bounded Eurostat energy descriptive store (energy balances, gross electricity production, SHARES renewable shares, import dependency, natural gas imports by country of ultimate origin, energy intensity; nine EU Atlas countries and Serbia; 1990–2025) rebuilt offline from the hash-pinned research archive. Raw responses stay in docs/research-energy-funding/raw/eurostat.",
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "620c9978aaacab4a5d3a856e5a51fc5e56833de32fd8392acc657bf1ca0b4558"
+        },
+        {
+          "path": "src/data/energy/energy_manifest.json",
+          "sha256": "1c4b60f17c5d4d409e09cbed3542f8ed1947e8407df10df5c83b8d46d708ead0"
+        },
+        {
+          "path": "src/data/energy/energy_observations.json",
+          "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0"
+        }
+      ],
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
+        "reason": "Separately approved first public mirror of only the exact admitted energy and EU-funding bytes plus one attribution file; no additions to the v2.0 ZIP. Supersedes 541aa382… as the latest approved exporter; the FATS, Comext and FIGARO blocks are unchanged.",
+        "approved_on": "2026-12-03",
+        "approved_by": "Owner chat approval 2026-12-03 (\"批准公开镜像\", approving item B of docs/research-energy-funding/admission_proposal.json; item B names this exporter change)."
+      }
+    },
+    {
+      "run_id": "eu-funding-20261202",
+      "status": "owner_approved",
+      "approved_on": "2026-12-02",
+      "approved_by": "Owner instruction of 2026-12-02 (“批准纳入候选数据库”) approving item A of docs/research-energy-funding/admission_proposal.json: the bounded energy candidate (212,849 published cells in 6,143 series, sha256 71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0) and the bounded EU-funding candidate (16,281 cells in 2,277 series, sha256 9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38), each with its source manifest, as new descriptive stores, the linked ledger appends and the listed exclusions. Public mirror (item B) and presentation (item C) are not approved.",
+      "unit": "eu-funding",
+      "baseline": "d68d0e10fa0c83b57e044af02e352379aa9e9d2d",
+      "verification": "eu-funding: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission-funding.mjs --check-admitted)",
+      "ledger_plan_sha256": "d6471568808b54824ce319f6a7a12c5e05296b39311aa79f7c3bd9f3939032e4",
+      "summary": "First bounded EU-funding stage store (Cohesion Open Data Platform allocations, project selection, declared expenditure and payments 1989–2026; Eurostat RRF receipts and uses 2020–2025; Serbia IPA II indicative allocations 2014–2020 and Serbian Interreg programme allocations), every series tagged with stage and basis, rebuilt offline from the hash-pinned research archive. Raw responses stay in docs/research-energy-funding/raw.",
+      "files": [
+        {
+          "path": "src/data/data-refresh/refresh_ledger.jsonl",
+          "sha256": "ac8caef704345d1fd3686bba892249d6b38b723dfe48417be15e3c5f94502a22"
+        },
+        {
+          "path": "src/data/eu-funding/eu_funding_manifest.json",
+          "sha256": "61bbdac6f2aa8c92ee0738e8f6d9ab2524338e6e60b22e2375462623e942d00b"
+        },
+        {
+          "path": "src/data/eu-funding/eu_funding_observations.json",
+          "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38"
+        }
+      ],
+      "formal_model_input_change_allowed": false,
+      "frozen_snapshot_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "research_gate_change_allowed": false,
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
+        "reason": "Separately approved first public mirror of only the exact admitted energy and EU-funding bytes plus one attribution file; no additions to the v2.0 ZIP. Supersedes 541aa382… as the latest approved exporter; the FATS, Comext and FIGARO blocks are unchanged.",
+        "approved_on": "2026-12-03",
+        "approved_by": "Owner chat approval 2026-12-03 (\"批准公开镜像\", approving item B of docs/research-energy-funding/admission_proposal.json; item B names this exporter change)."
+      }
     }
   ]
 }
