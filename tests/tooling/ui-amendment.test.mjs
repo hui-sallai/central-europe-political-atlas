@@ -125,7 +125,7 @@ test('committed mirror-sync records list the public mirrors with exact hashes', 
   const rec = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/export_mirror_sync_records.json'), 'utf8'));
   const { approved, problems } = approvedMirrorFiles(rec.syncs);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 48); // Includes the first FATS mirror and the product-trade and FIGARO store copies plus attribution files.
+  assert.equal(approved.size, 51); // Includes the first FATS mirror, the product-trade and FIGARO store copies plus attribution files, and the energy and EU-funding store copies plus their attribution file.
 });
 
 // Owner-approved private-evidence rule (2026-10-05)

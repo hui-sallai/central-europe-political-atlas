@@ -1,0 +1,691 @@
+{
+ "schema_version": "atlas-energy-funding-attribution-v1",
+ "describes": [
+  {
+   "file": "energy_observations.json",
+   "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+   "bytes": 1031443,
+   "cells": 212849,
+   "series": 6143,
+   "admitted_run": "eurostat-energy-20261202"
+  },
+  {
+   "file": "eu_funding_observations.json",
+   "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
+   "bytes": 664444,
+   "cells": 16281,
+   "series": 2277,
+   "admitted_run": "eu-funding-20261202"
+  }
+ ],
+ "status_note": {
+  "en": "Each store's internal status field keeps its research-stage value 'candidate_not_admitted'. Both stores were admitted on 2026-12-02 as refresh runs eurostat-energy-20261202 and eu-funding-20261202.",
+  "zh-CN": "两个数据文件内部的 status 字段保留研究阶段的取值 candidate_not_admitted；两者已于 2026-12-02 分别以 eurostat-energy-20261202 和 eu-funding-20261202 刷新批次纳入。"
+ },
+ "descriptive_only": true,
+ "disclosure": {
+  "en": "Sources: Eurostat energy statistics (nrg_bal_c, nrg_bal_peh, nrg_ind_ren, nrg_ind_id, nrg_ti_gas, nrg_ind_ei) and government finance statistics (gov_rrf_fa, gov_rrf_use); European Commission Cohesion Open Data Platform (CC0); European Commission, Revised Indicative Strategy Paper for Serbia 2014-2020, C(2018) 5064. Accessed 2026-12-02. Shares beyond the published percentages are Atlas calculations; labels are the Atlas's translation. The publishers bear no responsibility for them.",
+  "zh-CN": "来源：Eurostat 能源统计（nrg_bal_c、nrg_bal_peh、nrg_ind_ren、nrg_ind_id、nrg_ti_gas、nrg_ind_ei）及政府财政统计（gov_rrf_fa、gov_rrf_use）；European Commission Cohesion Open Data Platform（CC0）；European Commission《塞尔维亚指示性战略文件（2014–2020）修订版》C(2018) 5064。访问日期 2026-12-02。除官方公布的百分比外，其余比例为本站计算，中文译名为本站翻译；发布机构对此不承担责任。"
+ },
+ "publishers": [
+  {
+   "scope": "energy statistics and RRF tables",
+   "publisher": "Eurostat",
+   "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Cite Eurostat, the table code (nrg_bal_c, nrg_bal_peh, nrg_ind_ren, nrg_ind_id, nrg_ti_gas or nrg_ind_ei), the dataset update date and the access date of the extract."
+  },
+  {
+   "scope": "cohesion funding",
+   "publisher": "European Commission (Cohesion Open Data Platform)",
+   "licence": "CC0 1.0 / public domain per dataset metadata"
+  },
+  {
+   "scope": "Serbia IPA II indicative allocations",
+   "publisher": "European Commission",
+   "terms_url": "https://commission.europa.eu/legal-notice_en"
+  }
+ ],
+ "modifications": {
+  "energy": "The Atlas selected a subset of published cells and computes descriptive shares. Eurostat bears no responsibility for the Atlas calculations or translations.",
+  "eu_funding": "The Atlas aggregated published cohesion rows by country, fund, programme period and year (server-side sums), selected published Eurostat cells and transcribed one published table. The publishers bear no responsibility for the Atlas calculations or translations."
+ },
+ "energy_semantics": {
+  "units": "Balances in KTOE, electricity in GWh, gas imports in TJ (gross calorific value), intensity in KGOE per thousand euro, published shares in %. A ratio is formed only within one table and one unit.",
+  "gas_origin": "nrg_ti_gas reports the country of ultimate origin as declared by the reporter. NSP and *_OTH aggregates are origins not identified: Austria reports all imports as not specified; Poland reports regional aggregates from 2023.",
+  "dependency": "Import dependency is net imports over gross available energy; storage changes and re-exports can push it above 100% or below 0.",
+  "flags": "flags['row:period'] keeps the Eurostat observation flag (18 cells flagged p, provisional).",
+  "missing": "Unpublished cells are null and stay absent; nothing is zero-filled. Published zeros are kept as zeros."
+ },
+ "funding_semantics": {
+  "stages": "Allocation (planned EU amounts), project selection (eligible cost of selected operations), declared expenditure, EU payments, RRF receipts recorded by general government and RRF uses are separate stages. They are never summed or netted against each other; cumulative and annual series are never mixed; programme periods are never summed.",
+  "serbia": "Serbia is not a Member State: it has no cohesion or RRF series. Its IPA II indicative allocations and its Interreg IPA programme allocations are separate instruments; Interreg amounts belong to programmes shared with a Member State and are not Serbia's share.",
+  "comparison_rule": "Compare or sum series only when stage, basis, programme_period, unit and source are all equal; funds may be summed within that key.",
+  "bases": "annual_flow, cumulative_at_year_end, position_at_reporting_cycle (YYYY-MM), stock_at_year_end, ratio, period_total (2014-2020).",
+  "eligible_cost": "2014-2020 implementation decided and spent amounts are total eligible cost (EU plus national); the planned amount is EU only.",
+  "historic_payments": "Annual payments 1989-2022 are regionalised programme payments and include EAFRD, EMFF and FEAD; they are a different basis from the cumulative 2014-2020 payments and are never spliced.",
+  "missing": "Unpublished cells are null and stay absent; nothing is zero-filled. Published zeros are kept as zeros."
+ },
+ "energy_tables": {
+  "nrg_bal_c": {
+   "label": "Complete energy balances",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200"
+  },
+  "nrg_bal_peh": {
+   "label": "Electricity and derived heat production by type of fuel",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200"
+  },
+  "nrg_ind_ren": {
+   "label": "Renewable energy share",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100"
+  },
+  "nrg_ind_id": {
+   "label": "Energy imports dependency",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200"
+  },
+  "nrg_ti_gas": {
+   "label": "Natural gas imports - annual data",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200"
+  },
+  "nrg_ind_ei": {
+   "label": "Energy intensity",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200"
+  }
+ },
+ "extracts": [
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:DE",
+   "retrieved_at": "2026-12-02T13:45:38.919Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=DE&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:AT",
+   "retrieved_at": "2026-12-02T13:45:42.576Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=AT&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:PL",
+   "retrieved_at": "2026-12-02T13:45:45.739Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=PL&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:CZ",
+   "retrieved_at": "2026-12-02T13:45:48.257Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=CZ&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:SK",
+   "retrieved_at": "2026-12-02T13:45:51.486Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=SK&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:HU",
+   "retrieved_at": "2026-12-02T13:45:54.544Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=HU&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:SI",
+   "retrieved_at": "2026-12-02T13:45:57.437Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=SI&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:HR",
+   "retrieved_at": "2026-12-02T13:46:00.216Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=HR&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:RO",
+   "retrieved_at": "2026-12-02T13:46:03.507Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=RO&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_c:RS",
+   "retrieved_at": "2026-12-02T13:46:06.117Z",
+   "dataset_updated_at": "2026-08-27T11:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?lang=EN&geo=RS&nrg_bal=PPRD&nrg_bal=IMP&nrg_bal=EXP&nrg_bal=GIC&nrg_bal=NRG_E&nrg_bal=FC_E&nrg_bal=FC_NE&nrg_bal=FC_IND_E&nrg_bal=FC_TRA_E&nrg_bal=FC_OTH_HH_E&nrg_bal=FC_OTH_CP_E&nrg_bal=FC_IND_IS_E&nrg_bal=FC_IND_CPC_E&nrg_bal=FC_IND_NFM_E&nrg_bal=FC_IND_NMM_E&nrg_bal=FC_IND_PPP_E&nrg_bal=FC_IND_FBT_E&nrg_bal=FC_IND_MAC_E&nrg_bal=FC_IND_TE_E&nrg_bal=FC_IND_NE&siec=TOTAL&siec=C0000X0350-0370&siec=C0220&siec=P1000&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=BIOE&siec=FE&siec=E7000&siec=H8000&siec=W6100_6220&unit=KTOE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:DE",
+   "retrieved_at": "2026-12-02T13:46:08.522Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=DE&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:AT",
+   "retrieved_at": "2026-12-02T13:46:11.096Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=AT&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:PL",
+   "retrieved_at": "2026-12-02T13:46:13.854Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=PL&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:CZ",
+   "retrieved_at": "2026-12-02T13:46:16.197Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=CZ&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:SK",
+   "retrieved_at": "2026-12-02T13:46:18.715Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=SK&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:HU",
+   "retrieved_at": "2026-12-02T13:46:21.151Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=HU&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:SI",
+   "retrieved_at": "2026-12-02T13:46:23.545Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=SI&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:HR",
+   "retrieved_at": "2026-12-02T13:46:25.954Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=HR&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:RO",
+   "retrieved_at": "2026-12-02T13:46:28.402Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=RO&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_bal_peh:RS",
+   "retrieved_at": "2026-12-02T13:46:30.820Z",
+   "dataset_updated_at": "2026-06-02T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_peh?lang=EN&geo=RS&nrg_bal=GEP&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=N900H&siec=RA000&siec=RA100&siec=RA300&siec=RA420&siec=R5110-5150_W6000RI&siec=R5300&siec=W6100_6220&unit=GWH"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:DE",
+   "retrieved_at": "2026-12-02T13:46:32.388Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=DE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:AT",
+   "retrieved_at": "2026-12-02T13:46:35.180Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=AT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:PL",
+   "retrieved_at": "2026-12-02T13:46:37.592Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=PL"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:CZ",
+   "retrieved_at": "2026-12-02T13:46:40.095Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=CZ"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:SK",
+   "retrieved_at": "2026-12-02T13:46:42.520Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=SK"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:HU",
+   "retrieved_at": "2026-12-02T13:46:44.979Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=HU"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:SI",
+   "retrieved_at": "2026-12-02T13:46:47.240Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=SI"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:HR",
+   "retrieved_at": "2026-12-02T13:46:49.586Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=HR"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:RO",
+   "retrieved_at": "2026-12-02T13:46:51.960Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=RO"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ren:RS",
+   "retrieved_at": "2026-12-02T13:46:54.367Z",
+   "dataset_updated_at": "2026-12-02T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=EN&geo=RS"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:DE",
+   "retrieved_at": "2026-12-02T13:46:56.707Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=DE&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:AT",
+   "retrieved_at": "2026-12-02T13:46:59.083Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=AT&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:PL",
+   "retrieved_at": "2026-12-02T13:47:01.429Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=PL&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:CZ",
+   "retrieved_at": "2026-12-02T13:47:04.018Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=CZ&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:SK",
+   "retrieved_at": "2026-12-02T13:47:06.423Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=SK&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:HU",
+   "retrieved_at": "2026-12-02T13:47:08.795Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=HU&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:SI",
+   "retrieved_at": "2026-12-02T13:47:11.122Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=SI&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:HR",
+   "retrieved_at": "2026-12-02T13:47:13.460Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=HR&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:RO",
+   "retrieved_at": "2026-12-02T13:47:15.880Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=RO&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_id:RS",
+   "retrieved_at": "2026-12-02T13:47:18.176Z",
+   "dataset_updated_at": "2026-07-16T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?lang=EN&geo=RS&siec=TOTAL&siec=C0000X0350-0370&siec=G3000&siec=O4000XBIO&siec=O4100_TOT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:DE",
+   "retrieved_at": "2026-12-02T13:47:22.512Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=DE&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:AT",
+   "retrieved_at": "2026-12-02T13:47:25.146Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=AT&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:PL",
+   "retrieved_at": "2026-12-02T13:47:27.735Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=PL&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:CZ",
+   "retrieved_at": "2026-12-02T13:47:30.355Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=CZ&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:SK",
+   "retrieved_at": "2026-12-02T13:47:33.016Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=SK&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:HU",
+   "retrieved_at": "2026-12-02T13:47:35.525Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=HU&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:SI",
+   "retrieved_at": "2026-12-02T13:47:38.157Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=SI&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:HR",
+   "retrieved_at": "2026-12-02T13:47:40.797Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=HR&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:RO",
+   "retrieved_at": "2026-12-02T13:47:43.395Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=RO&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ti_gas:RS",
+   "retrieved_at": "2026-12-02T13:47:46.024Z",
+   "dataset_updated_at": "2026-10-09T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gas?lang=EN&geo=RS&siec=G3000&siec=G3200&unit=TJ_GCV"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:DE",
+   "retrieved_at": "2026-12-02T13:47:47.624Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=DE"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:AT",
+   "retrieved_at": "2026-12-02T13:47:49.307Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=AT"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:PL",
+   "retrieved_at": "2026-12-02T13:47:50.955Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=PL"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:CZ",
+   "retrieved_at": "2026-12-02T13:47:52.541Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=CZ"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:SK",
+   "retrieved_at": "2026-12-02T13:47:54.952Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=SK"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:HU",
+   "retrieved_at": "2026-12-02T13:47:57.258Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=HU"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:SI",
+   "retrieved_at": "2026-12-02T13:47:58.854Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=SI"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:HR",
+   "retrieved_at": "2026-12-02T13:48:01.173Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=HR"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:RO",
+   "retrieved_at": "2026-12-02T13:48:03.537Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=RO"
+  },
+  {
+   "store": "energy_observations.json",
+   "extract": "nrg_ind_ei:RS",
+   "retrieved_at": "2026-12-02T13:48:05.967Z",
+   "dataset_updated_at": "2026-04-21T23:00:00+0200",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ei?lang=EN&geo=RS"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:tc55-7ysv",
+   "retrieved_at": "2026-12-02T13:47:29.235Z",
+   "dataset_updated_at": "Thu, 07 Mar 2024 10:09:34 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/tc55-7ysv.json?%24select=country%2Cfund%2Cprogramming_period%2Cyear%2Csum%28eu_payment_annual%29+as+eu_payment_annual&%24where=country+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=country%2Cfund%2Cprogramming_period%2Cyear&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:gayr-92qh",
+   "retrieved_at": "2026-12-02T13:47:31.595Z",
+   "dataset_updated_at": "Wed, 02 Dec 2026 07:19:51 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/gayr-92qh.json?%24select=ms%2Cfund%2Cyear%2Csum%28net_planned_eu_amount%29+as+net_planned_eu_amount%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:99js-gm52",
+   "retrieved_at": "2026-12-02T13:47:34.476Z",
+   "dataset_updated_at": "Wed, 02 Dec 2026 07:18:52 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/99js-gm52.json?%24select=ms%2Cfund%2Cyear%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligible_cost%29+as+total_eligible_cost%2Csum%28total_eligible_expenditure%29+as+total_eligible_expenditure&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:pbbz-hmfu",
+   "retrieved_at": "2026-12-02T13:47:36.717Z",
+   "dataset_updated_at": "Wed, 02 Dec 2026 06:50:08 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/pbbz-hmfu.json?%24select=ms%2Cfund%2Cyear%2Csum%28init_plan_eu_amt_1_adoption%29+as+init_plan_eu_amt_1_adoption%2Csum%28actual_plan_eu_amt_latest_adop%29+as+actual_plan_eu_amt_latest_adop%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:3git-md5z",
+   "retrieved_at": "2026-12-02T13:47:38.991Z",
+   "dataset_updated_at": "Wed, 02 Dec 2026 07:25:38 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/3git-md5z.json?%24select=ms%2Cfund%2Cdimension_type%2Ctod_cycle%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligiblecost_of_selectedoperations%29+as+decided_total%2Csum%28eueligible_costs_decided_selectednotional%29+as+decided_eu_notional%2Csum%28totalspendeligibleexpenditure_declared%29+as+spent_total%2Csum%28euspendshare_eligexpendituredeclarednotional%29+as+spent_eu_notional&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29+and+fund_family%3D%27Cohesion%27&%24group=ms%2Cfund%2Cdimension_type%2Ctod_cycle&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "cohesion:njgb-mwca",
+   "retrieved_at": "2026-12-02T13:47:41.248Z",
+   "dataset_updated_at": "Thu, 04 Aug 2022 10:28:29 GMT",
+   "url": "https://cohesiondata.ec.europa.eu/resource/njgb-mwca.json?%24select=cci%2Cprogramme_short_name%2Cprogramme_name%2Cfund%2Cstrand%2Cyear%2Ceu_allocation&%24limit=50000"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:DE",
+   "retrieved_at": "2026-12-02T13:48:07.680Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=DE"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:AT",
+   "retrieved_at": "2026-12-02T13:48:09.301Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=AT"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:PL",
+   "retrieved_at": "2026-12-02T13:48:10.882Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=PL"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:CZ",
+   "retrieved_at": "2026-12-02T13:48:12.450Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=CZ"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:SK",
+   "retrieved_at": "2026-12-02T13:48:14.030Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=SK"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:HU",
+   "retrieved_at": "2026-12-02T13:48:15.608Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=HU"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:SI",
+   "retrieved_at": "2026-12-02T13:48:17.192Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=SI"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:HR",
+   "retrieved_at": "2026-12-02T13:48:18.803Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=HR"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_fa:RO",
+   "retrieved_at": "2026-12-02T13:48:20.377Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=RO"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:DE",
+   "retrieved_at": "2026-12-02T13:48:21.978Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=DE"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:AT",
+   "retrieved_at": "2026-12-02T13:48:23.566Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=AT"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:PL",
+   "retrieved_at": "2026-12-02T13:48:25.152Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=PL"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:CZ",
+   "retrieved_at": "2026-12-02T13:48:26.739Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=CZ"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:SK",
+   "retrieved_at": "2026-12-02T13:48:28.317Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=SK"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:HU",
+   "retrieved_at": "2026-12-02T13:48:30.005Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=HU"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:SI",
+   "retrieved_at": "2026-12-02T13:48:31.651Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=SI"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:HR",
+   "retrieved_at": "2026-12-02T13:48:33.255Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=HR"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "gov_rrf_use:RO",
+   "retrieved_at": "2026-12-02T13:48:34.844Z",
+   "dataset_updated_at": "2026-11-10T11:00:00+0100",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=RO"
+  },
+  {
+   "store": "eu_funding_observations.json",
+   "extract": "commission:ipa2-isp-serbia",
+   "retrieved_at": "2026-12-02",
+   "dataset_updated_at": null,
+   "url": "https://enlargement.ec.europa.eu/document/download/a8cc71ff-9522-4b9f-b41c-d8ec09501345_en?filename=20180817-revised-indicative-strategy-paper-2014-2020-for-serbia.pdf"
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 # Codex handoff: energy dependency and EU funding (integration into existing surfaces only)
 
-**Status (2026-12-02):** both stores are admitted (runs `eurostat-energy-20261202`, `eu-funding-20261202`). The public
-mirror (item B) and the presentation (item C) are **not approved**; nothing here may be implemented until the owner approves item C.
+**Status (2026-12-03):** both stores are admitted (runs `eurostat-energy-20261202`, `eu-funding-20261202`) and mirrored
+under `public/research-data/` (item B). The presentation (item C) is **not approved**; nothing here may be implemented until
+the owner approves item C.
 
 **Data.** Runtime code reads only the admitted stores:
 - `src/data/energy/energy_observations.json`

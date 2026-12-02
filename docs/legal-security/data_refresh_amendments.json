@@ -1158,7 +1158,14 @@
       "political_data_change_allowed": false,
       "model_change_allowed": false,
       "research_gate_change_allowed": false,
-      "release_version_change_allowed": false
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
+        "reason": "Separately approved first public mirror of only the exact admitted energy and EU-funding bytes plus one attribution file; no additions to the v2.0 ZIP. Supersedes 541aa382… as the latest approved exporter; the FATS, Comext and FIGARO blocks are unchanged.",
+        "approved_on": "2026-12-03",
+        "approved_by": "Owner chat approval 2026-12-03 (\"批准公开镜像\", approving item B of docs/research-energy-funding/admission_proposal.json; item B names this exporter change)."
+      }
     },
     {
       "run_id": "eu-funding-20261202",
@@ -1189,7 +1196,14 @@
       "political_data_change_allowed": false,
       "model_change_allowed": false,
       "research_gate_change_allowed": false,
-      "release_version_change_allowed": false
+      "release_version_change_allowed": false,
+      "export_script_pin": {
+        "path": "scripts/export-research-data.mjs",
+        "sha256": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
+        "reason": "Separately approved first public mirror of only the exact admitted energy and EU-funding bytes plus one attribution file; no additions to the v2.0 ZIP. Supersedes 541aa382… as the latest approved exporter; the FATS, Comext and FIGARO blocks are unchanged.",
+        "approved_on": "2026-12-03",
+        "approved_by": "Owner chat approval 2026-12-03 (\"批准公开镜像\", approving item B of docs/research-energy-funding/admission_proposal.json; item B names this exporter change)."
+      }
     }
   ]
 }

@@ -10,7 +10,10 @@
 
 - **Checks:** `node scripts/energy-funding-research/refresh-admission-energy.mjs --check-admitted` and
   `node scripts/energy-funding-research/refresh-admission-funding.mjs --check-admitted`.
-- **Not approved:** the public mirror (item B) and the presentation (item C). Nothing under `public/research-data/**` is written.
+- **Public mirror (item B, approved 2026-12-03):** `public/research-data/energy_observations.json` and
+  `eu_funding_observations.json` (byte-identical to the admitted stores) plus `energy_funding_attribution.json` (`5f1d0e04…`),
+  pinned in sync record `energy-eu-funding-first-mirror`; exporter pin `862b34c6…`. Not added to the research ZIP.
+- **Not approved:** the presentation (item C).
 
 Baseline: `df1b524` (accepted release). The branch closes the open energy-mix, gas-by-supplier, cohesion-payment,
 RRF-disbursement and IPA items recorded in `docs/research-themes/development_backlog.json` (B) and in

@@ -1,8 +1,8 @@
 {
  "schema_version": "atlas-energy-funding-admission-proposal-v1",
- "status": "owner_approved_admitted_item_A",
+ "status": "owner_approved_admitted_item_A_mirrored_item_B",
  "prepared_on": "2026-12-02",
- "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission of both stores) on 2026-12-02; see `decision`. Items B (public mirror) and C (presentation) remain unapproved.",
+ "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission of both stores) on 2026-12-02 and item B (public mirror) on 2026-12-03; see `decision`. Item C (presentation) remains unapproved.",
  "single_decision": "Per the 2026-12-02 brief, data admission (A), public mirror (B) and presentation (C) for both layers are requested together. One approval covers A, B and C at the exact hashes produced by the admission run; any deviation needs a new decision.",
  "units": [
   {
@@ -137,8 +137,19 @@
   ],
   "process_note": "A first local eu-funding apply (manifest text named a thematic-layer path) was rolled back before any commit, the manifest text corrected and the run re-planned and re-applied; only the final run is in the ledger.",
   "not_approved": [
-   "B_public_mirror",
    "C_presentation"
-  ]
+  ],
+  "mirror": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准公开镜像",
+   "sync_id": "energy-eu-funding-first-mirror",
+   "files": {
+    "public/research-data/energy_observations.json": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+    "public/research-data/eu_funding_observations.json": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
+    "public/research-data/energy_funding_attribution.json": "5f1d0e04ddd4c883c61e186f5c07ef7f4ad2b0ef326f0b99717266c0bff58056"
+   },
+   "exporter_pin": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
+   "zip": "not added"
+  }
  }
 }
