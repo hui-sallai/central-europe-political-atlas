@@ -1,0 +1,79 @@
+{
+ "schema_version": "atlas-cohesion-raw-manifest-v1",
+ "acquired_by": "scripts/energy-funding-research/acquire-cohesion.mjs",
+ "host": "cohesiondata.ec.europa.eu",
+ "responses": [
+  {
+   "id": "hist_payments",
+   "dataset": "tc55-7ysv",
+   "title": "Historic EU payments annual timeseries - regionalised and modelled",
+   "url": "https://cohesiondata.ec.europa.eu/resource/tc55-7ysv.json?%24select=country%2Cfund%2Cprogramming_period%2Cyear%2Csum%28eu_payment_annual%29+as+eu_payment_annual&%24where=country+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=country%2Cfund%2Cprogramming_period%2Cyear&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:29.235Z",
+   "last_modified": "Thu, 07 Mar 2024 10:09:34 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/hist_payments.json.gz",
+   "raw_sha256": "3ef719fdce04dbcc456e4b4d53c2c315e50b8162907faf6fc34318ca42c9425e",
+   "archive_sha256": "eca89d96299e389d987f0606709478e78a045d9b79e14d4eb7c7c2ebf9d509bc",
+   "rows": 1261
+  },
+  {
+   "id": "p2014_payments",
+   "dataset": "gayr-92qh",
+   "title": "ESIF 2014-2020 EU payments (daily update) timeseries",
+   "url": "https://cohesiondata.ec.europa.eu/resource/gayr-92qh.json?%24select=ms%2Cfund%2Cyear%2Csum%28net_planned_eu_amount%29+as+net_planned_eu_amount%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:31.595Z",
+   "last_modified": "Wed, 02 Dec 2026 07:19:51 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/p2014_payments.json.gz",
+   "raw_sha256": "6a9f74c11d4f763e68ff211cd515b1a0d1994d622e6b6c97041337561dc1556f",
+   "archive_sha256": "43e91d66f58f8d6ce9996a3638136e8c1ccf533c65bd89ff94c0e0fc0c141012",
+   "rows": 923
+  },
+  {
+   "id": "p2014_implementation",
+   "dataset": "99js-gm52",
+   "title": "ESIF 2014-2020 Finance Implementation Details",
+   "url": "https://cohesiondata.ec.europa.eu/resource/99js-gm52.json?%24select=ms%2Cfund%2Cyear%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligible_cost%29+as+total_eligible_cost%2Csum%28total_eligible_expenditure%29+as+total_eligible_expenditure&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:34.476Z",
+   "last_modified": "Wed, 02 Dec 2026 07:18:52 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/p2014_implementation.json.gz",
+   "raw_sha256": "fde1c5a3feef61a7b2afd6f9690a5e795ed50f68351ecf211e8ed67a273b1266",
+   "archive_sha256": "e7051deecc9aef83f344ced58acbaf3e06542d571c77f7012c2f27abacb06652",
+   "rows": 500
+  },
+  {
+   "id": "p2021_payments",
+   "dataset": "pbbz-hmfu",
+   "title": "2021-2027 EU payment details (timeseries)",
+   "url": "https://cohesiondata.ec.europa.eu/resource/pbbz-hmfu.json?%24select=ms%2Cfund%2Cyear%2Csum%28init_plan_eu_amt_1_adoption%29+as+init_plan_eu_amt_1_adoption%2Csum%28actual_plan_eu_amt_latest_adop%29+as+actual_plan_eu_amt_latest_adop%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:36.717Z",
+   "last_modified": "Wed, 02 Dec 2026 06:50:08 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/p2021_payments.json.gz",
+   "raw_sha256": "3f85a6ef91efd8394abd6dc03234ec8e14e27c87e6f029a1c6b32adc6ee07f26",
+   "archive_sha256": "8c0bdda570d6bc6051095afb90bb3a3fcbc84b572f92966e2f7145481e1b7d1a",
+   "rows": 385
+  },
+  {
+   "id": "p2021_implementation",
+   "dataset": "3git-md5z",
+   "title": "2021-2027 Finances Detailed Planned vs Implemented (timeseries)",
+   "url": "https://cohesiondata.ec.europa.eu/resource/3git-md5z.json?%24select=ms%2Cfund%2Cdimension_type%2Ctod_cycle%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligiblecost_of_selectedoperations%29+as+decided_total%2Csum%28eueligible_costs_decided_selectednotional%29+as+decided_eu_notional%2Csum%28totalspendeligibleexpenditure_declared%29+as+spent_total%2Csum%28euspendshare_eligexpendituredeclarednotional%29+as+spent_eu_notional&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29+and+fund_family%3D%27Cohesion%27&%24group=ms%2Cfund%2Cdimension_type%2Ctod_cycle&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:38.991Z",
+   "last_modified": "Wed, 02 Dec 2026 07:25:38 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/p2021_implementation.json.gz",
+   "raw_sha256": "c74dc5660c091536753a6a35f1ccdf7ce5991d73de29dd09b606e82fb28b1ca0",
+   "archive_sha256": "60e6d180f1a32c01f9256684b481bfb964d0f2c987a309198ba81980490926f9",
+   "rows": 272
+  },
+  {
+   "id": "interreg_2021_allocations",
+   "dataset": "njgb-mwca",
+   "title": "2021-2027 Interreg Funds (ERDF-IPA-NDICI) allocation by programme",
+   "url": "https://cohesiondata.ec.europa.eu/resource/njgb-mwca.json?%24select=cci%2Cprogramme_short_name%2Cprogramme_name%2Cfund%2Cstrand%2Cyear%2Ceu_allocation&%24limit=50000",
+   "retrieved_at": "2026-12-02T13:47:41.248Z",
+   "last_modified": "Thu, 04 Aug 2022 10:28:29 GMT",
+   "raw_file": "docs/research-energy-funding/raw/cohesion/interreg_2021_allocations.json.gz",
+   "raw_sha256": "602aa1be243eabdd80fe5b31b03c13aa4a371e9c4b02779d5ef6daa18a1029c6",
+   "archive_sha256": "92c8180104eaae042cf8146f0f6dc0e42d1955d6f43f3b5d20514191172d2ee4",
+   "rows": 775
+  }
+ ]
+}

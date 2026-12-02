@@ -1,0 +1,21 @@
+{
+ "energy": {
+  "store_path": ".tmp-energy/candidate/energy_observations.json",
+  "cell_count": 212849,
+  "series_count": 6143,
+  "bytes": 1031443,
+  "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0"
+ },
+ "eu_funding": {
+  "store_path": ".tmp-energy/candidate/eu_funding_observations.json",
+  "cell_count": 16281,
+  "series_count": 2277,
+  "bytes": 664444,
+  "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38"
+ },
+ "raw_manifests": {
+  "eurostat": "655dd07de1fe93adf0f5dacf176621afcd8732e517e2a1e2fcac28942f29967e",
+  "cohesion": "a2ea2c24edb4a57fc9d8f79af415604cb9a97a52b9e2273c5a439e7606b65562",
+  "ipa_serbia_records": "3f05ebdba9ba1f33ebc3857f9d2603a03fc71025290739ec1db2b8e71c91d9af"
+ }
+}

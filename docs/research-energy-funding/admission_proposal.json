@@ -1,0 +1,113 @@
+{
+ "schema_version": "atlas-energy-funding-admission-proposal-v1",
+ "status": "proposal_awaiting_owner_decision",
+ "prepared_on": "2026-12-02",
+ "authorizes_nothing": "This file is a proposal. Nothing is admitted, mirrored or presented until the owner approves; merge and deployment are separate decisions.",
+ "single_decision": "Per the 2026-12-02 brief, data admission (A), public mirror (B) and presentation (C) for both layers are requested together. One approval covers A, B and C at the exact hashes produced by the admission run; any deviation needs a new decision.",
+ "units": [
+  {
+   "unit": "eurostat-energy",
+   "store_kind": "energy_balance",
+   "proposed_run_id": "eurostat-energy-20261202",
+   "cadence": "annual (energy balances each spring; SHARES each December; gas imports each autumn)",
+   "candidate_store": {
+    "store_path": ".tmp-energy/candidate/energy_observations.json",
+    "cell_count": 212849,
+    "series_count": 6143,
+    "bytes": 1031443,
+    "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+    "schema_version": "atlas-energy-eurostat-store-v1",
+    "builder": "node scripts/energy-funding-research/acquire-eurostat.mjs --offline",
+    "check": "node scripts/energy-funding-research/acquire-eurostat.mjs --check"
+   },
+   "canonical_paths": [
+    "src/data/energy/energy_observations.json",
+    "src/data/energy/energy_manifest.json"
+   ]
+  },
+  {
+   "unit": "eu-funding",
+   "store_kind": "eu_funding_stages",
+   "proposed_run_id": "eu-funding-20261202",
+   "cadence": "cohesion payments updated daily by the Commission; refresh semi-annually with the implementation cycles (June, December); Eurostat RRF tables annually (spring)",
+   "candidate_store": {
+    "store_path": ".tmp-energy/candidate/eu_funding_observations.json",
+    "cell_count": 16281,
+    "series_count": 2277,
+    "bytes": 664444,
+    "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
+    "schema_version": "atlas-eu-funding-store-v1",
+    "builder": "node scripts/energy-funding-research/build-funding-store.mjs",
+    "check": "node scripts/energy-funding-research/build-funding-store.mjs --check"
+   },
+   "canonical_paths": [
+    "src/data/eu-funding/eu_funding_observations.json",
+    "src/data/eu-funding/eu_funding_manifest.json"
+   ]
+  }
+ ],
+ "raw_manifests": {
+  "eurostat": "655dd07de1fe93adf0f5dacf176621afcd8732e517e2a1e2fcac28942f29967e",
+  "cohesion": "a2ea2c24edb4a57fc9d8f79af415604cb9a97a52b9e2273c5a439e7606b65562",
+  "ipa_serbia_records": "3f05ebdba9ba1f33ebc3857f9d2603a03fc71025290739ec1db2b8e71c91d9af"
+ },
+ "A_data_admission": {
+  "method": "official refresh plan/apply as for eurostat-figaro-gvc-20261202: a refresh writer and store adapter per unit, register records in data_refresh_amendments.json, stores byte-identical to the candidates; manifests carry sources, rights conditions, bilingual disclosure and the stage/basis semantics",
+  "raw_archive": "stays in docs/research-energy-funding/raw/ (not copied to src/data)",
+  "existing_records": "the 27 admitted funding-stage records (docs/research-themes/eu_funding_records.csv, src/lib/research-themes/eu_funding.json) are unchanged and remain the document-level layer"
+ },
+ "B_public_mirror": {
+  "files": [
+   "public/research-data/energy_observations.json (byte-identical)",
+   "public/research-data/eu_funding_observations.json (byte-identical)",
+   "public/research-data/energy_funding_attribution.json (citations, dataset codes, per-query access times, stage boundaries)"
+  ],
+  "exporter": "scripts/export-research-data.mjs gains energy and funding blocks; needs a new exact-hash exporter pin (supersedes 541aa382… as latest approved exporter by design)",
+  "zip": "not added to the research ZIP"
+ },
+ "C_presentation": {
+  "implementer": "Codex, from docs/research-energy-funding/codex_handoff.md",
+  "scope": "Data Explorer, country research profiles, energy_dependency_transition and eu_funding_development thematic workspaces; no new dashboard",
+  "condition": "every new or changed UI file is listed with its exact sha256 in a ui_governance_amendments record approved by the owner before merge"
+ },
+ "rights_assessment": {
+  "eurostat": {
+   "registry_record": "src-eurostat (cleared_with_conditions; unchanged)",
+   "host": "ec.europa.eu (registered)"
+  },
+  "cohesion": {
+   "registry_record": "src-cohesion-open-data (NEW on this branch; CC0 1.0 / public domain per dataset metadata; review_status verified)",
+   "host": "cohesiondata.ec.europa.eu (NEW on this branch; owner approved 2026-12-02; automated /resource/ only)",
+   "evidence": "docs/research-energy-funding/raw/cohesion/licence_evidence.json"
+  },
+  "ipa": {
+   "registry_record": "src-commission-enlargement-ipa (NEW on this branch; Commission reuse policy; documented)",
+   "host": "enlargement.ec.europa.eu (NEW on this branch; owner approved 2026-12-02; manual named documents only)",
+   "raw_retention": "PDF not retained; figures and SHA-256 only"
+  },
+  "attribution": "src/content/sourceAttributions.json gains entries for the two new registry records (required by legal-security:validate)",
+  "global_registries_changed": true
+ },
+ "required_notice_en": "Sources: Eurostat energy statistics (nrg_bal_c, nrg_bal_peh, nrg_ind_ren, nrg_ind_id, nrg_ti_gas, nrg_ind_ei) and government finance statistics (gov_rrf_fa, gov_rrf_use); European Commission Cohesion Open Data Platform (CC0); European Commission, Revised Indicative Strategy Paper for Serbia 2014-2020, C(2018) 5064. Accessed 2026-12-02. Shares beyond the published percentages are Atlas calculations; labels are the Atlas's translation. The publishers bear no responsibility for them.",
+ "required_notice_zh": "来源：Eurostat 能源统计（nrg_bal_c、nrg_bal_peh、nrg_ind_ren、nrg_ind_id、nrg_ti_gas、nrg_ind_ei）及政府财政统计（gov_rrf_fa、gov_rrf_use）；European Commission Cohesion Open Data Platform（CC0）；European Commission《塞尔维亚指示性战略文件（2014–2020）修订版》C(2018) 5064。访问日期 2026-12-02。除官方公布的百分比外，其余比例为本站计算，中文译名为本站翻译；发布机构对此不承担责任。",
+ "process_disclosures": [
+  "During the host check, before registration, one request for one row (cohesiondata.ec.europa.eu/resource/ue97-5sq6.json?$limit=1) was sent to the cohesion API. It is not used in any store.",
+  "Sample queries ($limit=2) to eleven cohesion datasets were sent after registration to learn column names; they are not archived or used.",
+  "The strategy paper request first returned HTTP 429; one later retry succeeded (same precedent as the 2026-11-17 Commission reading)."
+ ],
+ "frozen_boundaries_preserved": [
+  "no src/data, public/research-data or governed UI file changed on this branch",
+  "admitted FDI, FATS, Comext and FIGARO stores unchanged",
+  "event registries unchanged",
+  "no accepted validation repeated"
+ ],
+ "validation_run": [
+  "acquire-eurostat.mjs --check",
+  "acquire-cohesion.mjs --offline",
+  "build-funding-store.mjs --check",
+  "legal-security:validate --source-only",
+  "political-source-closure:validate --checkpoint",
+  "eslint on the new scripts"
+ ],
+ "decision": null
+}

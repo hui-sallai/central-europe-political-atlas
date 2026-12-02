@@ -1,0 +1,17 @@
+{
+ "raw_manifest_sha256": "655dd07de1fe93adf0f5dacf176621afcd8732e517e2a1e2fcac28942f29967e",
+ "energy": {
+  "store_path": ".tmp-energy/candidate/energy_observations.json",
+  "cell_count": 212849,
+  "series_count": 6143,
+  "bytes": 1031443,
+  "sha256": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0"
+ },
+ "rrf": {
+  "store_path": ".tmp-energy/candidate/rrf_observations.json",
+  "cell_count": 5712,
+  "series_count": 1047,
+  "bytes": 50275,
+  "sha256": "839c6999bc86afef2dcc7321b53c5fba7b6fc9d78b23bfe5248b525860ab3c1b"
+ }
+}

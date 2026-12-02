@@ -1,0 +1,40 @@
+{
+ "schema_version": "atlas-cohesion-licence-evidence-v1",
+ "catalog_url": "https://cohesiondata.ec.europa.eu/api/catalog/v1?domains=cohesiondata.ec.europa.eu&limit=200&only=datasets",
+ "retrieved_at": "2026-12-02",
+ "catalog_response_sha256": "eac5a2bb8eff4ef8a65ec7acf5ff11ba51f40b503c204d439152856aaf0236e9",
+ "catalog_response_retained": false,
+ "note": "Licence fields copied from the platform catalogue for the six datasets used; contact e-mail addresses in the catalogue's attribution field are deliberately not copied.",
+ "datasets": {
+  "gayr-92qh": {
+   "name": "ESIF 2014-2020 EU payments (daily update) timeseries",
+   "licence": "Creative Commons 1.0 Universal (Public Domain Dedication)",
+   "data_updated_at": "2026-12-02T07:19:51.000Z"
+  },
+  "99js-gm52": {
+   "name": "ESIF 2014-2020 Finance Implementation Details",
+   "licence": "Creative Commons 1.0 Universal (Public Domain Dedication)",
+   "data_updated_at": "2026-12-02T07:18:52.000Z"
+  },
+  "tc55-7ysv": {
+   "name": "Historic EU payments annual timeseries - regionalised and modelled",
+   "licence": "Public Domain",
+   "data_updated_at": "2024-03-07T10:09:40.000Z"
+  },
+  "pbbz-hmfu": {
+   "name": "2021-2027 EU payment details (timeseries)",
+   "licence": "Creative Commons 1.0 Universal (Public Domain Dedication)",
+   "data_updated_at": "2026-12-02T06:50:08.000Z"
+  },
+  "3git-md5z": {
+   "name": "2021-2027 Finances Detailed Planned vs Implemented (timeseries)",
+   "licence": "Creative Commons 1.0 Universal (Public Domain Dedication)",
+   "data_updated_at": "2026-12-02T07:25:38.000Z"
+  },
+  "njgb-mwca": {
+   "name": "2021-2027 Interreg Funds (ERDF-IPA-NDICI) allocation by programme",
+   "licence": "Creative Commons 1.0 Universal (Public Domain Dedication)",
+   "data_updated_at": "2022-08-04T10:28:24.000Z"
+  }
+ }
+}

@@ -45,6 +45,28 @@
       "status": "allowed"
     },
     {
+      "host": "cohesiondata.ec.europa.eu",
+      "purpose": "European Commission Cohesion Open Data Platform (Socrata): cohesion-policy allocations, planned and decided finances, EU payments and historic payments by Member State and programme",
+      "automation_allowed": true,
+      "manual_allowed": true,
+      "robots_checked_at": "2026-12-02",
+      "robots_note": "User-agent * with Crawl-delay 1; disallows only /browse, /page, /catalog, /facet query variants, /OData.svc/, /api/odata/, /login and similar; /resource/ and /api/catalog/v1 not disallowed; no AI-agent rule",
+      "rate_policy": "documented /resource/<dataset-id>.json endpoint for named datasets only, at least 2 s between requests, no OData, no crawling",
+      "approved_by": "owner (AskUserQuestion answer \"Register both\", 2026-12-02)",
+      "status": "allowed"
+    },
+    {
+      "host": "enlargement.ec.europa.eu",
+      "purpose": "European Commission enlargement pages and documents (IPA programming and allocations for Serbia) — manual reading of named documents only",
+      "automation_allowed": false,
+      "manual_allowed": true,
+      "robots_checked_at": "2026-12-02",
+      "robots_note": "neighbourhood-enlargement.ec.europa.eu redirects here; standard Drupal robots.txt; User-agent * disallows only /core/, /profiles/, /admin/, /comment/reply/ and similar; no AI-agent rule",
+      "rate_policy": "exact named document URLs only, one request each, no crawling or link following",
+      "approved_by": "owner (AskUserQuestion answer \"Register both\", 2026-12-02)",
+      "status": "allowed"
+    },
+    {
       "host": "www.gov.si",
       "purpose": "Government of Slovenia news releases — manual verification of amounts only",
       "automation_allowed": false,

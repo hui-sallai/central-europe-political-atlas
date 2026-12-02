@@ -1,0 +1,135 @@
+{
+ "schema_version": "atlas-ipa-serbia-records-v1",
+ "status": "candidate_not_admitted",
+ "source": {
+  "publisher": "European Commission",
+  "document": "Revised Indicative Strategy Paper for Serbia (2014-2020), Annex to Commission Implementing Decision C(2018) 5064 final of 10.8.2018",
+  "url": "https://enlargement.ec.europa.eu/document/download/a8cc71ff-9522-4b9f-b41c-d8ec09501345_en?filename=20180817-revised-indicative-strategy-paper-2014-2020-for-serbia.pdf",
+  "sha256": "81ff6b7c5ab22f014dc752cf5ac417e2d44c8b0ec54a83e4e05d5ebab301ad53",
+  "read_at": "2026-12-02",
+  "table": "Annex 1: Indicative allocations (million EUR) per policy areas and sectors",
+  "access_note": "manual reading on the registered host; the first request returned HTTP 429 and one later retry succeeded"
+ },
+ "definition": "Indicative allocations programmed for Serbia under IPA II, by year and policy area, as published (comma decimals converted). They are not commitments, contracts or payments.",
+ "included_ipard_note": "Of the totals, EUR 15/20/25/30/40/45 million (2015-2020) were earmarked for the IPARD programme (C(2015) 257), per footnote 11.",
+ "not_comparable_with": "EU cohesion allocations or payments to Member States: IPA is a pre-accession instrument with different legal basis, management modes and no shared-management payment series in this layer.",
+ "ipa_iii_note": "IPA III (2021-2027) has no country envelopes; it is programmed by thematic windows, so no national IPA III allocation is recorded. Serbia's 2021-2027 Interreg IPA cross-border amounts come from the Cohesion Open Data Platform (dataset njgb-mwca) as programme allocations, not national IPA.",
+ "page_check": {
+  "url": "https://enlargement.ec.europa.eu/funding-technical-assistance/overview-instrument-pre-accession-assistance/serbia-financial-assistance-under-ipa_en",
+  "sha256": "1a265839263d0f1edfbca6410c875ad40b2a07522625ebb73fbd40db60701dda",
+  "note": "The country page prints '€1.539,1 billion'; the strategy paper table (million EUR) shows the amount is EUR 1,539.1 million."
+ },
+ "records": [
+  {
+   "id": "rs-ipa2-2014-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2014,
+   "value_mio_eur": 179.0
+  },
+  {
+   "id": "rs-ipa2-2015-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2015,
+   "value_mio_eur": 223.1
+  },
+  {
+   "id": "rs-ipa2-2016-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2016,
+   "value_mio_eur": 202.8
+  },
+  {
+   "id": "rs-ipa2-2017-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2017,
+   "value_mio_eur": 212.2
+  },
+  {
+   "id": "rs-ipa2-2018-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2018,
+   "value_mio_eur": 255.9
+  },
+  {
+   "id": "rs-ipa2-2019-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2019,
+   "value_mio_eur": 229.4
+  },
+  {
+   "id": "rs-ipa2-2020-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": 2020,
+   "value_mio_eur": 236.9
+  },
+  {
+   "id": "rs-ipa2-2014-2020-total",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "TOTAL",
+   "year": null,
+   "value_mio_eur": 1539.1
+  },
+  {
+   "id": "rs-ipa2-democracy-and-rule-of-law-2014-2020",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "DEMOCRACY AND RULE OF LAW",
+   "year": null,
+   "value_mio_eur": 692.6
+  },
+  {
+   "id": "rs-ipa2-competitiveness-and-growth-2014-2020",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "COMPETITIVENESS AND GROWTH",
+   "year": null,
+   "value_mio_eur": 846.8
+  },
+  {
+   "id": "rs-ipa2-environment-2014-2020",
+   "geo": "RS",
+   "instrument": "IPA II",
+   "programme_period": "2014-2020",
+   "stage": "indicative_allocation",
+   "area": "Environment, climate change and energy",
+   "year": null,
+   "value_mio_eur": 321.8
+  }
+ ],
+ "rounding_note": "The annual totals sum to 1,539.3 against the published 1,539.1; the paper attributes such differences to rounding to one decimal (footnote 7). Both are kept as published; the Atlas never recomputes the total."
+}
