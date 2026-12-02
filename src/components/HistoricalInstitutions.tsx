@@ -84,12 +84,15 @@ export function HistoricalInstitutions({countries,locale,political}: {
 }) {
   const en = locale === "en";
   const details = useRef<HTMLDetailsElement>(null);
+  const [linked,setLinked] = useState(false);
   const [date,setDate] = useState(dates[dates.length - 1]);
   useEffect(() => {
     function restore() {
       const requested = new URLSearchParams(location.search).get("institution_date");
       setDate(requested ?? dates[dates.length - 1]);
-      if (details.current && (requested !== null || location.hash === "#" + anchor)) details.current.open = true;
+      const explicit = requested !== null || location.hash === "#" + anchor;
+      setLinked(explicit);
+      if (details.current && explicit) details.current.open = true;
     }
     restore();
     window.addEventListener("popstate",restore);
@@ -104,12 +107,14 @@ export function HistoricalInstitutions({countries,locale,political}: {
     url.searchParams.set("institution_date",next);
     url.hash = anchor;
     history.pushState(null,"",url);
+    setLinked(true);
     setDate(next);
   }
+  if (!countries.length && !linked) return null;
   const snapshot = comparisonOn(date);
   const title = en ? "Historical institutional comparison" : "历史制度比较";
   const rowLabel = "sticky left-0 p-2 font-semibold";
-  return <details id={anchor} ref={details} className="my-4 min-w-0 scroll-mt-28 border-y border-[var(--line)] py-3">
+  return <details id={anchor} ref={details} open={linked || undefined} className="my-4 min-w-0 scroll-mt-28 border-y border-[var(--line)] py-3">
     <summary className="cursor-pointer text-lg font-semibold">{title}</summary>
     <label className="mt-3 block max-w-xs">{en ? "Reference date" : "参考日期"}
       <select className="field-control mt-1 block w-full" value={date} onChange={e => choose(e.currentTarget.value)}>
