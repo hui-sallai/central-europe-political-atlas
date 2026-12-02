@@ -3,14 +3,17 @@
  "generated_by": "scripts/research-themes/build-research-themes.mjs",
  "inputs": {
   "src/lib/research-themes/meta.json": "2baff09dc84f64878d59b15c76b989b10322152e4eef763b1394e195a366bb4d",
-  "src/lib/research-themes/themes.json": "fe883d728e099df740058f68619ce2162040b3e13c8145133e94c879286395dd",
+  "src/lib/research-themes/themes.json": "5088f8c7cc12294aff8343b827198012254953aa3a5b4488831a87ab1094575d",
   "src/lib/research-themes/event_mappings.json": "79e8ff3353aadcafb5a499b19e473e20e5acea926a59d31fe13d2b69de810203",
   "src/lib/research-themes/investment_records.json": "85299e47d7f00b22066320b0ae5d1d2637102ae52c381e0a23d7121326663b36",
   "src/lib/research-themes/eu_funding.json": "ed9eb42259af3e35376801970d657bf7bf4b4a285d767ecc9737b47aad515a00",
-  "src/lib/research-themes/cases.json": "2d983a2d2ee9539021c759d87335e6db69a7a7227dd0cb271382afbe4fb208f4",
+  "src/lib/research-themes/cases.json": "1c7b9f0c02156674adb761eb99aacc48b729a6b3a4225ddf93e9839801cc8f40",
   "public/research-data/events.json": "e06e554cebff63ace3b233e1db384acb34968691184c52c86fda9fb8b909f1a3",
   "src/data/projects/projects.json": "b9cb44e69d2772b8b998e1c210e4b20a24f9a622bba57ffc19cb6eec3d9a2e2b",
   "src/data/indicators/indicators.json": "9ca44d474b8f9e36dd53d19287c06f848a0600cf23256bb441212a3cb494d7f1",
+  "src/data/countries/countries.json": "e6451147862d7ab06da72d50c0e99d57794f807a9950b0050360d78683651450",
+  "src/data/energy/energy_observations.json": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+  "src/data/eu-funding/eu_funding_observations.json": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
   "public/research-data/regions.json": "246e797a77a2b250931417f1cace005055c89f6969d92970582fba54bf0aa897",
   "src/data/observations/observations.json": "e0fe081e1eace90ef7ff2afed8040fbb4d5a9490290ebc25a208e7b616f5a9e4",
   "src/data/historical/annual_descriptive_history.json": "c0bcf459fbcca5b46e34ef9b5354202e99236f2a3c0be32d8ba8089c095f9128",
@@ -11755,9 +11758,23 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -11769,10 +11786,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -11781,9 +11796,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -11797,10 +11821,8 @@
    },
    "investment_records": 0,
    "funding_records": 2,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -11861,11 +11883,25 @@
    "country": "hungary",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -11877,10 +11913,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -11889,9 +11923,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -11905,10 +11948,8 @@
    },
    "investment_records": 0,
    "funding_records": 2,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -11967,9 +12008,23 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [
     "cz-repowereu-energy-transition"
@@ -11983,10 +12038,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -11995,9 +12048,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "cz-repowereu-energy-transition",
@@ -12012,10 +12074,8 @@
    },
    "investment_records": 0,
    "funding_records": 13,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12072,11 +12132,25 @@
    "country": "slovakia",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12088,10 +12162,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12100,9 +12172,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -12116,10 +12197,8 @@
    },
    "investment_records": 0,
    "funding_records": 1,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12176,11 +12255,25 @@
    "country": "germany",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12192,21 +12285,28 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
    "country": "germany",
    "theme_id": "eu_funding_development",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12218,10 +12318,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12278,11 +12376,25 @@
    "country": "romania",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12294,21 +12406,28 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
    "country": "romania",
    "theme_id": "eu_funding_development",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -12322,10 +12441,8 @@
    },
    "investment_records": 0,
    "funding_records": 4,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12384,9 +12501,23 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12398,10 +12529,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12410,9 +12539,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -12426,10 +12564,8 @@
    },
    "investment_records": 0,
    "funding_records": 3,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12490,11 +12626,25 @@
    "country": "serbia",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12506,22 +12656,24 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
    "country": "serbia",
    "theme_id": "eu_funding_development",
-   "theme_applicable": false,
-   "official_source_identified": false,
+   "theme_applicable": true,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 0,
-    "defined": 3
+    "admitted": 2,
+    "defined": 5
    },
-   "historical_observations": false,
+   "admitted_research_groups": [
+    "ipa2_serbia_indicative",
+    "interreg_shared_allocation"
+   ],
+   "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
     "A": 0,
@@ -12535,13 +12687,12 @@
    "evidence_missing": [
     "government_revenue_gdp",
     "government_expenditure_gdp",
-    "fiscal_balance_gdp",
-    "eu_funds_received"
+    "fiscal_balance_gdp"
    ],
-   "not_held_concepts": 4,
+   "not_held_concepts": 2,
    "note": {
-    "en": "Serbia is not an EU member state: EU-internal programmes are not applicable (not zero); IPA funds are not held.",
-    "zh": "塞尔维亚不是欧盟成员国：欧盟内部计划不适用（不是零）；未持有 IPA 资金数据。"
+    "en": "Serbia has indicative IPA II allocations and shared Interreg programme allocations. Member-state cohesion and RRF are not applicable.",
+    "zh": "塞尔维亚有 IPA II 指示性额度和跨境 Interreg 计划共同额度。成员国凝聚政策和 RRF 不适用。"
    }
   },
   {
@@ -12598,11 +12749,25 @@
    "country": "austria",
    "theme_id": "energy_dependency_transition",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12614,21 +12779,28 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
    "country": "austria",
    "theme_id": "eu_funding_development",
    "theme_applicable": true,
-   "official_source_identified": false,
+   "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12640,10 +12812,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12702,9 +12872,23 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 6,
-    "defined": 6
+    "admitted": 17,
+    "defined": 17
    },
+   "admitted_research_groups": [
+    "energy_import_dependency",
+    "energy_import_dependency_gas",
+    "gross_inland_consumption",
+    "primary_energy_production",
+    "industrial_energy_use",
+    "electricity_generation",
+    "renewable_share_overall",
+    "renewable_share_electricity",
+    "renewable_share_heating",
+    "renewable_share_transport",
+    "energy_intensity",
+    "reported_gas_imports"
+   ],
    "historical_observations": true,
    "case_ids": [],
    "events_mapped": {
@@ -12716,10 +12900,8 @@
    },
    "investment_records": 0,
    "funding_records": 0,
-   "evidence_missing": [
-    "gas_import_dependency"
-   ],
-   "not_held_concepts": 5,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   },
   {
@@ -12728,9 +12910,18 @@
    "theme_applicable": true,
    "official_source_identified": true,
    "data_admitted": {
-    "admitted": 3,
-    "defined": 3
+    "admitted": 10,
+    "defined": 10
    },
+   "admitted_research_groups": [
+    "cohesion_allocation",
+    "cohesion_project_selection",
+    "cohesion_declared_expenditure",
+    "cohesion_cumulative_payments",
+    "cohesion_annual_payments",
+    "rrf_receipt",
+    "rrf_use"
+   ],
    "historical_observations": true,
    "case_ids": [
     "eu-rrf-funding-stages"
@@ -12744,10 +12935,8 @@
    },
    "investment_records": 0,
    "funding_records": 2,
-   "evidence_missing": [
-    "eu_funds_received"
-   ],
-   "not_held_concepts": 4,
+   "evidence_missing": [],
+   "not_held_concepts": 2,
    "note": null
   }
  ],

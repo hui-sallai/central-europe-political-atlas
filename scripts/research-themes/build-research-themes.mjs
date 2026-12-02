@@ -23,6 +23,9 @@ const STORES = {
   events: 'public/research-data/events.json',
   projects: 'src/data/projects/projects.json',
   indicators: 'src/data/indicators/indicators.json',
+  countries: 'src/data/countries/countries.json',
+  energy: 'src/data/energy/energy_observations.json',
+  eu_funding: 'src/data/eu-funding/eu_funding_observations.json',
   regions: 'public/research-data/regions.json',
   canonical_annual: 'src/data/observations/observations.json',
   historical_annual: 'src/data/historical/annual_descriptive_history.json',
@@ -37,6 +40,50 @@ const STORES = {
   regional_history_manifest: 'src/data/historical/regional_history_manifest.json',
   implementation: 'src/lib/eventImplementationEvidence.ts',
   event_analysis: 'src/lib/eventAnalysisLinks.ts',
+};
+
+// The matrix counts published measure families once, regardless of the number of
+// fuels, suppliers, funds or programme periods. It never adds their values.
+function researchCoverage(store, geo, groups) {
+  const geoIndex = store.dictionaries.geo.indexOf(geo);
+  const rows = store.rows.filter(row => row[1] === geoIndex && row.at(-1).some(Number.isFinite));
+  const defined = Object.keys(groups);
+  const admitted = defined.filter(id => {
+    const filters = Object.entries(groups[id]).map(([column, code]) =>
+      [store.columns.indexOf(column), store.dictionaries[column].indexOf(code)]);
+    return rows.some(row => filters.every(([column, code]) => row[column] === code));
+  });
+  const historical = rows.some(row => row.at(-1).some((v, i) =>
+    Number.isFinite(v) && String(store.periods[i]).slice(0, 4) < '2021'));
+  return { defined, admitted, historical };
+}
+
+const energyGroups = {
+  energy_import_dependency: { table: 'nrg_ind_id', product: 'TOTAL' },
+  energy_import_dependency_gas: { table: 'nrg_ind_id', product: 'G3000' },
+  gross_inland_consumption: { table: 'nrg_bal_c', measure: 'GIC' },
+  primary_energy_production: { table: 'nrg_bal_c', measure: 'PPRD' },
+  industrial_energy_use: { table: 'nrg_bal_c', measure: 'FC_IND_E' },
+  electricity_generation: { table: 'nrg_bal_peh', measure: 'GEP' },
+  renewable_share_overall: { table: 'nrg_ind_ren', measure: 'REN' },
+  renewable_share_electricity: { table: 'nrg_ind_ren', measure: 'REN_ELC' },
+  renewable_share_heating: { table: 'nrg_ind_ren', measure: 'REN_HEAT_CL' },
+  renewable_share_transport: { table: 'nrg_ind_ren', measure: 'REN_TRA' },
+  energy_intensity: { table: 'nrg_ind_ei' },
+  reported_gas_imports: { table: 'nrg_ti_gas', product: 'G3000' },
+};
+const memberFundingGroups = {
+  cohesion_allocation: { stage: 'allocation' },
+  cohesion_project_selection: { stage: 'project_selection' },
+  cohesion_declared_expenditure: { stage: 'declared_expenditure' },
+  cohesion_cumulative_payments: { measure: 'total_net_payments' },
+  cohesion_annual_payments: { source: 'cohesion:tc55-7ysv' },
+  rrf_receipt: { stage: 'rrf_receipt', measure: 'NET:F2R_F4R:STK' },
+  rrf_use: { stage: 'rrf_use' },
+};
+const serbiaFundingGroups = {
+  ipa2_serbia_indicative: { source: 'commission:ipa2-isp-serbia' },
+  interreg_shared_allocation: { source: 'cohesion:njgb-mwca', fund: 'IPA' },
 };
 
 /** overrides: { 'themes.json': {...}, ... } replaces authored inputs in memory (used by the tooling tests). */
@@ -345,6 +392,9 @@ export function build(overrides = {}) {
   catalogue.sort((a, b) => a.indicator_id.localeCompare(b.indicator_id) || a.layer.localeCompare(b.layer));
 
   const OFFICIAL = new Set(['official_document_verified', 'official_record_admitted']);
+  const geo = new Map(json(STORES.countries).records.map(c => [c.slug, c.iso2]));
+  const energyStore = json(STORES.energy);
+  const fundingStore = json(STORES.eu_funding);
   const matrix = [];
   for (const country of COUNTRIES) for (const t of themes) {
     // Counted per indicator id: an indicator is admitted for a country when any of its listed national layers holds
@@ -352,21 +402,25 @@ export function build(overrides = {}) {
     const national = t.indicators.filter((r) => !r.layers.every(isRegional) && (!r.scope || r.scope.includes(country)) && !(r.not_applicable_for ?? []).includes(country));
     const obsFor = (r, l) => get(l, r.indicator_id, country, trOf(l, r.indicator_id)).length ? get(l, r.indicator_id, country, trOf(l, r.indicator_id)) : get(l, r.indicator_id, 'common', trOf(l, r.indicator_id));
     const uniq = (xs) => [...new Set(xs)];
-    const definedIds = uniq(national.map((r) => r.indicator_id));
-    const admittedIds = definedIds.filter((id) => national.some((r) => r.indicator_id === id && r.layers.some((l) => !isRegional(l) && obsFor(r, l).length)));
+    const serbiaFunding = t.theme_id === 'eu_funding_development' && country === 'serbia';
+    const research = t.theme_id === 'energy_dependency_transition' ? researchCoverage(energyStore, geo.get(country), energyGroups)
+      : t.theme_id === 'eu_funding_development' ? researchCoverage(fundingStore, geo.get(country), serbiaFunding ? serbiaFundingGroups : memberFundingGroups)
+      : { defined: [], admitted: [] };
+    const definedIds = uniq([...national.map((r) => r.indicator_id), ...research.defined]);
+    const admittedIds = definedIds.filter((id) => research.admitted.includes(id) || national.some((r) => r.indicator_id === id && r.layers.some((l) => !isRegional(l) && obsFor(r, l).length)));
     const historical = national.some((r) => admittedIds.includes(r.indicator_id) && r.layers.some((l) => !isRegional(l) && obsFor(r, l).some((o) => o.period.slice(0, 4) < '2021')));
     const maps = enriched.filter((m) => m.country === country && m.theme_ids.includes(t.theme_id));
     const invs = investments.filter((r) => r.country === country && r.theme_ids.includes(t.theme_id));
     const funds = t.theme_id === 'eu_funding_development' ? funding.records.filter((f) => f.country === country) : [];
     const officialSource = maps.some((m) => OFFICIAL.has(m.evidence_status)) || invs.some((r) => r.stages.some((s) => s.status === 'documented')) || funds.some((f) => OFFICIAL.has(f.evidence_status));
-    const applicable = !(t.theme_id === 'eu_funding_development' && !funding.eu_member_states.includes(country));
     const missing = uniq([...definedIds.filter((id) => !admittedIds.includes(id)), ...t.pending_indicators.map((p) => p.indicator_id)]);
-    matrix.push({ country, theme_id: t.theme_id, theme_applicable: applicable, official_source_identified: officialSource,
+    matrix.push({ country, theme_id: t.theme_id, theme_applicable: t.countries.includes(country), official_source_identified: officialSource || research.admitted.length > 0,
       data_admitted: { admitted: admittedIds.length, defined: definedIds.length },
-      historical_observations: historical, case_ids: cases.filter((c) => c.theme_ids.includes(t.theme_id) && c.countries.includes(country)).map((c) => c.case_id),
+      ...(research.defined.length ? { admitted_research_groups: research.admitted } : {}),
+      historical_observations: historical || !!research.historical, case_ids: cases.filter((c) => c.theme_ids.includes(t.theme_id) && c.countries.includes(country)).map((c) => c.case_id),
       events_mapped: Object.fromEntries(REL.map((k) => [k, maps.filter((m) => m.classification === k).length])), investment_records: invs.length, funding_records: funds.length,
       evidence_missing: missing, not_held_concepts: t.not_held.length,
-      note: applicable ? null : { en: 'Serbia is not an EU member state: EU-internal programmes are not applicable (not zero); IPA funds are not held.', zh: '塞尔维亚不是欧盟成员国：欧盟内部计划不适用（不是零）；未持有 IPA 资金数据。' } });
+      note: serbiaFunding ? { en: 'Serbia has indicative IPA II allocations and shared Interreg programme allocations. Member-state cohesion and RRF are not applicable.', zh: '塞尔维亚有 IPA II 指示性额度和跨境 Interreg 计划共同额度。成员国凝聚政策和 RRF 不适用。' } : null });
   }
   const applicability = COUNTRIES.map((country) => ({ country, programmes: Object.fromEntries(Object.entries(funding.programmes).map(([id, p]) => {
     const n = funding.records.filter((f) => f.country === country && f.programme === id).length;
@@ -394,8 +448,8 @@ export function build(overrides = {}) {
     'event_indicator_mappings.csv': csv([['event_id', 'date', 'country', 'event_type', 'theme_ids', 'event_classification', 'reason_code', 'evidence_status', 'indicator_id', 'relationship', 'geo', 'layer', 'frequency', 'dataset', 'coverage_first', 'coverage_last', 'observations_after_event', 'connection_en', 'connection_zh'],
       ...enriched.flatMap((m) => (m.indicators.length ? m.indicators.flatMap((r) => r.layers.map((l) => [m.event_id, m.date, m.country, m.event_type, m.theme_ids.join(' '), m.classification, m.reason_code, m.evidence_status, r.indicator_id, r.relationship, r.geo, l.layer, l.frequency, l.dataset, l.coverage?.first, l.coverage?.last, l.observations_after_event, r.connection.en, r.connection.zh]))
         : [[m.event_id, m.date, m.country, m.event_type, m.theme_ids.join(' '), m.classification, m.reason_code, m.evidence_status, '', '', '', '', '', '', '', '', '', m.summary.en, m.summary.zh]]))]),
-    'coverage_matrix.csv': csv([['country', 'theme_id', 'theme_applicable', 'official_source_identified', 'indicators_admitted', 'indicators_defined', 'historical_observations', 'case_ids', 'events_A', 'events_B', 'events_C', 'events_D', 'events_E', 'investment_records', 'funding_records', 'evidence_missing'],
-      ...matrix.map((r) => [r.country, r.theme_id, r.theme_applicable, r.official_source_identified, r.data_admitted.admitted, r.data_admitted.defined, r.historical_observations, r.case_ids.join(' '), ...REL.map((k) => r.events_mapped[k]), r.investment_records, r.funding_records, r.evidence_missing.join(' ')])]),
+    'coverage_matrix.csv': csv([['country', 'theme_id', 'theme_applicable', 'official_source_identified', 'indicators_admitted', 'indicators_defined', 'historical_observations', 'case_ids', 'events_A', 'events_B', 'events_C', 'events_D', 'events_E', 'investment_records', 'funding_records', 'evidence_missing', 'admitted_research_groups'],
+      ...matrix.map((r) => [r.country, r.theme_id, r.theme_applicable, r.official_source_identified, r.data_admitted.admitted, r.data_admitted.defined, r.historical_observations, r.case_ids.join(' '), ...REL.map((k) => r.events_mapped[k]), r.investment_records, r.funding_records, r.evidence_missing.join(' '), r.admitted_research_groups?.join(' ')])]),
     'eu_funding_records.csv': csv([['record_id', 'country', 'programme', 'funding_period', 'category', 'stage', 'amount', 'currency', 'amount_precision', 'price_basis', 'status_date', 'evidence_status', 'event_id', 'implementation_milestone', 'case_id', 'note_en'],
       ...funding.records.map((f) => [f.record_id, f.country, f.programme, f.funding_period, f.category, f.stage, f.amount, f.currency, f.amount_precision, f.price_basis, f.status_date, f.evidence_status, f.event_id, f.implementation_milestone, f.case_id, f.note.en])]),
     'evidence_windows.csv': csv([['case_id', 'window_id', 'anchor_date', 'frequency', 'indicator_id', 'layer', 'geo', 'transformation', 'period', 'value', 'observation_id', 'window_status'],
