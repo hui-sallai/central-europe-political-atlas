@@ -1,4 +1,5 @@
 "use client";
+import { EnergyFundingContext } from "./EnergyFundingContext";
 import { FigaroContext } from "./FigaroContext";
 import { TradeProductContext } from "./TradeProductContext";
 import type {DirectoryDate} from "@/lib/politicalElectionDirectory.server";
@@ -62,6 +63,8 @@ export function CountryResearchProfile({country,electionHistory,electionDates,th
   <CountryFdiStructure key={country.slug} country={country.slug} locale={locale}/>
   <FatsActivityContext key={"fats-"+country.slug} countries={[{id:country.slug,name}]} context="country" locale={locale}/>
   <TradeProductContext kind="country" locale={locale} countries={[{id:country.slug,name}]}/>
+  <EnergyFundingContext group="energy" view="country" locale={locale} countries={[{id:country.slug,name}]}/>
+  <EnergyFundingContext group="eu_funding" view="country" locale={locale} countries={[{id:country.slug,name}]}/>
   <FigaroContext kind="country" locale={locale} countries={[{id:country.slug,name}]}/>
   <div className="mt-7 grid items-start gap-5 lg:grid-cols-2">
    <section id="institutions" className="editorial-panel p-5 scroll-mt-28"><h2 className="text-xl font-semibold">{t('政治制度','Political institutions')}</h2><InstitutionalProfile country={country} history={electionDates}/><Link className="mt-3 inline-block underline" href={prefix+'/politics/?'+new URLSearchParams({institution_countries:comparisonSlugs.join(',')})+'#institutions'}>{t('比较各国政治制度','Compare political institutions')}</Link></section>

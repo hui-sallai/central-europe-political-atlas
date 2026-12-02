@@ -1,4 +1,6 @@
 "use client";
+import { EnergyFundingContext } from "./EnergyFundingContext";
+import type { ElectricityPrice } from "./EnergyIndustry";
 import { FigaroContext } from "./FigaroContext";
 import { TradeProductContext } from "./TradeProductContext";
 import Link from "next/link";
@@ -14,13 +16,14 @@ import {ThematicInvestments,type ProjectCitation} from "./ThematicInvestments";
 
 type Props={
   citations:ProjectCitation[];
+  prices?:ElectricityPrice[];
   theme:Theme;locale:Locale;cases:ThematicCaseData[];countries:{id:string;name:string}[];coverage:CoverageRow[];
   mappings:EventMapping[];catalogue:typeof indicatorCatalogue;limitations:Record<string,Bi>;
   investments:InvestmentRecord[];funding:(FundingRecord&{sourceUrl?:string;sourceTitle?:string;programmeTitle:string})[];
   applicability:{country:string;programmes:Record<string,string>}[];programmes:Record<string,string>;
   themeNav:{id:string;title:string}[];stages:Record<string,string>;
 };
-export function ThematicWorkspace({theme,locale,cases,countries,coverage,mappings,catalogue,limitations,investments,citations,funding,applicability,programmes,themeNav,stages}:Props) {
+export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,mappings,catalogue,limitations,investments,citations,funding,applicability,programmes,themeNav,stages}:Props) {
   const en=locale==="en", lang=en?"en":"zh", t=(a:string,b:string)=>en?a:b;
   const [selection,setSelection]=useState<string[]>([]),[caseId,setCaseId]=useState(""),[eventId,setEventId]=useState(""),[warning,setWarning]=useState(false);
   useEffect(()=>{
@@ -43,6 +46,11 @@ export function ThematicWorkspace({theme,locale,cases,countries,coverage,mapping
   }
   const visibleCases=cases.filter(c=>[...c.record.countries,...c.record.context_countries].some(id=>active.includes(id)));
   const selectedCase=visibleCases.find(c=>c.record.case_id===caseId);
+  const group = theme.theme_id === "energy_dependency_transition" ? "energy" :
+    theme.theme_id === "eu_funding_development" ? "eu_funding" : null;
+  const fundingCase = selectedCase && ["eu-rrf-funding-stages","cz-repowereu-energy-transition"].includes(caseId);
+  const caseCountries = countries.filter(c=>selectedCase?.record.countries.includes(c.id));
+  const activeCaseCountries = caseCountries.filter(c=>active.includes(c.id));
   const filteredFunding=funding.filter(f=>active.includes(f.country));
   const filteredProjects=investments.filter(i=>active.includes(i.country));
   return <main className="page-shell space-y-6" data-thematic-workspace={theme.theme_id}>
@@ -62,26 +70,32 @@ export function ThematicWorkspace({theme,locale,cases,countries,coverage,mapping
       locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
     {(theme.theme_id==="industrial_policy_strategic_investment" || theme.theme_id==="fdi_production_networks") && <FigaroContext kind="industry"
       locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
+    {group && <EnergyFundingContext group={group} view="workspace" locale={locale} prices={prices}
+      countries={countries.filter(c=>active.includes(c.id))}/>}
     {warning&&<p role="alert">{t("Unrecognised country selection. Showing all countries.","无法识别国家选择，现显示全部国家。")}</p>}
     <section><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
     <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="card p-4 text-left" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>
     <strong>{c.record.title[lang]}</strong><span className="mt-2 block text-sm">{c.record.research_question[lang]}</span></button>)}</div>
     {!visibleCases.length&&<p>{t("No published case for this selection.","所选范围暂无已发布案例。")}</p>}
+    {fundingCase && <EnergyFundingContext key={caseId} group="eu_funding" view="case" locale={locale}
+      countries={activeCaseCountries.length ? activeCaseCountries : caseCountries}/>}
     {selectedCase?<ThematicCase key={selectedCase.record.case_id} data={selectedCase} locale={locale}/>:caseId?<p role="status">{t("This case is unavailable for the selected theme and countries.","所选主题与国家下无此案例。")}</p>:null}</section>
     <details className="editorial-panel p-4"><summary className="font-semibold">{t("Compare evidence coverage by country","比较各国证据覆盖")}</summary>
+    {group && <p className="mt-2 text-sm">{t("Each covered indicator family has at least one numeric observation. Coverage varies by period and category.","每类已覆盖指标至少有一项数值观测。具体覆盖随时期和分类而异。")}</p>}
     <ul className="mt-3 grid gap-3 sm:grid-cols-2">{coverage.filter(c=>active.includes(c.country)).map(c=><li key={c.country}><Link className="underline" href={localizedRoute('/countries/'+c.country+'/',locale)}>{name(c.country)}</Link> · {c.theme_applicable?
-      t(`${c.data_admitted.admitted}/${c.data_admitted.defined} indicators with observations · ${c.investment_records} investment records · ${c.funding_records} financing records`,`${c.data_admitted.admitted}/${c.data_admitted.defined} 项指标有观测 · ${c.investment_records} 条投资记录 · ${c.funding_records} 条融资记录`):c.note?.[lang]}</li>)}</ul></details>
+      t(`${c.data_admitted.admitted}/${c.data_admitted.defined} indicators with observations · ${c.investment_records} investment records · ${c.funding_records} financing records`,`${c.data_admitted.admitted}/${c.data_admitted.defined} 项指标有观测 · ${c.investment_records} 条投资记录 · ${c.funding_records} 条融资记录`):null} {c.note?.[lang]}</li>)}</ul></details>
     {investments.length>0&&<ThematicInvestments locale={locale} themeId={theme.theme_id} records={filteredProjects} terms={stages} citations={citations} countryNames={Object.fromEntries(countries.map(c=>[c.id,c.name]))}/>}
-    {theme.theme_id==="eu_funding_development"&&<section><h2 className="text-2xl font-semibold">{t("Programme financing by stage","按阶段查看项目资金")}</h2>
-    <details className="my-3"><summary>{t("Programme applicability","计划适用范围")}</summary>{applicability.filter(a=>active.includes(a.country)).map(a=><p key={a.country}>{name(a.country)} · {Object.entries(a.programmes).map(([id,status])=>programmes[id]+" ("+(status==="not_applicable"?t("not applicable","不适用"):status.startsWith("admitted:")?t("records available","有记录"):t("no admitted record","无准入记录"))+")").join(" · ")}</p>)}</details>
-    {filteredFunding.length===0&&<p>{t("No financing records for this selection.","所选范围无已收录的融资记录。")}</p>}
+    {theme.theme_id==="eu_funding_development"&&<section><h2 className="text-2xl font-semibold">{t("Programme financing by stage · documentary evidence","按阶段查看项目资金 · 文件证据")}</h2>
+    <details className="my-3"><summary>{t("Programme applicability and document coverage","计划适用范围与文件覆盖")}</summary>{applicability.filter(a=>active.includes(a.country)).map(a=><p key={a.country}>{name(a.country)} · {Object.entries(a.programmes).map(([id,status])=>programmes[id]+" ("+(status==="not_applicable"?t("not applicable","不适用"):status.startsWith("admitted:")?t("records available","有记录"):t("no admitted record","无准入记录"))+")").join(" · ")}</p>)}</details>
+    {filteredFunding.length===0&&<p>{t("No financing documents for this selection.","所选范围无已收录的融资文件。")}</p>}
     {filteredFunding.map(f=><details key={f.record_id} className="my-2 border-b pb-2"><summary>{name(f.country)} · {f.status_date} · {f.programmeTitle} · {stages[f.stage]} · {f.amount===null?t("Amount not stated","金额未说明"):f.amount.toLocaleString(en?"en":"zh-CN")+" "+f.currency}</summary>
     <p>{f.note[lang]}</p><p>{f.funding_period==="not_stated"?t("Funding period not stated","资助期间未说明"):f.funding_period} · {f.category==="grants"?t("Grant","赠款"):f.category==="loans"?t("Loan","贷款"):f.category==="mixed"?t("Mixed instruments","混合工具"):t("Instrument not stated","工具未说明")}{f.amount_precision==="rounded_as_published"?t(" · rounded as published"," · 按公布精度取整"):""}</p>
     <p>{stages[f.evidence_status]}{f.price_basis==="nominal"?t(" · Nominal amount"," · 名义金额"):""}</p>
     {f.sourceUrl&&<a className="underline" href={f.sourceUrl}>{f.sourceTitle??t("Source","来源")}</a>}</details>)}</section>}
+    {group && <p className="text-sm">{t("Event reviews describe the evidence available when reviewed. The December 2026 statistical extracts above provide separate national context.","事件审阅反映审阅当时的证据范围。上方 2026 年 12 月提取的统计数据单独提供全国背景。")}</p>}
     <ThematicEvidence theme={theme} countries={active} locale={locale} catalogue={catalogue} mappings={mappings} limitations={limitations} eventId={eventId||undefined}/>
     <details className="text-sm"><summary>{t("Download the verified research tables (CSV)","下载已核实的研究表格（CSV）")}</summary>
     <p>{t("Complete tables for all themes and countries, from the recorded research revisions.","表格含所有主题和国家，链接指向对应的研究版本。")}</p>
-    <ul>{[["coverage_matrix",t("Country and theme coverage","国家与主题覆盖")],["event_indicator_mappings",t("Reviewed event relationships","已审阅的事件关联")],["eu_funding_records",t("Financing stages","资金阶段")],["evidence_windows",t("Descriptive observation windows","描述性观测窗口")]].map(([file,title])=><li key={file}><a className="underline" href={"https://raw.githubusercontent.com/hui-sallai/central-europe-political-atlas/e3d5da237deaa691c8542843be90a69e1a5e8cf8/docs/research-themes/"+file+".csv"}>{title}</a></li>)}</ul></details>
+    <ul>{[["coverage_matrix",t("Country and theme coverage","国家与主题覆盖")],["event_indicator_mappings",t("Reviewed event relationships","已审阅的事件关联")],["eu_funding_records",t("Financing stages","资金阶段")],["evidence_windows",t("Descriptive observation windows","描述性观测窗口")]].map(([file,title])=><li key={file}><a className="underline" href={"https://raw.githubusercontent.com/hui-sallai/central-europe-political-atlas/"+(file==="coverage_matrix"?"03a4d719c3ed29fa3497dd173ac590950559cfb1":"e3d5da237deaa691c8542843be90a69e1a5e8cf8")+"/docs/research-themes/"+file+".csv"}>{title}</a></li>)}</ul></details>
   </main>;
 }

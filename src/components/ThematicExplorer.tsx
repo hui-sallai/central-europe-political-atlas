@@ -1,5 +1,8 @@
 import type {Locale} from "@/i18n/config";
-import {researchCountries, researchProjects} from "@/lib/researchData";
+import {researchCountries, researchObservations, researchProjects} from "@/lib/researchData";
+import {annualPoints, type AnnualHistory} from "@/lib/annualComparison";
+import annualHistory from "../../public/research-data/annual_history_runtime.json";
+import type {ElectricityPrice} from "./EnergyIndustry";
 import {sourceDictionaryRows} from "@/lib/sourceDictionary";
 import {implementationEvidence} from "@/lib/eventImplementationEvidence";
 import {
@@ -9,6 +12,16 @@ import {
 } from "@/lib/thematicResearch";
 import {ThematicWorkspace} from "./ThematicWorkspace";
 import type {ThematicCaseData} from "./ThematicCase";
+
+function electricityPrices(): ElectricityPrice[] {
+  const ids = new Set(["industrial_electricity_price", "household_electricity_price"]);
+  const history = annualHistory as unknown as AnnualHistory;
+  return annualPoints(researchObservations.filter(o => ids.has(o.indicator)), {
+    sources: history.sources,
+    records: history.records.filter(row => ids.has(row[1])),
+  }).filter(row => (row.unit === "欧元/kWh" || row.unit === "EUR/kWh") && row.status !== "pending" && row.value !== null)
+    .map(({country_slug, indicator, year, value, source_name}) => ({country_slug, indicator, year, value, source_name}));
+}
 
 export function ThematicExplorer({themeId,locale}:{themeId:ThemeId;locale:Locale}) {
   const theme=researchThemes.find(t=>t.theme_id===themeId)!;
@@ -44,6 +57,7 @@ export function ThematicExplorer({themeId,locale}:{themeId:ThemeId;locale:Locale
   const mappings=mappingsFor(themeId);
   const catalogue=indicatorCatalogue.filter(c=>theme.indicators.some(i=>i.indicator_id===c.indicator_id&&i.layers.includes(c.layer))||mappings.some(m=>m.indicators.some(i=>i.indicator_id===c.indicator_id)));
   return <ThematicWorkspace locale={locale} theme={theme} cases={cases} countries={researchCountries.map(c=>({id:c.slug,name:locale==="en"?c.name:c.name_zh}))}
+    prices={themeId === "energy_dependency_transition" ? electricityPrices() : []}
     coverage={coverageMatrix.filter(c=>c.theme_id===themeId)} mappings={mappings} catalogue={catalogue} limitations={limitationLibrary}
     investments={investments} citations={citations} funding={funding} applicability={funding.length?fundingApplicability:[]}
     programmes={Object.fromEntries(Object.entries(fundingProgrammes).map(([id,p])=>[id,p.label[language]]))}
