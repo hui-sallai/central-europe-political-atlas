@@ -123,8 +123,11 @@ export function buildStore(manifest) {
     if (sha(buf) !== m.raw_sha256) throw new Error(`raw hash mismatch: ${m.raw_file}`);
     const t = TABLES.find((x) => x.id === m.table);
     const { doc, rows: cells } = decodeJsonStat(buf);
+    // Eurostat wraps these definitions in plain paragraphs. Review any new markup.
+    const paragraphs = String(doc.extension?.description ?? "").split(/<\/?p>/);
+    if (paragraphs.some(text => /[<>]/.test(text))) throw new Error(`Unexpected definition markup in ${t.id}`);
     tables[t.id] ??= { label: doc.label, counterpart_dimension: t.counterpart, fixed: t.fixed ?? {}, dataset_updated_at: doc.updated,
-      definition: String(doc.extension?.description ?? "").replace(/<[^>]+>/g, "").trim() };
+      definition: paragraphs.join("").trim() };
     for (const dim of ["nace_r2", "unit", "stk_flow", t.counterpart].filter(Boolean)) {
       labels[dim] ??= {};
       Object.assign(labels[dim], doc.dimension[dim]?.category.label ?? {});
