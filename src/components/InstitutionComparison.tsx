@@ -10,12 +10,14 @@ import {admittedCountrySlugs} from "@/lib/politicalAdmission";
 import type {DirectoryDate, DirectoryElection, ElectionDirectoryCountry} from "@/lib/politicalElectionDirectory.server";
 
 import {compareInstitutions, institutionMeta, institutionalCountry, text} from "@/lib/institutionalRegistry";
+import {HistoricalInstitutions} from "./HistoricalInstitutions";
+import {InstitutionalTimeline} from "./InstitutionalTimeline";
 import {InstitutionalHistory} from "./InstitutionalHistory";
 import {RegistryDate} from "./ElectionDirectoryDetails";
 
 const queryKey='institution_countries';
-export function InstitutionalProfile({country,elections=[],history}:{country:Country;elections?:DirectoryElection[];history?:DirectoryDate[]}) {
- const en=useLocale()==='en',i=en?0:1,slug=country.slug,prefix=en?'/en':'';
+export function InstitutionalProfile({country,elections=[],history,inComparison=false}:{country:Country;inComparison?:boolean;elections?:DirectoryElection[];history?:DirectoryDate[]}) {
+ const locale=useLocale(),en=locale==='en',i=en?0:1,slug=country.slug,prefix=en?'/en':'';
  const rule=constitutionalRules[slug],sources=institutionalSourceLinks(slug),pending=pendingInstitutionalFields(slug);
  const facts=[
   [en?'Government system':'政府制度',governmentSystem(slug)[i]],
@@ -25,6 +27,10 @@ export function InstitutionalProfile({country,elections=[],history}:{country:Cou
   [en?'Legislative term':'议会任期',rule?.term[i]]
  ];
  return <div className="min-w-0 space-y-3 text-sm" data-institution-profile={slug}>
+   {!inComparison && <>
+     <InstitutionalTimeline slug={slug} locale={locale}/>
+     <h3 className="font-semibold">{en?'Current arrangements':'现行制度'}</h3>
+   </>}
    <p>{text(institutionalCountry(slug)?.overview,en)}</p>
    <dl>{facts.filter(([,v])=>v).map(([label,value])=><div className="border-b border-[var(--line)] py-2" key={label}><dt className="text-xs text-[var(--muted)]">{label}</dt><dd>{value}</dd></div>)}</dl>
    {rule ? <details><summary>{en?'Government formation and confidence':'政府形成与议会信任'}</summary>
@@ -48,7 +54,7 @@ export function InstitutionalProfile({country,elections=[],history}:{country:Cou
 }
 
 export function InstitutionComparison({political}:{political:ElectionDirectoryCountry[]}) {
- const en=useLocale()==='en',prefix=en?'/en':'';
+ const locale=useLocale(),en=locale==='en',prefix=en?'/en':'';
  const [group,setGroup]=useState('');
  const [ids,setIds]=useState<string[]>([]),[invalid,setInvalid]=useState(false);
  useEffect(()=>{
@@ -67,7 +73,8 @@ export function InstitutionComparison({political}:{political:ElectionDirectoryCo
   setIds(next);setInvalid(false);
   const url=new URL(location.href);if(next.length)url.searchParams.set(queryKey,next.join(','));else url.searchParams.delete(queryKey);
   setGroup(dimension);if(dimension)url.searchParams.set('institution_dimension',dimension);else url.searchParams.delete('institution_dimension');
-  url.hash='institutions';history.pushState(null,'',url);
+  if(url.hash!=='#institution-history-comparison')url.hash='institutions';
+  history.pushState(null,'',url);
  }
  return <section id="institutions" className="editorial-panel mt-6 p-4 sm:p-6">
   <h2 className="text-2xl font-semibold">{en?'Compare political institutions':'比较政治制度'}</h2>
@@ -76,8 +83,10 @@ export function InstitutionComparison({political}:{political:ElectionDirectoryCo
   {countries.map(c=><label key={c.slug}><input type="checkbox" checked={ids.includes(c.slug)} disabled={ids.length===4&&!ids.includes(c.slug)} onChange={()=>update(ids.includes(c.slug)?ids.filter(id=>id!==c.slug):[...ids,c.slug])}/> {en?c.nameEn:c.nameZh}</label>)}</fieldset>
   {invalid&&<p role="alert">{en?'Invalid country selection. Choose countries again.':'链接中的国家组合无效，请重新选择。'}</p>}
   {ids.length===1&&<Link className="mt-3 block underline" href={prefix+'/countries/'+ids[0]+'/#institutions'}>{en?'Open the selected country’s institutional profile':'查看所选国家的制度资料'}</Link>}
+  <HistoricalInstitutions countries={ids} locale={locale} political={political}/>
   {ids.length<2?<p className="mt-3">{en?'Select another country to compare legislatures and executive offices.':'请选择国家以比较立法与行政机构。'}</p>:
-   <><label className="mt-4 block">{en?'Comparison dimension':'比较维度'} <select className="field-control" value={group} onChange={e=>update(ids,e.target.value)}><option value="">{en?'All dimensions':'所有维度'}</option>{Object.entries(institutionMeta.groups).map(([key,label])=><option key={key} value={key}>{text(label,en)}</option>)}</select></label>
+   <><h3 className="mt-5 text-lg font-semibold">{en?'Current arrangements':'现行制度'}</h3>
+   <label className="mt-4 block">{en?'Comparison dimension':'比较维度'} <select className="field-control" value={group} onChange={e=>update(ids,e.target.value)}><option value="">{en?'All dimensions':'所有维度'}</option>{Object.entries(institutionMeta.groups).map(([key,label])=><option key={key} value={key}>{text(label,en)}</option>)}</select></label>
    {compareInstitutions(ids,en)?.filter(row=>!group||row.group===group).map(row=><section key={row.field} className="my-3 border-b border-[var(--line)] pb-3" data-comparison-field={row.field}>
     <h3 className="font-semibold">{row.label}</h3><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{row.cells.map(cell=>{
       const country=countries.find(c=>c.slug===cell.slug)!;
@@ -92,13 +101,16 @@ export function InstitutionComparison({political}:{political:ElectionDirectoryCo
     const coverage=political.find(c=>c.slug===id);
     return <article key={id}><h3 className="mb-2 text-lg font-semibold"><Link className="underline" href={prefix+'/countries/'+id+'/#institutions'}>{en?country.nameEn:country.nameZh}</Link></h3>
      <label className="block text-sm">{en?'Replace country':'替换国家'} <select className="field-control" value={id} onChange={e=>update(ids.map(v=>v===id?e.target.value:v))}>{countries.filter(c=>c.slug===id||!ids.includes(c.slug)).map(c=><option key={c.slug} value={c.slug}>{en?c.nameEn:c.nameZh}</option>)}</select></label>
-     <InstitutionalProfile country={country} elections={coverage?.latest} history={coverage?.history}/>
+     <InstitutionalProfile inComparison country={country} elections={coverage?.latest} history={coverage?.history}/>
      {admittedCountrySlugs.includes(id)?<Link className="underline" href={prefix+'/politics/'+id+'/'}>{en?'Election history':'选举历史'}</Link>:<p>{en?'Parliamentary results await admission.':'议会选举结果尚待准入。'}</p>}</article>;
    })}</div>
    <NotebookCollect create={()=>{
+    const current=new URL(location.pathname+location.search,PLATFORM_BASE_URL);
+    current.searchParams.delete('institution_date');
+    current.hash='institutions';
     const rows=compareInstitutions(ids,en)!.filter(row=>!group||row.group===group);
     const sources=new Map(rows.flatMap(row=>row.cells.flatMap(cell=>cell.sources.map(source=>[source.url,source] as const))));
-    return {type:"country_comparison",title:(en?"Political institutions":"政治制度")+" · "+ids.join(" / "),url:new URL(location.pathname+location.search+location.hash,PLATFORM_BASE_URL).href,countries:ids,canonical_ids:rows.map(row=>row.field),periods:[],layer:"institutional_comparison",warnings:[en?"Live comparison of institutional records. Historical applicability depends on the legal version.":"此链接显示当前制度记录，历史适用性取决于当时的法律版本。"],sources:Array.from(sources.values(),s=>({institution:s.publisher,dataset:s.title,url:s.url,layer:"institutional_source"})),metadata:{filters:{dimension:group||"all"}}};
+    return {type:"country_comparison",title:(en?"Political institutions":"政治制度")+" · "+ids.join(" / "),url:current.href,countries:ids,canonical_ids:rows.map(row=>row.field),periods:[],layer:"institutional_comparison",warnings:[en?"Live comparison of institutional records. Historical applicability depends on the legal version.":"此链接显示当前制度记录，历史适用性取决于当时的法律版本。"],sources:Array.from(sources.values(),s=>({institution:s.publisher,dataset:s.title,url:s.url,layer:"institutional_source"})),metadata:{filters:{dimension:group||"all"}}};
    }}/>
    <nav className="flex flex-wrap gap-4">{[['real_gdp_growth',en?'Compare real GDP growth':'比较实际 GDP 增长'],['hicp_inflation',en?'Compare inflation':'比较通胀']].map(([metric,label])=><Link key={metric} className="underline" href={prefix+'/data/?'+new URLSearchParams({compare_countries:ids.join(','),comparison_indicator:'annual:'+metric})}>{label}</Link>)}</nav></>}
  </section>;
