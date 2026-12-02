@@ -1,0 +1,70 @@
+{
+ "schema_version": "institutional-development-proposal-v1",
+ "status": "owner_approved_A_B_C",
+ "decision": {
+  "A_admission": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准纳入制度发展记录",
+   "result": "commit 8dcf22f: src/lib/institutions/development.json (cb101f952e25550d8968e476d7b8d8faaca0b0945ce023c15475a468ae1fec8b) and development_derived.json (3ed7a454057d6310162914199452cbd8e1517745ad1f3fa52780f168fbfb58f8), amendment institutional-development-admission-2026-12-03"
+  },
+  "B_publication_route": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准发布路径",
+   "scope": "no separate public mirror: the admitted src/lib/institutions/development.json and development_derived.json ship with the application bundle, as the existing institutions registry does; nothing is added under public/research-data or to the research ZIP",
+   "condition": "any future public JSON copy is a separate owner request"
+  },
+  "C_presentation": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准展示",
+   "scope": "approved in principle; Codex implements from docs/research-institutional-development/codex_handoff.md (country timeline, as-at-date comparison, election–period panel, unresolved evidence) inside the existing institutions surfaces, reading the admitted src/lib/institutions files from the bundle",
+   "condition": "every new or changed UI file needs an exact-hash ui_governance_amendments record approved by the owner before merge; merge and deployment need separate owner instructions"
+  },
+  "not_approved": [],
+  "note": "All three items are decided. Merge and deployment need separate owner instructions."
+ },
+ "prepared_on": "2026-12-03",
+ "baseline": "94451ab07d0a1937659b48fafddcb0e801352fbb",
+ "branch": "research/claude-institutional-development",
+ "research_files": {
+  "docs/research-institutional-development/institutional_development_records.json": "3e376974d7fec38e28eeb8da7b43aeb22c9deaa5c2a252a0e11e1ddc9022848a",
+  "docs/research-institutional-development/derived/institutional_development_derived.json": "2c2b8c207b25cb4eb19537dd114fb07290ad2d3324d7df0350e7c351e522bb91",
+  "scripts/institutions/build-institutional-development.mjs": "d6d9a0aec7a50a0d5cca92f19e31cf6878de3cdfc31ee653fc65ad67e22e48ac",
+  "tests/tooling/institutional-development.test.mjs": "e1bfc30f2e85e1e5c98ecadf333b03df0e1ce6086b7a8055c736129c3f6ce703"
+ },
+ "summary": "24 article-cited research records (Hungary 10, Poland 14) plus 34 reused registry changes across ten countries; 11 explicit unresolved items; as-at comparison at 9 dates; connections for all 68 admitted parliamentary elections.",
+ "items": [
+  {
+   "item": "A",
+   "decision_requested": "Admit the research records into the institutions registry",
+   "proposed_change": "Copy institutional_development_records.json to src/lib/institutions/development.json with status 'admitted', and the derived file to src/lib/institutions/development_derived.json. Point build-institutional-development.mjs at those paths, and run it from build-institutions.mjs --check so both stay in step. Existing country files and election_links.json stay byte-identical.",
+   "governance": "src/lib/institutions/** is governed. The two new src files need the owner's exact-hash entry in ui_governance_amendments.json before commit; the hashes are produced at admission time and shown for approval first.",
+   "suggested_approval_phrase": "批准纳入制度发展记录"
+  },
+  {
+   "item": "B",
+   "decision_requested": "Publication route",
+   "proposed_change": "No separate public mirror. The registry ships with the application bundle, as the existing institutions registry does. Any future public JSON copy is a separate request.",
+   "suggested_approval_phrase": "批准发布路径"
+  },
+  {
+   "item": "C",
+   "decision_requested": "Presentation by Codex",
+   "proposed_change": "Codex implements the interfaces in docs/research-institutional-development/codex_handoff.md (country timeline, as-at-date comparison, election–period panel). Each UI file change follows the exact-hash amendment rule.",
+   "suggested_approval_phrase": "批准展示"
+  }
+ ],
+ "not_proposed": [
+  "No democracy scores, indices or rankings.",
+  "No causal statements linking institutional changes to election results or economic series.",
+  "No change to the economic modules, the election stores, the admitted country files or election_links.json.",
+  "No new hosts registered. arhiva.rik.parlament.gov.rs and pravno-informacioni-sistem.rs (without www) remain unregistered unless the owner decides otherwise."
+ ],
+ "process_disclosures": [
+  "2026-12-03: five in-page fetch() status checks were sent to njt.jog.gov.hu (paths 1990-16, 1990-29, 1989-31, 2010-119 and 1994-73) from the browser pane. That is automated access to a manual-reading host. It was stopped as soon as noticed; every later njt page was opened one at a time.",
+  "2026-12-03: on eli.gov.pl, text from pages already loaded in the browser pane was read with in-page JavaScript (document.body.innerText, then string search). This sent no extra network requests.",
+  "2026-12-03: the Serbian ELI address for Sl. glasnik RS 35/2000 on the registered host www.pravno-informacioni-sistem.rs redirected to pravno-informacioni-sistem.rs (no www), which is not registered. The page showed a cookie notice; it was not accepted, and nothing was read beyond the visible notice.",
+  "2026-12-03: a PDF on www.rik.parlament.gov.rs (an amending act to the Law on the Election of Members of Parliament) was opened in the browser pane, but no text could be extracted. It was not downloaded.",
+  "2026-12-03: https://eli.gov.pl/api/acts/DU/1997/483/text.html returned an empty page, so Art. 239 of the 1997 Constitution was not read.",
+  "No emails were sent and no publishers or authorities were contacted. No sign-ins, CAPTCHAs or robots rules were involved."
+ ]
+}

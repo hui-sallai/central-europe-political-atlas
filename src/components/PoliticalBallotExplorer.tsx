@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { localeNumber, localizedRoute, type Locale } from "@/i18n/config";
 import { politicalAdmissions } from "@/lib/politicalAdmission";
 import type { BallotCategory, BallotCountrySlug, BallotElection } from "@/lib/politicalBallots";
-import { electionInstitutionalContext, institutionalPeriods, institutionalTimeline, text } from "@/lib/institutionalRegistry";
+import { ElectionInstitutionalPeriod } from "./InstitutionalHistory";
 import { PoliticalComparisonPicker } from "./PoliticalComparisonPicker";
 import { ballotHistoryObservation } from "@/lib/electionHistoryObservations";
 import { ElectionHistoryFigures } from "./ElectionHistoryFigures";
@@ -39,25 +39,14 @@ const serverQuery = () => "";
 
 function HistoricalRules({ election, locale }: { election: BallotElection; locale: Locale }) {
   const en = locale === "en";
-  const link = electionInstitutionalContext(election.id);
-  const period = link && institutionalPeriods(election.country).find(p=>p.period_id===link.institutional_period_id);
-  const profile = localizedRoute("/countries/"+election.country+"/",locale);
-  const changes = institutionalTimeline(election.country);
   return <section className="min-w-0 space-y-2" data-ballot-rules={election.systemId}>
     <h2 className="text-xl font-semibold">{en ? "Electoral rules in this election" : "当届选举规则"}</h2>
     <p>{election.rules[locale]}</p>
-    <details className="editorial-panel p-4"><summary>{en ? "Seat allocation, districts and institutional history" : "席位分配、选区及制度沿革"}</summary>
+    <ElectionInstitutionalPeriod id={election.id} en={en}>
       <ul className="mt-2 list-disc space-y-1 pl-5">{election.ruleDetails.map((d,i)=><li key={i}>{d[locale]}</li>)}</ul>
       {election.districts.length > 0 && <p className="mt-2">{en ? "Constituencies in the record" : "记录中的选区"} · {election.districts.join(" · ")}</p>}
-      <p className="mt-2">{en ? "Institutional period" : "适用制度时期"} · {period
-        ? period.from + (period.to_exclusive ? (en ? " to " : " 至 ") + period.to_exclusive + (en ? " (exclusive)" : "（不含）") : (en ? " onwards" : " 起"))
-        : (en ? "No verified period in the institutional registry for this election date." : "制度登记尚未涵盖该选举日期。")}</p>
-      {link && [{heading:en?"Changes in force":"当时已生效",ids:link.changes_in_force}, {heading:en?"Subsequent changes":"之后的变更",ids:link.later_changes}].map(({heading, ids})=>{
-        const items=changes.filter(c=>ids.includes(c.change_id));
-        return items.length ? <p key={heading} className="mt-2">{heading} · {items.map(c=><Link className="mr-2 underline" key={c.change_id} href={profile+"#"+c.change_id}>{text(c.title,en)}</Link>)}</p> : null;
-      })}
       <Link href={workspaceToolLink("/politics/",locale,{institution_countries:election.country})+"#institutions"} className="mt-2 inline-block underline">{en?"Explore this country’s institutions":"查看该国制度资料"}</Link>
-    </details>
+    </ElectionInstitutionalPeriod>
   </section>;
 }
 
