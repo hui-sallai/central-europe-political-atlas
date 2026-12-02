@@ -1,6 +1,23 @@
 {
  "schema_version": "institutional-development-proposal-v1",
- "status": "proposal_awaiting_owner_decision",
+ "status": "owner_approved_A_C",
+ "decision": {
+  "A_admission": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准纳入制度发展记录",
+   "result": "commit 8dcf22f: src/lib/institutions/development.json (cb101f952e25550d8968e476d7b8d8faaca0b0945ce023c15475a468ae1fec8b) and development_derived.json (3ed7a454057d6310162914199452cbd8e1517745ad1f3fa52780f168fbfb58f8), amendment institutional-development-admission-2026-12-03"
+  },
+  "C_presentation": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准展示",
+   "scope": "approved in principle; Codex implements from docs/research-institutional-development/codex_handoff.md (country timeline, as-at-date comparison, election–period panel, unresolved evidence) inside the existing institutions surfaces, reading the admitted src/lib/institutions files from the bundle",
+   "condition": "every new or changed UI file needs an exact-hash ui_governance_amendments record approved by the owner before merge; merge and deployment need separate owner instructions"
+  },
+  "not_approved": [
+   "B_publication_route"
+  ],
+  "note": "Item B (no separate public mirror) is undecided. The presentation needs no mirror because the admitted files ship with the bundle; any public JSON copy stays out of scope until B is decided."
+ },
  "prepared_on": "2026-12-03",
  "baseline": "94451ab07d0a1937659b48fafddcb0e801352fbb",
  "branch": "research/claude-institutional-development",

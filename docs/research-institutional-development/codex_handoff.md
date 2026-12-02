@@ -1,10 +1,12 @@
 # Comparative institutional development — Codex handoff (2026-12-03)
 
-Status: **admitted** on 2026-12-03 (item A, "批准纳入制度发展记录"). The admitted files are
-`src/lib/institutions/development.json` (records) and `src/lib/institutions/development_derived.json` (derived). The
-research record in this folder stays the source the admitted copy must match. Presentation work starts only after the
-owner approves item C in [admission_proposal.json](admission_proposal.json). Every UI file change needs the exact-hash
-amendment first.
+Status: **admitted** on 2026-12-03 (item A, "批准纳入制度发展记录"); **presentation approved in principle** on 2026-12-03
+(item C, "批准展示"). The admitted files are `src/lib/institutions/development.json` (records) and
+`src/lib/institutions/development_derived.json` (derived). The research record in this folder stays the source the
+admitted copy must match. Codex implements section 3 inside the existing institutions surfaces, reading these files from
+the bundle; no new dashboard and no public mirror (item B is undecided). Every new or changed UI file needs an exact-hash
+`ui_governance_amendments` record approved by the owner before merge; merge and deployment need separate owner
+instructions.
 
 ## 1. What exists
 
