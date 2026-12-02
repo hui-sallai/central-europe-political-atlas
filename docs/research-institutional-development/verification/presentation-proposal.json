@@ -1,0 +1,65 @@
+{
+  "status": "pending_owner_approval",
+  "production_baseline": "94451ab07d0a1937659b48fafddcb0e801352fbb",
+  "research_baseline": "16c7e0b66844e6e41ac808b3f4395d9dd19b9d7c",
+  "candidate_commit": "fef965ea29e73868f46161bc55e4781575903134",
+  "branch": "research/codex-institutional-development",
+  "presentation": {
+    "amendment_id": "codex-institutional-development-presentation",
+    "baseline": "16c7e0b66844e6e41ac808b3f4395d9dd19b9d7c",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/HistoricalInstitutions.tsx",
+        "sha256": "0ae1e37c3bd4c63af93cac80cdd5aece7cdbd4aa5ff5dee05c54b3ac5523a025",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/InstitutionComparison.tsx",
+        "sha256": "e4f67b029eb533726c36038148c11f5b8f72bc09f7cca57edc21839f03e87901",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/InstitutionalHistory.tsx",
+        "sha256": "eba4c1cc34665f2cf0d77e9dda9211e8af2cfc59ed6b29d1db7615495a7c4503",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/InstitutionalTimeline.tsx",
+        "sha256": "fdc9dc4fa86a4ae39644eed574205cb6d4b169f52e58e9d2ad786f804107b415",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalBallotExplorer.tsx",
+        "sha256": "07b3c838a302b7632e8e8c4ef0ea4896524fe9f637d2a6a5931ab55a9001f264",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/institutionalDevelopment.ts",
+        "sha256": "61233ef0e5ba45140220f95c022db698830f290935e95d18590a3c59f9ef3445",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "governance_register": {
+    "path": "docs/legal-security/ui_governance_amendments.json",
+    "permitted_edit_if_approved": "Append the exact presentation amendment and record the owner decision."
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "before_sha256": "db5ca0bedc1ec5e21ca00e4eb8e248ae43976be53f879ea478d603e123f99d0a",
+    "proposed_sha256": "6d6ff0b82e42d3f0cc78302a44bfd1619424bcd22dd6967a2313deeebbd91c27",
+    "unique_approved_paths_before": 301,
+    "unique_approved_paths_if_authorized": 304
+  },
+  "screenshots": {
+    "scope": "Existing baselines and tolerances are retained.",
+    "existing_max_diff_pixel_ratio": 0.01,
+    "files": []
+  },
+  "release_decision": "If authorized, merge the reviewed integration and deploy through the normal production workflow."
+}
