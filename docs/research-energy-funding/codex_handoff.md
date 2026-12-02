@@ -1,6 +1,7 @@
 # Codex handoff: energy dependency and EU funding (integration into existing surfaces only)
 
-**Status:** not yet admitted. Implement only after the owner approves `admission_proposal.json` (A+B+C).
+**Status (2026-12-02):** both stores are admitted (runs `eurostat-energy-20261202`, `eu-funding-20261202`). The public
+mirror (item B) and the presentation (item C) are **not approved**; nothing here may be implemented until the owner approves item C.
 
 **Data.** Runtime code reads only the admitted stores:
 - `src/data/energy/energy_observations.json`

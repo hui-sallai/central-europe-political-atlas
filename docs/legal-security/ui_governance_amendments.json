@@ -6174,6 +6174,25 @@
       "created_at": "2026-12-02",
       "approved_by": "Owner replied “提交部署” to the consolidated PR #18 proposal for eleven presentation hashes, the 287 to 293 count, two mobile baselines and release.",
       "proposal_sha256": "0a61cc43b03564c5fb265f5b85073f80d928f27fd2dfc2d59461eed2c3eda552"
+    },
+    {
+      "amendment_id": "energy-funding-refresh-history-summary-2026-12-02",
+      "baseline": "9dcf208514a45157cc06aec0b23103b3d3cf17be",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/lib/refreshProvenance.ts",
+          "sha256": "17c1c75b2dc834c3d89bc202def8a1d517aad6538c87150b7d4e436f3e241985",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "approved_by": "Owner chat approval 2026-12-02 of this exact hash: the /data refresh history summarises the admitted energy (eurostat-energy-20261202) and EU-funding (eu-funding-20261202) runs by store totals instead of listing their 6,143 and 2,277 series, labelled annual and annual / reporting cycle. Presentation of the energy and funding data itself is not approved.",
+      "created_at": "2026-12-02"
     }
   ]
 }

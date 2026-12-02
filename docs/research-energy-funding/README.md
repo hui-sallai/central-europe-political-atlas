@@ -1,7 +1,16 @@
 # Energy dependency and EU funding — core research (2026-12-02)
 
-**Status:** staged, **not admitted**. Nothing under `src/data/**` or `public/research-data/**` is written by this branch.
-Admission, mirroring and presentation are requested together in `admission_proposal.json`.
+**Status:** both stores **admitted 2026-12-02** (owner: "批准纳入候选数据库", item A of
+[`admission_proposal.json`](admission_proposal.json)) through the official refresh pipeline.
+
+| Run | Admitted files | Ledger |
+|---|---|---|
+| `eurostat-energy-20261202` | `src/data/energy/energy_observations.json` (`71ef601f…`), `energy_manifest.json` (`1c4b60f1…`) | entry 14 |
+| `eu-funding-20261202` | `src/data/eu-funding/eu_funding_observations.json` (`9f270f67…`), `eu_funding_manifest.json` (`61bbdac6…`) | entry 15 |
+
+- **Checks:** `node scripts/energy-funding-research/refresh-admission-energy.mjs --check-admitted` and
+  `node scripts/energy-funding-research/refresh-admission-funding.mjs --check-admitted`.
+- **Not approved:** the public mirror (item B) and the presentation (item C). Nothing under `public/research-data/**` is written.
 
 Baseline: `df1b524` (accepted release). The branch closes the open energy-mix, gas-by-supplier, cohesion-payment,
 RRF-disbursement and IPA items recorded in `docs/research-themes/development_backlog.json` (B) and in

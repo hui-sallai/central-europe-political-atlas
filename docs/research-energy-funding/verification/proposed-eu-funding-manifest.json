@@ -1,0 +1,317 @@
+{
+  "schema_version": "atlas-eu-funding-manifest-v1",
+  "unit": "eu-funding",
+  "first_run": "eu-funding-20261202",
+  "descriptive_only": true,
+  "research_snapshot": "9dcf208514a45157cc06aec0b23103b3d3cf17be",
+  "source_manifests": [
+    {
+      "path": "docs/research-energy-funding/raw/cohesion/manifest.json",
+      "sha256": "a2ea2c24edb4a57fc9d8f79af415604cb9a97a52b9e2273c5a439e7606b65562"
+    },
+    {
+      "path": "docs/research-energy-funding/raw/eurostat/manifest.json",
+      "sha256": "655dd07de1fe93adf0f5dacf176621afcd8732e517e2a1e2fcac28942f29967e"
+    },
+    {
+      "path": "docs/research-energy-funding/ipa_serbia_records.json",
+      "sha256": "3f05ebdba9ba1f33ebc3857f9d2603a03fc71025290739ec1db2b8e71c91d9af"
+    }
+  ],
+  "normalized_store": {
+    "path": "src/data/eu-funding/eu_funding_observations.json",
+    "sha256": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
+    "bytes": 664444,
+    "cells": 16281,
+    "series": 2277,
+    "note": "Immutable admitted bytes. The internal status field keeps its research-stage value; admission is recorded by the register and the ledger."
+  },
+  "admission_authority": {
+    "register": "docs/legal-security/data_refresh_amendments.json",
+    "ledger": "src/data/data-refresh/refresh_ledger.jsonl",
+    "proposal": "docs/research-energy-funding/admission_proposal.json",
+    "note": "Admission requires the owner-approved exact hashes and the linked apply receipt."
+  },
+  "public_mirror": "not approved (item B of the proposal; separate owner decision)",
+  "presentation": "not approved (item C of the proposal; see docs/research-energy-funding/codex_handoff.md)",
+  "disclosure": {
+    "en": "Sources: Eurostat energy statistics (nrg_bal_c, nrg_bal_peh, nrg_ind_ren, nrg_ind_id, nrg_ti_gas, nrg_ind_ei) and government finance statistics (gov_rrf_fa, gov_rrf_use); European Commission Cohesion Open Data Platform (CC0); European Commission, Revised Indicative Strategy Paper for Serbia 2014-2020, C(2018) 5064. Accessed 2026-12-02. Shares beyond the published percentages are Atlas calculations; labels are the Atlas's translation. The publishers bear no responsibility for them.",
+    "zh-CN": "来源：Eurostat 能源统计（nrg_bal_c、nrg_bal_peh、nrg_ind_ren、nrg_ind_id、nrg_ti_gas、nrg_ind_ei）及政府财政统计（gov_rrf_fa、gov_rrf_use）；European Commission Cohesion Open Data Platform（CC0）；European Commission《塞尔维亚指示性战略文件（2014–2020）修订版》C(2018) 5064。访问日期 2026-12-02。除官方公布的百分比外，其余比例为本站计算，中文译名为本站翻译；发布机构对此不承担责任。"
+  },
+  "data_type": "eu_funding_stages",
+  "excluded_from_admission": [
+    "the 27 document-level funding-stage records of the thematic layer: unchanged, separate layer",
+    "Commission RRF payment decisions, pre-accession funds before accession, IPA III envelopes and Serbia's IPA payments: not acquired",
+    "all derived results (payment, selection and declared rates): computed, never stored as observations"
+  ],
+  "source_conditions": {
+    "cohesion": {
+      "publisher": "European Commission (Cohesion Open Data Platform)",
+      "registry_record": "src-cohesion-open-data (NEW on this branch; CC0 1.0 / public domain per dataset metadata; review_status verified)",
+      "licence": "CC0 1.0 / public domain per dataset metadata",
+      "evidence": "docs/research-energy-funding/raw/cohesion/licence_evidence.json"
+    },
+    "eurostat": {
+      "publisher": "Eurostat",
+      "registry_record": "src-eurostat (cleared_with_conditions; unchanged)",
+      "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    "ipa": {
+      "publisher": "European Commission",
+      "registry_record": "src-commission-enlargement-ipa (NEW on this branch; Commission reuse policy; documented)",
+      "terms_url": "https://commission.europa.eu/legal-notice_en",
+      "raw_retention": "PDF not retained; figures and SHA-256 only"
+    },
+    "modifications": "The Atlas aggregated published cohesion rows by country, fund, programme period and year (server-side sums), selected published Eurostat cells and transcribed one published table. The publishers bear no responsibility for the Atlas calculations or translations."
+  },
+  "semantics": {
+    "stages": "Allocation (planned EU amounts), project selection (eligible cost of selected operations), declared expenditure, EU payments, RRF receipts recorded by general government and RRF uses are separate stages. They are never summed or netted against each other; cumulative and annual series are never mixed; programme periods are never summed.",
+    "serbia": "Serbia is not a Member State: it has no cohesion or RRF series. Its IPA II indicative allocations and its Interreg IPA programme allocations are separate instruments; Interreg amounts belong to programmes shared with a Member State and are not Serbia's share.",
+    "comparison_rule": "Compare or sum series only when stage, basis, programme_period, unit and source are all equal; funds may be summed within that key.",
+    "bases": "annual_flow, cumulative_at_year_end, position_at_reporting_cycle (YYYY-MM), stock_at_year_end, ratio, period_total (2014-2020).",
+    "eligible_cost": "2014-2020 implementation decided and spent amounts are total eligible cost (EU plus national); the planned amount is EU only.",
+    "historic_payments": "Annual payments 1989-2022 are regionalised programme payments and include EAFRD, EMFF and FEAD; they are a different basis from the cumulative 2014-2020 payments and are never spliced.",
+    "missing": "Unpublished cells are null and stay absent; nothing is zero-filled. Published zeros are kept as zeros."
+  },
+  "sources": [
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:tc55-7ysv",
+      "query_id": "hist_payments",
+      "title": "Historic EU payments annual timeseries - regionalised and modelled",
+      "url": "https://cohesiondata.ec.europa.eu/resource/tc55-7ysv.json?%24select=country%2Cfund%2Cprogramming_period%2Cyear%2Csum%28eu_payment_annual%29+as+eu_payment_annual&%24where=country+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=country%2Cfund%2Cprogramming_period%2Cyear&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:29.235Z",
+      "dataset_updated_at": "Thu, 07 Mar 2024 10:09:34 GMT",
+      "sha256": "3ef719fdce04dbcc456e4b4d53c2c315e50b8162907faf6fc34318ca42c9425e",
+      "rows": 1261
+    },
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:gayr-92qh",
+      "query_id": "p2014_payments",
+      "title": "ESIF 2014-2020 EU payments (daily update) timeseries",
+      "url": "https://cohesiondata.ec.europa.eu/resource/gayr-92qh.json?%24select=ms%2Cfund%2Cyear%2Csum%28net_planned_eu_amount%29+as+net_planned_eu_amount%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:31.595Z",
+      "dataset_updated_at": "Wed, 02 Dec 2026 07:19:51 GMT",
+      "sha256": "6a9f74c11d4f763e68ff211cd515b1a0d1994d622e6b6c97041337561dc1556f",
+      "rows": 923
+    },
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:99js-gm52",
+      "query_id": "p2014_implementation",
+      "title": "ESIF 2014-2020 Finance Implementation Details",
+      "url": "https://cohesiondata.ec.europa.eu/resource/99js-gm52.json?%24select=ms%2Cfund%2Cyear%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligible_cost%29+as+total_eligible_cost%2Csum%28total_eligible_expenditure%29+as+total_eligible_expenditure&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:34.476Z",
+      "dataset_updated_at": "Wed, 02 Dec 2026 07:18:52 GMT",
+      "sha256": "fde1c5a3feef61a7b2afd6f9690a5e795ed50f68351ecf211e8ed67a273b1266",
+      "rows": 500
+    },
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:pbbz-hmfu",
+      "query_id": "p2021_payments",
+      "title": "2021-2027 EU payment details (timeseries)",
+      "url": "https://cohesiondata.ec.europa.eu/resource/pbbz-hmfu.json?%24select=ms%2Cfund%2Cyear%2Csum%28init_plan_eu_amt_1_adoption%29+as+init_plan_eu_amt_1_adoption%2Csum%28actual_plan_eu_amt_latest_adop%29+as+actual_plan_eu_amt_latest_adop%2Csum%28net_pre_financing%29+as+net_pre_financing%2Csum%28net_interim_payments%29+as+net_interim_payments%2Csum%28total_net_payments%29+as+total_net_payments&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29&%24group=ms%2Cfund%2Cyear&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:36.717Z",
+      "dataset_updated_at": "Wed, 02 Dec 2026 06:50:08 GMT",
+      "sha256": "3f85a6ef91efd8394abd6dc03234ec8e14e27c87e6f029a1c6b32adc6ee07f26",
+      "rows": 385
+    },
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:3git-md5z",
+      "query_id": "p2021_implementation",
+      "title": "2021-2027 Finances Detailed Planned vs Implemented (timeseries)",
+      "url": "https://cohesiondata.ec.europa.eu/resource/3git-md5z.json?%24select=ms%2Cfund%2Cdimension_type%2Ctod_cycle%2Csum%28eu_amount%29+as+eu_amount%2Csum%28total_amount%29+as+total_amount%2Csum%28total_eligiblecost_of_selectedoperations%29+as+decided_total%2Csum%28eueligible_costs_decided_selectednotional%29+as+decided_eu_notional%2Csum%28totalspendeligibleexpenditure_declared%29+as+spent_total%2Csum%28euspendshare_eligexpendituredeclarednotional%29+as+spent_eu_notional&%24where=ms+in%28%27DE%27%2C%27AT%27%2C%27PL%27%2C%27CZ%27%2C%27SK%27%2C%27HU%27%2C%27SI%27%2C%27HR%27%2C%27RO%27%29+and+fund_family%3D%27Cohesion%27&%24group=ms%2Cfund%2Cdimension_type%2Ctod_cycle&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:38.991Z",
+      "dataset_updated_at": "Wed, 02 Dec 2026 07:25:38 GMT",
+      "sha256": "c74dc5660c091536753a6a35f1ccdf7ce5991d73de29dd09b606e82fb28b1ca0",
+      "rows": 272
+    },
+    {
+      "layer": "cohesion",
+      "dataset": "cohesion:njgb-mwca",
+      "query_id": "interreg_2021_allocations",
+      "title": "2021-2027 Interreg Funds (ERDF-IPA-NDICI) allocation by programme",
+      "url": "https://cohesiondata.ec.europa.eu/resource/njgb-mwca.json?%24select=cci%2Cprogramme_short_name%2Cprogramme_name%2Cfund%2Cstrand%2Cyear%2Ceu_allocation&%24limit=50000",
+      "retrieved_at": "2026-12-02T13:47:41.248Z",
+      "dataset_updated_at": "Thu, 04 Aug 2022 10:28:29 GMT",
+      "sha256": "602aa1be243eabdd80fe5b31b03c13aa4a371e9c4b02779d5ef6daa18a1029c6",
+      "rows": 775
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=DE",
+      "retrieved_at": "2026-12-02T13:48:07.680Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "f4cc8b4f069812e1dc6a5a422d5916d747fb05b607f9d6e7839c829180f290d5",
+      "cells": 348
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=AT",
+      "retrieved_at": "2026-12-02T13:48:09.301Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "522c81c618982a9c450e8c62d863ce0d71b8dd490d59c230147bfd7c56926da6",
+      "cells": 336
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=PL",
+      "retrieved_at": "2026-12-02T13:48:10.882Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "e447ffef2d3451d34cb007cbf8b48e758b56fa03657d0491d63df8982f027da7",
+      "cells": 396
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=CZ",
+      "retrieved_at": "2026-12-02T13:48:12.450Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "6a96351efe15a8f8758dbec58cc24274adb269069696a87546be51747758d427",
+      "cells": 372
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=SK",
+      "retrieved_at": "2026-12-02T13:48:14.030Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "330f43940c02365c508b86e0767e9f6c6ca09366e5b7c0a53a721795f8ed9974",
+      "cells": 330
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=HU",
+      "retrieved_at": "2026-12-02T13:48:15.608Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "0a358573e912dce7b711538f0a342c144fa5bc7af2bb327e3da007f16d22f1da",
+      "cells": 372
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=SI",
+      "retrieved_at": "2026-12-02T13:48:17.192Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "0961966cd876032517581827e7b3ac996fe256bcca044bf466d4a93ad15f7f82",
+      "cells": 396
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=HR",
+      "retrieved_at": "2026-12-02T13:48:18.803Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "6bbd665092fb56588aaa0bc7124f09b863d6dd21d9cf00f961efb874fcd85986",
+      "cells": 402
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_fa:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_fa?lang=EN&geo=RO",
+      "retrieved_at": "2026-12-02T13:48:20.377Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "26496be70736f40e7574c2980c0b96e3d34daa877b297e728c274f4efa1252f9",
+      "cells": 402
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:DE",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=DE",
+      "retrieved_at": "2026-12-02T13:48:21.978Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "e62f61dea3c38e22ba7d7beb634fb808323d822b5d00a8ab9e1a1b428b045caf",
+      "cells": 231
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:AT",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=AT",
+      "retrieved_at": "2026-12-02T13:48:23.566Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "6dfcc9365fcfbb248dda8481b6e3aad223f014d37265d6888dd869a144a23512",
+      "cells": 219
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:PL",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=PL",
+      "retrieved_at": "2026-12-02T13:48:25.152Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "802d95c6796297b87b85c7f07412a6cdbe903eb57b0a125e79af058e9d192fe5",
+      "cells": 294
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:CZ",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=CZ",
+      "retrieved_at": "2026-12-02T13:48:26.739Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "426b0ce5affb4422744112a4fbe300570517ce04f59950a8022f7074bb7f4301",
+      "cells": 237
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:SK",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=SK",
+      "retrieved_at": "2026-12-02T13:48:28.317Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "d8c5ff63427e6c2fbba266708568f44b625f8a4e1cb7b1148bac7ea81ce2bc3f",
+      "cells": 225
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:HU",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=HU",
+      "retrieved_at": "2026-12-02T13:48:30.005Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "7b0659181fa5cbe7d36842be25f5a4492e747e0e2a99f122e6b3a0e1f3edb2bc",
+      "cells": 303
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:SI",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=SI",
+      "retrieved_at": "2026-12-02T13:48:31.651Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "f2b59a845c3e49c8b2480891f34a5b20b7867ca3301ffd1ecf34f6e974fcc8a0",
+      "cells": 294
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:HR",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=HR",
+      "retrieved_at": "2026-12-02T13:48:33.255Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "b7d1ac1ef94ebd79b0fb6e90fba5e5bd47c45dee9e1530e06c7888b53b678246",
+      "cells": 300
+    },
+    {
+      "layer": "eurostat_rrf",
+      "dataset": "gov_rrf_use:RO",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_rrf_use?lang=EN&geo=RO",
+      "retrieved_at": "2026-12-02T13:48:34.844Z",
+      "dataset_updated_at": "2026-11-10T11:00:00+0100",
+      "sha256": "377c8fe4c01bd92b9212e8acdcc4a24cdbf4ae828333512a38081de5aa4b54a5",
+      "cells": 255
+    },
+    {
+      "layer": "ipa_serbia",
+      "dataset": "commission:ipa2-isp-serbia",
+      "title": "Revised Indicative Strategy Paper for Serbia (2014-2020), Annex to Commission Implementing Decision C(2018) 5064 final of 10.8.2018",
+      "table": "Annex 1: Indicative allocations (million EUR) per policy areas and sectors",
+      "url": "https://enlargement.ec.europa.eu/document/download/a8cc71ff-9522-4b9f-b41c-d8ec09501345_en?filename=20180817-revised-indicative-strategy-paper-2014-2020-for-serbia.pdf",
+      "retrieved_at": "2026-12-02",
+      "dataset_updated_at": null,
+      "sha256": "81ff6b7c5ab22f014dc752cf5ac417e2d44c8b0ec54a83e4e05d5ebab301ad53",
+      "note": "manual reading on the registered host; the first request returned HTTP 429 and one later retry succeeded"
+    }
+  ]
+}

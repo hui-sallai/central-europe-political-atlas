@@ -8,8 +8,28 @@
 import { firstIngestionPaths } from "../fats-research/refresh-admission.mjs";
 import { firstIngestionPaths as tradeFirstIngestionPaths } from "../trade-structure-research/refresh-admission.mjs";
 import { firstIngestionPaths as gvcFirstIngestionPaths } from "../gvc-research/refresh-admission.mjs";
+import { firstIngestionPaths as energyFirstIngestionPaths } from "../energy-funding-research/refresh-admission-energy.mjs";
+import { firstIngestionPaths as fundingFirstIngestionPaths } from "../energy-funding-research/refresh-admission-funding.mjs";
 
 export const UNITS = {
+  // Owner approval 2026-12-02 ("批准纳入候选数据库", docs/research-energy-funding/admission_proposal.json item A): the bounded
+  // energy and EU-funding candidates as two new descriptive stores. One offline first ingestion each from the hash-pinned archive.
+  "eurostat-energy": {
+    label: "Eurostat energy statistics (balances, electricity mix, renewables, import dependency, gas imports by origin, intensity), annual", family: "Eurostat",
+    command: ["node", "scripts/energy-funding-research/refresh-admission-energy.mjs"], offline: { flag: "--offline" },
+    stores: [{ path: "src/data/energy/energy_observations.json", kind: "energy_balance" }],
+    manifest: "src/data/energy/energy_manifest.json", writeSet: energyFirstIngestionPaths, modelLinked: [],
+    validators: ["node scripts/energy-funding-research/refresh-admission-energy.mjs --check-present"],
+    note: "One bounded, offline first ingestion. No live or automatic refresh, public mirror or presentation is authorized.",
+  },
+  "eu-funding": {
+    label: "EU funding stages (cohesion allocations, selection, expenditure and payments; Eurostat RRF receipts and uses; Serbia IPA II)", family: "European Commission / Eurostat",
+    command: ["node", "scripts/energy-funding-research/refresh-admission-funding.mjs"], offline: { flag: "--offline" },
+    stores: [{ path: "src/data/eu-funding/eu_funding_observations.json", kind: "eu_funding_stages" }],
+    manifest: "src/data/eu-funding/eu_funding_manifest.json", writeSet: fundingFirstIngestionPaths, modelLinked: [],
+    validators: ["node scripts/energy-funding-research/refresh-admission-funding.mjs --check-present"],
+    note: "One bounded, offline first ingestion. No live or automatic refresh, public mirror or presentation is authorized.",
+  },
   // Owner approval 2026-12-02 ("批准纳入候选数据库", docs/research-gvc/admission_proposal.json item A): the bounded FIGARO
   // value-added candidate as a new descriptive store. One offline first ingestion from the hash-pinned research archive.
   "eurostat-figaro-gvc": {
@@ -176,6 +196,8 @@ export const MODES = {
   "eurostat-fats": ["eurostat-fats"],
   "eurostat-comext-products": ["eurostat-comext-products"],
   "eurostat-figaro-gvc": ["eurostat-figaro-gvc"],
+  "eurostat-energy": ["eurostat-energy"],
+  "eu-funding": ["eu-funding"],
   "all-descriptive": ["eurostat-high-frequency", "macro-drivers", "serbia-sors", "annual-history", "single-vintage-reference", "eurostat-fdi", "monthly-history", "regional-history"],
 };
 

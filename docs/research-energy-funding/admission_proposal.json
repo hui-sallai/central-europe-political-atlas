@@ -1,8 +1,8 @@
 {
  "schema_version": "atlas-energy-funding-admission-proposal-v1",
- "status": "proposal_awaiting_owner_decision",
+ "status": "owner_approved_admitted_item_A",
  "prepared_on": "2026-12-02",
- "authorizes_nothing": "This file is a proposal. Nothing is admitted, mirrored or presented until the owner approves; merge and deployment are separate decisions.",
+ "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission of both stores) on 2026-12-02; see `decision`. Items B (public mirror) and C (presentation) remain unapproved.",
  "single_decision": "Per the 2026-12-02 brief, data admission (A), public mirror (B) and presentation (C) for both layers are requested together. One approval covers A, B and C at the exact hashes produced by the admission run; any deviation needs a new decision.",
  "units": [
   {
@@ -109,5 +109,36 @@
   "political-source-closure:validate --checkpoint",
   "eslint on the new scripts"
  ],
- "decision": null
+ "decision": {
+  "approved_on": "2026-12-02",
+  "instruction": "批准纳入候选数据库",
+  "scope": "item A only, two runs through the official plan/apply pipeline",
+  "runs": [
+   {
+    "run_id": "eurostat-energy-20261202",
+    "ledger_entry": 14,
+    "files": {
+     "src/data/energy/energy_observations.json": "71ef601f1e4ac63af7499b0fd8721d7a6309e9f86ebd86668474e24a786f78d0",
+     "src/data/energy/energy_manifest.json": "1c4b60f17c5d4d409e09cbed3542f8ed1947e8407df10df5c83b8d46d708ead0"
+    },
+    "plan_sha256": "6b3349d08554f49ea09bf477f9f0ece2d5a7a6628ffe7b4850359408dd15670b",
+    "ledger_at_admission": "620c9978aaacab4a5d3a856e5a51fc5e56833de32fd8392acc657bf1ca0b4558"
+   },
+   {
+    "run_id": "eu-funding-20261202",
+    "ledger_entry": 15,
+    "files": {
+     "src/data/eu-funding/eu_funding_observations.json": "9f270f675fa6692e98811f094044cf825c397bad441afca70e709ac770118c38",
+     "src/data/eu-funding/eu_funding_manifest.json": "61bbdac6f2aa8c92ee0738e8f6d9ab2524338e6e60b22e2375462623e942d00b"
+    },
+    "plan_sha256": "d6471568808b54824ce319f6a7a12c5e05296b39311aa79f7c3bd9f3939032e4",
+    "ledger_at_admission": "ac8caef704345d1fd3686bba892249d6b38b723dfe48417be15e3c5f94502a22"
+   }
+  ],
+  "process_note": "A first local eu-funding apply (manifest text named a thematic-layer path) was rolled back before any commit, the manifest text corrected and the run re-planned and re-applied; only the final run is in the ledger.",
+  "not_approved": [
+   "B_public_mirror",
+   "C_presentation"
+  ]
+ }
 }

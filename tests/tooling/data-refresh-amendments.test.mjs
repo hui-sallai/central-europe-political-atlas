@@ -70,6 +70,19 @@ test('the approved runs pin exactly their files at their current hashes and matc
     ['gvc_value_added',35691,535365,0,0],
   );
   assert.deepEqual(DATA_REFRESH_RUNS[gvc.run_id].paths.filter((p) => !newPathAllowed(gvc.run_id, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
+  // 2026-12-02: first ingestion of the bounded energy and EU-funding candidates (owner approval of item A of
+  // docs/research-energy-funding/admission_proposal.json): exactly each store and its manifest; raw responses stay archived in docs/.
+  for (const [run, unit, dir, store, kind, series, cells] of [
+    ['eurostat-energy-20261202', 'eurostat-energy', 'src/data/energy/', 'energy_observations.json', 'energy_balance', 6143, 212849],
+    ['eu-funding-20261202', 'eu-funding', 'src/data/eu-funding/', 'eu_funding_observations.json', 'eu_funding_stages', 2277, 16281],
+  ]) {
+    const e = ledger.find((x) => x.run_id === run);
+    assert.deepEqual(e.units.map((u) => u.unit), [unit]);
+    assert.deepEqual(e.units[0].files.map((f) => f.file).sort(), [dir + store, dir + store.replace('observations', 'manifest')].sort());
+    assert.ok(e.units[0].files.every((f) => f.change === 'added'));
+    assert.deepEqual(['kind','series','new_observations','revisions','deletions'].map((k) => e.units[0].stores[0][k]), [kind, series, cells, 0, 0]);
+    assert.deepEqual(DATA_REFRESH_RUNS[run].paths.filter((p) => !newPathAllowed(run, p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
+  }
   assert.deepEqual(DATA_REFRESH_RUNS['eurostat-fdi-20261128'].paths.filter((p) => !newPathAllowed('eurostat-fdi-20261128', p)), ['src/data/data-refresh/refresh_ledger.jsonl']);
   assert.deepEqual(DATA_REFRESH_RUNS['single-vintage-reference-20261116'].paths.filter((p) => newPathAllowed('single-vintage-reference-20261116', p)), ['public/research-data/annual_single_vintage_reference.json', 'src/data/historical/annual_single_vintage_reference.json']);
   assert.deepEqual(DATA_REFRESH_RUNS['serbia-mfin-20261115'].paths.filter((p) => newPathAllowed('serbia-mfin-20261115', p)), ['public/research-data/serbia/serbia_public_finance_mfin.json', 'src/data/serbia/raw/mfin_bilten_2026_08_table1.extract.json', 'src/data/serbia/serbia_public_finance_mfin.json']);
@@ -129,7 +142,15 @@ test('historical recovery: new files only within the declared scope, at exact ha
   const { added } = approvedDataRefreshFiles(records());
   assert.ok(added.size > 0);
   const fatsRun = 'eurostat-fats-20261130', tradeRun = 'eurostat-comext-products-20261201', gvcRun = 'eurostat-figaro-gvc-20261202';
+  const energyRun = 'eurostat-energy-20261202', fundingRun = 'eu-funding-20261202';
   for (const [p] of added) {
+    for (const [run, dir] of [[energyRun, 'src/data/energy/'], [fundingRun, 'src/data/eu-funding/']]) {
+      if (p.startsWith(dir)) {
+        assert.ok(DATA_REFRESH_RUNS[run].paths.includes(p) && newPathAllowed(run, p), p);
+        for (const other of [rec.run_id, fatsRun, tradeRun, gvcRun, energyRun, fundingRun].filter((o) => o !== run)) assert.equal(newPathAllowed(other, p), false, `${other} cannot create ${dir}`);
+      } else assert.equal(newPathAllowed(run, p), false, `${run} cannot create other approved data`);
+    }
+    if (p.startsWith('src/data/energy/') || p.startsWith('src/data/eu-funding/')) continue;
     if (!p.startsWith('src/data/gvc/')) assert.equal(newPathAllowed(gvcRun, p), false, 'GVC cannot create other approved data');
     if (p.startsWith('src/data/gvc/')) {
       assert.ok(DATA_REFRESH_RUNS[gvcRun].paths.includes(p) && newPathAllowed(gvcRun, p), p);
@@ -150,6 +171,8 @@ test('historical recovery: new files only within the declared scope, at exact ha
   }
   for (const outside of ['public/research-data/trade_product_observations.json', 'src/data/trade/raw/x.json', 'src/data/network/x.json']) assert.equal(newPathAllowed(tradeRun, outside), false, outside);
   for (const outside of ['public/research-data/gvc_figaro_observations.json', 'src/data/gvc/raw/x.json', 'src/data/gvc/other.json', 'src/data/trade/x.json']) assert.equal(newPathAllowed(gvcRun, outside), false, outside);
+  for (const outside of ['public/research-data/energy_observations.json', 'src/data/energy/raw/x.json', 'src/data/energy/other.json', 'src/data/eu-funding/eu_funding_observations.json']) assert.equal(newPathAllowed(energyRun, outside), false, outside);
+  for (const outside of ['public/research-data/eu_funding_observations.json', 'src/data/eu-funding/raw/x.json', 'src/data/eu-funding/other.json', 'src/data/energy/energy_observations.json']) assert.equal(newPathAllowed(fundingRun, outside), false, outside);
   const newFile = [...added.keys()][0], hash = added.get(newFile);
   const run = (file, h, recs = records()) => checkFrozenFiles({ baselineFiles: {}, currentFiles: [file], hashOf: () => h, amendments: [], dataRefreshes: recs });
   assert.equal(run(newFile, hash).ok, true);

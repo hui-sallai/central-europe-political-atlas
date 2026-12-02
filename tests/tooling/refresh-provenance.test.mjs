@@ -9,7 +9,7 @@ const {approvedRefreshHistory,seriesRefreshChanges,observationRefresh,addedPerio
 const {getRefreshManifest}=require('../../src/lib/refreshProvenance.server.ts');
 const ledger=fs.readFileSync('src/data/data-refresh/refresh_ledger.jsonl','utf8'),approvals=JSON.parse(fs.readFileSync('docs/legal-security/data_refresh_amendments.json')).refreshes;
 test('approved ledger projection reproduces run totals without exposing approval prose or local paths',()=>{
- const runs=approvedRefreshHistory(ledger,approvals);assert.equal(runs.length,10);const fdi=runs.find(r=>r.id==='eurostat-fdi-20261128');assert.equal(fdi.added,35707);assert.deepEqual(fdi.frequencies,['annual']);assert.equal(runs.find(r=>r.id==='single-vintage-reference-20261116').added,882);assert.equal(runs.find(r=>r.id==='historical-recovery-20261110').added,7799);const euro=runs.find(r=>r.id==='monthly-eurostat-20261019'),sors=runs.find(r=>r.id==='serbia-20261020');assert.equal(euro.added,39);assert.equal(euro.revised,252);assert.equal(sors.added,11);assert.equal(sors.revised,27);const sors2=runs.find(r=>r.id==='serbia-20261114');assert.equal(sors2.added,7);assert.equal(sors2.revised,65);
+ const runs=approvedRefreshHistory(ledger,approvals);assert.equal(runs.length,12);const fdi=runs.find(r=>r.id==='eurostat-fdi-20261128');assert.equal(fdi.added,35707);assert.deepEqual(fdi.frequencies,['annual']);assert.equal(runs.find(r=>r.id==='single-vintage-reference-20261116').added,882);assert.equal(runs.find(r=>r.id==='historical-recovery-20261110').added,7799);const euro=runs.find(r=>r.id==='monthly-eurostat-20261019'),sors=runs.find(r=>r.id==='serbia-20261020');assert.equal(euro.added,39);assert.equal(euro.revised,252);assert.equal(sors.added,11);assert.equal(sors.revised,27);const sors2=runs.find(r=>r.id==='serbia-20261114');assert.equal(sors2.added,7);assert.equal(sors2.revised,65);
  const fats=runs.find(r=>r.id==='eurostat-fats-20261130');
  assert.equal(fats.added,233362);assert.equal(fats.seriesCount,36277);assert.equal(fats.storeSeriesCount,38234);assert.deepEqual(fats.frequencies,['annual']);
  assert.deepEqual(fats.changes,[],'the compact general refresh history leaves FATS detail to its research view');
@@ -19,6 +19,9 @@ test('approved ledger projection reproduces run totals without exposing approval
  const gvc=runs.find(r=>r.id==='eurostat-figaro-gvc-20261202');
  assert.equal(gvc.added,535365);assert.equal(gvc.revised,0);assert.equal(gvc.seriesCount,35691);assert.equal(gvc.storeSeriesCount,35691);assert.deepEqual(gvc.frequencies,['annual']);
  assert.deepEqual(gvc.changes,[],'the compact general refresh history lists no per-series FIGARO detail');
+ const energy=runs.find(r=>r.id==='eurostat-energy-20261202'),funding=runs.find(r=>r.id==='eu-funding-20261202');
+ assert.equal(energy.added,212849);assert.equal(energy.revised,0);assert.equal(energy.storeSeriesCount,6143);assert.deepEqual(energy.frequencies,['annual']);assert.deepEqual(energy.changes,[]);
+ assert.equal(funding.added,16281);assert.equal(funding.revised,0);assert.equal(funding.storeSeriesCount,2277);assert.deepEqual(funding.frequencies,['annual / reporting cycle']);assert.deepEqual(funding.changes,[]);
  const text=JSON.stringify(runs);for(const privateField of ['src/data/','approved_by','owner_acceptance','plan_sha256','previous_git_blob','/Users/'])assert.equal(text.includes(privateField),false,privateField);
 });
 test('approval filtering fails closed for absent approval, wrong plan, rejected or wrong unit',()=>{

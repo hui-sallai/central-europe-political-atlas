@@ -324,6 +324,24 @@ export const DATA_REFRESH_RUNS = {
       'src/data/gvc/gvc_manifest.json',
     ],
   },
+  'eurostat-energy-20261202': {
+    approved_on: '2026-12-02', unit: 'eurostat-energy', allow_new_paths: true,
+    verification: 'eurostat-energy: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission-energy.mjs --check-admitted)',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/energy/energy_manifest.json',
+      'src/data/energy/energy_observations.json',
+    ],
+  },
+  'eu-funding-20261202': {
+    approved_on: '2026-12-02', unit: 'eu-funding', allow_new_paths: true,
+    verification: 'eu-funding: exact first-ingestion scope, hash-verified offline rebuild and chained receipt (refresh-admission-funding.mjs --check-admitted)',
+    paths: [
+      'src/data/data-refresh/refresh_ledger.jsonl',
+      'src/data/eu-funding/eu_funding_manifest.json',
+      'src/data/eu-funding/eu_funding_observations.json',
+    ],
+  },
 };
 // A run may add new files only if it declares allow_new_paths, and only within these descriptive locations., and only within these descriptive locations.
 export const NEW_PATH_SCOPE = [/^src\/data\/historical\/raw\/(annual|monthly|regional)\/full\/[^/*?[\]{}]+\.(json|csv)$/, /^src\/data\/data-coverage\/historical_recovery_inventory\.json$/, /^public\/research-data\/historical_recovery_inventory\.json$/,
@@ -337,6 +355,8 @@ export const newPathAllowed = (runId, file) => {
   if (runId === 'eurostat-fats-20261130') return file.startsWith('src/data/fats/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   if (runId === 'eurostat-comext-products-20261201') return file.startsWith('src/data/trade/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   if (runId === 'eurostat-figaro-gvc-20261202') return file.startsWith('src/data/gvc/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
+  if (runId === 'eurostat-energy-20261202') return file.startsWith('src/data/energy/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
+  if (runId === 'eu-funding-20261202') return file.startsWith('src/data/eu-funding/') && DATA_REFRESH_RUNS[runId].paths.includes(file);
   return Boolean(DATA_REFRESH_RUNS[runId]?.allow_new_paths) && NEW_PATH_SCOPE.some((re) => re.test(file));
 };
 const flags = ['formal_model_input_change_allowed', 'frozen_snapshot_change_allowed', 'political_data_change_allowed', 'model_change_allowed', 'research_gate_change_allowed', 'release_version_change_allowed'];

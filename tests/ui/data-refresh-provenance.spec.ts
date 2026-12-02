@@ -5,9 +5,9 @@ for(const prefix of ['', '/en']){
  const en=!!prefix;
  test(`approved refresh history, exact revisions and date distinctions ${prefix||'zh'}`,async({page})=>{
   await page.goto(`${prefix}/data/?tab=high_frequency&country=austria&indicator=hicp_monthly_index&from=2026&to=2026&history=0`,{waitUntil:'networkidle'});
-  await expect(page.locator('[data-refresh-history]')).toHaveCount(0);await page.locator('details.mt-8 > summary').click();const waiting=page.waitForEvent('download');await page.locator('[data-technical-provenance-export]').click();const manifest=JSON.parse(fs.readFileSync((await(await waiting).path())!,'utf8'));expect(manifest.runs).toHaveLength(10);
+  await expect(page.locator('[data-refresh-history]')).toHaveCount(0);await page.locator('details.mt-8 > summary').click();const waiting=page.waitForEvent('download');await page.locator('[data-technical-provenance-export]').click();const manifest=JSON.parse(fs.readFileSync((await(await waiting).path())!,'utf8'));expect(manifest.runs).toHaveLength(12);
   expect(manifest.runs.map((run: {id: string}) => run.id).sort()).toEqual([
-    'eurostat-comext-products-20261201', 'eurostat-fats-20261130', 'eurostat-fdi-20261128', 'eurostat-figaro-gvc-20261202', 'historical-recovery-20261110',
+    'eu-funding-20261202', 'eurostat-comext-products-20261201', 'eurostat-energy-20261202', 'eurostat-fats-20261130', 'eurostat-fdi-20261128', 'eurostat-figaro-gvc-20261202', 'historical-recovery-20261110',
     'monthly-eurostat-20261019', 'serbia-20261020', 'serbia-20261114', 'serbia-mfin-20261115',
     'single-vintage-reference-20261116',
   ]);
