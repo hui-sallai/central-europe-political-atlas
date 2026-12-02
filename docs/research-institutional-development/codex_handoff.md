@@ -4,7 +4,8 @@ Status: **admitted** on 2026-12-03 (item A, "批准纳入制度发展记录"); *
 (item C, "批准展示"). The admitted files are `src/lib/institutions/development.json` (records) and
 `src/lib/institutions/development_derived.json` (derived). The research record in this folder stays the source the
 admitted copy must match. Codex implements section 3 inside the existing institutions surfaces, reading these files from
-the bundle; no new dashboard and no public mirror (item B is undecided). Every new or changed UI file needs an exact-hash
+the bundle; no new dashboard and no public mirror (item B, "批准发布路径", approved 2026-12-03: the files ship with
+the bundle only). Every new or changed UI file needs an exact-hash
 `ui_governance_amendments` record approved by the owner before merge; merge and deployment need separate owner
 instructions.
 
