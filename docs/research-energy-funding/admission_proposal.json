@@ -1,8 +1,8 @@
 {
  "schema_version": "atlas-energy-funding-admission-proposal-v1",
- "status": "owner_approved_admitted_item_A_mirrored_item_B",
+ "status": "owner_approved_A_B_C",
  "prepared_on": "2026-12-02",
- "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A (data admission of both stores) on 2026-12-02 and item B (public mirror) on 2026-12-03; see `decision`. Item C (presentation) remains unapproved.",
+ "authorizes_nothing": "Historical note: before approval this file was a proposal only. The owner approved item A on 2026-12-02, item B on 2026-12-03 and item C on 2026-12-03; see `decision`. Merge and deployment need separate owner instructions.",
  "single_decision": "Per the 2026-12-02 brief, data admission (A), public mirror (B) and presentation (C) for both layers are requested together. One approval covers A, B and C at the exact hashes produced by the admission run; any deviation needs a new decision.",
  "units": [
   {
@@ -136,9 +136,7 @@
    }
   ],
   "process_note": "A first local eu-funding apply (manifest text named a thematic-layer path) was rolled back before any commit, the manifest text corrected and the run re-planned and re-applied; only the final run is in the ledger.",
-  "not_approved": [
-   "C_presentation"
-  ],
+  "not_approved": [],
   "mirror": {
    "approved_on": "2026-12-03",
    "instruction": "批准公开镜像",
@@ -150,6 +148,12 @@
    },
    "exporter_pin": "862b34c693da4bd254fc9605b4789914f931e01a294eeebb54fd37e0e2eab6cd",
    "zip": "not added"
+  },
+  "presentation": {
+   "approved_on": "2026-12-03",
+   "instruction": "批准展示",
+   "scope": "approved in principle; Codex implements from docs/research-energy-funding/codex_handoff.md (Data Explorer, country research profiles, energy_dependency_transition and eu_funding_development workspaces; no new dashboard)",
+   "condition": "every new or changed UI file needs an exact-hash ui_governance_amendments record approved by the owner before merge; merge and deployment need separate owner instructions"
   }
  }
 }
