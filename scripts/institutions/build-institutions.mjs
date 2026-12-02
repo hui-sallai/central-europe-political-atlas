@@ -5,6 +5,7 @@
 // Usage: node scripts/institutions/build-institutions.mjs            (validate and write election_links.json)
 //        node scripts/institutions/build-institutions.mjs --check    (validate; fail if election_links.json would change)
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -212,4 +213,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const links = JSON.parse(text);
   const summary = Object.fromEntries(Object.entries(registry.countries).map(([slug, c]) => [slug, { baseline: c.baseline_status, verified_fields: Object.values(c.fields).filter((f) => f.status === "verified").length, pending_fields: Object.values(c.fields).filter((f) => f.status === "pending").length, changes: c.changes.length, sources: c.sources.length, elections: links.elections.filter((e) => e.country === slug).length }]));
   console.log(JSON.stringify(summary, null, 1));
+  // The admitted institutional-development layer derives from these links, so it is checked or rebuilt with them.
+  // (A child process, because that builder imports this module.)
+  const dev = spawnSync(process.execPath, [path.join(root, "scripts/institutions/build-institutional-development.mjs"), ...(process.argv.includes("--check") ? ["--check"] : [])], { stdio: "inherit" });
+  if (dev.status !== 0) process.exit(1);
 }

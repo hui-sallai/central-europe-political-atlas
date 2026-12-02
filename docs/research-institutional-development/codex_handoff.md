@@ -1,16 +1,19 @@
 # Comparative institutional development — Codex handoff (2026-12-03)
 
-Status: **research candidate, not admitted**. Data lives under `docs/research-institutional-development/`. Nothing under
-`src/` has changed. Presentation work starts only after the owner approves items A and C in
-[admission_proposal.json](admission_proposal.json). Every UI file change needs the exact-hash amendment first.
+Status: **admitted** on 2026-12-03 (item A, "批准纳入制度发展记录"). The admitted files are
+`src/lib/institutions/development.json` (records) and `src/lib/institutions/development_derived.json` (derived). The
+research record in this folder stays the source the admitted copy must match. Presentation work starts only after the
+owner approves item C in [admission_proposal.json](admission_proposal.json). Every UI file change needs the exact-hash
+amendment first.
 
 ## 1. What exists
 
 | File | Role |
 |---|---|
-| `institutional_development_records.json` | 24 hand-authored records (HU 10, PL 14), 16 sources and 11 unresolved items |
-| `derived/institutional_development_derived.json` | Generated: `timelines`, `comparison`, `election_connections` and `coverage` |
-| `scripts/institutions/build-institutional-development.mjs` | Validator and builder (`--check` fails when the derived file is stale) |
+| `institutional_development_records.json` (this folder) | Research record: 24 hand-authored records (HU 10, PL 14), 16 sources and 11 unresolved items |
+| `src/lib/institutions/development.json` | Admitted copy (identical apart from `status` and `admission`) |
+| `src/lib/institutions/development_derived.json` | Generated: `timelines`, `comparison`, `election_connections` and `coverage` |
+| `scripts/institutions/build-institutional-development.mjs` | Validator and builder; `build-institutions.mjs [--check]` runs it after the election links |
 | `tests/tooling/institutional-development.test.mjs` | Focused tests |
 
 The builder reuses the admitted registry (`src/lib/institutions/countries/*.json`, 34 changes) and `election_links.json`

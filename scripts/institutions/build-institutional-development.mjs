@@ -1,8 +1,9 @@
-// Comparative institutional development (owner brief 2026-12-03). Validates the research records in
-// docs/research-institutional-development/institutional_development_records.json and derives, together with the admitted
+// Comparative institutional development (owner brief 2026-12-03; admitted by owner approval 2026-12-03, item A). Validates
+// the admitted records in src/lib/institutions/development.json (an exact copy of the research records in
+// docs/research-institutional-development/ apart from status and admission) and derives, together with the admitted
 // registry (src/lib/institutions) and its election links, the per-country timelines, the as-at-date comparison and the
-// election–period connections. Offline only: it reads repository files and never fetches. It writes only under
-// docs/research-institutional-development/derived/ and never touches src/.
+// election–period connections. Offline only: it reads repository files and never fetches. It writes only
+// src/lib/institutions/development_derived.json; build-institutions.mjs runs it after regenerating the election links.
 // Usage: node scripts/institutions/build-institutional-development.mjs           (validate and write the derived file)
 //        node scripts/institutions/build-institutional-development.mjs --check   (validate; fail if the derived file would change)
 import fs from "node:fs";
@@ -12,8 +13,9 @@ import { loadRegistry, storeContext, LINKS_PATH } from "./build-institutions.mjs
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
-export const RECORDS_PATH = "docs/research-institutional-development/institutional_development_records.json";
-export const DERIVED_PATH = "docs/research-institutional-development/derived/institutional_development_derived.json";
+export const RESEARCH_PATH = "docs/research-institutional-development/institutional_development_records.json";
+export const RECORDS_PATH = "src/lib/institutions/development.json";
+export const DERIVED_PATH = "src/lib/institutions/development_derived.json";
 export const COMPARISON_DATES = ["1990-06-30", "1993-12-31", "1996-12-31", "1999-12-31", "2004-05-01", "2008-12-31", "2012-06-30", "2018-12-31", "2026-12-01"];
 // Registry change dimensions grouped under the brief's research dimensions; the registry's own value is kept alongside.
 export const REGISTRY_DIMENSION = {
@@ -37,7 +39,7 @@ const dateOrNull = (v, where, problems) => { if (v !== null && !DATE.test(v ?? "
 export function validateResearch(doc, { countries, meta }, knownHosts) {
   const problems = [];
   if (doc.schema_version !== "institutional-development-v1") problems.push("schema_version");
-  if (doc.status !== "research_candidate_not_admitted") problems.push("status must stay research_candidate_not_admitted until admission");
+  if (doc.status !== "admitted" || doc.admission?.approved_on !== "2026-12-03") problems.push("status must be admitted with the 2026-12-03 approval");
   const dims = new Set(Object.keys(doc.dimensions));
   for (const [d, label] of Object.entries(doc.dimensions)) bilingual(label, `dimensions.${d}`, problems);
   for (const d of Object.values(REGISTRY_DIMENSION)) if (!dims.has(d)) problems.push(`registry dimension ${d} has no label`);
@@ -213,21 +215,28 @@ export function build() {
   const registry = loadRegistry();
   const doc = read(RECORDS_PATH);
   const problems = validateResearch(doc, registry, storeContext().knownHosts);
+  // The admitted copy must equal the research record except for status and admission.
+  const { status: _s, admission: _a, ...admitted } = doc;
+  const { status: _rs, ...research } = read(RESEARCH_PATH);
+  if (JSON.stringify(admitted) !== JSON.stringify(research)) problems.push(`${RECORDS_PATH} differs from ${RESEARCH_PATH} beyond status and admission`);
   return { problems, derived: problems.length ? null : derive(doc, registry, read(LINKS_PATH)) };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Returns an exit code; check=true only compares.
+export function runDevelopment(check) {
   const { problems, derived } = build();
-  if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+  if (problems.length) { console.error(problems.join("\n")); return 1; }
   const text = JSON.stringify(derived, null, 1) + "\n";
   const target = path.join(root, DERIVED_PATH);
-  if (process.argv.includes("--check")) {
+  if (check) {
     const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
-    if (current !== text) { console.error(`${DERIVED_PATH} is stale; run without --check`); process.exit(1); }
+    if (current !== text) { console.error(`${DERIVED_PATH} is stale; run node scripts/institutions/build-institutions.mjs`); return 1; }
     console.log("institutional development: records valid, derived file current");
   } else {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, text);
     console.log(`wrote ${DERIVED_PATH}`);
   }
+  return 0;
 }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(runDevelopment(process.argv.includes("--check")));

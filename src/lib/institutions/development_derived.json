@@ -1,11 +1,11 @@
 {
  "schema_version": "institutional-development-derived-v1",
  "generated_from": [
-  "docs/research-institutional-development/institutional_development_records.json",
+  "src/lib/institutions/development.json",
   "src/lib/institutions/countries/*.json",
   "src/lib/institutions/election_links.json"
  ],
- "status": "research_candidate_not_admitted",
+ "status": "admitted",
  "no_record_note": "'no_record' means no dated change in this dimension is recorded, not that no rule existed: constitution_in_force names the registry constitution in force on the date (its comparison fields describe its current text only), and last_admitted_election names the stored election-specific rule last applied.",
  "rule": "A record is in force on a date only from its documented entry-into-force date (or, when that is unknown, from the earliest dated official text attesting it) until its documented end. A change known only by its adoption or promulgation date is reported as adopted with an unknown entry date and is never treated as in force. Current rules are never applied to earlier dates.",
  "comparison_dates": [

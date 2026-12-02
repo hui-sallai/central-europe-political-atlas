@@ -1,5 +1,6 @@
-// Comparative institutional development (2026-12-03): research-record validation, date semantics, no retroactive
-// application, election–period connections and a current derived file.
+// Comparative institutional development (2026-12-03, admitted the same day as item A): record validation, date
+// semantics, no retroactive application, election–period connections, a current derived file and an admitted copy that
+// matches the research record.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,7 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { loadRegistry, storeContext } from "../../scripts/institutions/build-institutions.mjs";
-import { validateResearch, derive, stateOn, constitutionAt, RECORDS_PATH, DERIVED_PATH, REGISTRY_DIMENSION } from "../../scripts/institutions/build-institutional-development.mjs";
+import { validateResearch, derive, stateOn, constitutionAt, RECORDS_PATH, RESEARCH_PATH, DERIVED_PATH, REGISTRY_DIMENSION } from "../../scripts/institutions/build-institutional-development.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
@@ -19,7 +20,7 @@ const record = (id) => doc.records.find((r) => r.record_id === id);
 
 test("research records pass the validator and the derived file is current", () => {
   assert.deepEqual(validateResearch(doc, registry, knownHosts), []);
-  const run = spawnSync(process.execPath, ["scripts/institutions/build-institutional-development.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  const run = spawnSync(process.execPath, ["scripts/institutions/build-institutions.mjs", "--check"], { cwd: root, encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(derived, JSON.parse(JSON.stringify(derive(doc, registry, read("src/lib/institutions/election_links.json")))));
 });
@@ -33,7 +34,7 @@ test("validator rejects wrong date order, unregistered hosts, unverifiable claim
     (d) => { d.records[0].first_implementation = { status: "verified", date: "1989-12-01", event: { en: "x", zh: "某" }, note: null }; },
     (d) => { d.records[0].in_force_to_exclusive = "1989-01-01"; },
     (d) => { d.records[0].dimension = "democracy_score"; },
-    (d) => { d.status = "admitted"; },
+    (d) => { d.status = "research_candidate_not_admitted"; },
   ];
   for (const mutate of cases) {
     const copy = structuredClone(doc); mutate(copy);
@@ -86,7 +87,12 @@ test("coverage, scope and governance: ten countries, registry reused, unresolved
   for (const slug of registry.meta.countries) assert.equal(derived.coverage[slug].registry_changes, registry.countries[slug].changes.length);
   for (const ch of Object.values(registry.countries).flatMap((c) => c.changes)) assert.ok(REGISTRY_DIMENSION[ch.dimension], ch.dimension);
   assert.ok(doc.unresolved.some((u) => u.country === "serbia" && u.dimension === "electoral_system"));
-  assert.ok(DERIVED_PATH.startsWith("docs/research-institutional-development/"));
+  assert.deepEqual([RECORDS_PATH, DERIVED_PATH], ["src/lib/institutions/development.json", "src/lib/institutions/development_derived.json"]);
+  const { status, admission, ...admitted } = doc;
+  const { status: researchStatus, ...research } = read(RESEARCH_PATH);
+  assert.equal(status, "admitted"); assert.equal(researchStatus, "research_candidate_not_admitted");
+  assert.match(admission.approval, /批准纳入制度发展记录/);
+  assert.deepEqual(admitted, research, "the admitted copy equals the research record apart from status and admission");
   const text = JSON.stringify(doc.records).toLowerCase(); // the scope note itself names the exclusions
   for (const banned of ["democracy score", "polity", "v-dem", "caused", "because of the reform"]) assert.ok(!text.includes(banned), banned);
 });
