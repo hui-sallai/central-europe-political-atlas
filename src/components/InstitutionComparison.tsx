@@ -53,6 +53,17 @@ export function InstitutionalProfile({country,elections=[],history,inComparison=
  </div>;
 }
 
+function registeredCountries(selection:string[]) {
+ if(selection.length>4 || new Set(selection).size!==selection.length)return null;
+ const ids:string[]=[];
+ for(const value of selection){
+  const country=countries.find(c=>c.slug===value);
+  if(!country)return null;
+  ids.push(country.slug);
+ }
+ return ids;
+}
+
 export function InstitutionComparison({political}:{political:ElectionDirectoryCountry[]}) {
  const locale=useLocale(),en=locale==='en',prefix=en?'/en':'';
  const [group,setGroup]=useState('');
@@ -61,15 +72,16 @@ export function InstitutionComparison({political}:{political:ElectionDirectoryCo
   function restore(){
    const raw=new URLSearchParams(location.search).get(queryKey);
    const list=raw?raw.split(','):[];
-   const valid=list.length<=4 && new Set(list).size===list.length && list.every(id=>countries.some(c=>c.slug===id));
+   const registered=registeredCountries(list);
    const requested=new URLSearchParams(location.search).get('institution_dimension')??'';
    setGroup(Object.hasOwn(institutionMeta.groups,requested)?requested:'');
-   setIds(valid?list:[]);setInvalid(!valid);
+   setIds(registered??[]);setInvalid(!registered);
   }
   restore();window.addEventListener('popstate',restore);return ()=>window.removeEventListener('popstate',restore);
  },[]);
- function update(next:string[],dimension=group){
-  if(next.length>4)return;
+ function update(selection:string[],dimension=group){
+  const next=registeredCountries(selection);
+  if(!next){setInvalid(true);return;}
   setIds(next);setInvalid(false);
   const url=new URL(location.href);if(next.length)url.searchParams.set(queryKey,next.join(','));else url.searchParams.delete(queryKey);
   setGroup(dimension);if(dimension)url.searchParams.set('institution_dimension',dimension);else url.searchParams.delete('institution_dimension');
