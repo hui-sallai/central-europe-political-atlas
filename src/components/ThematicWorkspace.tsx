@@ -48,6 +48,10 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   const selectedCase=visibleCases.find(c=>c.record.case_id===caseId);
   const group = theme.theme_id === "energy_dependency_transition" ? "energy" :
     theme.theme_id === "eu_funding_development" ? "eu_funding" : null;
+  const panelPreset = group === "energy" ? "energy" :
+    ["fdi_production_networks", "industrial_policy_strategic_investment"].includes(theme.theme_id) ? "production" : null;
+  const panelQuery = new URLSearchParams({tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: panelPreset ?? ""});
+  if (selection.length) panelQuery.set("panel_countries", selection.join(","));
   const fundingCase = selectedCase && ["eu-rrf-funding-stages","cz-repowereu-energy-transition"].includes(caseId);
   const caseCountries = countries.filter(c=>selectedCase?.record.countries.includes(c.id));
   const activeCaseCountries = caseCountries.filter(c=>active.includes(c.id));
@@ -93,6 +97,10 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     <p>{stages[f.evidence_status]}{f.price_basis==="nominal"?t(" · Nominal amount"," · 名义金额"):""}</p>
     {f.sourceUrl&&<a className="underline" href={f.sourceUrl}>{f.sourceTitle??t("Source","来源")}</a>}</details>)}</section>}
     {group && <p className="text-sm">{t("Event reviews describe the evidence available when reviewed. The December 2026 statistical extracts above provide separate national context.","事件审阅反映审阅当时的证据范围。上方 2026 年 12 月提取的统计数据单独提供全国背景。")}</p>}
+    {panelPreset && <Link className="block text-sm font-semibold underline" href={localizedRoute("/models/",locale) + "?" + panelQuery}>
+      {panelPreset === "energy" ? t("Explore energy dependency and industrial production in the annual panel", "在年度面板中研究能源依赖与工业生产") :
+        t("Explore export specialisation, foreign control and value chains in the annual panel", "在年度面板中研究出口专业化、外资控制与价值链")}
+    </Link>}
     <ThematicEvidence theme={theme} countries={active} locale={locale} catalogue={catalogue} mappings={mappings} limitations={limitations} eventId={eventId||undefined}/>
     <details className="text-sm"><summary>{t("Download the verified research tables (CSV)","下载已核实的研究表格（CSV）")}</summary>
     <p>{t("Complete tables for all themes and countries, from the recorded research revisions.","表格含所有主题和国家，链接指向对应的研究版本。")}</p>
