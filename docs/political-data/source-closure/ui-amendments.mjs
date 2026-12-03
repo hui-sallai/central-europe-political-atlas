@@ -185,9 +185,10 @@ const annualPanelFiles = new Set([
   'src/app/exploratory-annual-panel.json/route.ts', 'src/lib/exploratoryPanel.ts',
   'src/lib/exploratoryAnnualSample.server.ts', 'src/lib/exploratoryStructure.server.ts',
 ]);
+const calendarLagFile = 'src/lib/exploratoryPanelLags.ts';
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
-export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [], annualPanelApproval = null }) {
+export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [], annualPanelApproval = null, calendarLagApproval = null }) {
   const { approved, problems } = approvedUiFiles(amendments);
   const mirrors = approvedMirrorFiles(mirrorSyncs);
   const news = approvedNewsFiles(newsRefreshes);
@@ -209,9 +210,19 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
       failures.push('Annual exploratory panel requires its own approved scope and four exact implementation files');
     }
   }
+  if (calendarLagApproval || current.has(calendarLagFile)) {
+    const decision = calendarLagApproval;
+    const pins = decision?.implementation_files;
+    if (decision?.status !== 'owner_approved' || decision.scope !== 'exploratory_annual_panel_calendar_lags_v1' ||
+        decision.formal_input_change_allowed !== false || decision.source_store_change_allowed !== false ||
+        !Array.isArray(pins) || pins.length !== 1 || pins[0]?.path !== calendarLagFile ||
+        !current.has(calendarLagFile) || pins[0].sha256 !== hashOf(calendarLagFile)) {
+      failures.push('Calendar-year panel lags require their own approved scope and exact implementation hash');
+    }
+  }
   for (const name of Object.keys(baselineFiles)) if (!current.has(name)) failures.push(`Frozen file removed: ${name}`);
   for (const name of currentFiles) {
-    if (annualPanelFiles.has(name)) continue; // Independently checked against the bounded decision above.
+    if (annualPanelFiles.has(name) || name === calendarLagFile) continue; // Independently checked against the bounded decision above.
     const baseHash = baselineFiles[name];
     if (name === fatsFirstMirror.mirror) {
       const source = fatsFirstMirror.source;

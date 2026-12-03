@@ -8,6 +8,7 @@ import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
 import { getEventAnalysis, type Bi } from "@/lib/eventAnalysisLinks";
 import { annualPhase, getEventCaseStudy, type AlternativeKind, type CaseStage, type ChainBasis } from "@/lib/eventCaseStudies";
 import { attachOverlappingEvents, buildLineSegments, computeEventWindow, type HighFrequencyPoint } from "@/lib/eventWindowEngine";
+import { PolicyObservationWindow } from "@/components/PolicyObservationWindow";
 import { NotebookCollect } from "@/components/NotebookCollect";
 import type { Event } from "@/types/Event";
 import type { EventWindowResult } from "@/types/EventWindow";
@@ -142,6 +143,10 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
   useEffect(() => {
     if (focused.current || new URLSearchParams(window.location.search).get("section") !== "case" || new URLSearchParams(window.location.search).get("event") !== event.event_id) return;
     focused.current = true;
+    if (new URLSearchParams(window.location.search).has("policy_anchor")) {
+      document.querySelector<HTMLElement>("#policy-observations > summary")?.focus();
+      return;
+    }
     const target = document.getElementById("event-case-study");
     target?.scrollIntoView({ block: "start" });
     target?.focus({ preventScroll: true });
@@ -165,6 +170,7 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
       <p className="mt-2 text-sm leading-7"><span className="font-semibold">{en ? "Research question: " : "研究问题："}</span>{t(study.research_question)}</p>
       <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{en ? "A descriptive case study: documents first, then the mechanism, then published data. It states what the evidence can and cannot establish and estimates no effect." : "描述性案例研究：先看文件，再看机制，最后看已发布数据；说明证据能证实什么、不能证实什么，不估计任何效应。"}</p>
 
+      <PolicyObservationWindow key={event.event_id} event={event} series={series} loadState={loadState} />
       <div className="mt-4 grid min-w-0 gap-5 [&>*]:min-w-0">
         <Section id="status" n={1} title={en ? "Event identity and status" : "事件身份与状态"}>
           <dl className="grid gap-3 sm:grid-cols-3">

@@ -163,3 +163,26 @@ test('exploratory panel requires a separate four-file decision and preserves the
   assert.equal(check(decision,paths,()=>H('b')),false);
   assert.equal(check(decision,[...paths,'src/lib/panelEngine.ts']),false);
 });
+
+test('calendar-lag model decision is confined to its approved adapter bytes', () => {
+  const lagFile = 'src/lib/exploratoryPanelLags.ts';
+  const pin = {path: lagFile, sha256: H('a')};
+  const decision = {
+    scope: 'exploratory_annual_panel_calendar_lags_v1', status: 'owner_approved',
+    formal_input_change_allowed: false, source_store_change_allowed: false,
+    implementation_files: [pin],
+  };
+  const check = (calendarLagApproval, currentFiles = [lagFile], hashOf = () => H('a')) =>
+    checkFrozenFiles({baselineFiles: {}, currentFiles, hashOf, amendments: [], calendarLagApproval}).ok;
+  assert.equal(check(decision), true);
+  assert.equal(check(null), false);
+  assert.equal(check({...decision, status: 'pending_owner_approval'}), false);
+  assert.equal(check({...decision, scope: 'exploratory_annual_panel_v1'}), false);
+  assert.equal(check({...decision, formal_input_change_allowed: true}), false);
+  assert.equal(check({...decision, source_store_change_allowed: true}), false);
+  assert.equal(check({...decision, implementation_files: [pin, pin]}), false);
+  assert.equal(check({...decision, implementation_files: [{...pin, path: 'src/lib/panelEngine.ts'}]}), false);
+  assert.equal(check(decision, []), false);
+  assert.equal(check(decision, [lagFile], () => H('b')), false);
+  assert.equal(check(decision, [lagFile, 'src/lib/panelEngine.ts']), false);
+});
