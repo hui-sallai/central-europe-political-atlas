@@ -6385,6 +6385,41 @@
       "status": "owner_approved",
       "created_at": "2026-12-03",
       "approved_by": "Repository owner approved the exact single-file correction for the historical comparison entry after Pages #500 and authorized release."
+    },
+    {
+      "amendment_id": "codex-exploratory-annual-panel-presentation",
+      "baseline": "2fccbf58a283cac97267b3511fd9f02eed2a0fc2",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/ExploratoryAnnualPanel.tsx",
+          "sha256": "e2441490b4108247bc0930e42ce59010110534e0a9c8351ef10f6793f64fbe8d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEconometricsWorkbench.tsx",
+          "sha256": "f011743a90df687d04557e15e12251561aa32cb75ab2d4490a1885959a394a91",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "31859050ce2a6dc709a24f9aa8e391dcc762a6630d067a33c6c885f44b5330e7",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/exploratoryAnnualData.ts",
+          "sha256": "cb5a3db01c24fdf8c10e8983b3cce10dd6f2a8727e6fa2e63335448d3f0e27f7",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-03",
+      "approved_by": "Repository owner approved the bounded exploratory model scope and the exact presentation proposal for PR #22.",
+      "proposal_sha256": "3a338f71d2f6b4305996fc54c3826cb4e6cb43cb780001112dce0138499006d3"
     }
   ]
 }
