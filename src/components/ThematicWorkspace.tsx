@@ -11,6 +11,9 @@ import {ThematicCase,type ThematicCaseData} from "./ThematicCase";
 import {FatsActivityContext} from "./FatsActivityContext";
 import {FdiThematicCoverage} from "./FdiThematicCoverage";
 import {ThematicEvidence} from "./ThematicEvidence";
+import {policyIndicator} from "@/lib/policyObservationWindow";
+import {panelGate} from "@/lib/panelData";
+import {workspaceToolLink} from "./workspaceLinks";
 
 import {ThematicInvestments,type ProjectCitation} from "./ThematicInvestments";
 
@@ -23,6 +26,38 @@ type Props={
   applicability:{country:string;programmes:Record<string,string>}[];programmes:Record<string,string>;
   themeNav:{id:string;title:string}[];stages:Record<string,string>;
 };
+function PolicyWindowEntry({data, selection, name, locale}: {
+  data: ThematicCaseData; selection: string[]; name: (country: string) => string; locale: Locale;
+}) {
+  const [chosenPeer, setChosenPeer] = useState("");
+  const event = data.events.find(row => row.event_id === data.record.extends?.event_id);
+  const indicator = event && policyIndicator(event.event_id);
+  const milestone = indicator && data.milestones.find(row => row.id === indicator.defaultStage);
+  if (!event || !indicator || !milestone?.event_date) return null;
+  const en = locale === "en";
+  const peers = selection.filter(country => country !== event.country);
+  const peer = peers.length === 1 ? peers[0] : peers.includes(chosenPeer) ? chosenPeer : "";
+  const href = workspaceToolLink("/models/", locale, {
+    tab: "run", skill: "event_window_analysis", country: event.country, event: event.event_id,
+    section: "case", policy_anchor: milestone.id, policy_peer: peer,
+  }) + "#policy-observations";
+  const title = data.record.title[en ? "en" : "zh"];
+  const series = indicator.label[en ? "en" : "zh"];
+  return <div className="space-y-1 text-sm">
+    {peers.length > 1 && <label className="block">
+      {en ? "Compare the case country with" : "案例国家的比较对象"}
+      <select className="field-control ml-2" value={peer} onChange={e => setChosenPeer(e.currentTarget.value)}>
+        <option value="">{en ? "Case country only" : "仅查看案例国家"}</option>
+        {peers.map(id => <option key={id} value={id}>{name(id)}</option>)}
+      </select>
+    </label>}
+    <Link className="font-semibold underline" data-theme-policy-window href={href}>
+      {title} · {en ? `Compare monthly observations around ${milestone.event_date}` : `比较 ${milestone.event_date} 前后的月度观测`}
+    </Link>
+    <p>{series} · {name(event.country)}{peer && (en ? ` and ${name(peer)}` : `与${name(peer)}`)}</p>
+  </div>;
+}
+
 export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,mappings,catalogue,limitations,investments,citations,funding,applicability,programmes,themeNav,stages}:Props) {
   const en=locale==="en", lang=en?"en":"zh", t=(a:string,b:string)=>en?a:b;
   const [selection,setSelection]=useState<string[]>([]),[caseId,setCaseId]=useState(""),[eventId,setEventId]=useState(""),[warning,setWarning]=useState(false);
@@ -50,8 +85,11 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     theme.theme_id === "eu_funding_development" ? "eu_funding" : null;
   const panelPreset = group === "energy" ? "energy" :
     ["fdi_production_networks", "industrial_policy_strategic_investment"].includes(theme.theme_id) ? "production" : null;
-  const panelQuery = new URLSearchParams({tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: panelPreset ?? ""});
-  if (selection.length) panelQuery.set("panel_countries", selection.join(","));
+  const panelLink = panelPreset && workspaceToolLink("/models/", locale, {
+    tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: panelPreset,
+    panel_lags: panelPreset === "energy" ? "energy_dependency:2" : "fats_manuf_emp_pre2021:1,gvc_backward:2",
+    panel_countries: selection.join(","),
+  });
   const fundingCase = selectedCase && ["eu-rrf-funding-stages","cz-repowereu-energy-transition"].includes(caseId);
   const caseCountries = countries.filter(c=>selectedCase?.record.countries.includes(c.id));
   const activeCaseCountries = caseCountries.filter(c=>active.includes(c.id));
@@ -68,6 +106,18 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
       <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · {t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
+    {panelLink && <div className="text-sm">
+      <Link className="font-semibold underline" href={panelLink} data-theme-panel-link>
+        {panelPreset === "energy" ? t("Compare industrial performance with energy dependency in the same year and two years earlier", "比较工业表现与同期、滞后两年能源依赖的关联") :
+          t("Compare export specialisation with same-year and lagged foreign control and value-chain participation", "比较出口专业化与同期、滞后外资控制及价值链参与的关联")}
+      </Link>
+      {selection.length > 0 && selection.length < panelGate.minimum_countries && <p className="mt-1">
+        {t(`You can inspect coverage for your selection. Estimation requires observations from at least ${panelGate.minimum_countries} countries.`,
+          `可查看所选国家的样本覆盖。估计需要至少 ${panelGate.minimum_countries} 个国家的可用观测。`)}
+      </p>}
+    </div>}
+    {visibleCases.filter(c => c.record.extends && (!caseId || caseId === c.record.case_id)).map(c =>
+      <PolicyWindowEntry key={c.record.case_id} data={c} selection={selection} name={name} locale={locale}/>)}
     {theme.theme_id==="fdi_production_networks" && <FdiThematicCoverage locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
     {(theme.theme_id==="fdi_production_networks" || theme.theme_id==="industrial_policy_strategic_investment") && <FatsActivityContext countries={countries.filter(c=>active.includes(c.id))} context={theme.theme_id==="fdi_production_networks"?"investment":"industry"} locale={locale}/>}
     {theme.theme_id==="industrial_policy_strategic_investment" && <TradeProductContext kind="industry"
@@ -97,10 +147,6 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     <p>{stages[f.evidence_status]}{f.price_basis==="nominal"?t(" · Nominal amount"," · 名义金额"):""}</p>
     {f.sourceUrl&&<a className="underline" href={f.sourceUrl}>{f.sourceTitle??t("Source","来源")}</a>}</details>)}</section>}
     {group && <p className="text-sm">{t("Event reviews describe the evidence available when reviewed. The December 2026 statistical extracts above provide separate national context.","事件审阅反映审阅当时的证据范围。上方 2026 年 12 月提取的统计数据单独提供全国背景。")}</p>}
-    {panelPreset && <Link className="block text-sm font-semibold underline" href={localizedRoute("/models/",locale) + "?" + panelQuery}>
-      {panelPreset === "energy" ? t("Explore energy dependency and industrial production in the annual panel", "在年度面板中研究能源依赖与工业生产") :
-        t("Explore export specialisation, foreign control and value chains in the annual panel", "在年度面板中研究出口专业化、外资控制与价值链")}
-    </Link>}
     <ThematicEvidence theme={theme} countries={active} locale={locale} catalogue={catalogue} mappings={mappings} limitations={limitations} eventId={eventId||undefined}/>
     <details className="text-sm"><summary>{t("Download the verified research tables (CSV)","下载已核实的研究表格（CSV）")}</summary>
     <p>{t("Complete tables for all themes and countries, from the recorded research revisions.","表格含所有主题和国家，链接指向对应的研究版本。")}</p>

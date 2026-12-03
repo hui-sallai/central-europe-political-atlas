@@ -82,6 +82,27 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
   const [selectedSlug, setSelectedSlug] = useState("poland");
   const selected = countries.find((country) => country.slug === selectedSlug) ?? countries[0];
 
+  const [unavailableCountry, setUnavailableCountry] = useState(false);
+  useEffect(() => {
+    function restoreCountry() {
+      const requested = new URLSearchParams(location.search).get("country");
+      const known = countries.find(country => country.slug === requested);
+      setSelectedSlug(known?.slug ?? "poland");
+      setUnavailableCountry(requested !== null && !known);
+    }
+    restoreCountry();
+    window.addEventListener("popstate", restoreCountry);
+    return () => window.removeEventListener("popstate", restoreCountry);
+  }, [countries]);
+
+  function selectCountry(slug: string) {
+    const url = new URL(location.href);
+    url.searchParams.set("country", slug);
+    window.history.replaceState(window.history.state, "", url);
+    setSelectedSlug(slug);
+    setUnavailableCountry(false);
+  }
+
   useEffect(() => {
     const controller = new AbortController();
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -130,7 +151,7 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
                 const active = item.slug === selectedSlug;
                 const country = countries.find((candidate) => candidate.slug === item.slug);
                 const fill = active ? "var(--accent)" : neutralCountryFill;
-                return <path key={item.key} d={item.d} fill={fill} stroke="var(--map-border)" strokeWidth="1.4" className={`home-country-shape${active ? " is-selected" : ""}`} role="button" aria-pressed={active} tabIndex={0} aria-label={`${m.select}${en ? country?.nameEn ?? item.slug : country?.nameZh ?? item.slug}`} onClick={() => setSelectedSlug(item.slug)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSlug(item.slug); } }}><title>{en ? country?.nameEn ?? item.slug : country?.nameZh ?? item.slug}</title></path>;
+                return <path key={item.key} d={item.d} fill={fill} stroke="var(--map-border)" strokeWidth="1.4" className={`home-country-shape${active ? " is-selected" : ""}`} role="button" aria-pressed={active} tabIndex={0} aria-label={`${m.select}${en ? country?.nameEn ?? item.slug : country?.nameZh ?? item.slug}`} onClick={() => selectCountry(item.slug)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCountry(item.slug); } }}><title>{en ? country?.nameEn ?? item.slug : country?.nameZh ?? item.slug}</title></path>;
               })}
               <g aria-hidden="true" pointerEvents="none" textAnchor="middle" dominantBaseline="middle" fontSize="16" fontWeight="700">
                 {paths.map(item => <text key={item.key} x={item.label[0]} y={item.label[1]} fill="var(--ink)" stroke="var(--surface)" strokeWidth="3" paintOrder="stroke">{countries.find(c=>c.slug===item.slug)?.iso2}</text>)}
@@ -138,16 +159,39 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
             </svg>
           ) : null}
           <div className="home-country-selector" style={{position:"static",marginTop:"0.75rem"}} aria-label={m.shortcuts}>
-            {countries.map((country) => <button key={country.slug} title={en ? country.nameEn : country.nameZh} type="button" aria-pressed={country.slug === selectedSlug} onClick={() => setSelectedSlug(country.slug)}>{country.iso2}</button>)}
+            {countries.map((country) => <button key={country.slug} title={en ? country.nameEn : country.nameZh} type="button" aria-pressed={country.slug === selectedSlug} onClick={() => selectCountry(country.slug)}>{country.iso2}</button>)}
           </div>
           <p className="mt-2 text-[11px] leading-5 text-[var(--muted)]" data-source-attribution="geoboundaries">{m.boundaryAttribution} <a className="underline" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/geo/BOUNDARY-LICENSES.txt`}>{m.boundaryLicences}</a></p>
         </div>
         <aside className="home-country-panel">
           <p className="editorial-kicker">{en?"Selected country":"所选国家"}</p>
+          {unavailableCountry && <p role="status">{en ? "The linked country is outside the map coverage. Showing Poland; choose a country on the map." : "链接中的国家超出地图覆盖范围，当前显示波兰。可在地图中选择其他国家。"}</p>}
           <h3 aria-live="polite">{en ? selected.nameEn : selected.nameZh}</h3>
           {!en && <p className="home-country-en">{selected.nameEn}</p>}
           {selected.capital && <p>{en?selected.capital.split(" / ").at(-1):selected.capital.split(" / ")[0]} · {selected.currency}</p>}
           <div className="home-map-actions"><Link href={localizedRoute(`/countries/${selected.slug}/`, locale)}>{m.profile}</Link><Link href={localizedRoute(`/data/?country=${selected.slug}`, locale)}>{en ? "National economic data" : "国家经济数据"}</Link><Link href={localizedRoute(`/politics/${admittedCountrySlugs.includes(selected.slug) ? `${selected.slug}/` : ""}`, locale)}>{en ? "Politics and elections" : "政治制度与选举"}</Link><Link href={localizedRoute(`/models/?country=${selected.slug}`, locale)}>{en ? "Research and models" : "研究与模型"}</Link><Link href={localizedRoute(`/map/?country=${selected.slug}`, locale)}>{m.fullMap}</Link></div>
+          <details className="mt-4 text-sm" data-map-research>
+            <summary className="cursor-pointer font-semibold">{en ? "Research by topic and policy case" : "按主题与政策案例研究"}</summary>
+            <nav className="mt-3" aria-label={en ? "Research for the selected country" : "所选国家的专题研究"}>
+              <p className="font-semibold">{en ? selected.nameEn : selected.nameZh}</p>
+              <ul className="mt-2 grid gap-2">
+                <li><Link className="underline" href={localizedRoute(`/countries/${selected.slug}/#institution-history`, locale)}>{en ? "Constitutional and electoral changes" : "宪制与选举制度变迁"}</Link></li>
+                {[
+                  ["industrial_policy_strategic_investment", en ? "Industrial policy and strategic investment" : "产业政策与战略投资"],
+                  ["fdi_production_networks", en ? "Foreign investment, trade and value chains" : "外商投资、贸易与价值链"],
+                  ["energy_dependency_transition", en ? "Energy dependency and industrial energy use" : "能源依赖与工业用能"],
+                  ["eu_funding_development", en ? "EU funding by programme and stage" : "欧盟资金的项目与拨付阶段"],
+                ].map(([theme, title]) => <li key={theme}><Link className="underline" prefetch={false}
+                  href={localizedRoute(`/workspaces/${theme}/?country=${selected.slug}`, locale)}>{title}</Link></li>)}
+              </ul>
+            </nav>
+            <nav className="mt-3" aria-label={en ? "Cross-country research and case studies" : "跨国研究与案例"}>
+              <ul className="grid gap-2">
+                <li><Link className="underline" prefetch={false} href={localizedRoute("/models/?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=energy&panel_lags=energy_dependency:2", locale)}>{en ? "Compare same-year and two-year-lagged energy dependency across countries" : "在跨国年度面板中比较同期与两年前的能源依赖"}</Link></li>
+                <li><Link className="underline" href={localizedRoute("/workspaces/#featured-research-title", locale)}>{en ? "Comparative elections and dated policy cases" : "比较选举研究与政策案例"}</Link></li>
+              </ul>
+            </nav>
+          </details>
         </aside>
       </div>
     </section>

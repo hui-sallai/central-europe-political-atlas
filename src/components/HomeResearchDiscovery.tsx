@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { localizedRoute, type Locale } from "@/i18n/config";
+import { policyIndicator } from "@/lib/policyObservationWindow";
+import { comparisonHref } from "@/lib/institutionalDevelopment";
 import { eventCaseStudies } from "@/lib/eventCaseStudies";
 import { RESEARCH_CASE } from "@/lib/comparativeResearchCase";
 import { admittedCountrySlugs } from "@/lib/politicalAdmission";
@@ -16,7 +18,7 @@ export function FeaturedResearchSection({ locale }: { locale: Locale }) {
     <p className="mt-3 max-w-4xl leading-7 text-[var(--muted)]">{en ? "Follow a question through recorded evidence, methods and downloadable CSV / JSON. These existing analyses preserve missing evidence and do not establish causal effects." : "沿着研究问题查看已收录证据、方法及可下载的 CSV / JSON。这些已有分析保留证据缺口，不据此识别因果效应。"}</p>
     <div className="mt-5 grid gap-4 lg:grid-cols-3">
       <article className="card p-5" data-home-case="d4">
-        <p className="text-xs text-[var(--muted)]">{en ? "Comparative election research" : "跨国选举研究"}</p>
+        <p className="text-xs text-[var(--muted)]"><Link className="underline" href={comparisonHref(locale, RESEARCH_CASE.countries.join(","))}>{en ? "Compare historical institutions by date" : "按参考日期比较历史制度"}</Link></p>
         <h3 className="mt-2 text-xl font-semibold"><Link className="text-[var(--accent)]" href={localizedRoute("/politics/poland/?research_study=d4", locale)}>{en ? "Turnout and pre-election economic conditions" : "投票率与选举前经济状况"}</Link></h3>
         <p className="mt-3 text-sm leading-7">{en ? "Compare successive elections within countries, inspect verified list identities, and check sensitivity to the reference year." : "比较同国内相邻选举，检查已核实名单身份，并查看参照年度变化下的敏感性。"}</p>
         <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{RESEARCH_CASE.countries.map(slug => { const country = researchCountries.find(c => c.slug === slug); return en ? country?.name : country?.name_zh; }).join(en ? ", " : "、")} · {en ? "Slovakia is context only; no election forecasts." : "斯洛伐克仅作背景；不生成选举预测。"}</p>
@@ -25,11 +27,18 @@ export function FeaturedResearchSection({ locale }: { locale: Locale }) {
         const event = researchEvents.find(candidate => candidate.id === study.event_id && candidate.data_status === "verified");
         if (!event) return null;
         const href = `/models/?tab=run&skill=event_window_analysis&country=${event.country_slug}&event=${event.id}&section=case`;
+        const policy = policyIndicator(study.event_id);
         return <article key={study.event_id} className="card p-5" data-home-case={study.event_id}>
-          <p className="text-xs text-[var(--muted)]">{en ? "Documented implementation history" : "有来源的实施历程"}</p>
+          <p className="text-xs text-[var(--muted)]">{policy ? <Link className="underline" href={localizedRoute(`${href}&policy_anchor=${policy.defaultStage}#policy-observations`, locale)}>
+            {en ? "National observations by policy milestone" : "查看政策节点前后的全国月度观测"}
+          </Link> : (en ? "Documented implementation history" : "有来源的实施历程")}</p>
           <h3 className="mt-2 text-xl font-semibold"><Link className="text-[var(--accent)]" href={localizedRoute(href, locale)}>{study.title[textKey]}</Link></h3>
           <p className="mt-3 text-sm leading-7">{study.research_question[textKey]}</p>
-          <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{study.window ? (en ? "An eligible monthly window provides descriptive context, not an effect estimate." : "合格月度窗口提供描述性背景，不是效应估计。") : study.window_blocker?.[textKey]}</p>
+          <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{study.window
+            ? (en ? "An eligible monthly window provides descriptive context, not an effect estimate." : "合格月度窗口提供描述性背景，不是效应估计。")
+            : event.id === "hu-2022-08-12-catl-debrecen" ? (en
+              ? "The announcement has no project-level monthly outcome series. Later permits document regulatory decisions. Around those dates you can compare national industrial production with another country. Plant output, realised investment and jobs still require independent project-level observations."
+              : "项目公告缺少月度结果序列。后续许可记录的是监管决定，可将许可前后的全国工业生产指数与他国对照。工厂产出、实际投资与就业仍需项目层面的独立观测。") : study.window_blocker?.[textKey]}</p>
         </article>;
       })}
     </div>
