@@ -6,6 +6,8 @@ import { englishText } from "@/i18n/reviewedText";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { runAnalysisSkill } from "@/lib/analysisRunner";
 import { panelGate, panelIndicatorLabels, panelRunnableIndicators } from "@/lib/panelData";
 import type { Country } from "@/types/Country";
@@ -20,7 +22,15 @@ function download(content: string, fileName: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
+const ExploratoryAnnualPanel = dynamic(() => import("./ExploratoryAnnualPanel"));
+
 export function PanelEconometricsWorkbench({ countries }: { countries: Country[] }) {
+  const params = useSearchParams();
+  if (params.get("panel_layer") === "exploratory") return <ExploratoryAnnualPanel countries={countries} />;
+  return <ValidatedPanel countries={countries} />;
+}
+
+function ValidatedPanel({ countries }: { countries: Country[] }) {
   const locale = useLocale();
   const format = (value: number) => Number.isFinite(value) ? localeNumber(value, locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : "—";
   const label = (id: string) => locale === "en" ? englishText(panelIndicatorLabels[id] ?? id) : panelIndicatorLabels[id] ?? id;
@@ -91,6 +101,7 @@ export function PanelEconometricsWorkbench({ countries }: { countries: Country[]
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">解释变量</legend><div className="mt-2 flex flex-wrap gap-2">{panelRunnableIndicators.filter((indicator) => indicator !== outcome).map((indicator) => <label key={indicator} className="rounded-full border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={variables.includes(indicator)} onChange={() => toggleVariable(indicator)} />{panelIndicatorLabels[indicator] ?? indicator}</label>)}</div></fieldset>
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">纳入国家（按国家聚类标准误至少需要 8 个国家）</legend><div className="mt-2 flex flex-wrap gap-2">{panelCountries.map((slug) => <label key={slug} className="rounded-full border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={selectedCountries.includes(slug)} onChange={() => toggleCountry(slug)} />{countries.find((country) => country.slug === slug)?.name_zh ?? slug}</label>)}</div></fieldset>
         <button type="button" onClick={run} disabled={dataLoadState !== "ready"} className="mt-5 rounded-lg cta-dark px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50">{dataLoadState === "loading" ? "正在加载面板数据…" : dataLoadState === "error" ? "面板数据不可用" : "运行面板模型"}</button>
+        <p className="mt-4 text-sm"><a className="underline" href="?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=production">{locale === "en" ? "Explore annual production and energy panels" : "探索生产结构与能源的年度面板"}</a></p>
         {error ? <p className="mt-4 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">未运行：{error}</p> : null}
       </section>
 

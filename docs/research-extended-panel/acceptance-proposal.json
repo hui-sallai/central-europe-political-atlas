@@ -1,0 +1,67 @@
+{
+  "baseline": "2fccbf58a283cac97267b3511fd9f02eed2a0fc2",
+  "owner_decision_requested": "Approve this exact exploratory scope, generated projection, adapter, displays and governance registration. A release decision is separate.",
+  "decision_file": "docs/research-extended-panel/approval.json",
+  "pending_decision_sha256": "e59ab999d1b55f3310c5c6f9ec94785075bfcb82b4b11479e258a7037df5b0c4",
+  "approved_decision_sha256": "2a35e5c90a156b149fc4547ae20cdc6a8100ba586a0243a63b24414109fd8480",
+  "analytical_files": [
+    {
+      "path": "src/app/exploratory-annual-panel.json/route.ts",
+      "sha256": "36a9a1a6d744f78464af68a2d7721739bd0031befa6a425f002e9a1a798493e2"
+    },
+    {
+      "path": "src/lib/exploratoryPanel.ts",
+      "sha256": "a8ea576724b07b5776c70717d7a03289f9d16458029e51482e4c8e8ae8b2ced0"
+    },
+    {
+      "path": "src/lib/exploratoryAnnualSample.server.ts",
+      "sha256": "14019ef766939243c0fe2781188350b31e03ce394074e205772b9e750335b8aa"
+    },
+    {
+      "path": "src/lib/exploratoryStructure.server.ts",
+      "sha256": "d39aa8a7087ba888799f527a37c31dfe245f29d690c1b91866ef548ff78acf25"
+    }
+  ],
+  "presentation": {
+    "amendment_id": "codex-exploratory-annual-panel-presentation",
+    "baseline": "2fccbf58a283cac97267b3511fd9f02eed2a0fc2",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/ExploratoryAnnualPanel.tsx",
+        "sha256": "e2441490b4108247bc0930e42ce59010110534e0a9c8351ef10f6793f64fbe8d",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelEconometricsWorkbench.tsx",
+        "sha256": "f011743a90df687d04557e15e12251561aa32cb75ab2d4490a1885959a394a91",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "31859050ce2a6dc709a24f9aa8e391dcc762a6630d067a33c6c885f44b5330e7",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/exploratoryAnnualData.ts",
+        "sha256": "cb5a3db01c24fdf8c10e8983b3cce10dd6f2a8727e6fa2e63335448d3f0e27f7",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "checkpoint_logic": {
+    "docs/political-data/source-closure/ui-amendments.mjs": "13fa4e36fc3f28800b0d2ae2d2d8daca681b101108063e3412785eb9460796f9",
+    "docs/political-data/source-closure/validate.mjs": "42b70f02e6cb71a4b1c445d2ddd9759e5e8efaae040a634107cee3140fc6c3a7"
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "previous": 304,
+    "proposed": 306,
+    "candidate_sha256": "79c4591fa73dbe875e9425f5a189aed824b9d194927d4f84f9914e0501e2541d",
+    "approved_sha256": "e84e930f728e6dabaaee05e4ceee6d2c88ebcfabd7cf8a64ab392aad7fba4813"
+  }
+}

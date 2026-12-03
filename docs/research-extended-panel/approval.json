@@ -1,0 +1,46 @@
+{
+  "status": "pending_owner_approval",
+  "scope": "exploratory_annual_panel_v1",
+  "baseline": "2fccbf58a283cac97267b3511fd9f02eed2a0fc2",
+  "countries": "Ten existing Atlas reporting countries; use complete eligible country-years for each selected specification.",
+  "variable_ids": [
+    "motor_export_share",
+    "fats_manuf_emp_pre2021",
+    "fats_manuf_emp_ebs",
+    "fdi_inward_position_gdp",
+    "gvc_backward",
+    "gvc_dva_share",
+    "energy_dependency",
+    "industrial_output_growth",
+    "manufacturing_share_gdp",
+    "real_gdp_growth"
+  ],
+  "permitted_use": "One static country-year projection of the listed series and on-demand exploratory associations within this workbench, including custom combinations of the listed variables.",
+  "estimators": [
+    "pooled OLS",
+    "country fixed effects",
+    "country and year fixed effects"
+  ],
+  "inference": "Existing HC1 or country-clustered CR1; t(G-1) for clustered intervals. Existing sample size and identification checks apply.",
+  "formal_input_change_allowed": false,
+  "source_store_change_allowed": false,
+  "release_authorized": false,
+  "implementation_files": [
+    {
+      "path": "src/app/exploratory-annual-panel.json/route.ts",
+      "sha256": "36a9a1a6d744f78464af68a2d7721739bd0031befa6a425f002e9a1a798493e2"
+    },
+    {
+      "path": "src/lib/exploratoryPanel.ts",
+      "sha256": "a8ea576724b07b5776c70717d7a03289f9d16458029e51482e4c8e8ae8b2ced0"
+    },
+    {
+      "path": "src/lib/exploratoryAnnualSample.server.ts",
+      "sha256": "14019ef766939243c0fe2781188350b31e03ce394074e205772b9e750335b8aa"
+    },
+    {
+      "path": "src/lib/exploratoryStructure.server.ts",
+      "sha256": "d39aa8a7087ba888799f527a37c31dfe245f29d690c1b91866ef548ff78acf25"
+    }
+  ]
+}

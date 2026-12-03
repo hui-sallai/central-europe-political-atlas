@@ -148,3 +148,18 @@ test("locale route amendment is exact, hash-checked and does not admit other i18
  for(const p of ["src/i18n/LocalizedContent.tsx","src/i18n/reviewedText.ts","src/i18n/*.ts"])assert.ok(approvedUiFiles([{...listed,files:[{...listed.files[0],path:p}]}]).problems.length);
  assert.equal(checkFrozenFiles({baselineFiles:{"src/i18n/config.ts":H("b")},currentFiles:["src/i18n/config.ts"],hashOf:()=>H("c"),amendments:[listed]}).ok,false);
 });
+
+test('exploratory panel requires a separate four-file decision and preserves the formal boundary', () => {
+  const paths = ['src/app/exploratory-annual-panel.json/route.ts', 'src/lib/exploratoryPanel.ts',
+    'src/lib/exploratoryAnnualSample.server.ts', 'src/lib/exploratoryStructure.server.ts'];
+  const decision = {scope:'exploratory_annual_panel_v1', status:'owner_approved', formal_input_change_allowed:false,
+    source_store_change_allowed:false, implementation_files:paths.map(p => ({path:p, sha256:H('a')}))};
+  const check = (d, currentFiles=paths, hashOf=()=>H('a')) => checkFrozenFiles({baselineFiles:{},
+    currentFiles, hashOf, amendments:[], annualPanelApproval:d}).ok;
+  assert.equal(check(decision),true);
+  assert.equal(check({...decision,status:'pending_owner_approval'}),false);
+  assert.equal(check({...decision,formal_input_change_allowed:true}),false);
+  assert.equal(check(decision,paths.slice(1)),false);
+  assert.equal(check(decision,paths,()=>H('b')),false);
+  assert.equal(check(decision,[...paths,'src/lib/panelEngine.ts']),false);
+});

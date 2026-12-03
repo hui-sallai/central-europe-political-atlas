@@ -180,9 +180,14 @@ export function firstEnergyFundingMirrorApproved(mirrorSyncs, dataRefreshes, act
     mirrorPins.approved.get(t.attribution) === t.attributionSha256;
 }
 
+// The four analytical files require the separate, bounded annual-panel decision.
+const annualPanelFiles = new Set([
+  'src/app/exploratory-annual-panel.json/route.ts', 'src/lib/exploratoryPanel.ts',
+  'src/lib/exploratoryAnnualSample.server.ts', 'src/lib/exploratoryStructure.server.ts',
+]);
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
-export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [] }) {
+export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [], annualPanelApproval = null }) {
   const { approved, problems } = approvedUiFiles(amendments);
   const mirrors = approvedMirrorFiles(mirrorSyncs);
   const news = approvedNewsFiles(newsRefreshes);
@@ -195,8 +200,18 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
   baselineFiles = Object.fromEntries(Object.entries(baselineFiles).filter(([p]) => !excluded.has(p)));
   currentFiles = currentFiles.filter((p) => !excluded.has(p));
   const current = new Set(currentFiles);
+  if (annualPanelApproval || currentFiles.some(file => annualPanelFiles.has(file))) {
+    const decision = annualPanelApproval;
+    const pins = new Map((decision?.implementation_files ?? []).map(f => [f.path, f.sha256]));
+    if (decision?.status !== 'owner_approved' || decision.scope !== 'exploratory_annual_panel_v1' ||
+        decision.formal_input_change_allowed !== false || decision.source_store_change_allowed !== false ||
+        pins.size !== annualPanelFiles.size || [...annualPanelFiles].some(f => !current.has(f) || pins.get(f) !== hashOf(f))) {
+      failures.push('Annual exploratory panel requires its own approved scope and four exact implementation files');
+    }
+  }
   for (const name of Object.keys(baselineFiles)) if (!current.has(name)) failures.push(`Frozen file removed: ${name}`);
   for (const name of currentFiles) {
+    if (annualPanelFiles.has(name)) continue; // Independently checked against the bounded decision above.
     const baseHash = baselineFiles[name];
     if (name === fatsFirstMirror.mirror) {
       const source = fatsFirstMirror.source;

@@ -18,3 +18,7 @@ Prioritize delivery of the core political science, economics, political economy 
 
 - Aim for one implementation, one focused validation, one consolidated review and one authorized release. Make routine decisions covered by the owner's instructions directly. Combine necessary approval requests where possible.
 - Follow existing mandatory repository gates until explicitly changed. Flag redundant gates for future consolidation and keep the current feature moving through the required process.
+
+## Background execution
+
+Run eligible long operations in the background and parallelize independent tasks when practical. Reuse completed checks, keep logs concise, and report meaningful results or decisions that need the owner. During unattended jobs, prefer a completion signal or saved result and avoid repeated chat polling.
