@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.0 Research navigation and methodology — 2026-12-04
+
+- Connect the existing institutional, regional, sectoral and econometric research tools through bilingual research questions. The methodology pages explain how to reproduce annual lag comparisons and monthly policy windows, inspect their sources and use the case exports.
+
 ### v2.0 Eurostat foreign direct investment research — 2026-11-30
 
 - Compare annual inward and outward flows, positions and published GDP ratios for selected countries in Data Explorer. Country profiles show investment instruments, counterpart economies and resident industries. The FDI workspace links dated event reviews to the corresponding statistical series. [Coverage and source definitions](docs/research-fdi/README.md)

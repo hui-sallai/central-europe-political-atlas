@@ -1,19 +1,25 @@
 # Central Europe Political Atlas
 
-Central Europe Political Atlas is a public political-economy research platform for ten Central and Eastern European countries. It combines traceable national and regional observations, coded events, China-related project evidence, transparent model cards and conditional scenario analysis.
+Central Europe Political Atlas is a bilingual political-economy research platform for ten Central and Eastern European countries. Researchers can compare elections under the institutions in force at the time, trace published economic observations to their sources, and examine descriptive associations across countries and policy dates. Coverage depends on the country, period, indicator and method.
 
-Public site: https://hy-central-europe-analysis.org/
+[中文首页](https://hy-central-europe-analysis.org/) · [English homepage](https://hy-central-europe-analysis.org/en/)
 
-Current release: **v2.0 VAR Dynamic-Response Publication-Gate Consolidation** (renamed from v1.91)
+Current release: **v2.0 VAR Dynamic-Response Publication-Gate Consolidation**
 
-v1.72 preserves the 44 v1.71 baseline models and adds finite-sample Monte Carlo diagnostics, concentration-based shock support, exhaustive eligible shock-month/event deletion audits, and independent full-path covariance checks. Bias correction remains `registry_only`: the official Fed ZIP contains accessible paper assets, not executable replication code. Simulations describe stylized fixed-p designs, not estimated coverage or bias of the real models.
+## Start with a research question
 
-Offline diagnostic regeneration: `pnpm lp:finite-sample` and `pnpm lp:shock-support`, followed by `pnpm lp:loo-validate` and `pnpm export:research-data`. Release validation checks frozen-input hashes and does not silently rerun the Monte Carlo grid. Month deletion removes a regression row; event deletion removes its frozen joint shock contribution from current and lagged regressors without re-estimating the rotation.
+| Research question | Where to start |
+| --- | --- |
+| Which institutions applied at the time of an election? | [Compare Hungary and Poland as of 30 June 2012](https://hy-central-europe-analysis.org/en/politics/?institution_countries=hungary,poland&institution_date=2012-06-30#institution-history-comparison). The [comparative election study](https://hy-central-europe-analysis.org/en/politics/poland/?research_study=d4) links comparable electoral identities to historical economic context. |
+| How do national and regional economies compare? | Choose a [country profile](https://hy-central-europe-analysis.org/en/countries/) to inspect sources and coverage. Use the [regional map](https://hy-central-europe-analysis.org/en/map/) for comparable geographies or [Data Explorer](https://hy-central-europe-analysis.org/en/data/) for published national series. |
+| Where do foreign enterprise activity, investment and trade overlap? | Use [industrial policy](https://hy-central-europe-analysis.org/en/workspaces/industrial_policy_strategic_investment/) or [FDI and production networks](https://hy-central-europe-analysis.org/en/workspaces/fdi_production_networks/). FDI flows and positions, FATS enterprise activity, Comext merchandise trade and FIGARO value-added flows have different units and coverage. |
+| How do energy dependency and public funding vary? | Explore [energy supply and industrial use](https://hy-central-europe-analysis.org/en/workspaces/energy_dependency_transition/) and [EU funding](https://hy-central-europe-analysis.org/en/workspaces/eu_funding_development/). Allocation, payments and expenditure represent different stages. |
+| How do economic associations vary with timing? | [Compare contemporaneous and lagged predictors on the same country-years](https://hy-central-europe-analysis.org/en/methodology/#exploratory-annual-panel), or [compare published monthly series around a documented policy milestone](https://hy-central-europe-analysis.org/en/methodology/#policy-observation-windows). Each method explains its sample and interpretation limits. |
 
 ## Research scope
 
 - 10 country profiles and a shared canonical observation schema.
-- Factual regional comparison maps for 9 countries; Serbia remains available at national level while regional comparison is pending.
+- Nine EU countries have NUTS regional comparison coverage. Serbia’s map supports within-country descriptive comparison of SORS population across 25 NSTJ3 areas.
 - 4 transparent, rule-based models with input traces, published weights, completeness and confidence; formal cross-country comparisons require the same model version, formula, weight and input year.
 - An annual 2015–2025 econometric panel with cluster-robust Student-t (G−1) inference, small-cluster gates and offline Python reference validation.
 - An activated bilateral goods trade network (UN Comtrade, complete partner edges, 0.95 coverage gate) with deterministic descriptive concentration metrics.
@@ -44,7 +50,10 @@ The platform does not publish election forecasts, probability forecasts, investm
 - `/countries/` - country entry and coverage summary
 - `/data/` - observations, projects, dictionaries and QA
 - `/news/` - Political Economy Event Library
-- `/models/` - transparent model results and model cards
+- `/politics/` - election results, historical institutions and political-economic research cases
+- `/workspaces/` - research questions, sectoral evidence and links to comparisons
+- `/models/` - comparison, econometric and event-window workbenches
+- `/notebook/` - local evidence collection, research briefs and citations
 - `/scenarios/` - conditional scenario analysis
 - `/methodology/` - methods, limitations, validation and citation
 - `/legal/` - independence, copyright, data licensing and correction requests
@@ -72,11 +81,19 @@ pnpm.cmd run build
 
 ## Research exports
 
+Data Explorer and the monthly comparison export selected observations with their recorded sources and reference periods. The reviewed CATL and REPowerEU case files include evidence identifiers and a shared source index in CSV and JSON. Share a customised policy window or panel specification using its research link. A reader reopening the link will see the available data vintage.
+
 Machine-readable files are published under `/research-data/`. See [the research-data schema guide](public/research-data/README.md) for stable IDs, status enums, formula versions, citation rules and analytical boundaries.
 
 ## Citation
 
 Central Europe Political Atlas, version v2.0 VAR Dynamic-Response Publication-Gate Consolidation, accessed YYYY-MM-DD. https://hy-central-europe-analysis.org/
+
+## Frozen LP diagnostic reproduction
+
+v1.72 preserves the 44 v1.71 baseline models and adds finite-sample Monte Carlo diagnostics, concentration-based shock support, exhaustive eligible shock-month/event deletion audits, and independent full-path covariance checks. Bias correction remains `registry_only`: the official Fed ZIP contains accessible paper assets, not executable replication code. Simulations describe stylized fixed-p designs, not estimated coverage or bias of the real models.
+
+Offline diagnostic regeneration: `pnpm lp:finite-sample` and `pnpm lp:shock-support`, followed by `pnpm lp:loo-validate` and `pnpm export:research-data`. Release validation checks frozen-input hashes and does not silently rerun the Monte Carlo grid. Month deletion removes a regression row; event deletion removes its frozen joint shock contribution from current and lagged regressors without re-estimating the rotation.
 
 ## Official VAR reference environment
 

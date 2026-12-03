@@ -1,0 +1,59 @@
+{
+  "status": "pending_owner_approval",
+  "production_baseline": "2012658e6cb3af2a111a48d4ec9cc3171e5c5e4a",
+  "purpose": "Connect the existing map, topic workspaces, annual observations, historical institutions and published analytical methods with reproducible bilingual links and existing exports.",
+  "presentation": {
+    "amendment_id": "codex-final-product-research-journeys",
+    "baseline": "2012658e6cb3af2a111a48d4ec9cc3171e5c5e4a",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/(english)/en/methodology/page.tsx",
+        "sha256": "cdf500368220fd2173ad6728331d00c23190feab33dba9f7702418f3ed54886d",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/methodology/page.tsx",
+        "sha256": "d7119b943efa0527bf74e6403c16858e5a52351b49b23a9eeb91490fa9b6bd77",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AppliedResearchMethods.tsx",
+        "sha256": "0544de9a975fdab643cd00592efb3b4bf13eafc8e396b52e74614e02adec95d7",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchDiscovery.tsx",
+        "sha256": "ebcb92339a17396823f86998f0829441c763cdd4e3699fe4cae397721e3a5ad0",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchMap.tsx",
+        "sha256": "b029ffed815f1b34a2e54e7ef403d34fb3f742ebd919886727861fef74ae158b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchWorkspace.tsx",
+        "sha256": "3c1014eb5f2a462fe115f7fc3637fb378c40b05584428b707746ded235650fa0",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "96524a4844ca0e6c26d763b1188351d5e27b3f4b335d9646e155c1f4ee7e3494",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "previous": 309,
+    "proposed": 310,
+    "candidate_sha256": "71376fb59d585ae2029257184c35c6c6c921a3d822c26a69e9aaa910e8d8cdae",
+    "approved_sha256": "08235fdaa1fe1b67978938ea2acde4d232c28bc5e2cf8a100d25f5093af015c4"
+  },
+  "screenshot_replacements": []
+}
