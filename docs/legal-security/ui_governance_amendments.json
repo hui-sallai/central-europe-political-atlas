@@ -6420,6 +6420,51 @@
       "created_at": "2026-12-03",
       "approved_by": "Repository owner approved the bounded exploratory model scope and the exact presentation proposal for PR #22.",
       "proposal_sha256": "3a338f71d2f6b4305996fc54c3826cb4e6cb43cb780001112dce0138499006d3"
+    },
+    {
+      "amendment_id": "codex-dynamic-panel-policy-window-presentation",
+      "baseline": "549b6c404118dddd6b2c8411b25d93db6789fae6",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/components/ExploratoryAnnualPanel.tsx",
+          "sha256": "8f4c20fc6b53e8b9f7a4a9ac569617915c0f6009366ed9aba2cfb924401ffce4",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventCaseStudy.tsx",
+          "sha256": "7c75bbf851fbcb7c681b7c3b77dd7b594a5b32f4281baecef5b4268980a0d707",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventWindowWorkbench.tsx",
+          "sha256": "2ba4f5d7dc09216b057266afe5e02ec941e4211fef376ce13149bcf62562d8d1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PolicyObservationWindow.tsx",
+          "sha256": "b3fb9614109a777cb8422a5998e6ef792c5df91cbd1cb9eed425dd9c30e9fec6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/policyObservationWindow.ts",
+          "sha256": "e5d89793bdd6219f1c6890d1e4f435163b8918a0eee606fe9a7f08a79501e5e3",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/lib/dynamicPanelApproval.ts",
+          "sha256": "a6abfaf03c3b2d88100c2bfefa1c353dee184f7042f4532d62591ec330bdba61",
+          "classification": "METHODOLOGY_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-04",
+      "approved_by": "Repository owner approved the bounded exploratory model scope and the exact presentation proposal for PR #23.",
+      "proposal_sha256": "653211813d9dc0a5443ce5eba0ba366dc2c9976eb929b67405ba7fc9ba688934"
     }
   ]
 }

@@ -112,6 +112,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
           value_semantics: row[7] ?? undefined,
           seasonal_adjustment: row[8],
           definition_version: row[9],
+          data_status: row[11],
         }));
         const supported = new Set(Object.keys(outcomeLabels).filter((id) => id.includes(":")));
         const macro = macroPayload.records.flatMap((row) => {

@@ -1,0 +1,14 @@
+{
+  "status": "owner_approved",
+  "scope": "exploratory_annual_panel_calendar_lags_v1",
+  "baseline": "549b6c404118dddd6b2c8411b25d93db6789fae6",
+  "permitted_use": "For predictors in the already approved annual exploratory sample, compare contemporaneous values with calendar-year lags of zero, one or two on identical complete country and outcome years. Retain the existing sample, estimators, uncertainty methods, and identification and sample-size checks.",
+  "formal_input_change_allowed": false,
+  "source_store_change_allowed": false,
+  "implementation_files": [
+    {
+      "path": "src/lib/exploratoryPanelLags.ts",
+      "sha256": "024a038a9a2cb0ba218a2a766e8a39e5378d350446b798e576a9edffb2412010"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "baseline": "549b6c404118dddd6b2c8411b25d93db6789fae6",
+  "owner_decision_requested": "Approve calendar lags of zero to two for previously admitted exploratory predictors, paired sample comparisons with existing estimators, and the listed bilingual panel and descriptive policy-window presentation. Publication uses the existing release process.",
+  "decision_file": "docs/research-dynamic-policy/approval.json",
+  "pending_decision_sha256": "05b1e8dd4d0fa786cd82dde7d007ecfd87525ee6777f52e44c43528bea5cef27",
+  "approved_decision_sha256": "e87ec5932a7e5bfc4f3bd324bcbe02e34143aefe924bcc58aca4fe283ba56fe0",
+  "analytical_files": [
+    {
+      "path": "src/lib/exploratoryPanelLags.ts",
+      "sha256": "024a038a9a2cb0ba218a2a766e8a39e5378d350446b798e576a9edffb2412010"
+    }
+  ],
+  "policy_dates": "Existing sourced industrial-investment and energy-policy milestones. Country series provide descriptive context. Cross-country summaries use paired eligible months. Established event-window and research-case exports retain their original scope.",
+  "presentation": {
+    "amendment_id": "codex-dynamic-panel-policy-window-presentation",
+    "baseline": "549b6c404118dddd6b2c8411b25d93db6789fae6",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/components/ExploratoryAnnualPanel.tsx",
+        "sha256": "8f4c20fc6b53e8b9f7a4a9ac569617915c0f6009366ed9aba2cfb924401ffce4",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EventCaseStudy.tsx",
+        "sha256": "7c75bbf851fbcb7c681b7c3b77dd7b594a5b32f4281baecef5b4268980a0d707",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EventWindowWorkbench.tsx",
+        "sha256": "2ba4f5d7dc09216b057266afe5e02ec941e4211fef376ce13149bcf62562d8d1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PolicyObservationWindow.tsx",
+        "sha256": "b3fb9614109a777cb8422a5998e6ef792c5df91cbd1cb9eed425dd9c30e9fec6",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/policyObservationWindow.ts",
+        "sha256": "e5d89793bdd6219f1c6890d1e4f435163b8918a0eee606fe9a7f08a79501e5e3",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/lib/dynamicPanelApproval.ts",
+        "sha256": "a6abfaf03c3b2d88100c2bfefa1c353dee184f7042f4532d62591ec330bdba61",
+        "classification": "METHODOLOGY_PRESENTATION"
+      }
+    ]
+  },
+  "checkpoint_logic": {
+    "docs/political-data/source-closure/ui-amendments.mjs": "23892969787c8b45ac5df005d6a669e14f3e547154341946a3ac99d266460f75",
+    "docs/political-data/source-closure/validate.mjs": "b398d74d6d036a2355f3baa91267e577d50401da5863717dbcbeb2ef14a3f27e"
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "previous": 306,
+    "proposed": 309,
+    "candidate_sha256": "795f1be3727a747f173bafcea492c4599aa9938a513ee452e1f2faf382ce8433",
+    "approved_sha256": "71376fb59d585ae2029257184c35c6c6c921a3d822c26a69e9aaa910e8d8cdae"
+  }
+}
