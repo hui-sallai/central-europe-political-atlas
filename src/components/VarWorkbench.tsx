@@ -238,7 +238,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               const active = selected.some((entry) => entry.indicator === spec.indicator);
               return (
                 <button key={spec.indicator} type="button" onClick={() => toggleVariable(spec.indicator)}
-                  className={active ? "rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-semibold text-[var(--cta-fg)]" : "rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm font-semibold"}>
+                  className={active ? "rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-semibold text-[var(--cta-fg)]" : "rounded border border-[var(--line)] bg-white px-4 py-2 text-sm font-semibold"}>
                   {indicatorLabels[spec.indicator] ?? spec.indicator}
                 </button>
               );
@@ -273,7 +273,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <p className="mt-2 text-xs leading-6 text-[var(--muted)]">{record.variables.map((entry) => `${indicatorLabels[entry.indicator] ?? entry.indicator} · ${transformationLabels[entry.transformation]}`).join("；")}</p>
               <p className="mt-1 text-xs text-[var(--muted)]">季节控制：{deterministic === "constant_month_dummies" ? "月度虚拟变量（11）" : "无"}</p>
               {kind === "exploratory_fallback" ? <p className="mt-1 text-xs font-semibold text-[var(--warning)]">探索性规格不能替代正式基线，也不能据此激活正式 IRF。</p> : null}
-              <button type="button" onClick={() => loadProfile(record, kind, id, deterministic)} className="mt-2 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold">{action}</button>
+              <button type="button" onClick={() => loadProfile(record, kind, id, deterministic)} className="mt-2 rounded border border-[var(--line)] px-3 py-1.5 text-xs font-semibold">{action}</button>
             </div>
           ) : null)}
         </div>
@@ -434,7 +434,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
 
           {tab === "inputData" ? (
             <div className="mt-6">
-              <button type="button" onClick={() => setShowRaw((current) => !current)} className="rounded-full border border-[var(--line)] px-4 py-2 text-sm font-semibold">{showRaw ? actionLabels.viewTransformedData : actionLabels.viewRawData}</button>
+              <button type="button" onClick={() => setShowRaw((current) => !current)} className="rounded border border-[var(--line)] px-4 py-2 text-sm font-semibold">{showRaw ? actionLabels.viewTransformedData : actionLabels.viewRawData}</button>
               <div className="mt-4 grid gap-6 lg:grid-cols-3">
                 {result.input_series.map((entry) => (
                   <div key={entry.indicator}>

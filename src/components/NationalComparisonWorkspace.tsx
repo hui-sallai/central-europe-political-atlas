@@ -130,7 +130,7 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
   <nav className="my-4 flex flex-wrap gap-2" aria-label={t('指标主题','Indicator topics')}><button type="button" className="research-tab" aria-pressed={topic==='all'} onClick={()=>setTopic('all')}>{t('全部','All')}</button>{indicatorTopics.map(item=><button key={item.id} type="button" className="research-tab" aria-pressed={topic===item.id} onClick={()=>setTopic(item.id)}>{en?item.en:item.zh}</button>)}</nav>
   <label className="block">{t('指标','Indicator')}<select disabled={!ready} aria-label={t('指标','Indicator')} className="field-control mt-2" value={resolvedMetricKey} onChange={e=>{const m=metrics.find(m=>m.key===e.target.value);setMetricKey(e.target.value);if(m&&m.frequency!==frequency){setFrequency(m.frequency);setFrom('');setTo('');}setPeriod('');setPage(0);}}>{!options.some(m=>m.key===resolvedMetricKey)?<option value={resolvedMetricKey}>{metric ? t('当前选择（筛选范围外）','Current selection (outside filter)')+' · '+title : metricKey||t('请选择指标','Choose an indicator')}</option>:null}{options.map(m=><option key={m.key} value={m.key}>{en?m.en:m.zh} · {frequencyLabel(m.frequency)} · {m.source==='sors'?'SORS':m.source==='macro'?t('金融／货币','Monetary / financial'):t('经济观测','Economic observation')}</option>)}</select></label>
   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
-   <p>{options.length} {t('个匹配指标；搜索跨越存储来源，频率与定义不会被替换。','matching indicators; search spans sources without substituting frequencies or definitions.')}</p>
+   <p>{options.length} {t('个匹配指标','matching indicators')}</p>
    {hasFilter ? <button type="button" data-reset-indicator-filter className="underline text-[var(--ink)]" onClick={()=>{setSearch('');setTopic('all');}}>{t('重置搜索与主题','Reset search & topic')}</button> : null}
   </div>
   {options.length===0 ? <p className="mt-2 rounded border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-xs text-[var(--ink)]" role="status" data-empty-indicator-search>{t('当前关键词或主题下没有匹配指标（非国家数据缺失）。可点击“重置搜索与主题”恢复全部指标列表。','No indicators match this search or topic filter (this is a filter result, not missing national observations). Use “Reset search & topic” to restore all indicators.')}</p> : null}
@@ -191,6 +191,6 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
     </section>;
   })}</details>:null}
   {frequency==='monthly'&&selected.length>=2?<MonthlyEventContext selected={selected} countries={countries} from={from||periods[0]||''} to={to||periods.at(-1)||''} enabled={rangeValid&&definitionValid&&selected.length>=2&&selected.length<=10}/>:null}
-  <p className="mt-3 text-xs text-[var(--muted)]">{t('链接打开当前修订版本，而非冻结数据集。','Links open the current revision, not a frozen dataset.')}</p><a className="mt-2 inline-block text-xs underline" href={en?'/en/methodology/#citation':'/methodology/#citation'}>{t('技术说明与研究导出','Technical documentation and research exports')}</a>
+  <a className="mt-2 inline-block text-xs underline" href={en?'/en/methodology/#citation':'/methodology/#citation'}>{t('技术说明与研究导出','Technical documentation and research exports')}</a>
  </section>;
 }

@@ -23,7 +23,7 @@ export function EcbIdentificationStatus() {
           <h2 className="mt-2 text-2xl font-semibold">货币政策识别</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)]">Jarociński–Karadi 作者参考的 PC1、poor-man、确定性中位旋转与月度序列继续冻结并逐项复刻通过。v1.71 保留两个已识别代表性分量和 44 个单国 baseline，并强化路径推断与稳健性披露；它们仍不是唯一结构真值。</p>
         </div>
-        <span className="rounded-full border border-[var(--success)] px-3 py-1 text-xs font-semibold text-[var(--success)]">作者参考通过 · LP 交叉验证通过</span>
+        <span className="rounded border border-[var(--success)] px-3 py-1 text-xs font-semibold text-[var(--success)]">作者参考通过 · LP 交叉验证通过</span>
       </div>
 
       <dl className="mt-6 grid gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">

@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f3ee;
-  --surface: #fbfaf7;
-  --surface-muted: #ece8df;
-  --ink: #18222d;
-  --muted: #52616b;
-  --accent: #a6453c;
+  --bg: #ffffff;
+  --surface: #f7f7f6;
+  --surface-muted: #eeeeec;
+  --ink: #17191c;
+  --muted: #565e67;
+  --accent: #1f4d8a;
   --positive: #416b5a;
   --warning: #a97833;
-  --border: #d8d1c6;
+  --border: #e2e2df;
   --background: var(--bg);
   --foreground: var(--ink);
   --line: var(--border);
-  --accent-soft: #f0dfda;
+  --accent-soft: #e7edf6;
   --china-econ: #806d56;
   /* Theme tokens used by components (charts, maps, CTAs, notices). Dark values are defined below. */
   --paper: #ffffff;
-  --header-bg: rgba(245, 243, 238, 0.94);
+  --header-bg: rgba(255, 255, 255, 0.96);
   --cta-bg: var(--ink);
   --cta-fg: #ffffff;
   --on-accent: #ffffff;
@@ -27,8 +27,8 @@
   --chart-faint: #a7b0b6;
   --chart-sors: #2f6f8f;
   --map-border: #ffffff;
-  --map-neutral: #f7f5ef;
-  --map-country: #cbc8bf;
+  --map-neutral: #f6f6f4;
+  --map-country: #d3d3cf;
   --map-nodata: #e6e7e2;
   --map-hatch: #b9bcb2;
   color-scheme: light;
@@ -38,20 +38,20 @@
    Text contrast on --bg: ink ≈ 14:1, muted ≈ 7.5:1, accent ≈ 6:1; chart strokes ≥ 4.5:1. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111417; --surface: #181c20; --surface-muted: #22272c; --ink: #e8e5de; --muted: #a9b2ba; --accent: #e3897c;
-    --positive: #8cc1a8; --warning: #d8ac62; --border: #313840; --accent-soft: #3b2724; --china-econ: #c2ab8e;
-    --paper: #1b2024; --header-bg: rgba(17, 20, 23, 0.94); --cta-bg: #e8e5de; --cta-fg: #111417; --on-accent: #111417; --notice-bg: #2c2518;
+    --bg: #121417; --surface: #181b1f; --surface-muted: #22262b; --ink: #e7e9ec; --muted: #a3abb4; --accent: #93b6e6;
+    --positive: #8cc1a8; --warning: #d8ac62; --border: #2c3137; --accent-soft: #1d2a3b; --china-econ: #c2ab8e;
+    --paper: #1b2024; --header-bg: rgba(18, 20, 23, 0.96); --cta-bg: #e7e9ec; --cta-fg: #121417; --on-accent: #121417; --notice-bg: #2c2518;
     --chart-accent: #e3897c; --chart-muted: #9aa7b1; --chart-faint: #6c767e; --chart-sors: #74b6d6;
-    --map-border: #111417; --map-neutral: #252a2f; --map-country: #3a4147; --map-nodata: #2a2f34; --map-hatch: #545c63;
+    --map-border: #121417; --map-neutral: #252a2f; --map-country: #3a4147; --map-nodata: #2a2f34; --map-hatch: #545c63;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111417; --surface: #181c20; --surface-muted: #22272c; --ink: #e8e5de; --muted: #a9b2ba; --accent: #e3897c;
-  --positive: #8cc1a8; --warning: #d8ac62; --border: #313840; --accent-soft: #3b2724; --china-econ: #c2ab8e;
-  --paper: #1b2024; --header-bg: rgba(17, 20, 23, 0.94); --cta-bg: #e8e5de; --cta-fg: #111417; --on-accent: #111417; --notice-bg: #2c2518;
+  --bg: #121417; --surface: #181b1f; --surface-muted: #22262b; --ink: #e7e9ec; --muted: #a3abb4; --accent: #93b6e6;
+  --positive: #8cc1a8; --warning: #d8ac62; --border: #2c3137; --accent-soft: #1d2a3b; --china-econ: #c2ab8e;
+  --paper: #1b2024; --header-bg: rgba(18, 20, 23, 0.96); --cta-bg: #e7e9ec; --cta-fg: #121417; --on-accent: #121417; --notice-bg: #2c2518;
   --chart-accent: #e3897c; --chart-muted: #9aa7b1; --chart-faint: #6c767e; --chart-sors: #74b6d6;
-  --map-border: #111417; --map-neutral: #252a2f; --map-country: #3a4147; --map-nodata: #2a2f34; --map-hatch: #545c63;
+  --map-border: #121417; --map-neutral: #252a2f; --map-country: #3a4147; --map-nodata: #2a2f34; --map-hatch: #545c63;
   color-scheme: dark;
 }
 
@@ -72,13 +72,17 @@
     margin: 0;
     background: var(--bg);
     color: var(--foreground);
-    font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
+  h3,
   .editorial-headline {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
+    letter-spacing: -0.015em;
   }
 
   a {
@@ -155,18 +159,21 @@
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(24, 34, 45, 0.045);
+/* No boxed panels: content blocks sit on the page, separated by whitespace and one hairline rule above.
+   These rules are unlayered on purpose so they win over per-component padding utilities. */
+.card,
+.editorial-panel {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
   min-width: 0;
 }
 
@@ -175,25 +182,15 @@
   padding-top: 1.5rem;
 }
 
-.editorial-panel {
-  background: color-mix(in srgb, var(--surface) 86%, var(--paper));
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  min-width: 0;
-}
-
 .editorial-kicker {
-  color: var(--accent);
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .metric-number {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 
 .research-tabs {
@@ -210,8 +207,8 @@
   color: var(--muted);
   cursor: pointer;
   font-size: 0.875rem;
-  font-weight: 700;
-  padding: 0.8rem 1rem;
+  font-weight: 600;
+  padding: 0.7rem 0.8rem;
   white-space: nowrap;
 }
 
@@ -269,8 +266,8 @@
 .chart-placeholder {
   min-height: 150px;
   border: 1px dashed var(--line);
-  border-radius: 8px;
-  background: linear-gradient(180deg, var(--paper), var(--surface));
+  border-radius: 6px;
+  background: var(--surface);
   display: grid;
   place-content: center;
   gap: 0.5rem;
@@ -280,11 +277,9 @@
 }
 
 .chart-placeholder > span {
-  color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .advanced-disclosure {
@@ -304,7 +299,7 @@
   gap: 1px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--line);
 }
 
@@ -393,13 +388,13 @@
 .home-country-selector button {
   min-width: 2.35rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-radius: 4px;
+  background: var(--paper);
   color: var(--muted);
   cursor: pointer;
   padding: 0.35rem 0.45rem;
-  font-size: 0.68rem;
-  font-weight: 750;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .home-country-selector button[aria-pressed="true"] {
@@ -414,9 +409,8 @@
 
 .home-country-panel h3 {
   margin-top: 0.8rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.1rem;
-  font-weight: 650;
+  font-size: 2rem;
+  font-weight: 600;
 }
 
 .home-country-en {
@@ -449,9 +443,9 @@
 
 .home-country-metrics dd {
   margin-top: 0.3rem;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .home-country-metrics dd.home-country-year {
@@ -471,10 +465,8 @@
 .home-latest-event a span {
   display: block;
   color: var(--muted);
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .home-latest-event a:hover {
@@ -1093,7 +1085,7 @@
   display: inline-flex;
   min-width: 5.5rem;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
   background: color-mix(in srgb, var(--paper) 78%, var(--surface-muted));
   padding: 0.28rem 0.65rem;
@@ -1116,14 +1108,12 @@
 }
 
 .comparison-summary-card {
-  box-shadow: 0 14px 34px rgba(45, 52, 49, 0.06);
+  box-shadow: none;
 }
 
 .v4-comparison-panel {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, #d8e7e5 58%, transparent), color-mix(in srgb, var(--surface) 92%, transparent) 18%),
-    color-mix(in srgb, var(--surface) 90%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: var(--paper);
+  border-color: var(--line);
 }
 
 .v4-comparison-panel .research-data-table {
@@ -1251,4 +1241,53 @@
   .data-table-viewport { max-height: none; overflow: visible; }
   .data-table-desktop { display: block !important; }
   .data-card-mobile { display: none !important; }
+}
+
+/* Methodology: each section is one row that expands in place. */
+.method-row {
+  border-top: 1px solid var(--line);
+}
+
+.method-row:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.method-row > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 1.35rem 0;
+}
+
+.method-row > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.method-row > details > summary::after {
+  content: "+";
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.method-row > details[open] > summary::after {
+  content: "\2212";
+}
+
+.method-row > details > summary h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.method-row > details > summary:hover h2 {
+  color: var(--accent);
+}
+
+.method-row > details[open] {
+  padding-bottom: 2.5rem;
 }

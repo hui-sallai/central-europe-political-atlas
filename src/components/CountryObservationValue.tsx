@@ -26,8 +26,9 @@ export function CountryObservationValue({ series, country, indicator, locale = "
   const evidence = check?.availability ? AVAILABILITY[check.availability] : undefined;
   const years = (list: number[]) => list.join(en ? ", " : "、");
   const reason = unavailable === "pending" && evidence ? `${en ? evidence.en : evidence.zh}${check?.availability_year ? ` (${check.availability_year})` : ""}` : unavailable === "pending" ? en ? "Pending publication / connection" : "待发布／待接入" : unavailable === "not_applicable" ? en ? "Not applicable; no substitute series" : "不适用；不替换为其他口径" : en ? "Missing published observation" : "缺少已发布观测";
+  const shown = formatWithUnit(value, record ? en ? englishUnit(record.unit) : record.unit : "", { maximumFractionDigits: record?.unit.includes("欧元") ? 0 : 1 });
   return <div data-country-observation={indicator} data-observation-year={published?.year ?? ""} data-observation-status={published?.status ?? unavailable}>
-    <p className="metric-number mt-1 text-sm font-semibold">{formatWithUnit(value, record ? en ? englishUnit(record.unit) : record.unit : "", { maximumFractionDigits: record?.unit.includes("欧元") ? 0 : 1 })}</p>
+    <p className={`metric-number mt-1 font-semibold ${brief ? "text-base" : "text-2xl"}`}>{brief ? <Link className="hover:text-[var(--accent)]" href={`${prefix}/data/?country=${country}&indicator=${indicator}&tab=annual`}>{shown}</Link> : shown}</p>
     <p className="mt-1 text-xs text-[var(--muted)]">{published ? `${published.year}${published.status === "official" ? "" : ` · ${published.status}`}` : reason}{brief && record?.source_url ? ` · ${sourceInstitution(record.source_name, record.source_url).replace(/ \(SORS\/RZS\)$/, "")}` : ""}</p>
     {!published && record ? <p className="mt-1 text-xs text-[var(--muted)]">{en ? "Latest record" : "最新记录"}: {record.year} · {en ? englishUnit(record.unit) : record.unit}</p> : null}
     {brief ? null : <details className={compact?"mt-1 text-xs text-[var(--muted)]":"mt-2 text-xs text-[var(--muted)]"}><summary>{en ? "Source and status" : "来源与状态"}</summary><div className="mt-2 space-y-2 break-words">
@@ -45,6 +46,6 @@ export function CountryObservationValue({ series, country, indicator, locale = "
       {record?.comparability_status && record.comparability_status !== "comparable" ? <p>{en ? "Comparability restriction" : "可比性限制"}: {record.comparability_status}</p> : null}
       {note.original ? <div><p>Original statistical note (approved English unavailable)</p><span lang="zh-CN" data-original-language="zh-CN">{note.text}</span></div> : <p>{note.text}</p>}
     </div></details>}
-    <Link className="mt-2 inline-flex text-xs text-[var(--accent)] underline" href={`${prefix}/data/?country=${country}&indicator=${indicator}&tab=annual`}>{brief ? (en ? "Series" : "年度序列") : en ? "Full annual series" : "完整年度序列"}</Link>
+    {brief ? null : <Link className="mt-2 inline-flex text-xs text-[var(--accent)] hover:underline" href={`${prefix}/data/?country=${country}&indicator=${indicator}&tab=annual`}>{en ? "Full annual series" : "完整年度序列"}</Link>}
   </div>;
 }

@@ -15,7 +15,7 @@ export function PoliticalCountryHeader({ country, locale, title }: { country: st
         </Link>
       </nav>
       <p className="editorial-kicker mt-3">{en ? "Parliamentary elections" : "全国议会选举"}</p>
-      <h1 className="mt-2 text-4xl font-semibold">{title}</h1>
+      <h1 className="text-3xl sm:text-4xl mt-2 font-semibold">{title}</h1>
     </header>
   );
 }

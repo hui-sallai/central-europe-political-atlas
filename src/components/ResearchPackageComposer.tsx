@@ -643,7 +643,7 @@ function ResearchPackageComposerInner({
           <button
             type="button"
             data-build-package
-            className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]"
+            className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]"
             disabled={disabled || !selectedIds.length || building || inspecting}
             onClick={() => void handleBuildPackage()}
           >
@@ -729,7 +729,7 @@ function ResearchPackageComposerInner({
                 type="button"
                 data-download-package
                 disabled={disabled}
-                className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]"
+                className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]"
                 onClick={handleDownloadPackage}
               >
                 {m.downloadPackage}

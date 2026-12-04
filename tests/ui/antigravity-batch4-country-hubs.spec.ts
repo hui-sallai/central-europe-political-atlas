@@ -91,8 +91,8 @@ test.describe("Antigravity Batch 4 Country Research Hub integration", () => {
       await page.goto(`${prefix}/countries/germany/?compare=poland`, { waitUntil: "networkidle" });
       const cta = page.locator("[data-country-profile] .cta-dark").first();
       for (const [scheme, expectedBg] of [
-        ["light", "rgb(24, 34, 45)"],
-        ["dark", "rgb(232, 229, 222)"],
+        ["light", "rgb(23, 25, 28)"],
+        ["dark", "rgb(231, 233, 236)"],
       ] as const) {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await expect.poll(() => cta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(expectedBg);

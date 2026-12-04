@@ -10,5 +10,5 @@ function WorkspaceEntrySection({ locale }: { locale: Locale }) {
 }
 export function WorkspaceIndex({ locale, children }: { locale: Locale; children?: import("react").ReactNode }) {
   const m = workspaceMessages[locale];
-  return <main className="page-shell"><h1 className="text-4xl font-semibold sm:text-5xl">{m.title}</h1><p className="mt-5 max-w-4xl leading-8 text-[var(--muted)]">{m.intro}</p><ThematicEntryLinks locale={locale} /><WorkspaceEntrySection locale={locale} />{children}</main>;
+  return <main className="page-shell"><h1 className="text-3xl sm:text-4xl font-semibold">{m.title}</h1><p className="mt-5 max-w-4xl leading-8 text-[var(--muted)]">{m.intro}</p><ThematicEntryLinks locale={locale} /><WorkspaceEntrySection locale={locale} />{children}</main>;
 }

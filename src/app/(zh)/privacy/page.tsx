@@ -9,8 +9,7 @@ export const metadata: Metadata = pageMetadata({ title: "隐私说明", descript
 export default function PrivacyPage() {
   return (
     <main className="page-shell">
-      <p className="eyebrow">Privacy Notice</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em]">隐私说明</h1>
+      <h1 className="text-3xl sm:text-4xl font-semibold">隐私说明</h1>
       <p className="mt-4 max-w-4xl text-sm leading-7 text-[var(--muted)]">更新日期：{LEGAL_NOTICES_UPDATED}。平台采用数据最小化原则，当前不提供账户、评论、上传、订阅或个性化政治定向功能。</p>
       <section className="mt-6 card p-6" data-controller="true"><h2 className="text-xl font-semibold">控制者与联系方式</h2><p className="mt-3 text-sm leading-7 text-[var(--muted)]">本网站的控制者／运营者为 {CONTROLLER_NAME}（自然人），以独立、非商业研究项目的形式运营 Central Europe Political Atlas（中欧政治图谱）。联系邮箱：<a className="text-[var(--accent)] underline" href={`mailto:${PLATFORM_CONTACT_EMAIL}`}>{PLATFORM_CONTACT_EMAIL}</a>。本项目不是任何大学或其他机构的官方项目，也未获其赞助或背书。</p></section>
 

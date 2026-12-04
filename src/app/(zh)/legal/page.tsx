@@ -40,8 +40,7 @@ const sections = [
 export default function LegalPage() {
   return (
     <main className="page-shell">
-      <p className="eyebrow">Legal, Copyright & Corrections</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em]">法律、版权与更正说明</h1>
+      <h1 className="text-3xl sm:text-4xl font-semibold">法律、版权与更正说明</h1>
       <p className="mt-4 max-w-4xl text-sm leading-7 text-[var(--muted)]">更新日期：{LEGAL_NOTICES_UPDATED}。本页说明平台的公开研究边界和处理规则，不替代针对具体司法辖区的专业法律意见。</p>
 
       <div className="mt-7 grid gap-4">
@@ -54,8 +53,7 @@ export default function LegalPage() {
       </div>
 
       <section className="mt-6 card p-6">
-        <p className="eyebrow">Correction & Takedown</p>
-        <h2 className="mt-3 text-2xl font-semibold">更正、权利与撤下请求</h2>
+        <h2 className="text-2xl font-semibold">更正、权利与撤下请求</h2>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-[var(--muted)]">如发现事实错误、过期信息、版权或商标问题、个人数据问题，或认为某项材料应被更正或撤下，请提供相关页面、争议内容、理由和可核验依据。平台会保留请求及处理结果所需的最少记录。</p>
         <a className="mt-4 inline-flex font-semibold text-[var(--accent)] hover:underline" href={`mailto:${PLATFORM_CONTACT_EMAIL}?subject=Central%20Europe%20Political%20Atlas%20correction%20or%20rights%20request`}>{PLATFORM_CONTACT_EMAIL}</a>
         <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-[var(--accent)]"><Link href="/privacy" className="hover:underline">隐私说明</Link><Link href="/methodology" className="hover:underline">方法论与来源规则</Link></div>

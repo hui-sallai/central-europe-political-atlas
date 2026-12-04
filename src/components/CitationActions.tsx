@@ -38,7 +38,7 @@ export function CitationActions({ plainText, apaText, bibtexText, label = "引�
             key={kind}
             type="button"
             onClick={() => copy(kind, value)}
-            className="rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="rounded border border-[var(--line)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             {copied === kind ? "已复制" : actionLabel}
           </button>

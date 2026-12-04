@@ -138,8 +138,7 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
   return (
     <section className="home-map-section" aria-labelledby="home-map-title">
       <div className="home-map-heading">
-        <div><p className="editorial-kicker">Interactive Research Map</p><h2 id="home-map-title" className="mt-2 text-3xl font-semibold">{en ? "Explore the atlas" : "探索十国地图"}</h2></div>
-        <p>{en ? "Select a country to explore its data and research." : "选择国家，查看档案、数据与研究入口。"}</p>
+        <div><h2 id="home-map-title" className="text-2xl font-semibold">{en ? "Countries" : "国家"}</h2></div>
       </div>
       <div className="home-map-grid">
         <div className="home-map-canvas">

@@ -15,7 +15,7 @@ export default function PortfolioCase({ slug }: { slug: string }) {
     <Link href="/portfolio/" className="text-sm text-[var(--accent)] underline underline-offset-4">All portfolio cases</Link>
     <header className="mt-6">
       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Case {item.number} · {item.status}</p>
-      <h1 className="editorial-headline mt-3 text-3xl font-bold leading-tight sm:text-4xl">{item.title}</h1>
+      <h1 className="text-3xl sm:text-4xl editorial-headline mt-3 font-bold leading-tight">{item.title}</h1>
       <p className="mt-4 text-base leading-7">{item.description}</p>
       <p className="mt-3 text-sm leading-6 text-[var(--muted)]"><strong>Best for:</strong> {item.bestFor.join(" | ")}</p>
       <a href={`/portfolio/files/${item.pdf}`} className="mt-5 inline-block rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--on-accent)]">View PDF — Case {item.number}</a>

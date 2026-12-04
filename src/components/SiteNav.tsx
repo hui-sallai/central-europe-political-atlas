@@ -25,22 +25,22 @@ export function SiteNav({ children }: { children?: ReactNode }) {
 
   const links = (className: string) => primaryNavItems.map((item) => (
     <Link key={item.href} href={localizedRoute(item.href, locale)} onClick={() => setOpen(false)} aria-current={isCurrent(item.href) ? "page" : undefined}
-      className={`${className} ${isCurrent(item.href) ? "text-[var(--accent)]" : "hover:text-[var(--accent)]"}`}>
+      className={`${className} ${isCurrent(item.href) ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]" : "hover:text-[var(--foreground)]"}`}>
       {locale === "en" ? englishLabels[item.href.replace(/\/$/, "") || "/"] : item.label}
     </Link>
   ));
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div className="hidden gap-x-2 py-1 text-[13px] font-semibold text-[var(--muted)] xl:flex">{links("whitespace-nowrap")}</div>
-        <button type="button" className="rounded-full border border-[var(--line)] px-2.5 py-1 text-xs font-semibold text-[var(--foreground)] sm:px-3 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((value) => !value)}>
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="hidden gap-x-4 py-1 text-[13px] font-medium text-[var(--muted)] xl:flex">{links("whitespace-nowrap")}</div>
+        <button type="button" className="rounded border border-[var(--line)] px-2.5 py-1 text-[13px] font-medium text-[var(--foreground)] xl:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((value) => !value)}>
           {locale === "en" ? (open ? "Close menu" : "Menu") : (open ? "关闭菜单" : "菜单")}
         </button>
         {children}
       </div>
       <div id="mobile-nav" hidden={!open} className="basis-full border-t border-[var(--line)] pt-2 xl:hidden">
-        <div className="grid grid-cols-2 gap-1 text-sm font-semibold text-[var(--muted)]">{links("rounded-lg px-2 py-2")}</div>
+        <div className="grid grid-cols-2 gap-1 text-sm font-medium text-[var(--muted)]">{links("rounded px-2 py-2")}</div>
       </div>
     </>
   );

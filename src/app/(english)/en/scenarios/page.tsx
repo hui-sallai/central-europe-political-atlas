@@ -11,10 +11,9 @@ export const metadata: Metadata = pageMetadata({ title: "Scenario presets", desc
 
 export default function ScenariosPage() {
   return <main className="page-shell">
-    <header className="max-w-4xl border-b border-[var(--line)] pb-8">
-      <p className="editorial-kicker">Scenario Presets</p>
-      <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">Conditional scenario presets</h1>
-      <p className="mt-5 text-base leading-8 text-[var(--muted)]">A scenario is a parameter preset for an analysis method, not an independent model. Each run shows a baseline, assumed shock, conditional result, transmission chain and contextual evidence. These comparisons are not forecasts and do not alter original observations.</p>
+    <header className="max-w-4xl pb-6">
+      <h1 className="text-3xl sm:text-4xl font-semibold">Conditional scenario presets</h1>
+      <p className="mt-5 text-base leading-8 text-[var(--muted)]">Parameter presets for analysis methods. Results are not forecasts.</p>
       <Link href="/en/models/" className="mt-5 inline-flex rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">Return to Analysis Workbench</Link>
     </header>
     <ScenarioPresetWorkbench countries={researchCountries} definitions={scenarioDefinitions} cards={modelCards} outputs={modelOutputs} regionalContexts={scenarioRegionalContexts} evidence={scenarioEvidenceLinks} />

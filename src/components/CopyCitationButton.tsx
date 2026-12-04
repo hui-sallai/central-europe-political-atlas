@@ -24,7 +24,7 @@ export function CopyCitationButton({ text, label = "复制引用" }: { text: str
   }
 
   return (
-    <LocalizedContent>{<button type="button" onClick={copy} className="whitespace-nowrap rounded-full border border-[var(--line)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]" aria-live="polite" title={text}>
+    <LocalizedContent>{<button type="button" onClick={copy} className="whitespace-nowrap rounded border border-[var(--line)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent)] hover:border-[var(--accent)]" aria-live="polite" title={text}>
       {state === "copied" ? "已复制" : state === "failed" ? "复制失败" : label}
     </button>}</LocalizedContent>
   );

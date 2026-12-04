@@ -67,11 +67,11 @@ export function ModelsPageContent() {
   const comparisons = modelCards.map((card) => buildModelComparison(card, researchCountries));
   const matrixData = buildMatrixData(comparisons);
 
-  return <LocalizedContent labels={{"选择方法，查看其问题、输入、结果与限制，或直接比较各国经济观测。正式 VAR 动态响应与 IRF 不予发布。":"Choose a method to see its question, inputs, results and limitations, or compare national economic observations. Formal VAR dynamic responses and IRFs are not published.","选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。":"Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side."}}>{(
+  return <LocalizedContent labels={{"选择分析方法，或比较各国经济观测。正式 VAR 动态响应与 IRF 不予发布。":"Choose an analysis method or compare national economic observations. Formal VAR dynamic responses and IRFs are not published.","选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。":"Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side."}}>{(
     <main className="page-shell">
-      <header className="max-w-4xl border-b border-[var(--line)] pb-8">
-        <h1 className="text-5xl font-semibold tracking-[-0.04em]">分析工作台</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">选择方法，查看其问题、输入、结果与限制，或直接比较各国经济观测。正式 VAR 动态响应与 IRF 不予发布。</p>
+      <header className="max-w-4xl pb-6">
+        <h1 className="text-3xl sm:text-4xl font-semibold">分析工作台</h1>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">选择分析方法，或比较各国经济观测。正式 VAR 动态响应与 IRF 不予发布。</p>
         <div className="mt-5 flex flex-wrap gap-3"><Link href="/scenarios" className="rounded-lg cta-dark px-4 py-2 text-sm font-semibold">运行情景分析</Link><Link href="/methodology#models" className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">查看方法说明</Link></div>
       </header>
       <Suspense fallback={<p className="mt-8 min-h-[75vh] border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载分析工作台…</p>}>
@@ -79,7 +79,7 @@ export function ModelsPageContent() {
           runAnalysis={<AnalysisWorkbench countries={researchCountries} cards={modelCards} outputs={modelOutputs} events={researchEvents} mechanisms={eventMechanismRecords()} />}
           compareCountries={
           <section aria-labelledby="cross-country-comparison-title">
-            <header className="max-w-4xl border-b border-[var(--line)] pb-6">
+            <header className="max-w-4xl pb-6">
               <h2 id="cross-country-comparison-title" className="text-3xl font-semibold">指标与综合指数比较</h2>
               <p className="mt-4 text-base leading-8 text-[var(--muted)]">选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。</p>
             </header>

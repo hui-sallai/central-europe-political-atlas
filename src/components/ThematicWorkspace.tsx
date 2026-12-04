@@ -97,7 +97,7 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   const filteredProjects=investments.filter(i=>active.includes(i.country));
   return <main className="page-shell space-y-6" data-thematic-workspace={theme.theme_id}>
     <header className="max-w-4xl"><Link className="text-sm underline" href={localizedRoute("/workspaces/",locale)}>{t("Research Workspaces","研究工作区")}</Link>
-    <h1 className="my-4 text-4xl font-semibold">{theme.title[lang]}</h1><p>{theme.description[lang]}</p>
+    <h1 className="text-3xl sm:text-4xl my-4 font-semibold">{theme.title[lang]}</h1><p>{theme.description[lang]}</p>
     <details className="mt-3"><summary>{t("Research questions and limitations","研究问题与限制")}</summary><ul className="list-disc pl-5">{[...theme.research_questions,...theme.limitations,...theme.not_held].map(v=><li key={v.en}>{v[lang]}</li>)}</ul></details></header>
     <nav aria-label={t("Research themes","研究主题")} className="flex flex-wrap gap-3">{themeNav.filter(n=>n.id!==theme.theme_id).map(n=><Link className="text-sm underline" key={n.id} href={localizedRoute('/workspaces/'+n.id+'/',locale)+(selection.length?'?'+new URLSearchParams({countries:selection.join(',')}):'')}>{n.title}</Link>)}</nav>
     <fieldset className="editorial-panel p-4"><legend className="font-semibold">{t("Filter by country","按国家筛选")}</legend>

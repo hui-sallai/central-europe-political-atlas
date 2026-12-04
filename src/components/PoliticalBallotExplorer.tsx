@@ -84,7 +84,7 @@ export function PoliticalBallotExplorer({ country, elections, locale }: { countr
   return <main className="page-shell min-w-0 space-y-6" data-political-ballot-explorer={country}>
     <header><div className="flex flex-wrap gap-3 text-sm"><Link className="underline" href={localizedRoute("/politics/",locale)}>{t("Political Explorer","政治研究")}</Link>
       <Link className="underline" href={prefix}>{t("Country Research Hub","国家研究页")}</Link></div>
-      <h1 className="my-4 text-4xl font-semibold">{title}</h1>
+      <h1 className="text-3xl sm:text-4xl my-4 font-semibold">{title}</h1>
       {election && <p>{election.date}{dateNeedsCheck && <> ({t("registry date awaiting confirmation","登记日期待核实")})</>} · <b>{election.chamber}</b> · {t("Allocated seats","已分配席位")} {election.totalSeats}{election.seatSlots!==null && election.seatSlots!==election.totalSeats && <> / {election.seatSlots} {t("seat slots","法定席位")}</>}</p>}
     </header>
     {!election ? <p role="status">{t("The requested election is not among this country’s admitted records.","所选选举未列入该国已准入记录。")} {latest && <button className="underline" onClick={()=>choose(latest.id)}>{t("Open latest election","查看最近一届")}</button>}</p> : <>

@@ -11,10 +11,9 @@ export default function DataPage() {
   return (
     <main className="page-shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(datasetJsonLd({ path: "/data/", name: "Central Europe Political Atlas — research data", description: "Traceable official observations for ten Central European countries: annual national indicators, high-frequency and macro-driver series, descriptive historical coverage and regional facts, with sources and status for every value." })) }} />
-      <header className="max-w-4xl border-b border-[var(--line)] pb-8">
-        <p className="editorial-kicker">Data Explorer</p>
-        <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">研究数据浏览</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">按国家、指标和年份查看官方观测值及其单位、来源与状态，可比较各国并导出当前视图。</p>
+      <header className="max-w-4xl pb-6">
+        <h1 className="text-3xl sm:text-4xl font-semibold">研究数据浏览</h1>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">按国家、指标和年份查看官方观测值。</p>
       </header>
       <DataExplorerV11 comparisonPayload={monthlyComparisonData()} countries={researchCountries} indicators={researchIndicators} observations={researchObservations} refreshManifest={getRefreshManifest()} monthlyCoverage={monthlyComparisonCoverage()} />
     </main>
