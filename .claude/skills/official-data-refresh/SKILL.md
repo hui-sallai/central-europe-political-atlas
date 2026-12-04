@@ -97,10 +97,9 @@ Expected findings you must not "fix":
    `src/data/data-refresh/refresh_ledger.jsonl` (previous SHA-256 + git blob of every overwritten file, revised values,
    provenance). Provenance is never overwritten silently: raw archives replaced by the apply are listed with their
    previous blob (`git cat-file -p <blob>` restores them).
-5. **Validate.** Apply already ran the store validators on the real tree (it exits 1 if any failed); then:
-   `pnpm data-coverage:validate && pnpm ui-language:qa && pnpm lint && pnpm typecheck && pnpm build:site && pnpm test:ui`.
-   Run the full `pnpm build` only after the owner accepts the refresh; then restore incidental export changes
-   (`git checkout -- public/research-data src/data/analysis/advanced_analysis_validation_summary.json`).
+5. **Validate.** Reuse the store validators from apply. Stop on failure. Check data coverage if apply did not check it.
+   Follow `AGENTS.md` for affected UI checks, approvals and privacy. Keep any required public mirrors in sync through
+   the approved export workflow. Preserve unrelated changes.
 6. **Review.** Run the `research-boundary-reviewer` agent on the final diff (data diffs are expected only inside the
    applied write-sets and the ledger).
 7. **Owner report** (concise): sources checked · sources changed · new observations · revised observations · held

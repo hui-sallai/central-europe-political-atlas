@@ -17,9 +17,3 @@ export function frozenInputPath(root, relative, expectedSha) {
 export function frozenInputSha(root, relative, expectedSha) {
   return createHash("sha256").update(fs.readFileSync(path.join(root, frozenInputPath(root, relative, expectedSha)))).digest("hex");
 }
-
-/** Live data files that are allowed to change because every frozen use of them is covered by a registered snapshot. */
-export function refreshableLivePaths(root) {
-  const manifest = loadSnapshotManifest(root);
-  return manifest.snapshots.filter((s) => createHash("sha256").update(fs.readFileSync(path.join(root, s.snapshot_path))).digest("hex") === s.sha256).map((s) => s.live_path);
-}

@@ -63,21 +63,11 @@ The production build is served from the custom-domain root. `NEXT_PUBLIC_BASE_PA
 
 The site intentionally contains no client-side API credentials, advertising trackers or first-party analytics. Secrets belong in local or repository environment settings and must never be committed.
 
-## Local verification
+## Development and release checks
 
-```powershell
-pnpm.cmd install --frozen-lockfile
-pnpm.cmd run lint
-pnpm.cmd run typecheck
-pnpm.cmd run research:validate
-pnpm.cmd run ecb:validate
-pnpm.cmd run lp:build
-pnpm.cmd run lp:reference
-pnpm.cmd run lp:validate
-pnpm.cmd run build
-```
+Follow [AGENTS.md](AGENTS.md). Install with `pnpm install --frozen-lockfile`. For UI changes, use `pnpm build:site` and run the relevant Playwright specs against that build. For example, `pnpm test:ui final-research-journeys.spec.ts` checks bilingual navigation and CSV downloads. Use `pnpm research-export:check` for a read-only comparison of committed research data with regenerated exports.
 
-`pnpm.cmd run build` exports the public research data, runs deterministic research validation, builds the static site and validates routes, internal links, metadata and required exports.
+The [Pages workflow](.github/workflows/deploy-pages.yml) deploys only pushes to `main`. It runs representative browser checks and selects additional research or visual checks from changes since the last successful deployment. If that revision cannot be established, it runs both full suites. Manual `verify` runs all checks, `smoke` runs routine checks and `record` uploads Linux screenshot candidates for review. Manual runs never deploy.
 
 ## Research exports
 

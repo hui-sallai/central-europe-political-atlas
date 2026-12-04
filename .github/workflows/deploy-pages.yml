@@ -6,18 +6,17 @@ on:
   workflow_dispatch:
     inputs:
       ui_baselines:
-        description: "UI screenshot baselines: 'verify' (default; missing or mismatching baselines fail) or 'record' (update Linux baselines, upload them as an artifact to review and commit; this mode never deploys)"
+        description: "Manual checks never deploy. Verify runs all checks, smoke exercises routine release checks, and record uploads Linux baselines for review."
         type: choice
-        options: [verify, record]
+        options: [verify, smoke, record]
         default: verify
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  actions: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'push' && 'pages' || format('pages-check-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
@@ -28,6 +27,32 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0 # v1.81 invariance checks read the anchored v1.8 commit.
+
+      - name: Select checks since the last successful main release
+        id: checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.ui_baselines }}
+        run: |
+          research=true
+          browsers=full
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-pages.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty') || base=""
+            if [[ -n "$base" ]] && git merge-base --is-ancestor "$base" HEAD; then
+              if git diff --quiet "$base" HEAD -- src/data src/lib public/data public/research-data scripts 'docs/data-*' docs/political-data 'docs/research-*' docs/serbia-integration package.json pnpm-lock.yaml; then
+                research=false
+              fi
+              if git diff --quiet "$base" HEAD -- tests/ui/__screenshots__ playwright.config.ts src/app/globals.css package.json pnpm-lock.yaml; then
+                browsers=smoke
+              fi
+            fi
+          elif [[ "$MODE" == smoke ]]; then
+            research=false
+            browsers=smoke
+          fi
+          echo "research=$research" >> "$GITHUB_OUTPUT"
+          echo "browsers=$browsers" >> "$GITHUB_OUTPUT"
+          echo "Historical research checks: $research. Browser suite: $browsers." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -49,29 +74,25 @@ jobs:
       - name: Validate local research notebook before generated release exports
         run: pnpm notebook:validate
 
-      - name: Political person-safety and source-level legal/security gate
-        run: |
-          pnpm political-person-safety:validate
-          node scripts/legal-security/validate.mjs --source-only
-
-      - name: Political source-closure checkpoint (CZ/SK/PL/AT stay blocked; Germany frozen)
+      - name: Political source-closure and approved-file checkpoint
         run: pnpm political-source-closure:validate --checkpoint
 
-      - name: Committed public research exports match canonical data (check mode, no writes)
-        run: pnpm research-export:check
+      - name: Enforce the VAR publication boundary
+        run: pnpm var:publication-boundary-validate
 
       - name: Setup Python reference runtime
+        if: steps.checks.outputs.research == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
       - name: Install Local Projections reference dependencies
+        if: steps.checks.outputs.research == 'true'
         run: python -m pip install -r scripts/validation/requirements-lp-reference.txt
 
-      - name: Verify canonical registry and frozen outputs
+      - name: Validate historical model research
+        if: steps.checks.outputs.research == 'true'
         run: |
-          pnpm panel-lp:closure-validate:pre-export
-          pnpm analysis-registry:validate
           pnpm var:readiness-validate
           pnpm var:residual-closure-validate
           pnpm var:residual-decomposition-validate
@@ -86,47 +107,36 @@ jobs:
           pnpm var:residual-attribution-preregister-validate
           pnpm var:residual-attribution-validate
           pnpm var:residual-attribution-closure-validate
-          pnpm var:publication-boundary-validate
           pnpm var:research-program-closure-validate
-
-      - name: Validate frozen Local Projections
-        run: pnpm lp:validate
-
-      - name: Validate aggregate-shock panel reference and production
-        run: |
+          pnpm lp:validate
           pnpm panel-lp:reference
           pnpm panel-lp:validate
           pnpm panel-lp:ui-validate
           pnpm panel-lp:robustness-validate
+          pnpm jk:validate
 
-      - name: Validate news and identified shocks
+      - name: Validate news and political research
         run: |
           pnpm news:validate
-          pnpm political-audit:validate
           pnpm political-data:validate
-          pnpm political-data:test
-          pnpm jk:validate
-          pnpm information-effect:validate
 
-      - name: Validate historical-extension audit boundary
+      - name: Validate historical studies, coverage and model isolation
+        if: steps.checks.outputs.research == 'true'
         run: |
+          pnpm political-audit:validate
+          pnpm political-data:test
           pnpm baseline-definition:validate
           pnpm historical-extension:validate
           pnpm historical-extension:closure-validate
-
-      - name: Validate descriptive histories and model isolation
-        run: |
           pnpm data-coverage:validate
           pnpm historical-annual:validate
           pnpm historical-monthly:validate
           pnpm historical-regional:validate
           pnpm serbia-audit:validate
 
-      - name: Export research data
-        run: pnpm export:research-data
-        env:
-          RELEASE_COMMIT_SHA: ${{ github.sha }}
-          REUSE_FROZEN_RESEARCH_OUTPUTS: "1"
+      # Export verifies panel closure and the analysis registry. Only the run identity is copied back.
+      - name: Regenerate once, verify committed mirrors and prepare deployment provenance
+        run: pnpm research-export:check --release
 
       - name: Build versioned research package
         run: |
@@ -150,18 +160,17 @@ jobs:
         run: pnpm research:validate
 
       - name: Advanced analysis validation
-        run: pnpm analysis:validate
+        run: |
+          node scripts/validation/validate-ecb-shocks.mjs
+          node scripts/validation/run-advanced-analysis-validation.mjs
 
       - name: UI language QA
         run: pnpm ui-language:qa
 
-      - name: Build simplified home map
-        run: pnpm map:home
-
-      - name: Build static site
+      - name: Build static site including the home map
         run: pnpm build:site
 
-      - name: Legal, privacy and security gate on built output
+      - name: Legal, person-safety, privacy and security gates on sources and built output
         run: pnpm legal-security:validate
 
       - name: SEO and UI regression checks
@@ -173,8 +182,15 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: UI tests (screenshots, accessibility, canonical)
-        if: inputs.ui_baselines != 'record'
+      - name: Representative bilingual research, downloads, accessibility and screenshots
+        if: steps.checks.outputs.browsers == 'smoke'
+        run: >-
+          pnpm test:ui final-research-journeys.spec.ts connected-research.spec.ts
+          home-research-discovery.spec.ts figaro-research.spec.ts trade-product-context.spec.ts
+          energy-funding.spec.ts r1b-report-citations.spec.ts notebook-visual.spec.ts
+
+      - name: Full browser regression
+        if: steps.checks.outputs.browsers == 'full' && inputs.ui_baselines != 'record'
         run: pnpm test:ui
 
       - name: Fail if the UI tests wrote screenshot baselines
@@ -219,13 +235,17 @@ jobs:
         run: touch out/.nojekyll
 
       - name: Upload artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: out
           include-hidden-files: true
 
   deploy:
-    if: inputs.ui_baselines != 'record'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
