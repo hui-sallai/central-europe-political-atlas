@@ -18,7 +18,7 @@ const AVAILABILITY: Record<string, { zh: string; en: string }> = {
   not_applicable_by_research_rule: { zh: "按研究规则不适用", en: "Not applicable under the research rules" },
 };
 
-export function CountryObservationValue({ series, country, indicator, locale = "zh-CN", compact = false }: { series: Observation[]; country: string; indicator: string; locale?: "zh-CN" | "en"; compact?:boolean }) {
+export function CountryObservationValue({ series, country, indicator, locale = "zh-CN", compact = false, brief = false }: { series: Observation[]; country: string; indicator: string; locale?: "zh-CN" | "en"; compact?:boolean; brief?: boolean }) {
   const en = locale === "en", prefix = en ? "/en" : "";
   const { published, record, value, unavailable } = countryObservationSummary(series);
   const note = countryStatisticalNote(record?.notes??"",en);
@@ -28,9 +28,9 @@ export function CountryObservationValue({ series, country, indicator, locale = "
   const reason = unavailable === "pending" && evidence ? `${en ? evidence.en : evidence.zh}${check?.availability_year ? ` (${check.availability_year})` : ""}` : unavailable === "pending" ? en ? "Pending publication / connection" : "待发布／待接入" : unavailable === "not_applicable" ? en ? "Not applicable; no substitute series" : "不适用；不替换为其他口径" : en ? "Missing published observation" : "缺少已发布观测";
   return <div data-country-observation={indicator} data-observation-year={published?.year ?? ""} data-observation-status={published?.status ?? unavailable}>
     <p className="metric-number mt-1 text-sm font-semibold">{formatWithUnit(value, record ? en ? englishUnit(record.unit) : record.unit : "", { maximumFractionDigits: record?.unit.includes("欧元") ? 0 : 1 })}</p>
-    <p className="mt-1 text-xs text-[var(--muted)]">{published ? `${en ? "Observation" : "观测年份"}: ${published.year} · ${en ? "Published" : "已发布"} (${published.status})` : reason}</p>
+    <p className="mt-1 text-xs text-[var(--muted)]">{published ? `${published.year}${published.status === "official" ? "" : ` · ${published.status}`}` : reason}{brief && record?.source_url ? ` · ${sourceInstitution(record.source_name, record.source_url).replace(/ \(SORS\/RZS\)$/, "")}` : ""}</p>
     {!published && record ? <p className="mt-1 text-xs text-[var(--muted)]">{en ? "Latest record" : "最新记录"}: {record.year} · {en ? englishUnit(record.unit) : record.unit}</p> : null}
-    <details className={compact?"mt-1 text-xs text-[var(--muted)]":"mt-2 text-xs text-[var(--muted)]"}><summary>{en ? "Source and status" : "来源与状态"}</summary><div className="mt-2 space-y-2 break-words">
+    {brief ? null : <details className={compact?"mt-1 text-xs text-[var(--muted)]":"mt-2 text-xs text-[var(--muted)]"}><summary>{en ? "Source and status" : "来源与状态"}</summary><div className="mt-2 space-y-2 break-words">
       {record?.source_url ? <a className="text-[var(--accent)] underline" href={record.source_url} target="_blank" rel="noreferrer"><span lang="zh-CN" data-original-language="zh-CN">{sourceInstitution(record.source_name, record.source_url)} · {record.source_name}</span></a> : <p>{en ? "Source metadata unavailable" : "来源元数据不可用"}</p>}
       <p>{en ? "Dataset" : "数据集"}: {record?.source_dataset ? <span lang="zh-CN" data-original-language="zh-CN">{record.source_dataset}</span> : en ? "Not separately recorded" : "未单独记录"}</p>
       <p>{en ? "Record updated" : "记录更新时间"}: {record?.updated_at || "—"} · {en ? "Not the official release or retrieval date." : "不等同于官方发布日期或获取日期。"}</p>
@@ -44,7 +44,7 @@ export function CountryObservationValue({ series, country, indicator, locale = "
       </div> : <p>{en ? "Source check: not available for this series." : "来源检查：该序列暂无。"}</p>}
       {record?.comparability_status && record.comparability_status !== "comparable" ? <p>{en ? "Comparability restriction" : "可比性限制"}: {record.comparability_status}</p> : null}
       {note.original ? <div><p>Original statistical note (approved English unavailable)</p><span lang="zh-CN" data-original-language="zh-CN">{note.text}</span></div> : <p>{note.text}</p>}
-    </div></details>
-    <Link className="mt-2 inline-flex text-xs text-[var(--accent)] underline" href={`${prefix}/data/?country=${country}&indicator=${indicator}&tab=annual`}>{en ? "Full annual series" : "完整年度序列"}</Link>
+    </div></details>}
+    <Link className="mt-2 inline-flex text-xs text-[var(--accent)] underline" href={`${prefix}/data/?country=${country}&indicator=${indicator}&tab=annual`}>{brief ? (en ? "Series" : "年度序列") : en ? "Full annual series" : "完整年度序列"}</Link>
   </div>;
 }

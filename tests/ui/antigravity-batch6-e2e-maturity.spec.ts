@@ -323,7 +323,7 @@ for (const prefix of ["/en", ""]) {
 
       await page.goto(`${prefix}/models/?tab=run&skill=composite_indicators&model=fiscal_pressure&country=poland&model_year=2025`, { waitUntil: "networkidle" });
       // Verify prohibited VAR dynamic response / IRF restriction notice remains intact
-      await expect(page.locator("main > header")).toContainText(en ? /VAR dynamic responses and IRFs remain blocked/i : /正式 VAR 动态响应与 IRF 仍禁止发布/);
+      await expect(page.locator("main > header")).toContainText(en ? /Formal VAR dynamic responses and IRFs are not published/i : /正式 VAR 动态响应与 IRF 不予发布/);
 
       // Verify supported transparent composite model runs and reports score
       const panel = page.locator('[data-transparent-research="fiscal_pressure"]');

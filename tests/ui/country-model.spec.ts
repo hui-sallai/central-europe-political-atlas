@@ -21,7 +21,7 @@ for (const prefix of ["", "/en"]) test(`country composite-model meanings and nav
   await page.locator('[data-country-model="fiscal_pressure"]').getByRole("link", { name: prefix ? "Open this model" : "打开此模型", exact: true }).click();
   await expect(page.locator('select').filter({ has: page.locator('option[value="fiscal_pressure"]') })).toHaveValue("fiscal_pressure");
   await expect(page.locator('select').filter({ has: page.locator('option[value="serbia"]') }).first()).toHaveValue("serbia");
-  expect((await page.locator("main > header .editorial-kicker").innerText()).match(/v2\.0/gi)).toHaveLength(1);
+  await expect(page.locator("main > header .editorial-kicker")).toHaveCount(0);
   await page.goto(`${prefix}/countries/poland/`);
   await page.locator("[data-profile-model-details] > summary").click();
   await expect(page.getByRole("link", { name: prefix ? "Technical methodology and sources" : "技术方法与数据来源", exact: true }).first()).toHaveAttribute("href", `${prefix}/methodology/#citation`);

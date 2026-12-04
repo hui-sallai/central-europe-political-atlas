@@ -191,6 +191,6 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
     </section>;
   })}</details>:null}
   {frequency==='monthly'&&selected.length>=2?<MonthlyEventContext selected={selected} countries={countries} from={from||periods[0]||''} to={to||periods.at(-1)||''} enabled={rangeValid&&definitionValid&&selected.length>=2&&selected.length<=10}/>:null}
-  <p className="mt-3 text-xs text-[var(--muted)]">{t('描述性观测不自动进入正式模型；链接重开当前修订，不是冻结数据集。完整来源、更新台账及校验记录保留在研究导出与技术文档。','Descriptive observations do not enter formal models automatically. Links reopen current revisions, not a frozen dataset. Full provenance, refresh ledgers and validation records remain in research exports and technical documentation.')}</p><a className="mt-2 inline-block text-xs underline" href={en?'/en/methodology/#citation':'/methodology/#citation'}>{t('技术说明与研究导出','Technical documentation and research exports')}</a>
+  <p className="mt-3 text-xs text-[var(--muted)]">{t('链接打开当前修订版本，而非冻结数据集。','Links open the current revision, not a frozen dataset.')}</p><a className="mt-2 inline-block text-xs underline" href={en?'/en/methodology/#citation':'/methodology/#citation'}>{t('技术说明与研究导出','Technical documentation and research exports')}</a>
  </section>;
 }

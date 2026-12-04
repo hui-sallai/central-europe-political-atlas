@@ -9,6 +9,8 @@ import type { AnalysisSkillRuntimeManifest } from "@/types/AnalysisSkill";
 import { NotebookCollect } from "./NotebookCollect";
 import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
 
+const FREQUENCY_ZH: Record<string, string> = { annual: "年度", quarterly: "季度", monthly: "月度", daily: "日度", event: "事件" };
+
 export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSkillRuntimeManifest }) {
   const locale = useLocale();
   const skill = locale === "en" ? englishAnalysisSkill(canonicalSkill) : canonicalSkill;
@@ -24,7 +26,7 @@ export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSk
     <div className="mt-3"><NotebookCollect create={() => ({ type: "method", title: canonicalSkill.name, labels: { "zh-CN": canonicalSkill.name, en: englishAnalysisSkill(canonicalSkill).name }, url: `${PLATFORM_BASE_URL.replace(/\/$/, "")}${locale === "en" ? "/en" : ""}/models/?tab=run&skill=${canonicalSkill.skill_id}`, canonical_ids: [canonicalSkill.skill_id], countries: [], periods: [], sources: [], layer: "method_registry", comparability: "methodological_reference_not_a_result", warnings: notebookWarnings["zh-CN"], warning_labels: notebookWarnings, metadata: { state: canonicalSkill.state, purpose: skill.description, supported_data: skill.required_data, readiness: canonicalSkill.gate ?? canonicalSkill.readiness_reference ?? "", reference: canonicalSkill.citation } })} /></div>
     {skill.state!=="active" ? <p role="status" className="mt-3 text-sm">{locale==="en"?"This method is not available for calculation. Registration does not constitute publication approval.":"此方法当前不提供计算；登记不代表通过发布准入。"}</p> : null}
     {skill.skill_id==='reduced_form_var'?<p role="note" className="mt-3 text-sm">{locale==='en'?'Coefficient estimation remains separate from publication: formal dynamic responses and IRFs are blocked.':'系数估计与结果发布分开：正式动态响应与 IRF 仍禁止发布。'}</p>:null}
-    <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2"><div><dt className="font-semibold">{locale==='en'?'Available inputs':'可用输入'}</dt><dd>{skill.supported_frequency?.join(' / ')|| (locale==='en'?'Registered observations':'已登记观测')} · {locale==='en'?'Only admitted source definitions':'仅使用已准入来源定义'}</dd></div><div><dt className="font-semibold">{locale==='en'?'Applicable countries':'适用国家'}</dt><dd>{skill.supports_country?(locale==='en'?'Check the selected country in the method-specific controls below; a national profile does not imply model eligibility.':'须在下方方法控件核查所选国家；存在国家档案不代表模型可用。'):(locale==='en'?'Registered fixed groups or common scope; arbitrary national combinations are not admitted.':'登记的固定分组或共同范围；不接入任意国家组合。')}</dd></div><div><dt className="font-semibold">{locale==='en'?'Main result':'主要结果'}</dt><dd>{locale==='en'?'The selected method reports only its authorised output; missing and blocked results remain unavailable.':'所选方法仅展示已获准的输出；缺失与受限结果保持不可用。'}</dd></div></dl>
+    {skill.supported_frequency?.length?<p className="mt-3 text-sm text-[var(--muted)]">{locale==='en'?'Frequency: ':'频率：'}{skill.supported_frequency.map(f=>locale==='en'?f:FREQUENCY_ZH[f]??f).join(' / ')}</p>:null}
     <h3 className="mt-4 font-semibold">适用范围与解释边界</h3>
     <ul className="mt-2 space-y-2 text-sm text-[var(--muted)]">{skill.limitations.slice(0,2).map((line) => <li key={line}>{line}</li>)}</ul>
     <details className="advanced-disclosure mt-4"><summary>数据需求、准入与诊断</summary>
