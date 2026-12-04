@@ -53,8 +53,8 @@ export function PoliticalLanding({countries, children}: {countries:ElectionDirec
   return <>
     <section className="mt-6" aria-label={en ? "Choose a political research country" : "选择政治研究国家"} data-political-landing>
       <p className="text-sm text-[var(--muted)]">{en
-        ? `Admitted parliamentary election records are available for ${countries.length} countries. Select a year to explore the ${electionCount} chamber-election records. Links mark elections with published results in this archive.`
-        : `已有 ${countries.length} 个国家的议会选举记录获准发布。选择年份可查看 ${electionCount} 条按议院收录的记录。仅已收录的选举年份提供结果链接。`}</p>
+        ? `Parliamentary election records for ${countries.length} countries (${electionCount} chamber elections). Linked years have published results.`
+        : `${countries.length} 个国家的议会选举记录（${electionCount} 次议院选举）。带链接的年份提供已发布结果。`}</p>
       <nav aria-label={en ? "Historical research" : "历史选举研究"} className="my-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
         <a className="underline" href="#historical-comparison">{en ? "Compare election histories" : "比较各国选举历史"}</a>
         <a className="underline" href="#institutions">{en ? "Compare political institutions" : "比较政治制度"}</a>

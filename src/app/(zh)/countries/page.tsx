@@ -21,7 +21,7 @@ export default function CountriesPage() {
       <header className="max-w-4xl border-b border-[var(--line)] pb-8">
         <p className="editorial-kicker">Countries</p>
         <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">十国研究目录</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">从同一入口查看国家经济、政治事件、对华项目、复合指标和区域地图。卡片只呈现研究可用性，不展开内部 QA 与 schema。</p>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">各国最新官方经济观测；打开档案查看完整序列、事件、选举与区域数据。</p>
       </header>
 
       <section className="mt-8 grid gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
@@ -46,7 +46,7 @@ export default function CountriesPage() {
                 {coreIndicators.map(([indicatorId, label]) => (
                   <div key={label}>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
-                    <CountryObservationValue country={country.slug} indicator={indicatorId} series={getCountryObservations(country.slug, indicatorId)} />
+                    <CountryObservationValue country={country.slug} indicator={indicatorId} series={getCountryObservations(country.slug, indicatorId)} brief />
                   </div>
                 ))}
               </div>

@@ -14,7 +14,7 @@ export default function DataPage() {
       <header className="max-w-4xl border-b border-[var(--line)] pb-8">
         <p className="editorial-kicker">Data Explorer</p>
         <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">研究数据浏览</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">按国家、指标和年份读取正式观测值、单位、来源与状态。字段字典、覆盖矩阵、传导输入和 QA 记录保留在高级下载层，不再占据公开页面主体。</p>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">按国家、指标和年份查看官方观测值及其单位、来源与状态，可比较各国并导出当前视图。</p>
       </header>
       <DataExplorerV11 comparisonPayload={monthlyComparisonData()} countries={researchCountries} indicators={researchIndicators} observations={researchObservations} refreshManifest={getRefreshManifest()} monthlyCoverage={monthlyComparisonCoverage()} />
     </main>
