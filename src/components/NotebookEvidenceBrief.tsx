@@ -261,11 +261,11 @@ export function NotebookEvidenceBrief({ projectId, notebook, locale, disabled }:
       })}</ol>
     </fieldset>
     <div className="mt-5 flex flex-wrap gap-3" data-report-exports>
-      <button type="button" className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm text-[var(--accent)]" disabled={disabled || !selected.length} onClick={downloadMarkdown}>{m.export}</button>
-      <button type="button" data-copy-brief-md className="rounded-full border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={() => void copyMarkdown()}>{m.copyMarkdown}</button>
-      <button type="button" data-export-brief-html className="rounded-full border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={downloadHtml}>{m.exportHtml}</button>
-      <button type="button" data-export-citation-bundle aria-describedby="citation-export-disclosure" className="rounded-full border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={downloadCitations}>{m.exportCitations}</button>
-      <button type="button" data-print-brief className="rounded-full border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={printIsolatedReport}>{m.printReport}</button>
+      <button type="button" className="rounded border border-[var(--accent)] px-4 py-2 text-sm text-[var(--accent)]" disabled={disabled || !selected.length} onClick={downloadMarkdown}>{m.export}</button>
+      <button type="button" data-copy-brief-md className="rounded border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={() => void copyMarkdown()}>{m.copyMarkdown}</button>
+      <button type="button" data-export-brief-html className="rounded border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={downloadHtml}>{m.exportHtml}</button>
+      <button type="button" data-export-citation-bundle aria-describedby="citation-export-disclosure" className="rounded border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={downloadCitations}>{m.exportCitations}</button>
+      <button type="button" data-print-brief className="rounded border border-[var(--line)] px-4 py-2 text-sm" disabled={disabled || !selected.length} onClick={printIsolatedReport}>{m.printReport}</button>
     </div>
     <p id="citation-export-disclosure" data-citation-disclosure className="mt-2 max-w-prose text-sm text-[var(--muted)]">{m.citationDisclosure}</p>
     <p className="mt-2 text-xs text-[var(--muted)]">{m.printHint}</p>

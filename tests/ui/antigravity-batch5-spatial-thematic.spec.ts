@@ -107,8 +107,8 @@ test.describe("Antigravity Batch 5 spatial and thematic research integration", (
 
       // Dark-mode surface contrast + axe compliance (deterministic CSS readiness polling)
       for (const [scheme, expectedSurface] of [
-        ["light", "rgb(251, 250, 247)"],
-        ["dark", "rgb(24, 28, 32)"],
+        ["light", "rgb(247, 247, 246)"],
+        ["dark", "rgb(24, 27, 31)"],
       ] as const) {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await expect.poll(() => summary.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(expectedSurface);

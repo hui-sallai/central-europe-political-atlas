@@ -92,8 +92,8 @@ test.describe("Antigravity Batch 3 economic research discovery and usability", (
       // Accessibility in light and dark modes (wait for CSS token/transition readiness rather than fixed sleep)
       const cta = workspace.locator(".cta-dark").first();
       for (const [scheme, expectedBg] of [
-        ["light", "rgb(24, 34, 45)"],
-        ["dark", "rgb(232, 229, 222)"],
+        ["light", "rgb(23, 25, 28)"],
+        ["dark", "rgb(231, 233, 236)"],
       ] as const) {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await expect.poll(() => cta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(expectedBg);

@@ -212,7 +212,7 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
             `high-frequency-${countrySlug}-${indicator}.csv`,
             ["country", "indicator", "period", "value", "unit", "value_semantics", "seasonal_adjustment", "source", "status", "layer"],
             rows.map((row) => [row[1], row[3], row[2], row[4], row[6], row[7], row[8], row[10], row[11], isHistory(row) ? "historical_descriptive" : "formal_observation"]),
-          )} className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50">下载当前高频筛选结果（CSV）</button>
+          )} className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50">下载当前高频筛选结果（CSV）</button>
           <a href={`${basePath}/research-data/${getResearchPackageFilename()}`} className="rounded-full cta-dark px-4 py-2 text-sm font-semibold">下载完整研究数据包（ZIP）</a>
         </div>
       </div>
@@ -229,7 +229,7 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
                 <td className="metric-number px-3 py-2 font-semibold">{formatValue(row[4])}</td>
                 <td className="px-3 py-2">{row[6]}</td>
                 <td className="px-3 py-2">{row[10]}</td>
-                <td className="px-3 py-2">{isHistory(row) ? <span className="inline-block rounded-full border border-dashed border-[var(--muted)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]" data-layer="history">历史描述性</span> : row[11]}</td>
+                <td className="px-3 py-2">{isHistory(row) ? <span className="inline-block rounded border border-dashed border-[var(--muted)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]" data-layer="history">历史描述性</span> : row[11]}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -411,7 +411,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
   };
   const displayValue = (item: AnnualRow) => item.value === null && item.layer === "sors" ? "—" : formatValue(item.value);
   const comparabilityNote = (item: AnnualRow) => item.layer === "sors" && item.cross_country_comparable === false ? <span className="mt-1 block text-[10px] text-[var(--muted)]" data-cross-country="false">不可跨国比较（仅作塞尔维亚描述）</span> : null;
-  const layerBadge = (layer: AnnualRow["layer"]) => <span className={layer === "formal" ? "inline-block rounded-full border border-[var(--line)] px-2 py-0.5 text-[10px] font-semibold" : layer === "sors" ? "inline-block rounded-full border border-dotted border-[var(--chart-sors)] px-2 py-0.5 text-[10px] font-semibold text-[var(--chart-sors)]" : "inline-block rounded-full border border-dashed border-[var(--muted)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]"} data-layer={layer}>{layerLabels[layer]}</span>;
+  const layerBadge = (layer: AnnualRow["layer"]) => <span className={layer === "formal" ? "inline-block rounded border border-[var(--line)] px-2 py-0.5 text-[10px] font-semibold" : layer === "sors" ? "inline-block rounded border border-dotted border-[var(--chart-sors)] px-2 py-0.5 text-[10px] font-semibold text-[var(--chart-sors)]" : "inline-block rounded border border-dashed border-[var(--muted)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]"} data-layer={layer}>{layerLabels[layer]}</span>;
 
   return (
     <LocalizedContent>{<section className="mt-7" data-snapshot-scope="annual">
@@ -424,7 +424,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
             window.history.pushState(null, "", url);
             setDataset(id);
           }}
-            className={dataset === id ? "rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-semibold text-[var(--cta-fg)]" : "rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold"}>
+            className={dataset === id ? "rounded-full bg-[var(--cta-bg)] px-4 py-2 text-sm font-semibold text-[var(--cta-fg)]" : "rounded border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold"}>
             {label}
           </button>
         ))}
@@ -512,8 +512,8 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
               original_value: item.original_value, original_unit: item.original_unit, comparable_within_segment: item.comparable_within_segment,
               source: { institution: sourceInstitution(item.source_name, item.source_url), dataset: item.source_name, source_url: item.source_url, source_code: item.layer === "sors" ? sors.series?.find((series) => series.key === item.source_code)?.original_code ?? item.source_code : item.source_code, updated_at: item.updated_at, unit: item.unit, original_unit: item.original_unit ?? undefined, reliability: item.reliability, status: item.status, source_layer: item.layer } })),
           })} />
-          <button type="button" onClick={downloadCurrentView} className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">下载当前筛选结果（CSV）</button>
-          <a href={`${basePath}/research-data/observations.csv`} className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold">下载全部观测数据（CSV）</a>
+          <button type="button" onClick={downloadCurrentView} className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">下载当前筛选结果（CSV）</button>
+          <a href={`${basePath}/research-data/observations.csv`} className="rounded border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold">下载全部观测数据（CSV）</a>
           <a href={`${basePath}/research-data/${getResearchPackageFilename()}`} className="rounded-full cta-dark px-4 py-2 text-sm font-semibold">下载完整研究数据包（ZIP）</a>
         </div>
       </div>
@@ -526,7 +526,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       </div>
       {rows.length > DESKTOP_ROW_LIMIT ? <div className="data-table-desktop mt-3 flex flex-wrap items-center gap-3 text-xs text-[var(--muted)]" data-annual-table-limit={showAllRows ? "all" : DESKTOP_ROW_LIMIT}>
         {showAllRows ? <span>表格显示全部 {rows.length} 条。</span> : <span>表格显示前 {DESKTOP_ROW_LIMIT} 条；完整 {rows.length} 条可展开或下载 CSV。</span>}
-        <button type="button" className="rounded-full border border-[var(--line)] px-3 py-1 font-semibold text-[var(--accent)]" onClick={() => setExpandedView(showAllRows ? null : viewKey)}>{showAllRows ? <>仅显示前 {DESKTOP_ROW_LIMIT} 条</> : <>显示全部 {rows.length} 条</>}</button>
+        <button type="button" className="rounded border border-[var(--line)] px-3 py-1 font-semibold text-[var(--accent)]" onClick={() => setExpandedView(showAllRows ? null : viewKey)}>{showAllRows ? <>仅显示前 {DESKTOP_ROW_LIMIT} 条</> : <>显示全部 {rows.length} 条</>}</button>
       </div> : null}
 
       <div className="data-card-mobile mt-5 grid gap-3">

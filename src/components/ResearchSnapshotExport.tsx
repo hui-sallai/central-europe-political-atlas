@@ -43,5 +43,5 @@ export function ResearchSnapshotExport({ create, disabled = false, chart = false
       setStatus("done");
     } catch { setStatus("error"); }
   }
-  return <span className="inline-flex flex-wrap items-center gap-2"><button ref={button} type="button" onClick={() => void download()} disabled={disabled || busy} aria-busy={busy} className="rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50">{locale === "en" ? "Export research snapshot" : "导出研究快照"}</button><span role="status" className="text-xs text-[var(--muted)]">{labels[status]}</span>{notebook?<NotebookSnapshotCollect create={create} disabled={disabled || busy} />:null}</span>;
+  return <span className="inline-flex flex-wrap items-center gap-2"><button ref={button} type="button" onClick={() => void download()} disabled={disabled || busy} aria-busy={busy} className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50">{locale === "en" ? "Export research snapshot" : "导出研究快照"}</button><span role="status" className="text-xs text-[var(--muted)]">{labels[status]}</span>{notebook?<NotebookSnapshotCollect create={create} disabled={disabled || busy} />:null}</span>;
 }

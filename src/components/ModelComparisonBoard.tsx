@@ -170,10 +170,10 @@ export function ModelComparisonBoard({ comparisons }: { comparisons: ModelCompar
               <p className="mt-1 text-xs text-[var(--muted)]">{trendLabels[row.direction]}{row.trend_change === null ? "" : ` (${row.trend_change > 0 ? "+" : ""}${row.trend_change.toFixed(1)})`}</p>
             </div>
             <div className="flex flex-wrap gap-2 md:col-span-4">
-              <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">{availabilityLabels[row.availability]}</span>
-              <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">{confidenceLabels[row.confidence]}</span>
-              <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">完整度 {row.data_completeness}%</span>
-              <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">输入年份 {row.input_year ?? "不可用"}</span>
+              <span className="rounded border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">{availabilityLabels[row.availability]}</span>
+              <span className="rounded border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">{confidenceLabels[row.confidence]}</span>
+              <span className="rounded border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">完整度 {row.data_completeness}%</span>
+              <span className="rounded border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted)]">输入年份 {row.input_year ?? "不可用"}</span>
             </div>
           </li>
         ))}
@@ -187,7 +187,7 @@ export function ModelComparisonBoard({ comparisons }: { comparisons: ModelCompar
             {comparison.excluded.map((entry) => (
               <li key={entry.country_slug} className="flex flex-wrap items-baseline gap-3 text-sm">
                 <span className="font-semibold">{entry.country}</span>
-                <span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--warning)]">{exclusionReasonLabels[entry.reason]}</span>
+                <span className="rounded border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold text-[var(--warning)]">{exclusionReasonLabels[entry.reason]}</span>
                 <span className="text-xs text-[var(--muted)]">{entry.detail}</span>
               </li>
             ))}

@@ -41,10 +41,8 @@ export default async function CountryPage({ params }: CountryPageProps) {
 
   return (
     <main className="page-shell">
-      <p className="editorial-kicker">Country Research Profile</p>
-      <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">{countryRecord.name_zh}</h1>
+      <h1 className="text-3xl sm:text-4xl font-semibold">{countryRecord.name_zh}</h1>
       <p className="mt-3 text-lg text-[var(--muted)]">{countryRecord.name} · {country.capitalZh} · {country.currency}</p>
-      <p className="mt-5 max-w-3xl text-sm leading-7 text-[var(--muted)]">{countryRecord.summary_zh}</p>
 
 
       <CountryResearchProfile electionDates={electionDirectory().find(c=>c.slug===slug)?.history} themeLinks={<ThematicEntryLinks country={slug} locale="zh-CN"/>} electionHistory={<CountryElectionHistory slug={slug} locale="zh-CN"/>}

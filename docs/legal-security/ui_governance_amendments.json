@@ -6644,6 +6644,360 @@
       "status": "owner_approved",
       "created_at": "2026-12-04",
       "approved_by": "Repository owner approved these exact files for the v2.0 product and content simplification (manifest sha256 0e4afdc86116d3bd21d77aff5f6d4f5f5fbd878e1d0b723aefbaaa8b7f5c0506) on 2026-12-04."
+    },
+    {
+      "amendment_id": "ui-reconstruction-2026-12-05",
+      "baseline": "bb50e63439c34562c324fa0301be87c442027942",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/app/(english)/en/countries/[slug]/page.tsx",
+          "sha256": "00b68e511e945d725ee2011b63c177a7fb64dfa21e389b79d7785f6a76b21122",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/countries/page.tsx",
+          "sha256": "b1b5ffa6cc3f602565505de072f94527d723e9b8bab036b80af291e7beffbabe",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/data/page.tsx",
+          "sha256": "243085294c0d2e27385df66d78cbbdc2de1490203fb9cbfb965554b05b6c0630",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/legal/page.tsx",
+          "sha256": "5a9fbdeead702b42cf150d139a778217f054774b3733c64561853775da80a05f",
+          "classification": "LEGAL_NOTICE"
+        },
+        {
+          "path": "src/app/(english)/en/map/page.tsx",
+          "sha256": "1171ff3aabc8de10f648dbcc0ea7b95ae711ecc65e48c8f7b86a03de55a2f7a0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/methodology/page.tsx",
+          "sha256": "855cfe842ebb64c253a0357e2dd48363524a0552404c8a12f4c0a02e018d45eb",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/news/page.tsx",
+          "sha256": "bfe30540acf5c03c9aae92087b6ca5e83d6585b21421a4b7188960ba60120d96",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/page.tsx",
+          "sha256": "f20d9a98f5d922b49f9bb508cdffecefb92f2f6db456ad65c4f66c4c50565153",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/page.tsx",
+          "sha256": "6a614445c718f7d13ac53a5693d472cb1b25a5df741a12fa6bcf5f4a7fda3b1f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/privacy/page.tsx",
+          "sha256": "6550a4c9ba13ba05c7d354fc5832d352a52f9ea7bcb41333f3257e782fa04a5f",
+          "classification": "PRIVACY_NOTICE"
+        },
+        {
+          "path": "src/app/(english)/en/scenarios/page.tsx",
+          "sha256": "160b4f00048162926244d4302cb781a861037fcc4ed8a2822f7d95960b79e1e1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(portfolio)/portfolio/page.tsx",
+          "sha256": "90a94523524daaebdd71904980c5bd1fa85326e81dd22007e5c32ae74a4b853e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/countries/[slug]/page.tsx",
+          "sha256": "319ef3af75276da9156eb5d7587f8c364cc6ad6fcacd3da41c1db610023a1753",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/countries/page.tsx",
+          "sha256": "3993422dc87091fff37ebaacce8c6a4f3c9f448123e0aaae8db15a478d655a61",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/data/page.tsx",
+          "sha256": "b9c3f342c33ed35082a7900c127272a1ce8726a710f9e0412b51db8c2769dd32",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/historical-extension/page.tsx",
+          "sha256": "803db4a437f800f501c58f4116d573e70a529e6e38f1e8c8e46dd2cdbf9660e1",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/legal/page.tsx",
+          "sha256": "46a2e8598a2561afe35fe64a0dcd7927a5ac5417d05c21fd4c2e09200fa1ccea",
+          "classification": "LEGAL_NOTICE"
+        },
+        {
+          "path": "src/app/(zh)/map/page.tsx",
+          "sha256": "06d664fadd4becd886a27423bb53b2adc879115a74edf20d82101dd67047ffd3",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/methodology/page.tsx",
+          "sha256": "26eb96f942474926fe9a813d57d7e5f3cbf65578178eacb37aa478a29f16fdc3",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/news/page.tsx",
+          "sha256": "93771f711241f4540aa377e54fc42a515a45b09a79427871c17e3b871eb88bf5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/page.tsx",
+          "sha256": "d3469e4e38119f3ee63bce3c54a0225a08469a83dd4c5aeb58542754f3690bd8",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/page.tsx",
+          "sha256": "07c48c678ecee59b7cf4b19374196bd0e11e857f0463e5776916479444e0cb7f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/privacy/page.tsx",
+          "sha256": "c5ad87d469f0668687b9ad65c49101aa3f478b0bbb611a098ed949dd6c387e8f",
+          "classification": "PRIVACY_NOTICE"
+        },
+        {
+          "path": "src/app/(zh)/scenarios/page.tsx",
+          "sha256": "f3b599d783c2ba4ebb74403aa85e8c74cb0ceda0d9588af7d06b045fe84d0eed",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/global-not-found.tsx",
+          "sha256": "ea9afae3b23b4d64475ac372305d72fda41f43be26cb63eb2aaf377e4d57b44d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/globals.css",
+          "sha256": "85f9a2d952529d534f3652adf031dec0eebab81c4b3a59ec9405cc225601e1ad",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnnualComparisonWorkbench.tsx",
+          "sha256": "9cd6da4900d6aa56394803d3c86566d7df0aec0c49be58018f8b96d85638dbce",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CitationActions.tsx",
+          "sha256": "bc6586f0373cd9c34e96f555c2802f3fc9ac99121bb54f302e428602b49d071c",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ComparativeSpatialWorkbench.tsx",
+          "sha256": "692d06684a94ae45089796575bfc167fa3b5fdecce9ee901eea770f04058af57",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CopyCitationButton.tsx",
+          "sha256": "a4b725b7940aaf4204febb8c1df6d94e7c45f633e488ffc8414019cb3ff5d7e3",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/CountryComparePanel.tsx",
+          "sha256": "4319bf6583884a1d4201fb271a4aaa378983c832d7e939db8f66e21439930192",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CountryComparisonMatrix.tsx",
+          "sha256": "a2245f25a9729d37facfcd87351b3fba714702346a98620ab5ec9ac825f93735",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CountryObservationValue.tsx",
+          "sha256": "97b9df6821655e47fc8fe1df8a41847653adc0581e7e049d2b71b39f18053807",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "1c1c759cfce8bd9f711238e38f425a57154efcb67a737a9ddaefba96a505e62b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EcbIdentificationStatus.tsx",
+          "sha256": "c4ded46ed22caf251e9c9ae1864cfa42dbaf9b14ab9825d58d8be736a20bb1bd",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventCaseStudy.tsx",
+          "sha256": "d467e1c5b999c2adfb69385e0c0b3e259703622970237210758e68c0056f3ea2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventWindowWorkbench.tsx",
+          "sha256": "7f50163a350bd07ef70c55a9d8224d5e35eddd4e88843d0071ae484ffbe3359d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HomeResearchMap.tsx",
+          "sha256": "78b4387d53586acd0ef0474a8fefd1767ec0109363c2235d348c6f77e0bc4c1c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HouseholdPressureWorkbench.tsx",
+          "sha256": "6027f52dddd0d3e27ae75d36a5a5c9a6708a5baeccd61b842aca9d278a54b1f7",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/InstitutionComparison.tsx",
+          "sha256": "6f62846e478da9b1487f341a8199d45ffc5ae519eb95306871e5d6602386ac4a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/LocalProjectionWorkbench.tsx",
+          "sha256": "3d91df1448c2cb159e4e5db572084cc9c8744dd3dc2b0ed6abc640f7de6d0bf5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/LocaleDocument.tsx",
+          "sha256": "fa83a34cf96ce534a5528cc04203c1cd3962ba3c687a7806d8c296268fc2b66f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/MacroDriverWorkbench.tsx",
+          "sha256": "933f14245b539efa1c5e6877fc015efb07cfa2613176806eb2f5e29799cef4b5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelComparisonBoard.tsx",
+          "sha256": "5df469b7cdb1a1ab9ed822efaa384429795f001cc6e67e0cffa1afe14a8e88b2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "7762ce2efd37590f5597a82eb14a93194d1b1d2fc45d75576905d1ecf3632a36",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/MonthlyComparisonHandoff.tsx",
+          "sha256": "068c8c9922b4687ddae5097c4dcfe1f5e345489efc84563ba6c094f24e1360ff",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/MonthlyEventContext.tsx",
+          "sha256": "a660852ec81ebfd0247c206d5aa0623970275125241c3f17b399c329ce3d7cc3",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "946d3b578b385f6f42236d04ba097ccb65cd523e0700ce6e4d3cd10ea5d368f4",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NotebookCollect.tsx",
+          "sha256": "5d485218fa145e16bf99b7fe8f53abd8aaab7ae798a7a1972dd95c8f87945971",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NotebookEvidenceBrief.tsx",
+          "sha256": "1efb46d55158f2a88410076c163f588200b5b8c72456c33a8dae48e320c13b74",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NotebookProjectManager.tsx",
+          "sha256": "f50532266c9787ac42aa4069e10e42d8ac9cb64d6f5cf276bd2cf70699355717",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEconometricsWorkbench.tsx",
+          "sha256": "fcef91b5c7803c759a7dfd107f7f1c0c2bf9a924ad7c8a72abbec71caa6a504a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalBallotExplorer.tsx",
+          "sha256": "7a9d392468e3f93e4e3def867ec1f83113f3ce0615b94221ffa89b70f561e579",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalCountryHeader.tsx",
+          "sha256": "e9bd7f3d0841aef9749723e91e5a4231f4e84885c96261c1748b3a1185839cb6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "13bb3bfc6c93e12b19403790cc162ede30df2ec0f740ba411e72bf43ec7dc7c2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalPartyHistory.tsx",
+          "sha256": "73ed10e4f0dec30136bf47d9db22d3db195b896736c1dcbfb347c96b93b9cf21",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PortfolioCase.tsx",
+          "sha256": "171270962413c7f35915c38422c340015559d06e7389e958ac7ef2350d7ea09e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchNotebookPage.tsx",
+          "sha256": "c1c26084bf20fdf1306f6d6d01a6aa57eec4d5d3bf1153ece86a6fee0eeccda2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchPackageComposer.tsx",
+          "sha256": "f164cbf3d7415a554f74de5bae12e3ac4bf6dc764e7d46840bf478fab42e73ca",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchSnapshotExport.tsx",
+          "sha256": "cf02e2ba4a5d80089bac3b6ccd406ac87999c655146b39d25515c697373e8e30",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchTimeSeriesChart.tsx",
+          "sha256": "534be047144e9ed5e2470e41f805689a9a6efbdf41530dcb84f1d01758ee3108",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchWorkspace.tsx",
+          "sha256": "11b36e734db2975afb036f819645240eb70a8b2f58f4f7d346bdf44884076f4e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/SiteNav.tsx",
+          "sha256": "85f07f0072b8833d14c895610872428cae9f094bb982fa3305ee9d9dd60bb8ac",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "5a45e972048aeeff30a4511be1ea4a07322a6a4acc3dbb378b6a1d65168e44f9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThemeToggle.tsx",
+          "sha256": "4921116be72105fb64e7e4fd130f2be14e4577450301420120d00dbb4ae9acc1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeNetworkWorkbench.tsx",
+          "sha256": "f96f9dc73bd0e235590774a4691a4632d35e655848b98ce02dda74dfd72299cb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/VarWorkbench.tsx",
+          "sha256": "0ecf23272c5adcbf2caa392fd8f013e180d08383d4915b82a75367febb52d9c9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/WorkspaceIndex.tsx",
+          "sha256": "d3ab9a5540354574f2e1d524a620b6304d13228ebd1a2c149504fb60ce91f577",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-05",
+      "approved_by": "Repository owner approved these exact files for the v2.0 UI reconstruction (manifest sha256 d4ccbd5425c0d49a3e9f36fccd556481ee22fa52653db8e881290364d5dbbfd8) on 2026-12-05."
     }
   ]
 }

@@ -90,7 +90,7 @@ export function InstitutionComparison({political}:{political:ElectionDirectoryCo
  }
  return <section id="institutions" className="editorial-panel mt-6 p-4 sm:p-6">
   <h2 className="text-2xl font-semibold">{en?'Compare political institutions':'比较政治制度'}</h2>
-  <p className="mt-2 text-sm">{en?'Compare constitutional arrangements and follow each country’s election history.':'比较各国宪政制度，并查阅相应议会的选举历史。'}</p>
+  
   <fieldset className="mt-3 flex flex-wrap gap-x-4 gap-y-2"><legend>{en?'Choose two to four countries':'选择两至四个国家'} · {ids.length}/4</legend>
   {countries.map(c=><label key={c.slug}><input type="checkbox" checked={ids.includes(c.slug)} disabled={ids.length===4&&!ids.includes(c.slug)} onChange={()=>update(ids.includes(c.slug)?ids.filter(id=>id!==c.slug):[...ids,c.slug])}/> {en?c.nameEn:c.nameZh}</label>)}</fieldset>
   {invalid&&<p role="alert">{en?'Invalid country selection. Choose countries again.':'链接中的国家组合无效，请重新选择。'}</p>}

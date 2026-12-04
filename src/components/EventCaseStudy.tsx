@@ -182,7 +182,7 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
             {STAGES.map((stage) => {
               const documented = study.stages_documented.includes(stage);
               const relevant = documented || study.stages_not_documented.includes(stage);
-              return relevant ? <li key={stage} data-case-stage={stage} data-documented={documented} className={`rounded-full border px-3 py-1 text-xs ${documented ? "border-[var(--foreground)] font-semibold" : "border-dashed border-[var(--line)] text-[var(--muted)]"}`}>{t(STAGE[stage])} · {documented ? (en ? "documented" : "有文件记录") : (en ? "not documented" : "无文件记录")}</li> : null;
+              return relevant ? <li key={stage} data-case-stage={stage} data-documented={documented} className={`rounded border px-3 py-1 text-xs ${documented ? "border-[var(--foreground)] font-semibold" : "border-dashed border-[var(--line)] text-[var(--muted)]"}`}>{t(STAGE[stage])} · {documented ? (en ? "documented" : "有文件记录") : (en ? "not documented" : "无文件记录")}</li> : null;
             })}
           </ol>
           {study.date_note ? <p className="border-l-4 border-[var(--warning)] pl-3 text-xs" data-case-date-note>{t(study.date_note)}</p> : null}
@@ -344,7 +344,7 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
           </div>
           <div data-e2-implementation={mechanism.implementation.method_version}>
             <p className="text-xs text-[var(--muted)]">{en ? "Implementation evidence (E2): announced, approved, implemented, realised" : "实施证据（E2）：公告、批准、实施、实现"}</p>
-            <ul className="mt-1 flex flex-wrap gap-2" data-e2-stages>{mechanism.implementation.stages.map((s) => <li key={s.stage} data-e2-stage={s.stage} data-e2-status={s.status} className={`rounded-full border px-3 py-1 text-xs ${s.status === "verified" ? "border-[var(--foreground)] font-semibold" : "border-[var(--line)] text-[var(--muted)]"}`}>{E2_STAGE[s.stage][en ? "en" : "zh"]}: {E2_STATUS[s.status][en ? "en" : "zh"]}{s.disputed && s.status !== "disputed" ? (en ? ` · ${s.disputed} disputed` : ` · ${s.disputed} 项有争议`) : ""}</li>)}</ul>
+            <ul className="mt-1 flex flex-wrap gap-2" data-e2-stages>{mechanism.implementation.stages.map((s) => <li key={s.stage} data-e2-stage={s.stage} data-e2-status={s.status} className={`rounded border px-3 py-1 text-xs ${s.status === "verified" ? "border-[var(--foreground)] font-semibold" : "border-[var(--line)] text-[var(--muted)]"}`}>{E2_STAGE[s.stage][en ? "en" : "zh"]}: {E2_STATUS[s.status][en ? "en" : "zh"]}{s.disputed && s.status !== "disputed" ? (en ? ` · ${s.disputed} disputed` : ` · ${s.disputed} 项有争议`) : ""}</li>)}</ul>
             <p className="mt-1 text-xs text-[var(--muted)]">{en ? "Documentary evidence status, not a performance score. Verified = an official document supports the claim; announced = only the party concerned states it; disputed = contested and no primary record located; unavailable = nothing located." : "这是文件证据状态，不是绩效评分。已核实 = 有官方文件支持；已公告 = 只有当事方陈述；有争议 = 存在争议且未找到一手记录；不可得 = 未找到任何记录。"}</p>
             <label className="mt-3 block text-sm">{en ? "Jump to a documented milestone" : "跳至时间线记录"}
               <select className="field-control mt-1" value="" onChange={e=>document.getElementById(e.target.value)?.focus()}>

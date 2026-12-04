@@ -39,19 +39,19 @@ const lagRange = (design: keyof typeof lagRecovery) => `${pct(lagRecovery[design
 const bootstrapIid = selectionBootstrapSummary.families.recursive_iid_residual;
 const bootstrapWild = selectionBootstrapSummary.families.recursive_wild_rademacher;
 
-const sections = [["data", "Data"], ["baseline-data-definitions", "Baseline definitions"], ["panel-lp-whole-path-inference", "Panel LP whole-path boundary"], ["models", "Analysis"], ["var-residual-diagnostic-calibration", "VAR residual diagnostics"], ["var-selection-aware-bootstrap", "VAR bootstrap research"], ["var-lag-selection-characterization", "VAR lag-selection research"], ["var-country-identifiability", "VAR country audit"], ["var-country-matched-bootstrap", "VAR bootstrap calibration"], ["var-residual-attribution", "VAR residual attribution"], ["var-publication-boundary", "VAR publication boundary"], ["events", "Events"], ["macro-drivers", "Macro Drivers"], ["spatial", "Spatial"], ["validation", "Validation"], ["citation", "Citation"]] as const;
 
-// Closed research archives stay in the page (validators, anchors and citations rely on them) but start collapsed.
-function Section({ id, label, title, archive = false, children }: { id: string; label: string; title: string; archive?: boolean; children: React.ReactNode }) {
-  if (archive) return <section id={id} className="scroll-mt-24 border-t border-[var(--line)] py-6"><details><summary className="cursor-pointer"><span className="editorial-kicker">{label}</span> <h2 className="mt-2 text-2xl font-semibold">{title}</h2></summary>{children}</details></section>;
-  return <section id={id} className="scroll-mt-24 border-t border-[var(--line)] py-10"><p className="editorial-kicker">{label}</p><h2 className="mt-3 text-3xl font-semibold">{title}</h2>{children}</section>;
+// Every section is one collapsed row; the full text stays in the page (validators, anchors and citations rely on it).
+// The English reference name (label without its ordinal) opens the expanded section, matching the English edition.
+function Section({ id, label, title, children }: { id: string; label: string; title: string; archive?: boolean; children: React.ReactNode }) {
+  const reference = label.replace(/^\d+[a-z]? \/ /, "");
+  return <section id={id} className="method-row scroll-mt-24"><details><summary><h2>{title}</h2></summary><p className="text-sm text-[var(--muted)]" lang="en">{reference}</p>{children}</details></section>;
 }
 
 export default function MethodologyPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  return <main className="page-shell"><section className="editorial-panel mb-6 p-5"><h2 className="text-2xl font-semibold">先选择证据与方法</h2><p className="mt-3">国家观测、区域比较、选举与模型输出分别适用准入规则。描述性共变不代表因果关系；正式 VAR 动态响应与 IRF 仍不可发布。</p><nav className="mt-4 flex flex-wrap gap-4"><Link href="/data/">数据与比较</Link><Link href="/models/">模型问题与可用性</Link><a href="#citation">来源与导出</a></nav></section>
+  return <main className="page-shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(datasetJsonLd({ path: "/methodology/", name: "Central Europe Political Atlas — research data and methodology", description: "Data definitions, analysis methods, inference boundaries, validation and citation rules for the Central Europe Political Atlas research package." })) }} />
-    <header className="max-w-4xl border-b border-[var(--line)] pb-8"><p className="editorial-kicker">Research</p><h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">研究方法与边界</h1><p className="mt-5 text-base leading-8 text-[var(--muted)]">本页说明公开研究流程和不能说明什么。完整字典、QA、版本记录与技术字段保留在研究数据包，不再占据主要页面。</p><nav className="mt-5 flex flex-wrap gap-3">{sections.map(([id, label]) => <a key={id} href={`#${id}`} className="text-sm font-semibold text-[var(--accent)]">{label}</a>)}</nav></header>
+    <header className="max-w-3xl pb-10"><h1 className="text-3xl sm:text-4xl font-semibold">研究方法</h1><p className="mt-4 text-lg text-[var(--muted)]">数据来源、分析方法、发布边界与引用方式。</p></header>
 
     <Section id="data" label="01 / Data" title="数据如何进入平台"><p className="mt-4 max-w-4xl text-sm leading-7 text-[var(--muted)]">每条正式观测必须有国家或地区、时间、数值、单位、来源名称、来源链接、可靠性、状态和更新时间。official / verified 可进入相应事实层；pending 保留但不参与比较；sample 与 placeholder 不进入分析。A 级为官方统计或机构，B 级为可核验权威来源，C 级只作线索，D 级排除。</p><p className="mt-3 text-sm leading-7 text-[var(--muted)]">跨国比较只使用同定义、同单位、同层级和共同年份。计算值必须保留分子、分母、公式和来源。</p><Link href="/data" className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)]">打开 Data Explorer</Link></Section>
 

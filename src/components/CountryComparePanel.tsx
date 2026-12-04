@@ -50,7 +50,7 @@ export function CountryComparePanel({ current, countries, points, mapCountries }
           <h2 id="compare-title" className="mt-1 text-xl font-semibold">与另一国对比</h2>
           <p className="mt-1 text-xs leading-5 text-[var(--muted)]">并列展示同一指标、同一年份、同一单位的官方观测；仅作描述性比较，不构成排名或解释性结论。</p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={locale === "en" ? "Reference period" : "参照年份口径"} data-compare-mode={mode}>
-            {COMPARE_MODES.map((option) => <button key={option} type="button" aria-pressed={mode === option} onClick={() => setMode(option)} className={`rounded-full border px-3 py-1 text-xs font-semibold ${mode === option ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--line)] text-[var(--muted)]"}`}>{option === "latest_common" ? (locale === "en" ? "Latest common year" : "最新共同年份") : (locale === "en" ? "Latest available" : "各国最新可得")}</button>)}
+            {COMPARE_MODES.map((option) => <button key={option} type="button" aria-pressed={mode === option} onClick={() => setMode(option)} className={`rounded border px-3 py-1 text-xs font-semibold ${mode === option ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--line)] text-[var(--muted)]"}`}>{option === "latest_common" ? (locale === "en" ? "Latest common year" : "最新共同年份") : (locale === "en" ? "Latest available" : "各国最新可得")}</button>)}
           </div>
         </div>
         <label className="text-xs font-semibold text-[var(--muted)]">对比国家

@@ -18,13 +18,12 @@ const coreIndicators = [
 export default function CountriesPage() {
   return (
     <main className="page-shell">
-      <header className="max-w-4xl border-b border-[var(--line)] pb-8">
-        <p className="editorial-kicker">Countries</p>
-        <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">十国研究目录</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">各国最新官方经济观测；打开档案查看完整序列、事件、选举与区域数据。</p>
+      <header className="max-w-4xl pb-6">
+        <h1 className="text-3xl sm:text-4xl font-semibold">十国研究目录</h1>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">各国最新官方经济指标。</p>
       </header>
 
-      <section className="mt-8 grid gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
+      <section className="mt-6 grid gap-x-12 md:grid-cols-2">
         {researchCountries.map((country) => {
           const availableModels = modelOutputs.filter((output) => output.country_slug === country.slug && output.score !== null).length;
           const recentEvents = researchEvents.filter((event) => event.country_slug === country.slug && event.data_status === "verified").length;
@@ -32,40 +31,39 @@ export default function CountriesPage() {
           const regional = regionalCoverageMatrixV087.find((record) => record.country_id === country.slug);
 
           return (
-            <article key={country.slug} className="bg-[var(--surface)] p-6 sm:p-7">
+            <article key={country.slug} className="border-t border-[var(--line)] py-8">
               <div className="flex items-start justify-between gap-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">{country.iso2} · {country.region}</p>
+                  <p className="text-sm text-[var(--muted)]">{country.iso2} · {country.region}</p>
                   <h2 className="mt-2 text-3xl font-semibold">{country.name_zh}</h2>
                   <p className="mt-1 text-sm text-[var(--muted)]">{country.name}</p>
                 </div>
-                <Link href={`/countries/${country.slug}`} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]">打开档案</Link>
+                <Link href={`/countries/${country.slug}`} className="rounded border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]">打开档案</Link>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
                 {coreIndicators.map(([indicatorId, label]) => (
                   <div key={label}>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
+                    <p className="text-xs text-[var(--muted)]">{label}</p>
                     <CountryObservationValue country={country.slug} indicator={indicatorId} series={getCountryObservations(country.slug, indicatorId)} brief />
                   </div>
                 ))}
               </div>
 
-              <dl className="mt-6 grid grid-cols-2 gap-px border-y border-[var(--line)] bg-[var(--line)] text-sm sm:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                 {[
                   ["模型", `${availableModels} 可用`],
                   ["事件", `${recentEvents} 条`],
                   ["项目", `${projects} 项`],
                   ["区域地图", regional?.public_layer_count ? `${regional.public_layer_count} 图层` : "待接入"],
                 ].map(([label, value]) => (
-                  <div key={label} className="bg-[var(--surface)] py-3 pr-3">
-                    <dt className="text-[10px] text-[var(--muted)]">{label}</dt>
+                  <div key={label}>
+                    <dt className="text-xs text-[var(--muted)]">{label}</dt>
                     <dd className="mt-1 font-semibold">{value}</dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="mt-5 line-clamp-2 text-sm leading-6 text-[var(--muted)]">{country.summary_zh}</p>
             </article>
           );
         })}

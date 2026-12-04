@@ -6,7 +6,7 @@ export default function PortfolioPage() {
   return <main className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6">
     <header className="mb-8 max-w-3xl">
       <p className="mb-3 text-sm font-semibold text-[var(--accent)]">Xuanhui Zhang</p>
-      <h1 className="editorial-headline text-3xl font-bold tracking-tight sm:text-4xl">Selected Client Portfolio</h1>
+      <h1 className="text-3xl sm:text-4xl editorial-headline font-bold tracking-tight">Selected Client Portfolio</h1>
       <p className="mt-3 text-sm font-semibold text-[var(--muted)]">Research Data | Market Intelligence | Language QA | AI Evaluation</p>
       <p className="mt-5 text-base leading-7">I turn multi-source information into structured datasets, concise research briefs and reviewed multilingual content. These four cases show the workflow, quality controls and deliverables I can bring to a clearly scoped assignment.</p>
     </header>

@@ -63,7 +63,7 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
       {initialCountry && !countries.includes(initialCountry) ? <p role="status" className="mb-4 text-sm">所选国家暂无通过准入的 LP 输出，已展示一个可用国家。</p> : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="editorial-kicker">Local Projections / v1.72</p><h2 className="mt-2 text-2xl font-semibold">本地投影：ECB 冲击与跨境传导</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-[var(--muted)]">单国、单结果的联合 MP/CBI lag-augmented Local Projection。默认区间是逐 horizon 点态不确定性；95% sup-t 联合带用于整条显示路径的联合覆盖。h=0 是同一日历月反应，不是瞬时反应。</p></div>
-        <span className="rounded-full border border-[var(--success)] px-3 py-1 text-xs font-semibold text-[var(--success)]">{validation.status} · {validation.causal_lp_ready_count} 个组合</span>
+        <span className="rounded border border-[var(--success)] px-3 py-1 text-xs font-semibold text-[var(--success)]">{validation.status} · {validation.causal_lp_ready_count} 个组合</span>
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
         <label className="text-xs font-semibold text-[var(--muted)]">国家<select className="field-control mt-2" value={country} onChange={(event) => { const next = event.target.value; setCountry(next); const first = active.find((row) => row.country === next)?.outcome_id; if (first && !active.some((row) => row.country === next && row.outcome_id === outcome)) setOutcome(first); }}>{countries.map((item) => <option key={item} value={item}>{countryNames[item] ?? item}</option>)}</select></label>

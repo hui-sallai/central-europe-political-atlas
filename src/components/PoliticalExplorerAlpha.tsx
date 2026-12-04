@@ -192,7 +192,7 @@ export default function PoliticalExplorerAlpha({ elections, comparisonCountries 
     </header>
     <nav aria-label={en ? "Sections of the election explorer" : "选举浏览器的各部分"} className="flex flex-wrap gap-2 text-sm" data-politics-jump-nav>
       {[["politics-system", en ? "Selected election" : "所选选举"], ["politics-compare-title", en ? "Compare two elections" : "比较两届选举"], ["politics-history-title", en ? "Party history" : "政党历史"], ...(contextInputs ? [["politics-context-disclosure", en ? "Political-economic context" : "政治经济背景"]] : [])].map(([id, label]) => (
-        <a key={id} href={`#${id}`} className="rounded-full border border-[var(--line)] px-3 py-1 underline-offset-2 hover:underline" data-jump={id} onClick={() => { if (id === "politics-context-disclosure") setContextOpen(true); }}>{label}</a>
+        <a key={id} href={`#${id}`} className="rounded border border-[var(--line)] px-3 py-1 underline-offset-2 hover:underline" data-jump={id} onClick={() => { if (id === "politics-context-disclosure") setContextOpen(true); }}>{label}</a>
       ))}
     </nav>
     <div className="card overflow-x-auto p-4" role="region" tabIndex={0} aria-label={en ? "Election history (scrollable)" : "选举历史（可横向滚动）"}>
@@ -376,7 +376,7 @@ export default function PoliticalExplorerAlpha({ elections, comparisonCountries 
             <li key={row.slug} data-admission={row.slug} data-admission-state={row.state}>
               <span className="font-semibold">{en ? row.name.en : row.name["zh-CN"]}</span>{" · "}<span className="text-xs font-semibold text-[var(--accent)]">{row.state === "admitted" ? (en ? "Admitted" : "已准入") : row.state === "staged_not_published" ? (en ? "Staged, not published" : "暂存，未发布") : (en ? "Blocked" : "受阻")}</span>
               <span className="block text-xs text-[var(--muted)]">{en ? row.reason.en : row.reason["zh-CN"]}</span>
-              {row.causes.length ? <span className="mt-1 flex flex-wrap gap-1" data-admission-causes>{row.causes.map((cause) => <span key={cause} data-admission-cause={cause} className="rounded-full border border-[var(--line)] px-2 py-0.5 text-xs">{en ? blockerCauseLabels[cause].en : blockerCauseLabels[cause]["zh-CN"]}</span>)}</span> : null}
+              {row.causes.length ? <span className="mt-1 flex flex-wrap gap-1" data-admission-causes>{row.causes.map((cause) => <span key={cause} data-admission-cause={cause} className="rounded border border-[var(--line)] px-2 py-0.5 text-xs">{en ? blockerCauseLabels[cause].en : blockerCauseLabels[cause]["zh-CN"]}</span>)}</span> : null}
             </li>
           ))}</ul>
           <p className="mt-2 text-xs text-[var(--muted)]">{en ? notInAdmissionPipeline.en : notInAdmissionPipeline["zh-CN"]}</p>

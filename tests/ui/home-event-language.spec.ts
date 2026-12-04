@@ -9,7 +9,7 @@ test('approved English events remain traceable in country profiles and the archi
 test('Event Library explains mixed-language fields and preserves untranslated archive and source links',async({page})=>{
  const original=researchEvents.find(e=>e.data_status==='verified'&&!newsTranslations[e.id])!;
  await page.goto(`/en/news/?country=${original.country_slug}&from=${original.date}&to=${original.date}`,{waitUntil:'networkidle'});
- await expect(page.locator('[data-event-language-note]')).toContainText('English coverage varies across the archive and by field');
+ await expect(page.locator('[data-event-language-note]')).toHaveCount(0); // language is disclosed on each untranslated event instead
  const card=page.locator(`article[id="${original.id}"]`);await expect(card.locator('h3')).toHaveText(original.title);await expect(card).toContainText('Original title (Chinese; approved English unavailable)');await expect(card.locator('h3')).toHaveAttribute('lang','zh-CN');
  if(original.source_url)await expect(card.locator(`a[href="${original.source_url}"]`)).toHaveCount(1);
  const translated=researchEvents.find(e=>e.data_status==='verified'&&newsTranslations[e.id]&&englishText(e.topic)!==e.topic)!;

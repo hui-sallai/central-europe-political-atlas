@@ -8,10 +8,9 @@ export const metadata: Metadata = pageMetadata({ title: "政治经济事件库",
 export default function NewsPage() {
   return (
     <main className="page-shell">
-      <header className="max-w-4xl border-b border-[var(--line)] pb-8">
-        <p className="editorial-kicker">Political Economy Event Library</p>
-        <h1 className="mt-4 text-5xl font-semibold tracking-[-0.04em]">政治经济事件库</h1>
-        <p className="mt-5 text-base leading-8 text-[var(--muted)]">官方公告与可核验报道，按国家、主题、指标和项目编码。编码仅作索引，不等于预测或因果判断。</p>
+      <header className="max-w-4xl pb-6">
+        <h1 className="text-3xl sm:text-4xl font-semibold">政治经济事件库</h1>
+        <p className="mt-5 text-base leading-8 text-[var(--muted)]">官方公告与可核验报道，按国家与主题整理。</p>
       </header>
       <NewsExplorer thematic={eventThemeNavigation("zh-CN")} />
     </main>

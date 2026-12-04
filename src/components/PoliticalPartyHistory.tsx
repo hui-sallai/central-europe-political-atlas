@@ -145,7 +145,7 @@ export function PoliticalPartyHistory({ elections: allElections, locale, identit
         <p>{en ? "Identity evidence" : "身份证据"} · {identitySources.map(s=><a key={s.id} className="mr-2 break-words underline" href={s.url}>{s.title}{s.sha256 && " · SHA-256 "+s.sha256.slice(0,16)+"…"}</a>)}{german && OFFICIAL_SERIES_SOURCE.licence}</p>
         <p>{en ? "Derived seat share = seats ÷ seats after the election × 100. Published shares are the authority's rounded figures." : "计算席位占比＝席位 ÷ 本届选举产生的席位 × 100。官方得票率为选举机构公布的四舍五入值。"}</p>
       </div>
-      <button type="button" onClick={exportCsv} className="mt-3 rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]" data-history-export>{en ? "Download this series (CSV)" : "下载此序列（CSV）"}</button>
+      <button type="button" onClick={exportCsv} className="mt-3 rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]" data-history-export>{en ? "Download this series (CSV)" : "下载此序列（CSV）"}</button>
       <div className="mt-2"><NotebookCollect label={en?"Save verified party history":"收藏已核实政党历史"} create={()=>{
         const url=new URL(localizedRoute("/politics/"+country+"/",locale),PLATFORM_BASE_URL);
         url.searchParams.set("series",series.id);url.searchParams.set("series_measure",measure);url.hash="politics-history-title";

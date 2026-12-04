@@ -137,8 +137,7 @@ export function CountryComparisonMatrix({ data }: { data: ComparisonMatrixData }
     <section className="editorial-panel mt-6 p-5" aria-label="国家指标与模型得分对比矩阵">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
         <div>
-          <p className="editorial-kicker">Comparison matrix</p>
-          <h2 className="mt-2 text-2xl font-semibold">国家 × 指标对比矩阵</h2>
+          <h2 className="text-2xl font-semibold">国家 × 指标对比矩阵</h2>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--muted)]">
             每一列只读取同一个共同年份的数据；某国在该年没有有效观测时显示“—”，不会回退到旧年份。点击列头可排序。
           </p>

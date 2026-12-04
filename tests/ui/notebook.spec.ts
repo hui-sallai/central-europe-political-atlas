@@ -7,7 +7,8 @@ import { emptyNotebook, NOTEBOOK_STORAGE_KEY, parseNotebook, addNotebookEvidence
 const version = "v2.0 VAR Dynamic-Response Publication-Gate Consolidation";
 const workspace = "/en/workspaces/inflation_monetary_policy/?countries=hungary&from=2021&to=2026";
 const draft: EvidenceDraft = { type:"workspace",title:"Example setup",labels:{en:"Example setup","zh-CN":"示例设置"},url:"https://hy-central-europe-analysis.org/en/workspaces/inflation_monetary_policy/?countries=hungary&from=2021&to=2026",canonical_ids:["inflation_monetary_policy"],countries:["hungary"],periods:["2021","2026"],sources:[],layer:"workspace_setup",warnings:["Descriptive setup only"],metadata:{filters:{countries:["hungary"],from:2021,to:2026}} };
-async function count(page: Page,n: number) { await expect(page.locator("header").getByRole("link",{name:new RegExp(`Notebook · ${n}$`)})).toBeVisible(); await activeNotebookRaw(page); }
+// An empty notebook shows the bare "Notebook" link; a non-empty one appends " · n".
+async function count(page: Page,n: number) { await expect(page.locator("header").getByRole("link",{name:n ? new RegExp(`Notebook · ${n}$`) : /^Notebook$/})).toBeVisible(); await activeNotebookRaw(page); }
 async function stored(page: Page) { return parseNotebook((await activeNotebookRaw(page))!); }
 function unzip(bytes: Buffer): Record<string,string> { return JSON.parse(execFileSync("python3",["-c","import sys,io,zipfile,json; z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())); assert z.testzip() is None; print(json.dumps({n:z.read(n).decode('utf-8') for n in z.namelist()}))"],{input:bytes}).toString()); }
 test("collect six surfaces, notes survive locale switch, seven-file export, clear and import",async({page})=>{
