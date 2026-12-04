@@ -6998,6 +6998,31 @@
       "status": "owner_approved",
       "created_at": "2026-12-05",
       "approved_by": "Repository owner approved these exact files for the v2.0 UI reconstruction (manifest sha256 d4ccbd5425c0d49a3e9f36fccd556481ee22fa52653db8e881290364d5dbbfd8) on 2026-12-05."
+    },
+    {
+      "amendment_id": "codeql-19-20-thematic-url-2026-12-05",
+      "baseline": "2b288f7fbceac70cef29025f60d9a094bff0a967",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-05",
+      "approved_by": "Repository owner approved these exact files in chat on 2026-12-05 (\"Approve amendment\").",
+      "purpose": "Fix code-scanning alerts #19 (js/xss) and #20 (js/client-side-unvalidated-url-redirection): country ids from the address bar are replaced by registry values before they build links",
+      "files": [
+        {
+          "path": "src/components/ThematicEvidence.tsx",
+          "sha256": "8691f9e37ae0b28622d8006f4967d02782bc8823684f720ed307ca51fdf76e70",
+          "classification": "SECURITY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "abcbf91166f5c3bc8ed4125c3b3ab09ba349cc5e0128ef1b6e0a38922a1c152c",
+          "classification": "SECURITY_PRESENTATION"
+        }
+      ]
     }
   ]
 }

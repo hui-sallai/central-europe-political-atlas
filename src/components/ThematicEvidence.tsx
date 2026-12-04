@@ -111,8 +111,10 @@ function MappingEvidence({mapping,row,locale,limitations,name,themeId}:{
   </div>;
 }
 
-export function ThematicEvidence({theme,countries,locale,mappings,catalogue,limitations,eventId}:Props) {
+export function ThematicEvidence({theme,countries:requested,locale,mappings,catalogue,limitations,eventId}:Props) {
   const en=locale==="en", lang=en?"en":"zh";
+  // Link parameters use registry slugs only, so text from the address bar never reaches an href.
+  const countries=requested.flatMap(id=>countryRegistry.records.filter(c=>c.slug===id).map(c=>c.slug));
   const [from,setFrom]=useState(""),[to,setTo]=useState(""),[type,setType]=useState(""),[limit,setLimit]=useState(8);
   const available=mappings.filter(m=>countries.includes(m.country) && m.theme_ids.includes(theme.theme_id));
   const filtered=available.filter(m=>(!type||m.event_type===type) && (!from||m.date>=from) && (!to||m.date<=to)).sort((a,b)=>b.date.localeCompare(a.date)||a.event_id.localeCompare(b.event_id));

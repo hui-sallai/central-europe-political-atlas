@@ -64,8 +64,10 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   useEffect(()=>{
     function restore(){
       const params=new URLSearchParams(location.search), raw=params.get("countries")??params.get("country");
-      const ids=raw?raw.split(","):[];
-      const valid=ids.every(id=>countries.some(c=>c.id===id)) && new Set(ids).size===ids.length;
+      // Keep only ids copied from the country list, never the raw query text: these ids build links.
+      const requested=raw?raw.split(","):[];
+      const ids=requested.flatMap(id=>countries.filter(c=>c.id===id).map(c=>c.id));
+      const valid=ids.length===requested.length && new Set(ids).size===ids.length;
       setWarning(!valid); setSelection(valid?ids:[]);setCaseId(params.get("case")??"");setEventId(params.get("event")??"");
     }
     restore();window.addEventListener("popstate",restore);return ()=>window.removeEventListener("popstate",restore);
