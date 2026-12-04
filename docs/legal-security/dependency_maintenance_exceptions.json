@@ -158,6 +158,36 @@
       "release_version_change_allowed": false,
       "created_at": "2026-11-17",
       "notes": "Exact one-time dependency maintenance exception; supersedes the 16.4.1 package pairs for the current lockfile. minimatch GHSA-g3hv-75wg-m249 (dev-only) stays open; see docs/legal-security/third_party_dependency_licences.md."
+    },
+    {
+      "exception_id": "dep-sec-2026-12-cross-spawn-7-1-2",
+      "status": "approved_local_maintenance",
+      "kind": "transitive_lockfile",
+      "builds_on": "dep-sec-2026-11-next-16-4-5",
+      "approved_by": "owner (explicit chat instruction: \"Approve exception\", 2026-12-05)",
+      "reason": "Security maintenance only: Dependabot alerts #27 (critical, GHSA-ghv9-86vm-4v8m) and #29 (high, GHSA-m6qr-m48x-3xhh) for cross-spawn (affected <7.1.0, patched 7.1.0; Windows command/argument injection). Dev-only and transitive via eslint 9.39.1 (declares ^7.0.6); resolved to the latest in-range 7.1.2 by pnpm update, so no parent upgrade or override is needed. Static export JS/CSS unchanged.",
+      "approved_scope": {
+        "package_changes": [],
+        "transitive_changes": [
+          {
+            "package": "cross-spawn",
+            "from": "7.0.6",
+            "to": "7.1.2"
+          }
+        ],
+        "allowed_files": [
+          "pnpm-lock.yaml"
+        ]
+      },
+      "previous_lockfile_commit": "2da89b5ccf2f91d9f26609c0bd6871d384b16dcb",
+      "previous_lockfile_sha256": "d85664de7168e0dbd9fa0c30db73e132021efccc50043766b99d9bd6fe9ed96b",
+      "new_lockfile_sha256": "db4acb189e650b7187cfe2a6e83978affa4b5eef0bd4711d5a6afe80b34a3cd6",
+      "research_data_change_allowed": false,
+      "model_output_change_allowed": false,
+      "political_data_change_allowed": false,
+      "release_version_change_allowed": false,
+      "created_at": "2026-12-05",
+      "notes": "Exact one-time transitive lockfile exception; any further lockfile change needs a new owner-approved entry. minimatch alerts #24 and #28 stay open: the patched 11.x line needs typescript-eslint 8.74.0 (about 15 package bumps plus 3 additions), which this transitive kind cannot express while eslint keeps the unaffected minimatch 3.1.5."
     }
   ]
 }
