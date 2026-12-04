@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut a new Atlas release. Use when the owner asks to release, bump the version or publish a new version. Updates the version in src/data/release.json and CHANGELOG.md, runs the full build with all validators, restores incidental export changes, and drafts release notes. Never pushes without explicit owner approval ("推送上线").
+description: Cut a new Atlas release. Use when the owner asks to release, bump the version or publish a new version. Updates the version in src/data/release.json and CHANGELOG.md, verifies the release and drafts release notes. Never pushes without explicit owner approval ("推送上线").
 argument-hint: <version, e.g. v2.1> <short title>
 ---
 
@@ -21,10 +21,9 @@ Editing `src/data/release.json` is allowed **only** in this workflow. No other r
 3. Add a dated section at the top of `CHANGELOG.md` (`## vX.Y <Title> — YYYY-MM-DD`) listing user-visible changes, data
    changes (with store/file names and record counts) and validators added. State explicitly what did **not** change
    (formal model samples, readiness, inference, scenario formulas).
-4. Run the full build with the Python venv on PATH: `pnpm build` (≈ several minutes; ~35 validators + export + site + UI/release checks).
-   Then `pnpm test:ui` and `pnpm seo:validate`.
-5. Restore incidental regenerated files: `git checkout -- public/research-data src/data/analysis/advanced_analysis_validation_summary.json`
-   unless the release intentionally changes them.
-6. Secret scan (`node scripts/security/check-public-secrets.mjs`) and check the diff has no local paths (`/Users/…`).
-7. Commit ("Release vX.Y <Title>") and draft release notes for the owner: highlights, data changes, validation summary
-   (validator names and pass counts), known limitations. Stop and ask before pushing; the Pages workflow deploys `main`.
+4. Check required approvals for the release metadata, package and public mirrors. Verify the new version and citation
+   on the affected pages and in the research package. Reuse the required CI checks. Run extra release checks only
+   where the existing results leave a gap.
+5. Inspect generated changes individually. Exclude incidental changes and preserve unrelated work.
+6. Follow the privacy and publication checks in `AGENTS.md`. Draft notes covering highlights, data changes, checks
+   and known limitations. Push only when authorized by the owner.

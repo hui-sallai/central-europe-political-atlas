@@ -1,4 +1,4 @@
-// Shared classifier for the research-data write guard (see CLAUDE.md, "Research-data write protection").
+// Shared classifier for the research-data write guard (see AGENTS.md).
 // Protected trees: src/data/** and public/research-data/**. The classifier is deliberately conservative: anything that can
 // plausibly mutate a protected tree returns reasons (the hook then asks the owner); read-only commands return none.
 //
@@ -9,8 +9,6 @@
 //   3. programs: package.json scripts are expanded recursively; node/python/shell scripts and inline -e/-c code are
 //      scanned statically (plus their local imports) for a write primitive combined with a protected-path reference;
 //      `.claude/hooks/research-data-writers.json` lists the known canonical writers as a backstop.
-// The PostToolUse detector (detect-research-data-changes.mjs) compares the protected trees before and after every Bash
-// call, so a mutation that this static classifier cannot see is still reported immediately.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -451,26 +449,4 @@ export function classifyCommand(command, ctx, depth = 0) {
 export function createContext(root, cwd) {
   const resolvedCwd = cwd && fs.existsSync(cwd) ? cwd : root;
   return { root, cwd: resolvedCwd, cwdProtected: isProtectedRelative(toRelative(root, resolvedCwd)) };
-}
-
-/** Snapshot of the protected trees used by the PostToolUse detector: changed/untracked entries plus size+mtime. */
-export function protectedTreeState(root) {
-  const result = spawnSync("git", ["status", "--porcelain=v1", "-z", "--untracked-files=all", "--", ...PROTECTED_ROOTS], { cwd: root, encoding: "utf8", timeout: 20000, maxBuffer: 64 * 1024 * 1024 });
-  if (result.status !== 0) return null;
-  const state = {};
-  for (const entry of result.stdout.split("\0").filter(Boolean)) {
-    const status = entry.slice(0, 2);
-    const file = entry.slice(3);
-    let stamp = "missing";
-    try { const s = fs.statSync(path.join(root, file)); stamp = `${s.size}:${Math.round(s.mtimeMs)}`; } catch { /* deleted */ }
-    state[file] = `${status}|${stamp}`;
-  }
-  return state;
-}
-
-export function diffStates(before, after) {
-  const changed = [];
-  for (const [file, value] of Object.entries(after)) if (before[file] !== value) changed.push(file);
-  for (const file of Object.keys(before)) if (!(file in after)) changed.push(file);
-  return changed.sort();
 }

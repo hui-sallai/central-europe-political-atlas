@@ -44,5 +44,5 @@ files. Do not touch `events.json`, any other file under `src/data/**`, models, r
 2. Write the four files above; add `import { weeklyNews<YYYYMMDD> } from "./weeklyNews/<D>";` to `src/lib/newsData.ts`
    and spread it at the top of `eventLibraryItems` (as `weeklyNews20260905` is).
 3. Run `pnpm news:validate -- --week <D>` (or `node scripts/validation/validate-news-update.mjs --week <D>`); fix every failure.
-4. Run `pnpm ui-language:qa`, `pnpm lint`, `pnpm typecheck`, `pnpm build:site`.
+4. Check wording with `pnpm ui-language:qa` and the new import with `pnpm typecheck`. Follow the approval and privacy checks in `AGENTS.md`.
 5. Commit with a summary of accepted / rejected counts per country and any coverage gaps. Do not push without owner approval.

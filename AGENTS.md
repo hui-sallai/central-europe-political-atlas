@@ -1,24 +1,18 @@
-# Central Europe Political Atlas v2.0
+# Central Europe Political Atlas
 
-Prioritize delivery of the core political science, economics, political economy and econometric research product.
+Implement the requested change directly. Read only relevant files, preserve unrelated work and reuse existing patterns. Defer unrelated maintenance and speculative safeguards. Use Node 24, pnpm and SVG charts. Keep runtime dependencies to Next.js, React and React DOM.
 
-## Implementation
+## Research
 
-- Implement the requested functionality directly. Use the simplest practical solution and reuse existing components, data utilities and architecture.
-- Read only the code, instructions and evidence relevant to the change. Reuse prior findings and validation results where they still apply. Keep analysis and token use proportionate.
-- Stay within the task. Defer unrelated maintenance and non-blocking improvements until the core product is complete. Add defensive infrastructure only for a demonstrated need.
+- Respect source rights, attribution, country admissions and comparability. Mark gaps explicitly. Never zero-fill or imply causation or prediction beyond the published methodology.
+- Protect `src/data/**`, `public/research-data/**`, registered engines and frozen records. Use approved workflows only. Changes to formal samples, readiness, inference or scenarios need preregistration and owner approval. Political presentations need research-boundary review.
+- Consult the relevant `.claude/skills/` workflow for official refreshes, weekly news or version changes. Keep refreshes authorized and logged, news outside models and version bumps confined to releases.
 
-## Verification
+## Delivery
 
-- For ordinary features, test the changed behavior and run the typecheck or build needed to verify it. Use existing CI for release-level validation. Reserve full historical, browser and cross-platform suites and independent reproductions for mandatory gates or a concrete reason.
-- Verify exact hashes when a protected artifact changes, a mandatory gate requires it or there is a specific integrity concern. Reuse verified hashes for unchanged files.
-- Add negative or timing tests when they address an actual defect or a required research, privacy or security boundary. Preserve statistical correctness, source rights, privacy and security checks.
-
-## Review and release
-
-- Aim for one implementation, one focused validation, one consolidated review and one authorized release. Make routine decisions covered by the owner's instructions directly. Combine necessary approval requests where possible.
-- Follow existing mandatory repository gates until explicitly changed. Flag redundant gates for future consolidation and keep the current feature moving through the required process.
-
-## Background execution
-
-Run eligible long operations in the background and parallelize independent tasks when practical. Reuse completed checks, keep logs concise, and report meaningful results or decisions that need the owner. During unattended jobs, prefer a completion signal or saved result and avoid repeated chat polling.
+- Test the changed behavior. Use targeted lint, `pnpm typecheck` or `pnpm build:site` as needed and `pnpm ui-language:qa` for UI wording. Reuse completed checks.
+- Run eligible jobs in the background and independent work in parallel. Prefer completion signals over repeated polling. Keep logs short and report meaningful results or blockers.
+- Retain required governance, security and research checks. Consolidate approvals. Verify protected hashes as required. Never change pins or screenshot baselines just to pass.
+- Before committing, review staged, unstaged and untracked files. Match every protected change to its approval. Exclude secrets, local paths and private evidence. Run `pnpm security:scan`.
+- Push or deploy only with explicit owner authorization. Retain the outgoing-history scan in `.githooks/pre-push`. Verify privacy after pushing and check the live revision and changed behavior after deployment.
+- Pushes to `main` run smoke tests and additional checks for research-sensitive changes. Reserve exhaustive checks for affected areas or concrete concerns. Manual verification and baseline recording never deploy.

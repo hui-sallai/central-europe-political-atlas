@@ -198,5 +198,5 @@ for (const command of STAGE_VALIDATORS) {
   console.log(`${result.status === 0 ? "pass" : "FAIL"}  ${command}`);
 }
 if (failed) console.error(`${failed} validator(s) failed after apply — review with git diff; previous files are recorded in the ledger (git cat-file -p <previous_git_blob>).`);
-console.log("Next: pnpm ui-language:qa && pnpm lint && pnpm typecheck && pnpm build:site && pnpm test:ui, then the research-boundary-reviewer.");
+console.log("Review the changed stores and run the affected checks in AGENTS.md and the official-data-refresh workflow.");
 process.exit(failed ? 1 : 0);

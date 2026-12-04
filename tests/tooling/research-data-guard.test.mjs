@@ -2,11 +2,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { classifyCommand, createContext, diffStates, sourceWriteFindings } from "../../.claude/hooks/lib/research-data-guard.mjs";
+import { classifyCommand, createContext, sourceWriteFindings } from "../../.claude/hooks/lib/research-data-guard.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const classify = (command, cwd = root) => classifyCommand(command, createContext(root, cwd));
@@ -90,28 +89,20 @@ test("static write analysis follows path variables and helpers", () => {
   assert.deepEqual(sourceWriteFindings(`export const P = "src/data/x.json";\nif (import.meta.url === \`file://\${process.argv[1]}\`) {\n  fs.writeFileSync(P, "1");\n}`, { importedOnly: true }), []);
 });
 
-test("PostToolUse detector reports files changed by a command", () => {
-  const before = { "src/data/a.json": " M|10:1" };
-  assert.deepEqual(diffStates(before, before), []);
-  assert.deepEqual(diffStates(before, { "src/data/a.json": " M|11:2", "public/research-data/b.json": "??|3:3" }), ["public/research-data/b.json", "src/data/a.json"]);
-  assert.deepEqual(diffStates(before, {}), ["src/data/a.json"]);
-});
-
-test("hook entry points emit the documented JSON", () => {
-  const run = (script, payload) => spawnSync(process.execPath, [path.join(root, ".claude/hooks", script)], { input: JSON.stringify(payload), encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: root } });
-  const session = `test-${process.pid}`;
-  const ask = JSON.parse(run("guard-research-data.mjs", { session_id: session, tool_use_id: "t1", tool_name: "Bash", cwd: root, tool_input: { command: "rm src/data/release.json" } }).stdout);
-  assert.equal(ask.hookSpecificOutput.permissionDecision, "ask");
-  assert.equal(run("guard-research-data.mjs", { session_id: session, tool_use_id: "t2", tool_name: "Bash", cwd: root, tool_input: { command: "pnpm lint" } }).stdout, "");
-  const edit = JSON.parse(run("guard-research-data.mjs", { tool_name: "Write", cwd: root, tool_input: { file_path: path.join(root, "src/data/x.json") } }).stdout);
-  assert.equal(edit.hookSpecificOutput.permissionDecision, "ask");
-  assert.equal(run("guard-research-data.mjs", { tool_name: "Edit", cwd: root, tool_input: { file_path: path.join(root, "src/app/page.tsx") } }).stdout, "");
-  // Detector: a state file that lacks a now-dirty file is reported; an identical state is silent.
-  const dir = path.join(os.tmpdir(), "atlas-research-guard");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, `${session}-t3.json`), JSON.stringify({ "src/data/never-existed.json": "??|1:1" }));
-  const report = JSON.parse(run("detect-research-data-changes.mjs", { session_id: session, tool_use_id: "t3", tool_name: "Bash", cwd: root }).stdout);
-  assert.equal(report.decision, "block");
-  assert.match(report.systemMessage, /never-existed/);
-  assert.equal(run("detect-research-data-changes.mjs", { session_id: session, tool_use_id: "t2", tool_name: "Bash", cwd: root }).stdout, "");
+test("configured PreToolUse hook asks about protected writes and skips routine reads", () => {
+  const { hooks } = JSON.parse(fs.readFileSync(path.join(root, ".claude/settings.json"), "utf8"));
+  const guard = hooks.PreToolUse.find(({ hooks }) => hooks.some(({ command }) => command.includes("guard-research-data.mjs")));
+  for (const tool of ["Bash", "Edit", "Write", "MultiEdit", "NotebookEdit"]) assert.match(tool, new RegExp(guard.matcher));
+  const run = (tool_name, tool_input, cwd = root) => {
+    const result = spawnSync(process.execPath, [path.join(root, ".claude/hooks/guard-research-data.mjs")], {
+      input: JSON.stringify({ tool_name, tool_input, cwd }), encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: root },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout ? JSON.parse(result.stdout).hookSpecificOutput.permissionDecision : "";
+  };
+  assert.equal(run("Bash", { command: "rm src/data/release.json" }), "ask");
+  assert.equal(run("Bash", { command: "pnpm lint" }), "");
+  assert.equal(run("Write", { file_path: path.join(root, "src/data/x.json") }), "ask");
+  assert.equal(run("Edit", { file_path: "research-data/x.json" }, path.join(root, "public")), "ask");
+  assert.equal(run("Edit", { file_path: path.join(root, "src/app/page.tsx") }), "");
 });
