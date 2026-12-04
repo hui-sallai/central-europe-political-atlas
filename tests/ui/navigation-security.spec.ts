@@ -83,3 +83,23 @@ test("profile handoff excludes hostile country identities and allows an explicit
   await link.click();
   await expect(page.locator("[data-national-comparison] input[type=checkbox]:checked")).toHaveCount(2);
 });
+
+test("thematic workspace: country query text never reaches evidence link hrefs", async ({ page }) => {
+  const theme = "/en/workspaces/fdi_production_networks/";
+  for (const value of ["javascript:alert(1)", "hungary,javascript:alert(1)", "\"><script>alert(1)</script>", "data:text/html,x"]) {
+    await page.goto(`${theme}?countries=${encodeURIComponent(value)}`, { waitUntil: "networkidle" });
+    await expect(page.getByRole("alert").filter({ hasText: "Unrecognised country selection" })).toBeVisible();
+    const hrefs = await page.locator("main a[href]").evaluateAll(links => links.map(link => link.getAttribute("href") ?? ""));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) expect(href, value).not.toMatch(/javascript|script|alert|data:/i);
+  }
+  await page.goto(`${theme}?countries=hungary,poland`, { waitUntil: "networkidle" });
+  await expect(page.getByRole("alert").filter({ hasText: "Unrecognised country selection" })).toHaveCount(0);
+  const series = await page.locator("[data-theme-series]").evaluateAll(links => links.map(link => link.getAttribute("href") ?? ""));
+  expect(series.length).toBeGreaterThan(0);
+  for (const href of series) {
+    const selected = new URL(href, "https://atlas.invalid").searchParams.get("compare_countries")?.split(",") ?? [];
+    expect(selected.length).toBeGreaterThan(0);
+    for (const country of selected) expect(["hungary", "poland"]).toContain(country);
+  }
+});
