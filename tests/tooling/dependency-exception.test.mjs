@@ -119,10 +119,10 @@ test('the zod exception validates the committed lockfile against its anchored pr
   assert.equal(zodEx.kind, 'transitive_lockfile');
   assert.equal(zodEx.builds_on, 'dep-sec-2026-11-next-16-4-1');
   assert.deepEqual(zodEx.approved_scope.transitive_changes, [{ package: 'zod', from: '4.4.3', to: '4.6.7' }]);
-  assert.equal(exceptions.at(-2).exception_id, zodEx.exception_id);
+  assert.equal(exceptions.at(-3).exception_id, zodEx.exception_id);
 });
-test('the Next.js 16.4.5 exception is the latest, direct, and anchored to the zod lockfile it replaces (2026-11-17)', () => {
-  const ex = exceptions.at(-1);
+test('the Next.js 16.4.5 exception is direct and anchored to the zod lockfile it replaces (2026-11-17)', () => {
+  const ex = exceptions.at(-2);
   assert.equal(ex.exception_id, 'dep-sec-2026-11-next-16-4-5');
   assert.equal(ex.kind, undefined);
   assert.deepEqual(ex.approved_scope.package_changes.map((c) => `${c.package}:${c.from}->${c.to}`), ['next:16.2.6->16.4.5', 'eslint-config-next:16.2.6->16.4.5']);
@@ -135,4 +135,24 @@ test('the Next.js 16.4.5 exception is the latest, direct, and anchored to the zo
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.equal(pkg.dependencies.next, '16.4.5');
   assert.equal(pkg.devDependencies['eslint-config-next'], '16.4.5');
+});
+test('the cross-spawn 7.1.2 exception is the latest, transitive, and validates the committed lockfile (2026-12-05)', () => {
+  const ex = exceptions.at(-1);
+  assert.equal(ex.exception_id, 'dep-sec-2026-12-cross-spawn-7-1-2');
+  assert.equal(ex.kind, 'transitive_lockfile');
+  assert.equal(ex.builds_on, 'dep-sec-2026-11-next-16-4-5');
+  assert.deepEqual(ex.approved_scope.package_changes, []);
+  assert.deepEqual(ex.approved_scope.transitive_changes, [{ package: 'cross-spawn', from: '7.0.6', to: '7.1.2' }]);
+  assert.deepEqual(ex.approved_scope.allowed_files, ['pnpm-lock.yaml']);
+  const nextEx = exceptions.find((e) => e.exception_id === 'dep-sec-2026-11-next-16-4-5');
+  assert.equal(ex.previous_lockfile_sha256, nextEx.new_lockfile_sha256);
+  const readLockAt = (commit) => execFileSync('git', ['show', `${commit}:pnpm-lock.yaml`], { cwd: root, encoding: 'utf8', maxBuffer: 1e9 });
+  assert.equal(sha(readLockAt(ex.previous_lockfile_commit)), ex.previous_lockfile_sha256);
+  const lockText = fs.readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8');
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const pkgBefore = JSON.parse(execFileSync('git', ['show', 'd68d0e10fa0c83b57e044af02e352379aa9e9d2d:package.json'], { cwd: root, encoding: 'utf8' }));
+  assert.deepEqual(matchDependencyException({ exceptions, lockHash: sha(lockText), pkgBefore, pkgAfter: pkg, lockText, readLockAt }), { ok: true, exception_id: ex.exception_id });
+  assert.ok(!/cross-spawn@(?!7\.1\.2(?=[':\s()]))[0-9]/.test(lockText), 'only cross-spawn 7.1.2 is resolved');
+  assert.ok(/zod@4\.6\.7(?=[':\s()])/.test(lockText) && !/zod@(?!4\.6\.7(?=[':\s()]))[0-9]/.test(lockText), 'zod stays 4.6.7');
+  assert.equal(pkg.dependencies.next, '16.4.5');
 });
