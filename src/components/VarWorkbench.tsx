@@ -11,6 +11,18 @@ import type { InformationCriterion, TransformationId, VarCountryReadiness, VarDe
 import type { Country } from "@/types/Country";
 import { actionLabels, varLabels } from "@/lib/uiLabels";
 
+// Each country opens on the first registered profile it can estimate: formal v1, then formal v2, then exploratory.
+function defaultProfile(target: string, v1: VarCountryReadiness[], v2: VarCountryReadiness[], exploratory: VarCountryReadiness[]) {
+  const candidates = [
+    { record: v1.find((entry) => entry.country === target), kind: "baseline_prespecified" as const, id: "baseline_monthly_macro_v1", deterministic: "constant" as const },
+    { record: v2.find((entry) => entry.country === target), kind: "baseline_prespecified" as const, id: "baseline_monthly_macro_v2_seasonal_controls", deterministic: "constant_month_dummies" as const },
+    { record: exploratory.find((entry) => entry.country === target), kind: "exploratory_fallback" as const, id: "exploratory_monthly_macro_fallback_v1", deterministic: "constant" as const },
+  ];
+  return candidates.find((item) => item.record?.estimable && item.record.variables.length) ?? candidates[0];
+}
+
+const profileNames: Record<string, string> = { baseline_monthly_macro_v1: "正式 baseline v1", baseline_monthly_macro_v2_seasonal_controls: "正式 baseline v2 · 季节控制", exploratory_monthly_macro_fallback_v1: "探索性变换" };
+
 type RuntimeRow = [string, string, string, string, number | null, string, string, HighFrequencyPoint["value_semantics"], string, string, string, string];
 
 type ResultTab = keyof typeof varLabels.resultTabs;
@@ -82,13 +94,19 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
         setBaselineReadiness(readinessPayload.baseline_profile_readiness.records);
         setBaselineV2Readiness(readinessPayload.baseline_v2_profile_readiness.records);
         setExploratoryReadiness(readinessPayload.exploratory_profile_readiness.records);
-        const latestPolandPeriod = loadedSeries.filter((point) => point.country === "poland" && point.value !== null).map((point) => point.period).sort().at(-1);
-        if (latestPolandPeriod) setEndPeriod(latestPolandPeriod);
+        const startCountry = initialCountry ?? "poland";
+        const opening = defaultProfile(startCountry, readinessPayload.baseline_profile_readiness.records, readinessPayload.baseline_v2_profile_readiness.records, readinessPayload.exploratory_profile_readiness.records);
+        if (opening.record?.variables.length) setSelected(opening.record.variables);
+        setSpecificationKind(opening.kind);
+        setProfileId(opening.id);
+        setDeterministicTerms(opening.deterministic);
+        const latestStartPeriod = loadedSeries.filter((point) => point.country === startCountry && point.value !== null).map((point) => point.period).sort().at(-1);
+        if (latestStartPeriod) setEndPeriod(latestStartPeriod);
         setLoadState("ready");
       })
       .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setLoadState("error"); });
     return () => controller.abort();
-  }, []);
+  }, [initialCountry]);
 
   const countryBaseline = baselineReadiness.find((entry) => entry.country === country) ?? null;
   const countryBaselineV2 = baselineV2Readiness.find((entry) => entry.country === country) ?? null;
@@ -166,11 +184,11 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
   function chooseCountry(nextCountry: string) {
     setCountry(nextCountry);
     setOutcome(null);
-    const registered = baselineReadiness.find((entry) => entry.country === nextCountry);
-    if (registered?.variables.length) setSelected(registered.variables);
-    setSpecificationKind("baseline_prespecified");
-    setProfileId("baseline_monthly_macro_v1");
-    setDeterministicTerms("constant");
+    const opening = defaultProfile(nextCountry, baselineReadiness, baselineV2Readiness, exploratoryReadiness);
+    if (opening.record?.variables.length) setSelected(opening.record.variables);
+    setSpecificationKind(opening.kind);
+    setProfileId(opening.id);
+    setDeterministicTerms(opening.deterministic);
     const latestPeriod = series.filter((point) => point.country === nextCountry && point.value !== null).map((point) => point.period).sort().at(-1);
     if (latestPeriod) setEndPeriod(latestPeriod);
   }
@@ -309,7 +327,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <p className="editorial-kicker">{countries.find((item) => item.slug === result.country)?.name_zh ?? result.country} · {result.sample.start_period} — {result.sample.end_period}</p>
               <h3 className="mt-2 text-xl font-semibold">{varLabels.workbenchTitle} · {result.variables.length} 变量 · 滞后 {result.selected_lag}</h3>
               <p className="mt-1 text-sm text-[var(--muted)]">变量顺序：{result.variable_order.map((id) => indicatorLabels[id] ?? id).join(" → ")}</p>
-              <p className="mt-1 text-xs text-[var(--muted)]">规格：{result.specification_kind} · profile：{result.profile_id ?? "custom"} · comparability signature：{result.comparability_signature.signature_id}</p>
+              <p className="mt-1 text-xs text-[var(--muted)]">规格：{profileNames[result.profile_id ?? ""] ?? "自定义规格"}</p>
             </div>
             <button type="button" onClick={() => downloadJson(result, `var-${result.country}-lag${result.selected_lag}.json`)} className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">{varLabels.coefficientDownload}</button>
           </div>

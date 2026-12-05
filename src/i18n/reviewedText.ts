@@ -26,6 +26,8 @@ export const reviewedText: Record<string, string> = {
   "当前没有足够输入生成主要驱动。": "Insufficient inputs to identify leading drivers.", "计算逻辑": "Calculation rules", "输入与权重": "Inputs and weights",
   "数据表（可横向滚动）": "Data table (horizontally scrollable)", "贡献": "Contribution", "登记的需求与诊断": "Registered requirements and diagnostics",
   "（正式观测）": "(Formal observations)",
+  "选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。": "Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side.",
+  "自定义规格": "Custom specification",
   "分析工作台": "Analysis Workbench", "运行分析": "Run analysis", "指标与综合指数比较": "Indicator and composite-index comparison",
   "分析工作台导航": "Analysis Workbench navigation", "分析方法类别": "Analysis method categories",
   "综合指标": "Composite indicators", "宏观与货币政策": "Macro and monetary policy", "面板计量": "Panel econometrics",
@@ -150,5 +152,10 @@ const pattern = new RegExp(keys.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, "\
 export function englishText(text: string): string {
   const trimmed = text.trim();
   if (reviewedText[trimmed]) return text.replace(trimmed, reviewedText[trimmed]);
-  return text.replace(pattern, key => reviewedText[key]).replace(/(?<=[\s\d])人(?=$|\s)/g, "People").replace(/(?<=[\s\d])个(?=$|\s)/g, "items");
+  const replaced = text.replace(pattern, key => reviewedText[key]).replace(/(?<=[\s\d])人(?=$|\s)/g, "People").replace(/(?<=[\s\d])个(?=$|\s)/g, "items");
+  // Once a phrase-substituted string is fully English, its Chinese full-width punctuation is replaced too.
+  return /\p{Script=Han}/u.test(text) && !/\p{Script=Han}/u.test(replaced) ? latinPunctuation(replaced) : replaced;
+}
+function latinPunctuation(text: string): string {
+  return text.replace(/\s*（/g, " (").replace(/）/g, ")").replace(/，\s*/g, ", ").replace(/；\s*/g, "; ").replace(/：\s*/g, ": ").replace(/、/g, ", ").replace(/。(?=\S)/g, ". ").replace(/。/g, ".").replace(/^ \(/, "(");
 }

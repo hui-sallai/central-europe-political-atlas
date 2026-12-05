@@ -7023,6 +7023,101 @@
           "classification": "SECURITY_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "audit-fixes-models-2026-12-06",
+      "baseline": "99f8ca08f99c0e8d4fa4c292fd881574ce9f5caa",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved these exact files and the screenshot re-recording in chat on 2026-12-06 (\"批准文件与基线重录\"); manifest sha256 ee16d55ab03a291c716c2f20bb8133aae41f8dcfda5d44318e19e8c264df5eeb.",
+      "purpose": "Fix seven site-audit issues (mixed-language Compare intro, election step links before a selection, VAR opening on a non-estimable profile, event list recency and titles, duplicated English option labels, internal version and machine text, method-owned URL parameters) and add three descriptive analyses: party-system indices on national election pages, cross-country and regional convergence in the regional workspace, and a debt-ratio change decomposition in the fiscal workspace",
+      "files": [
+        {
+          "path": "src/app/(zh)/historical-extension/page.tsx",
+          "sha256": "71ed7838deb2d56501dfca594d8774ccce7a56d055577f00dcf5ed671fb9a961",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "139203159835d7685ff5af26c50ba83f515c55275cd5108cbb77d6292ce17e71",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ConvergencePanel.tsx",
+          "sha256": "7b8be8c49cf719a369b47fc4a549d4dbe049817020dc0760ad11a511515c7912",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DebtDynamicsPanel.tsx",
+          "sha256": "45f40a94910be57443fecdaf42501ac7072cc1a260b1029af94be1294ccdea60",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventWindowWorkbench.tsx",
+          "sha256": "934650cd93262a4d2f61722d3da8427bb1df5d882d3f0494ae61d33d072b067a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/MacroDriverWorkbench.tsx",
+          "sha256": "e125d33a02a73a0a69c0958da008c89b9f08a6ebf4b99abc5915c7336a8efb2b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEconometricsWorkbench.tsx",
+          "sha256": "f63f938b0016871d34c9c3af343d4a17e79005acfc7d23b9a9b2b1aef3c90c9a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PartySystemIndices.tsx",
+          "sha256": "0ab86b0be6489a485301c14bea68f817f363ef480b4368e9cf44bed66a2bca5c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "76b646e4c679ea79595186f5e56d6f35152eb62cd90480f5b502d4fb8d088eab",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchWorkspace.tsx",
+          "sha256": "f384529603a24a9e204015ec041a90ff8f9f8324b25b50d7c2efc75c36b1a634",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/VarWorkbench.tsx",
+          "sha256": "d53adebfb131d4c3d49595cdbc327d696227ba6d4c330047e772a4201dcdf0ac",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/workspaceEvidence.ts",
+          "sha256": "1aeed1062ed61a88ba79276abfd299dedbc7c877e0159ffa376f6c5af47d2100",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/convergence.ts",
+          "sha256": "9757ab604eba58c78930c9106c8db9c1f5315be22c636b2eff2fdac5c028bc88",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/debtDynamics.ts",
+          "sha256": "195169064fecf861c9cf7dcdfff9303446ef08d058d3f5a9b1fec1513ebc721f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/partySystemIndices.ts",
+          "sha256": "c9a151ae160ecce3d09f100166a8aaf9be05c49cdf6985a43cc8e11d32320dfa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/workspaceAnalyses.ts",
+          "sha256": "de2be667cb3d125df6983c5558760d3cf55283050f7f75cc898f4b4b7a588d43",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }

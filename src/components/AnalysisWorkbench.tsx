@@ -65,6 +65,13 @@ function AnalysisWorkbenchContent({ countries, cards, events, mechanisms = [] }:
   const [modelId, setModelId] = useState<ModelId>(cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure");
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
+  // A method switch keeps only the shared tab and country; parameters owned by the previous method are dropped.
+  function selectSkill(id:string){
+    setSelectedSkillId(id);const u=new URL(location.href);const kept=new URLSearchParams();
+    for(const key of ["tab","country"]){const value=u.searchParams.get(key);if(value)kept.set(key,value);}
+    kept.set("skill",id);u.search=kept.toString();
+    window.history.replaceState(null,"",u.pathname+u.search+u.hash);
+  }
   function selectModel(id:ModelId){
     setModelId(id);const u=new URL(window.location.href);u.searchParams.set("model",id);
     for(const key of MODEL_RESEARCH_PARAMS)u.searchParams.delete(key);
@@ -74,7 +81,7 @@ function AnalysisWorkbenchContent({ countries, cards, events, mechanisms = [] }:
   return <LocalizedContent>{(
     <section className="mt-8">
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
-      <label className="block max-w-xl font-semibold">{locale==='en'?'Research method':'研究方法'}<select className="field-control mt-2" value={selectedSkillId} onChange={e=>{setSelectedSkillId(e.target.value);const u=new URL(location.href);u.searchParams.set('skill',e.target.value);window.history.replaceState(null,'',u.pathname+u.search+u.hash);}}>{runtimeAnalysisSkills.map(skill=><option key={skill.skill_id} value={skill.skill_id}>{locale==='en'?analysisNames[skill.skill_id]:skill.name}{skill.state==='active'?'':locale==='en'?' · Not available for calculation':' · 当前不提供计算'}</option>)}</select></label>
+      <label className="block max-w-xl font-semibold">{locale==='en'?'Research method':'研究方法'}<select className="field-control mt-2" value={selectedSkillId} onChange={e=>selectSkill(e.target.value)}>{runtimeAnalysisSkills.map(skill=><option key={skill.skill_id} value={skill.skill_id}>{locale==='en'?analysisNames[skill.skill_id]:skill.name}{skill.state==='active'?'':locale==='en'?' · Not available for calculation':' · 当前不提供计算'}</option>)}</select></label>
       <AnalysisSkillCard skill={selectedSkill} />
       {category==='composite_indicators'?<section className="mt-4 rounded border border-[var(--line)] p-4"><h3 className="font-semibold">{locale==='en'?cards.find(c=>c.model_id===modelId)?.name:cards.find(c=>c.model_id===modelId)?.name_zh}</h3><p className="mt-2 text-sm">{selectedCard?countryModelPurpose(selectedCard,locale):""}</p><p className="mt-2 text-sm">{locale==='en'?'Inputs':'输入'}: {cards.find(c=>c.model_id===modelId)?.inputs.map(i=>i.label).join(' · ')}</p><p className="mt-2 text-sm">{selectedCard?countryModelMeaning(selectedCard,locale):""}</p></section>:null}
       {selectedSkill.state !== "active" ? null : category === "composite_indicators" ? (
