@@ -1,6 +1,6 @@
 {
   "schema_version": "atlas-dependency-maintenance-exceptions-v1",
-  "rule": "Additive governance record, not a new research baseline. The original frozen baselines stay authoritative. scripts/political-data/germany/frozen-boundary.mjs accepts a pnpm-lock.yaml that differs from a baseline only when its sha256 equals new_lockfile_sha256 of an approved entry AND package.json differs from the baseline only by the listed package/version pairs AND no other dependency-tooling file changed. Any later lockfile change needs a new owner-approved entry. A transitive_lockfile exception builds on an approved exception (inheriting its direct package pairs), anchors the previous lockfile by commit and sha256, and the new lockfile must equal that previous lockfile except for the listed transitive version bumps.",
+  "rule": "Additive governance record, not a new research baseline. The original frozen baselines stay authoritative. scripts/political-data/germany/frozen-boundary.mjs accepts a pnpm-lock.yaml that differs from a baseline only when its sha256 equals new_lockfile_sha256 of an approved entry AND package.json differs from the baseline only by the listed package/version pairs AND no other dependency-tooling file changed. Any later lockfile change needs a new owner-approved entry. A transitive_lockfile exception builds on an approved exception (inheriting its direct package pairs), anchors the previous lockfile by commit and sha256, and the new lockfile must equal that previous lockfile except for the listed transitive version bumps. A transitive_lockfile_set exception has the same anchoring, lists exact from/to bumps (transitive_changes), new versions installed beside existing ones (transitive_additions) and optional peer names pnpm newly lists in transitivePeerDependencies (transitive_peer_names); every other lockfile entry and the importers must stay identical.",
   "exceptions": [
     {
       "exception_id": "dep-sec-2026-10-next-16-3-6",
@@ -188,6 +188,122 @@
       "release_version_change_allowed": false,
       "created_at": "2026-12-05",
       "notes": "Exact one-time transitive lockfile exception; any further lockfile change needs a new owner-approved entry. minimatch alerts #24 and #28 stay open: the patched 11.x line needs typescript-eslint 8.74.0 (about 15 package bumps plus 3 additions), which this transitive kind cannot express while eslint keeps the unaffected minimatch 3.1.5."
+    },
+    {
+      "exception_id": "dep-sec-2026-12-minimatch-11-0-10",
+      "status": "approved_local_maintenance",
+      "kind": "transitive_lockfile_set",
+      "builds_on": "dep-sec-2026-12-cross-spawn-7-1-2",
+      "approved_by": "owner (explicit chat instructions: \"Option A\" and \"Approve both\" — checker kind transitive_lockfile_set and this exception, 2026-12-05)",
+      "reason": "Security maintenance only: Dependabot alerts #24 (medium, GHSA-g3hv-75wg-m249, patched 11.0.1) and #28 (medium, GHSA-c859-jr93-m5j4, patched 11.0.8) for minimatch 10.2.5. Dev-only and transitive via eslint-config-next 16.4.5 -> typescript-eslint (declares ^8.56.0); typescript-eslint 8.74.0 depends on minimatch ^11.0.1, resolved to 11.0.10 by `pnpm update typescript-eslint \"@typescript-eslint/*\" --lockfile-only`. package.json unchanged; eslint keeps the unaffected minimatch 3.1.5.",
+      "approved_scope": {
+        "package_changes": [],
+        "transitive_changes": [
+          {
+            "package": "typescript-eslint",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/eslint-plugin",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/parser",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/project-service",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/scope-manager",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/tsconfig-utils",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/type-utils",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/types",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/typescript-estree",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/utils",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "@typescript-eslint/visitor-keys",
+            "from": "8.60.0",
+            "to": "8.74.0"
+          },
+          {
+            "package": "minimatch",
+            "from": "10.2.5",
+            "to": "11.0.10"
+          },
+          {
+            "package": "brace-expansion",
+            "from": "5.0.12",
+            "to": "5.1.2"
+          },
+          {
+            "package": "ignore",
+            "from": "7.0.5",
+            "to": "7.0.17"
+          }
+        ],
+        "transitive_additions": [
+          {
+            "package": "@eslint-community/eslint-utils",
+            "version": "4.10.1"
+          },
+          {
+            "package": "@eslint-community/regexpp",
+            "version": "4.12.4"
+          },
+          {
+            "package": "semver",
+            "version": "7.8.6"
+          },
+          {
+            "package": "@isaacs/nonrecursive-glob-match",
+            "version": "1.1.0"
+          }
+        ],
+        "transitive_peer_names": [
+          "@typescript/native"
+        ],
+        "allowed_files": [
+          "pnpm-lock.yaml"
+        ]
+      },
+      "previous_lockfile_commit": "b262e1246dd14b4094a98b5041dd8c03a1327612",
+      "previous_lockfile_sha256": "db4acb189e650b7187cfe2a6e83978affa4b5eef0bd4711d5a6afe80b34a3cd6",
+      "new_lockfile_sha256": "e66acabdbf8478d1a40bde35993a2a41093c8105d176e0b3a7c124f637a51d78",
+      "research_data_change_allowed": false,
+      "model_output_change_allowed": false,
+      "political_data_change_allowed": false,
+      "release_version_change_allowed": false,
+      "created_at": "2026-12-05",
+      "notes": "Exact one-time exception; any further lockfile change needs a new owner-approved entry. The four additions sit beside versions that stay in use (eslint-utils 4.9.1, regexpp 4.12.2, semver 7.8.5) or are new dependencies of minimatch 11 (@isaacs/nonrecursive-glob-match). @typescript/native is an optional, uninstalled peer of typescript-eslint 8.74.0 that pnpm now names in eslint-config-next's transitivePeerDependencies."
     }
   ]
 }
