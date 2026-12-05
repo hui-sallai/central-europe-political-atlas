@@ -119,10 +119,10 @@ test('the zod exception validates the committed lockfile against its anchored pr
   assert.equal(zodEx.kind, 'transitive_lockfile');
   assert.equal(zodEx.builds_on, 'dep-sec-2026-11-next-16-4-1');
   assert.deepEqual(zodEx.approved_scope.transitive_changes, [{ package: 'zod', from: '4.4.3', to: '4.6.7' }]);
-  assert.equal(exceptions.at(-3).exception_id, zodEx.exception_id);
+  assert.equal(exceptions.at(-4).exception_id, zodEx.exception_id);
 });
 test('the Next.js 16.4.5 exception is direct and anchored to the zod lockfile it replaces (2026-11-17)', () => {
-  const ex = exceptions.at(-2);
+  const ex = exceptions.at(-3);
   assert.equal(ex.exception_id, 'dep-sec-2026-11-next-16-4-5');
   assert.equal(ex.kind, undefined);
   assert.deepEqual(ex.approved_scope.package_changes.map((c) => `${c.package}:${c.from}->${c.to}`), ['next:16.2.6->16.4.5', 'eslint-config-next:16.2.6->16.4.5']);
@@ -136,8 +136,8 @@ test('the Next.js 16.4.5 exception is direct and anchored to the zod lockfile it
   assert.equal(pkg.dependencies.next, '16.4.5');
   assert.equal(pkg.devDependencies['eslint-config-next'], '16.4.5');
 });
-test('the cross-spawn 7.1.2 exception is the latest, transitive, and validates the committed lockfile (2026-12-05)', () => {
-  const ex = exceptions.at(-1);
+test('the cross-spawn 7.1.2 exception is transitive and anchored to the Next.js 16.4.5 lockfile (2026-12-05)', () => {
+  const ex = exceptions.at(-2);
   assert.equal(ex.exception_id, 'dep-sec-2026-12-cross-spawn-7-1-2');
   assert.equal(ex.kind, 'transitive_lockfile');
   assert.equal(ex.builds_on, 'dep-sec-2026-11-next-16-4-5');
@@ -148,11 +148,69 @@ test('the cross-spawn 7.1.2 exception is the latest, transitive, and validates t
   assert.equal(ex.previous_lockfile_sha256, nextEx.new_lockfile_sha256);
   const readLockAt = (commit) => execFileSync('git', ['show', `${commit}:pnpm-lock.yaml`], { cwd: root, encoding: 'utf8', maxBuffer: 1e9 });
   assert.equal(sha(readLockAt(ex.previous_lockfile_commit)), ex.previous_lockfile_sha256);
-  const lockText = fs.readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8');
+  const lockText = readLockAt('b262e1246dd14b4094a98b5041dd8c03a1327612');
+  assert.equal(sha(lockText), ex.new_lockfile_sha256, 'the lockfile merged with this exception');
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const pkgBefore = JSON.parse(execFileSync('git', ['show', 'd68d0e10fa0c83b57e044af02e352379aa9e9d2d:package.json'], { cwd: root, encoding: 'utf8' }));
   assert.deepEqual(matchDependencyException({ exceptions, lockHash: sha(lockText), pkgBefore, pkgAfter: pkg, lockText, readLockAt }), { ok: true, exception_id: ex.exception_id });
   assert.ok(!/cross-spawn@(?!7\.1\.2(?=[':\s()]))[0-9]/.test(lockText), 'only cross-spawn 7.1.2 is resolved');
+  assert.ok(/zod@4\.6\.7(?=[':\s()])/.test(lockText) && !/zod@(?!4\.6\.7(?=[':\s()]))[0-9]/.test(lockText), 'zod stays 4.6.7');
+  assert.equal(pkg.dependencies.next, '16.4.5');
+});
+
+// Lockfile-set maintenance: several transitive bumps plus versions added beside retained ones (dep-sec-2026-12-minimatch-11-0-10).
+const setLock = ({ tsl, mm, add, peer, extra = '' }) => `lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    devDependencies:\n      cfg:\n        specifier: 1.0.0\n        version: 1.0.0(tsl@${tsl})\n\npackages:\n\n  cfg@1.0.0:\n    resolution: {integrity: sha512-cfg}\n\n  lint@9.0.0:\n    resolution: {integrity: sha512-lint}\n\n  mm@3.1.5:\n    resolution: {integrity: sha512-mm3}\n\n  mm@${mm}:\n    resolution: {integrity: sha512-mm${mm}}\n\n  sem@7.8.5:\n    resolution: {integrity: sha512-sem785}\n${add ? `\n  sem@7.8.6:\n    resolution: {integrity: sha512-sem786}\n` : ''}${extra}\n  tsl@${tsl}:\n    resolution: {integrity: sha512-tsl${tsl}}\n\nsnapshots:\n\n  cfg@1.0.0(tsl@${tsl}):\n    dependencies:\n      tsl: ${tsl}\n    transitivePeerDependencies:\n      - supports-color${peer ? "\n      - '@ts/native'" : ''}\n\n  lint@9.0.0:\n    dependencies:\n      mm: 3.1.5\n      sem: 7.8.5\n\n  mm@3.1.5: {}\n\n  mm@${mm}: {}\n\n  sem@7.8.5: {}\n${add ? '\n  sem@7.8.6: {}\n' : ''}\n  tsl@${tsl}:\n    dependencies:\n      mm: ${mm}\n      sem: ${add ? '7.8.6' : '7.8.5'}\n`;
+const setPrev = setLock({ tsl: '8.60.0', mm: '10.2.5', add: false, peer: false });
+const setNext = setLock({ tsl: '8.74.0', mm: '11.0.10', add: true, peer: true });
+const setScope = { package_changes: [], transitive_changes: [{ package: 'tsl', from: '8.60.0', to: '8.74.0' }, { package: 'mm', from: '10.2.5', to: '11.0.10' }], transitive_additions: [{ package: 'sem', version: '7.8.6' }], transitive_peer_names: ['@ts/native'], allowed_files: ['pnpm-lock.yaml'] };
+const setParent = { ...approved, new_lockfile_sha256: sha(setPrev) };
+const setChild = { ...childEx, exception_id: 'set-child', kind: 'transitive_lockfile_set', approved_scope: setScope, previous_lockfile_sha256: sha(setPrev) };
+const stx = (text, scope = {}, child = {}) => matchDependencyException({ exceptions: [setParent, { ...setChild, approved_scope: { ...setScope, ...scope }, new_lockfile_sha256: sha(text), ...child }], lockHash: sha(text), pkgBefore: before, pkgAfter: after, lockText: text, readLockAt: (c) => { if (c === 'PREV') return setPrev; throw new Error('unknown commit'); } });
+
+test('lockfile-set exception: listed bumps, additions and optional peer names pass; the single-version kind cannot express them', () => {
+  assert.deepEqual(stx(setNext), { ok: true, exception_id: 'set-child' });
+  assert.equal(stx(setNext, { transitive_additions: undefined, transitive_peer_names: undefined }, { kind: 'transitive_lockfile' }).ok, false, 'retained mm@3.1.5 and the new sem@7.8.6 fail the transitive_lockfile kind');
+  assert.equal(stx(setNext, {}, { kind: 'transitive_lockfile' }).ok, false, 'transitive_additions need the set kind');
+});
+test('lockfile-set exception: anything not listed fails', () => {
+  assert.equal(stx(setNext, { transitive_additions: [] }).ok, false, 'undeclared addition');
+  assert.equal(stx(setNext, { transitive_peer_names: [] }).ok, false, 'undeclared transitive peer name');
+  assert.equal(stx(setNext, { transitive_changes: setScope.transitive_changes.slice(0, 1) }).ok, false, 'undeclared bump');
+  assert.equal(stx(setLock({ tsl: '8.74.0', mm: '11.0.10', add: true, peer: true, extra: '\n  other@1.0.0:\n    resolution: {integrity: sha512-other}\n' })).ok, false, 'unlisted new package');
+  assert.equal(stx(setNext.replace('      mm: 3.1.5\n', '      mm: 11.0.10\n')).ok, false, 'retained version re-pointed');
+  assert.equal(stx(setNext.replace('  mm@3.1.5: {}\n\n', '')).ok, false, 'retained version removed');
+  assert.equal(stx(setNext.replace('specifier: 1.0.0', 'specifier: ^1.0.0')).ok, false, 'importer changed');
+  assert.equal(stx(setNext.replace('      - supports-color', '      - other-peer')).ok, false, 'other transitive peer names stay compared');
+  assert.equal(stx(setLock({ tsl: '8.74.0', mm: '11.0.11', add: true, peer: true })).ok, false, 'bump to another version');
+});
+test('lockfile-set exception: declarations must be exact and fail closed', () => {
+  assert.equal(stx(setNext, { transitive_additions: [{ package: 'sem', version: '7.8.5' }] }).ok, false, 'an addition must be new');
+  assert.equal(stx(setNext, { transitive_additions: [{ package: 'mm', version: '7.8.6' }] }).ok, false, 'an addition may not share a changed package name');
+  assert.equal(stx(setNext, { transitive_additions: [{ package: 'sem' }] }).ok, false, 'an addition needs a version');
+  assert.equal(stx(setNext, { transitive_peer_names: [''] }).ok, false, 'peer names must be names');
+  assert.equal(stx(setNext, { transitive_changes: [] }).ok, false, 'at least one bump');
+  assert.equal(stx(setNext, { package_changes: [{ package: 'react', from: '19.2.6', to: '19.3.0' }] }).ok, false, 'no direct changes');
+  assert.equal(stx(setNext, { allowed_files: ['pnpm-lock.yaml', 'package.json'] }).ok, false, 'lockfile only');
+  assert.equal(stx(setNext, {}, { previous_lockfile_sha256: H('1') }).ok, false, 'previous lockfile anchored');
+  assert.equal(stx(setNext.replace("  cfg@1.0.0:\n", "  cfg@1.0.0: weird: key\n")).ok, false, 'unparsed entry key');
+});
+test('the minimatch 11.0.10 exception is the latest, a lockfile set, and validates the committed lockfile (2026-12-05)', () => {
+  const ex = exceptions.at(-1);
+  assert.equal(ex.exception_id, 'dep-sec-2026-12-minimatch-11-0-10');
+  assert.equal(ex.kind, 'transitive_lockfile_set');
+  assert.equal(ex.builds_on, 'dep-sec-2026-12-cross-spawn-7-1-2');
+  assert.deepEqual(ex.approved_scope.package_changes, []);
+  assert.deepEqual(ex.approved_scope.allowed_files, ['pnpm-lock.yaml']);
+  assert.ok(ex.approved_scope.transitive_changes.some((c) => c.package === 'minimatch' && c.from === '10.2.5' && c.to === '11.0.10'));
+  const crossEx = exceptions.find((e) => e.exception_id === 'dep-sec-2026-12-cross-spawn-7-1-2');
+  assert.equal(ex.previous_lockfile_sha256, crossEx.new_lockfile_sha256);
+  const readLockAt = (commit) => execFileSync('git', ['show', `${commit}:pnpm-lock.yaml`], { cwd: root, encoding: 'utf8', maxBuffer: 1e9 });
+  const lockText = fs.readFileSync(path.join(root, 'pnpm-lock.yaml'), 'utf8');
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const pkgBefore = JSON.parse(execFileSync('git', ['show', 'd68d0e10fa0c83b57e044af02e352379aa9e9d2d:package.json'], { cwd: root, encoding: 'utf8' }));
+  assert.deepEqual(matchDependencyException({ exceptions, lockHash: sha(lockText), pkgBefore, pkgAfter: pkg, lockText, readLockAt }), { ok: true, exception_id: ex.exception_id });
+  assert.ok(!/minimatch@(?:[4-9]|10)\./.test(lockText), 'no minimatch 4.x-10.x left (the affected range starts at 7.0.0)');
+  assert.ok(/cross-spawn@7\.1\.2(?=[':\s()])/.test(lockText) && !/cross-spawn@(?!7\.1\.2(?=[':\s()]))[0-9]/.test(lockText), 'cross-spawn stays 7.1.2');
   assert.ok(/zod@4\.6\.7(?=[':\s()])/.test(lockText) && !/zod@(?!4\.6\.7(?=[':\s()]))[0-9]/.test(lockText), 'zod stays 4.6.7');
   assert.equal(pkg.dependencies.next, '16.4.5');
 });

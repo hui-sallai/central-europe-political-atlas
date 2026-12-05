@@ -35,6 +35,56 @@ export function normaliseTransitive(text,changes,side){
   }
   return out;
 }
+// Lockfile split into its top-level text and the entries of its packages: and snapshots: sections; null if a line is not understood.
+function lockSections(text){
+  const out={head:[],packages:[],snapshots:[]};let section=null,entry=null;
+  for(const line of text.split('\n')){
+    if(/^\S/.test(line)){section=line==='packages:'||line==='snapshots:'?line.slice(0,-1):null;entry=null;out.head.push(line);continue;}
+    if(section&&/^  \S/.test(line)){
+      const m=/^  (?:'([^']+)'|([^\s':]+)):(?: .*)?$/.exec(line);
+      if(!m)return null;
+      entry={id:(m[1]??m[2]).split('(')[0],lines:[line]};out[section].push(entry);continue;
+    }
+    (entry?entry.lines:out.head).push(line);
+  }
+  return out;
+}
+// transitive_lockfile_set: the new lockfile equals the previous one except for the entries of the listed packages.
+// Each change replaces name@from by name@to; each addition is a new name@version installed beside the versions already there.
+// Every other entry, and the top-level text (importers, settings), must be identical once references to the changed versions
+// are replaced by a placeholder, so no unlisted package can be added, removed, bumped or re-pointed. Returns a reason or null.
+// peerNames lists optional peers that the listed packages declare and pnpm names in other entries' transitivePeerDependencies;
+// those list lines (names only, nothing is installed for them) are left out of the comparison, every other line is compared.
+export function lockfileSetDifference(previous,current,changes,additions,peerNames=[]){
+  const ids=[...changes.flatMap(c=>[`${c.package}@${c.from}`,`${c.package}@${c.to}`]),...additions.map(a=>`${a.package}@${a.version}`)];
+  if(new Set(ids).size!==ids.length)return 'transitive changes and additions must name distinct versions';
+  if(additions.some(a=>!a.package||!a.version)||changes.some(c=>additions.some(a=>a.package===c.package)))return 'transitive_additions must list exact versions of packages that are not also changed';
+  if(!Array.isArray(peerNames)||peerNames.some(n=>typeof n!=='string'||!n))return 'transitive_peer_names must list package names';
+  const peers=new Set(peerNames);
+  const withoutPeers=lines=>{let inPeers=false;return lines.filter(l=>{
+    if(/^    \S/.test(l))inPeers=l==='    transitivePeerDependencies:';
+    const m=inPeers&&/^      - '?([^']+)'?$/.exec(l);
+    return !(m&&peers.has(m[1]));
+  });};
+  const before=lockSections(previous),after=lockSections(current);
+  if(!before||!after)return 'lockfile entry key not understood — fail closed';
+  const has=(lock,id)=>lock.packages.some(e=>e.id===id);
+  for(const c of changes){
+    if(!has(before,`${c.package}@${c.from}`)||has(after,`${c.package}@${c.from}`))return `${c.package}@${c.from} must be present before and gone after`;
+    if(has(before,`${c.package}@${c.to}`)||!has(after,`${c.package}@${c.to}`))return `${c.package}@${c.to} must be new in this lockfile`;
+  }
+  for(const a of additions)if(has(before,`${a.package}@${a.version}`)||!has(after,`${a.package}@${a.version}`))return `${a.package}@${a.version} must be new in this lockfile`;
+  const normalise=(text,side)=>changes.reduce((out,c)=>{
+    const name=escapeRe(c.package),ver=escapeRe(c[side]);
+    return out.replace(new RegExp(`(?<![\\w./@-])${name}@${ver}(?=[':\\s()])`,'g'),`${c.package}@<V>`)
+      .replace(new RegExp(`(^\\s+'?${name}'?: )${ver}(?=[\\s()]|$)`,'gm'),'$1<V>');
+  },text);
+  const view=(lock,side,listed)=>[normalise(lock.head.join('\n'),side),...['packages','snapshots'].map(s=>
+    lock[s].filter(e=>!listed.has(e.id)).map(e=>normalise(withoutPeers(e.lines).join('\n'),side)).sort().join('\n'))].join('\n---\n');
+  const fromIds=new Set(changes.map(c=>`${c.package}@${c.from}`));
+  const toIds=new Set([...changes.map(c=>`${c.package}@${c.to}`),...additions.map(a=>`${a.package}@${a.version}`)]);
+  return view(before,'from',fromIds)===view(after,'to',toIds)?null:'lockfile differs from the previous lockfile outside the listed packages';
+}
 // Resolve the direct package/version pairs an exception carries, following builds_on to the exception it extends.
 function directChanges(exception,all,seen=new Set()){
   if(seen.has(exception.exception_id))return null;seen.add(exception.exception_id);
@@ -54,7 +104,7 @@ export function matchDependencyException({exceptions,lockHash,pkgBefore,pkgAfter
   const allowed=exception.approved_scope?.allowed_files??[];
   if(allowed.some(f=>!['package.json','pnpm-lock.yaml'].includes(f)))return {ok:false,reason:`${exception.exception_id}: allowed_files may only list package.json and pnpm-lock.yaml`};
   if(pkgAfter.version!==pkgBefore.version)return {ok:false,reason:'package.json version changed'};
-  if(exception.kind==='transitive_lockfile'){
+  if(exception.kind==='transitive_lockfile'||exception.kind==='transitive_lockfile_set'){
     // Transitive-only security maintenance: no direct package.json change of its own, exact previous lockfile anchored in git,
     // and the new lockfile must equal the previous one except for the listed transitive version bumps.
     const t=exception.approved_scope?.transitive_changes??[];
@@ -68,11 +118,17 @@ export function matchDependencyException({exceptions,lockHash,pkgBefore,pkgAfter
     if(sha256(lockText)!==lockHash)return {ok:false,reason:`${exception.exception_id}: lockfile text does not match its hash`};
     let previous;try{previous=readLockAt(exception.previous_lockfile_commit);}catch{return {ok:false,reason:`${exception.exception_id}: previous lockfile commit not readable`};}
     if(typeof previous!=='string'||sha256(previous)!==exception.previous_lockfile_sha256)return {ok:false,reason:`${exception.exception_id}: previous lockfile at ${exception.previous_lockfile_commit} does not match previous_lockfile_sha256`};
-    for(const c of t){
-      if(!new RegExp(`${escapeRe(c.package)}@${escapeRe(c.from)}(?=[':\\s()])`).test(previous))return {ok:false,reason:`${c.package}@${c.from} not present in the previous lockfile`};
-      if(new RegExp(`${escapeRe(c.package)}@(?!${escapeRe(c.to)}(?=[':\\s()]))[0-9]`).test(lockText))return {ok:false,reason:`${c.package}: a version other than ${c.to} is resolved`};
+    if(exception.kind==='transitive_lockfile_set'){
+      const reason=lockfileSetDifference(previous,lockText,t,exception.approved_scope?.transitive_additions??[],exception.approved_scope?.transitive_peer_names??[]);
+      if(reason)return {ok:false,reason:`${exception.exception_id}: ${reason}`};
+    }else{
+      if(exception.approved_scope?.transitive_additions||exception.approved_scope?.transitive_peer_names)return {ok:false,reason:`${exception.exception_id}: transitive_additions need kind transitive_lockfile_set`};
+      for(const c of t){
+        if(!new RegExp(`${escapeRe(c.package)}@${escapeRe(c.from)}(?=[':\\s()])`).test(previous))return {ok:false,reason:`${c.package}@${c.from} not present in the previous lockfile`};
+        if(new RegExp(`${escapeRe(c.package)}@(?!${escapeRe(c.to)}(?=[':\\s()]))[0-9]`).test(lockText))return {ok:false,reason:`${c.package}: a version other than ${c.to} is resolved`};
+      }
+      if(normaliseTransitive(previous,t,'from')!==normaliseTransitive(lockText,t,'to'))return {ok:false,reason:`${exception.exception_id}: lockfile differs from the previous lockfile beyond the approved transitive changes`};
     }
-    if(normaliseTransitive(previous,t,'from')!==normaliseTransitive(lockText,t,'to'))return {ok:false,reason:`${exception.exception_id}: lockfile differs from the previous lockfile beyond the approved transitive changes`};
   }
   const chain=directChanges(exception,exceptions??[]);
   if(!chain)return {ok:false,reason:`${exception.exception_id}: builds_on chain invalid`};
