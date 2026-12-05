@@ -1,10 +1,10 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 import { ResearchTimeSeriesChart } from "@/components/ResearchTimeSeriesChart";
 import { useState } from "react";
 import results from "@/data/local-projections/lp_results.json";
-import validation from "@/data/local-projections/lp_validation_summary.json";
 import lagSensitivity from "@/data/local-projections/lp_lag_sensitivity_results.json";
 import controlSensitivity from "@/data/local-projections/lp_control_sensitivity_results.json";
 import influenceDiagnostics from "@/data/local-projections/lp_influence_diagnostics.json";
@@ -36,6 +36,9 @@ function downloadCsv(rows: HorizonRow[], component: ShockComponent, modelId: str
 }
 
 export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: string }) {
+  const locale = useLocale();
+  // English pages show the English name once; Chinese pages keep the bilingual label.
+  const countryLabel = (id: string) => locale === "en" ? countryNames[id]?.split(" / ")[1] ?? id : countryNames[id] ?? id;
   const active = results.records;
   const countries = [...new Set(active.map((row) => row.country))];
   const [country, setCountry] = useState(initialCountry && countries.includes(initialCountry) ? initialCountry : countries.includes("poland") ? "poland" : countries[0]);
@@ -62,11 +65,10 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
     <section className="editorial-panel p-5">
       {initialCountry && !countries.includes(initialCountry) ? <p role="status" className="mb-4 text-sm">所选国家暂无通过准入的 LP 输出，已展示一个可用国家。</p> : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="editorial-kicker">Local Projections / v1.72</p><h2 className="mt-2 text-2xl font-semibold">本地投影：ECB 冲击与跨境传导</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-[var(--muted)]">单国、单结果的联合 MP/CBI lag-augmented Local Projection。默认区间是逐 horizon 点态不确定性；95% sup-t 联合带用于整条显示路径的联合覆盖。h=0 是同一日历月反应，不是瞬时反应。</p></div>
-        <span className="rounded border border-[var(--success)] px-3 py-1 text-xs font-semibold text-[var(--success)]">{validation.status} · {validation.causal_lp_ready_count} 个组合</span>
+        <div><h2 className="mt-2 text-2xl font-semibold">本地投影：ECB 冲击与跨境传导</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-[var(--muted)]">单国、单结果的联合 MP/CBI lag-augmented Local Projection。默认区间是逐 horizon 点态不确定性；95% sup-t 联合带用于整条显示路径的联合覆盖。h=0 是同一日历月反应，不是瞬时反应。</p></div>
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-        <label className="text-xs font-semibold text-[var(--muted)]">国家<select className="field-control mt-2" value={country} onChange={(event) => { const next = event.target.value; setCountry(next); const first = active.find((row) => row.country === next)?.outcome_id; if (first && !active.some((row) => row.country === next && row.outcome_id === outcome)) setOutcome(first); }}>{countries.map((item) => <option key={item} value={item}>{countryNames[item] ?? item}</option>)}</select></label>
+        <label className="text-xs font-semibold text-[var(--muted)]">国家<select className="field-control mt-2" value={country} onChange={(event) => { const next = event.target.value; setCountry(next); const first = active.find((row) => row.country === next)?.outcome_id; if (first && !active.some((row) => row.country === next && row.outcome_id === outcome)) setOutcome(first); }}>{countries.map((item) => <option key={item} value={item}>{countryLabel(item)}</option>)}</select></label>
         <label className="text-xs font-semibold text-[var(--muted)]">结果变量<select className="field-control mt-2" value={validOutcome} onChange={(event) => setOutcome(event.target.value)}>{availableOutcomes.map((item) => <option key={item} value={item}>{outcomeNames[item] ?? item}</option>)}</select></label>
         <label className="text-xs font-semibold text-[var(--muted)]">冲击分量<select className="field-control mt-2" value={component} onChange={(event) => setComponent(event.target.value as ShockComponent)}><option value="mp">纯货币政策 MP（0.25 归一化）</option><option value="cbi">央行信息 CBI（0.25 归一化）</option></select></label>
         <label className="text-xs font-semibold text-[var(--muted)]">不确定性类型<select className="field-control mt-2" value={uncertainty} onChange={(event) => { const value = event.target.value as Uncertainty; setUncertainty(value); if (value === "simultaneous") setConfidence("95"); }}><option value="pointwise">Pointwise uncertainty</option><option value="simultaneous">Simultaneous path uncertainty</option></select></label>
@@ -75,7 +77,7 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
       </div>
       <div className="mt-6">
         <ResearchTimeSeriesChart
-          title={`${countryNames[country]} ${outcomeNames[validOutcome]} 本地投影响应与${uncertainty === "pointwise" ? "点态置信区间" : "联合路径置信带"}`}
+          title={`${countryLabel(country)} ${outcomeNames[validOutcome]} 本地投影响应与${uncertainty === "pointwise" ? "点态置信区间" : "联合路径置信带"}`}
           series={[{ id: "lp", label: `${shockLabel}响应 · ${bandLabel}`, color: "var(--accent)", width: 2.5, markers: true, points: rows.map((row) => ({ x: row.horizon, y: responseValue(row, component) })), band: rows.map((row) => { const [lower, upper] = intervalValue(row, component, confidence, uncertainty); return { x: row.horizon, lower, upper }; }), bandOpacity: 0.15 }]}
           xKind="number" xLabel="冲击后月数" xTickValues={[0, 6, 12, 18, 24].filter((h) => h <= maxHorizon)}
           yLabel={responseUnitLabel} zeroLine includeZero height={320}
