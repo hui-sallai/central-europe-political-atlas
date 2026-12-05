@@ -22,6 +22,7 @@ import { ElectionHistoryFigures } from "./ElectionHistoryFigures";
 import { PoliticalComparisonPicker, ScopedDistribution } from "./PoliticalComparisonPicker";
 import { germanOfficialSeries } from "@/lib/politicalSeries";
 import { PoliticalPartyHistory } from "./PoliticalPartyHistory";
+import { PartySystemIndices } from "./PartySystemIndices";
 import { PoliticalLinkedComparison } from "./PoliticalLinkedComparison";
 import { electionCountryRoute } from "@/lib/electionMacroLinkage";
 import { PoliticalVerifiedComparison } from "./PoliticalVerifiedComparison";
@@ -202,7 +203,7 @@ export default function PoliticalExplorerAlpha({ elections, comparisonCountries 
       </table>
     </div>
     <nav aria-label={en ? "Consecutive admitted elections" : "相邻的已收录选举"} className="flex flex-wrap gap-4 text-sm" data-election-step>
-      {[{item:elections[currentIndex-1],label:en?"Previous election":"上一届选举"}, {item:elections[currentIndex+1],label:en?"Next election":"下一届选举"}].filter(x=>x.item).map(({item,label})=><button key={item.electionId} type="button" className="underline" onClick={()=>select(item.electionId,measure)}>{label} · {item.date}</button>)}
+      {(currentIndex < 0 ? [] : [{item:elections[currentIndex-1],label:en?"Previous election":"上一届选举"}, {item:elections[currentIndex+1],label:en?"Next election":"下一届选举"}]).filter(x=>x.item).map(({item,label})=><button key={item.electionId} type="button" className="underline" onClick={()=>select(item.electionId,measure)}>{label} · {item.date}</button>)}
     </nav>
     <div className="flex flex-wrap gap-4">
       {baseElection?.national&&baseElection.national.ballots.length>1?<label className="min-w-0 max-w-full">{en?"Vote type":"选票类型"}<select data-selected-vote-type aria-label={en ? "Vote type" : "选票类型"} className="field-control block max-w-full" value={election?.system.voteType ?? ""} onChange={e=>{setVoteType(e.target.value);const url=new URL(window.location.href);url.searchParams.set("vote_type",e.target.value);window.history.pushState(null,"",url);}}>{!election && <option value="" disabled>{en ? "Choose a recorded ballot" : "选择已收录的选票"}</option>}{baseElection.national.ballots.map(b=><option key={b.definition.id} value={b.definition.id}>{b.definition.label[locale]}</option>)}</select></label>:null}
@@ -362,6 +363,7 @@ export default function PoliticalExplorerAlpha({ elections, comparisonCountries 
         </> : <p className="mt-3 text-sm text-[var(--muted)]">{en ? "Choose a second election to see election-level differences and the two sets of lists side by side." : "选择另一届选举，即可查看选举层面的差值，并并排查看两届的名单。"}</p>}
       </section>
       <PoliticalPartyHistory key={historyKey} elections={elections} locale={locale} identityLinks={identityLinks}/>
+      <PartySystemIndices elections={elections} selected={election.electionId} locale={locale}/>
       <PoliticalNationalDetails election={election} comparison={other} locale={locale}/>
       <PoliticalPollingPanel data={pollingData} country={election.country??"germany"} locale={locale}/>
       {contextInputs ? <details id="politics-context-disclosure" className="card scroll-mt-24 p-5" open={contextOpen} onToggle={event=>setContextOpen(event.currentTarget.open)} data-context-disclosure><summary className="cursor-pointer font-semibold">{en ? "Explore election-economic historical context" : "探索选举与经济历史背景"}</summary><p className="mt-2 text-sm">{en ? "Published annual and monthly observations, verified events and a source-linked timeline. Historical context only, not an explanation of voting behaviour." : "已发布年度与月度观测、已核验事件和可查来源的时间线。仅为历史背景，不解释投票行为。"}</p>{contextOpen ? <PoliticalEconomicContext election={election} comparison={other ?? null} inputs={contextInputs} locale={locale} allElections={[...elections,...comparisonCountries.flatMap(c=>c.elections)]}/> : null}</details> : null}

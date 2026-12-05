@@ -1,0 +1,87 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { localeNumber } from "@/i18n/config";
+import { balancedCountries, betaConvergence, sigmaSeries } from "@/lib/convergence";
+import type { ConvergenceInputs } from "@/components/workspaceAnalyses";
+import { ResearchTimeSeriesChart, type ChartSeries } from "./ResearchTimeSeriesChart";
+
+const lineColors = ["var(--accent)", "var(--chart-accent)", "var(--chart-sors)", "var(--chart-muted)", "var(--chart-faint)"];
+const lineDashes = [undefined, "6 3", "2 3", "8 3 2 3", "1 2"];
+
+export function ConvergencePanel({ inputs, countries, locale }: { inputs: ConvergenceInputs; countries: { id: string; name: string }[]; locale: Locale }) {
+  const en = locale === "en";
+  const name = (slug: string) => countries.find((item) => item.id === slug)?.name ?? slug;
+  const end = Math.max(...inputs.pps.map((row) => row.year));
+  // Each start year that changes the balanced set of countries (at least three) becomes an option.
+  const starts = useMemo(() => {
+    const options: { year: number; countries: string[] }[] = [];
+    const years = [...new Set(inputs.pps.map((row) => row.year))].sort((a, b) => a - b);
+    for (const year of years) {
+      const set = balancedCountries(inputs.pps, year, end);
+      if (set.length >= 3 && end - year >= 3 && !options.some((option) => option.countries.join() === set.join())) options.push({ year, countries: set });
+    }
+    return options;
+  }, [inputs.pps, end]);
+  const [start, setStart] = useState(() => starts.find((option) => option.countries.length >= 8)?.year ?? starts[0]?.year ?? end);
+  const chosen = starts.find((option) => option.year === start) ?? starts[0];
+  const sigma = chosen ? sigmaSeries(inputs.pps, chosen.countries, chosen.year, end) : [];
+  const beta = chosen ? betaConvergence(inputs.pps, chosen.countries, chosen.year, end) : null;
+  const excluded = [...new Set(inputs.pps.map((row) => row.country))].filter((country) => !chosen?.countries.includes(country)).sort();
+  const first = sigma[0], last = sigma.at(-1);
+  const fixed = (value: number | undefined, digits = 2) => localeNumber(value ?? null, locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const whole = (value: number) => localeNumber(value, locale, { maximumFractionDigits: 0 });
+
+  const regionalSeries: ChartSeries[] = inputs.regional.map((entry, index) => ({
+    id: entry.country, label: `${name(entry.country)} (${entry.regions})`, color: lineColors[index % lineColors.length], dash: lineDashes[index % lineDashes.length],
+    points: entry.points.map((point) => ({ x: point.year, y: point.index })),
+  }));
+
+  return (
+    <section className="editorial-section mt-8" aria-labelledby="convergence-title" data-workspace-convergence>
+      <h2 id="convergence-title" className="text-2xl font-semibold">{en ? "Convergence" : "趋同分析"}</h2>
+
+      <div className="mt-6">
+        <h3 className="text-lg font-semibold">{en ? "Across countries · GDP per capita (PPS)" : "国家之间 · 人均 GDP（购买力标准）"}</h3>
+        <label className="mt-3 block max-w-xs text-sm font-semibold">{en ? "From" : "起始年份"}
+          <select className="field-control mt-2" value={chosen?.year ?? ""} onChange={(event) => setStart(Number(event.target.value))} data-convergence-start>
+            {starts.map((option) => <option key={option.year} value={option.year}>{option.year}–{end} · {en ? `${option.countries.length} countries` : `${option.countries.length} 国`}</option>)}
+          </select>
+        </label>
+        {chosen && first && last ? <>
+          <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-3">
+            <div><dt className="text-sm text-[var(--muted)]">{en ? "Coefficient of variation" : "变异系数"}</dt><dd className="metric-number mt-1 text-2xl font-semibold">{fixed(first.cv)} → {fixed(last.cv)}</dd></div>
+            <div><dt className="text-sm text-[var(--muted)]">{en ? "Highest ÷ lowest" : "最高 ÷ 最低"}</dt><dd className="metric-number mt-1 text-2xl font-semibold">{fixed(first.maxMinRatio, 1)} → {fixed(last.maxMinRatio, 1)}</dd></div>
+            <div><dt className="text-sm text-[var(--muted)]">{en ? "β slope (growth on initial level)" : "β 斜率（增长对初始水平）"}</dt><dd className="metric-number mt-1 text-2xl font-semibold">{beta ? fixed(beta.slope) : "—"}</dd></div>
+          </dl>
+          <ResearchTimeSeriesChart className="mt-6" title={en ? `Dispersion of GDP per capita (PPS), ${chosen.year}–${end}` : `人均 GDP（购买力标准）的离散程度，${chosen.year}–${end}`} xKind="number" xLabel={en ? "Year" : "年份"} yLabel={en ? "Coefficient of variation" : "变异系数"} includeZero series={[{ id: "cv", label: en ? "Coefficient of variation" : "变异系数", color: "var(--accent)", points: sigma.map((point) => ({ x: point.year, y: point.cv })) }]} formatY={(value) => fixed(value)} />
+          <div className="mt-5 overflow-x-auto" role="region" tabIndex={0} aria-label={en ? "Country growth table (scrollable)" : "各国增长表（可横向滚动）"}>
+            <table className="w-full min-w-[340px] text-left text-sm">
+              <thead><tr><th scope="col" className="py-2">{en ? "Country" : "国家"}</th><th scope="col" className="py-2 text-right">{chosen.year}</th><th scope="col" className="py-2 text-right">{end}</th><th scope="col" className="py-2 text-right">{en ? "Average growth per year" : "年均增长"}</th></tr></thead>
+              <tbody>{(beta?.points ?? []).slice().sort((a, b) => a.initial - b.initial).map((point) => (
+                <tr key={point.country} className="border-t border-[var(--line)]"><th scope="row" className="py-2 font-normal">{name(point.country)}</th><td className="metric-number py-2 text-right">{whole(point.initial)}</td><td className="metric-number py-2 text-right">{whole(point.final)}</td><td className="metric-number py-2 text-right">{fixed(point.averageGrowth, 1)}%</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          {excluded.length ? <p className="mt-3 text-sm text-[var(--muted)]">{en ? `Not included (no value for every year since ${chosen.year}): ${excluded.map(name).join(", ")}.` : `未纳入（${chosen.year} 年以来并非每年都有数值）：${excluded.map(name).join("、")}。`}</p> : null}
+        </> : null}
+      </div>
+
+      <div className="mt-10">
+        <h3 className="text-lg font-semibold">{en ? "Within countries · regional GDP per capita" : "国家内部 · 区域人均 GDP"}</h3>
+        {regionalSeries.length ? <ResearchTimeSeriesChart className="mt-4" legend title={en ? "Population-weighted dispersion across regions (Williamson index)" : "区域间的人口加权离散程度（Williamson 指数）"} xKind="number" xLabel={en ? "Year" : "年份"} yLabel={en ? "Williamson index" : "Williamson 指数"} includeZero series={regionalSeries} formatY={(value) => fixed(value)} /> : null}
+        {inputs.regionalUnavailable.length ? <p className="mt-3 text-sm text-[var(--muted)]">{en ? `Not shown (fewer than two years in which every region is comparable): ${inputs.regionalUnavailable.map(name).join(", ")}.` : `未显示（所有区域均可比的年份不足两年）：${inputs.regionalUnavailable.map(name).join("、")}。`}</p> : null}
+      </div>
+
+      <details className="mt-6 text-sm">
+        <summary className="cursor-pointer font-semibold">{en ? "How these are calculated" : "计算方法"}</summary>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--muted)]">
+          <li>{en ? "Countries enter only with a value in every year of the window, so the set never changes inside it." : "只有窗口内每年都有数值的国家才纳入，窗口内比较的国家集合不变。"}</li>
+          <li>{en ? "Coefficient of variation: standard deviation ÷ mean, unweighted. β slope: least-squares line of average annual log growth on the log of the starting level; negative means lower starting levels grew faster. With so few countries it is a description, not an estimate." : "变异系数：标准差 ÷ 均值（不加权）。β 斜率：年均对数增长对起始水平对数的最小二乘直线；负值表示起点较低的国家增长更快。国家数量很少，仅作描述，不是估计。"}</li>
+          <li>{en ? "Williamson index: population-weighted coefficient of variation of regional GDP per capita (euro), only in years when every region of the country is comparable across NUTS versions." : "Williamson 指数：区域人均 GDP（欧元）的人口加权变异系数，只使用该国所有区域在 NUTS 版本间均可比的年份。"}</li>
+        </ul>
+      </details>
+    </section>
+  );
+}

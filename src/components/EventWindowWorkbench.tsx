@@ -3,6 +3,7 @@ import type { EventMechanismRecord } from "@/lib/eventMechanismResearch";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { englishText } from "@/i18n/reviewedText";
+import { eventPresentation } from "@/lib/eventPresentation";
 
 import { useEffect, useMemo, useState } from "react";
 import { attachOverlappingEvents, buildLineSegments, computeEventWindow, eventWindowEligibility, type HighFrequencyPoint } from "@/lib/eventWindowEngine";
@@ -19,6 +20,12 @@ import type { MacroDriverRuntimeRow } from "@/types/MacroDriver";
 // 0 id, 1 country, 2 period, 3 indicator, 4 value, 5 transformation,
 // 6 unit, 7 value_semantics, 8 seasonal_adjustment, 9 definition_version,
 // 10 source_dataset, 11 data_status
+const FULL_POST_MONTHS = 6;
+function monthsAfter(eventMonth: string, latest: string) {
+  const [ey, em] = eventMonth.split("-").map(Number), [ly, lm] = latest.split("-").map(Number);
+  return (ly * 12 + lm) - (ey * 12 + em);
+}
+
 type RuntimeRow = [string, string, string, string, number | null, string, string, HighFrequencyPoint["value_semantics"], string, string, string, string];
 
 const outcomeLabels: Record<string, string> = {
@@ -142,10 +149,23 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
     return () => controller.abort();
   }, [countries]);
 
+  // Latest month with any published monthly observation for the selected country.
+  const latestCountryPeriod = useMemo(() => series.reduce((latest, point) => point.country === country && point.value !== null && point.period > latest ? point.period : latest, ""), [series, country]);
   const countryEvents = useMemo(() => events
     .filter((event) => event.country_slug === country)
-    .map((event) => ({ event, eligibility: eventWindowEligibility(event) }))
-    .sort((a, b) => b.event.date.localeCompare(a.event.date)), [events, country]);
+    .map((event) => ({ event, eligibility: eventWindowEligibility(event), recent: Boolean(latestCountryPeriod) && monthsAfter(event.date.slice(0, 7), latestCountryPeriod) < FULL_POST_MONTHS }))
+    .sort((a, b) => b.event.date.localeCompare(a.event.date)), [events, country, latestCountryPeriod]);
+  const eventTitle = (event: Event) => getEventCaseStudy(event.event_id)?.title[en ? "en" : "zh"] ?? eventPresentation({ id: event.event_id, title: event.title, summary: event.summary ?? "" }, locale).title;
+  const eventOption = ({ event, eligibility }: (typeof countryEvents)[number]) => {
+    const title = eventTitle(event);
+    const text = typeof title === "string" ? title : title.text;
+    const lang = typeof title === "string" ? (en ? "en" : "zh-CN") : title.lang;
+    return (
+      <option lang={lang} data-original-language={lang} key={event.event_id} value={event.event_id} disabled={!eligibility.eligible} title={eligibility.reason ?? undefined}>
+        {event.date} · {text}{eligibility.eligible ? "" : "（不可分析）"}
+      </option>
+    );
+  };
 
   const selectedEvent = countryEvents.find((item) => item.event.event_id === eventId)?.event ?? null;
   const linked = useMemo(() => (selectedEvent ? linkedWindowOutcomes(selectedEvent.event_id) : []), [selectedEvent]);
@@ -194,22 +214,18 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
       <section className="editorial-panel p-5">
         <p className="editorial-kicker">Descriptive level 1 · 月度高频与宏观驱动数据</p>
         <h2 className="mt-2 text-2xl font-semibold">事件窗口分析 Event Window Analysis</h2>
-        {locale === "en" ? <p className="mt-3 text-xs text-[var(--muted)]">Event titles remain in their original language (Chinese where applicable); no automatic translation is applied.</p> : null}
         <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--muted)]">描述已核验事件前后的国内高频结果或宏观驱动变化：事件前均值、事件期数值、事件后均值与变化幅度。事件月单独报告，不计入事件后统计。宏观驱动关联只表示研究相关性；这不是因果事件研究，输出不构成因果效应。</p>
         <div data-event-workbench-controls className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <label className="text-xs font-semibold text-[var(--muted)]">国家
             <select className="field-control mt-2" value={country} onChange={(event) => { setCountry(event.target.value); setEventId(""); setResult(null); }}>
-              {countries.map((item) => <option key={item.slug} value={item.slug}>{item.name_zh} / {item.name}</option>)}
+              {countries.map((item) => <option key={item.slug} value={item.slug}>{en ? item.name : `${item.name_zh} / ${item.name}`}</option>)}
             </select>
           </label>
           <label className="text-xs font-semibold text-[var(--muted)]">{en ? "Event (verified events; whether a window can be computed depends on the data)" : "事件（已核验事件；能否计算窗口取决于数据）"}
             <select className="field-control mt-2" value={eventId} onChange={(event) => selectEvent(country, event.target.value)}>
               <option value="">请选择事件</option>
-              {countryEvents.map(({ event, eligibility }) => (
-                <option lang="zh-CN" data-original-language="zh-CN" key={event.event_id} value={event.event_id} disabled={!eligibility.eligible} title={eligibility.reason ?? undefined}>
-                  {event.date} · {event.title}{eligibility.eligible ? "" : "（不可分析）"}
-                </option>
-              ))}
+              {countryEvents.some((item) => !item.recent) ? <optgroup label={en ? "Enough data after the event" : "事件后数据充足"}>{countryEvents.filter((item) => !item.recent).map(eventOption)}</optgroup> : null}
+              {countryEvents.some((item) => item.recent) ? <optgroup label={en ? "Too recent for a complete window" : "过近，无法形成完整窗口"}>{countryEvents.filter((item) => item.recent).map(eventOption)}</optgroup> : null}
             </select>
           </label>
           <label className="text-xs font-semibold text-[var(--muted)]">观察指标
@@ -252,7 +268,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
           <div className="mt-3 flex flex-wrap gap-2">
             {representative.map((event) => (
               <button key={event.event_id} type="button" aria-pressed={event.event_id === eventId} onClick={() => selectEvent(event.country_slug, event.event_id)} data-representative-event={event.event_id} className={`rounded border px-3 py-1 text-left text-xs font-semibold ${event.event_id === eventId ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--line)]"}`}>
-                {event.date} · <span lang="zh-CN" data-original-language="zh-CN">{event.title}</span>
+                {event.date} · {(() => { const title = eventTitle(event); return typeof title === "string" ? title : <span lang={title.lang} data-original-language={title.lang}>{title.text}</span>; })()}
               </button>
             ))}
           </div>
