@@ -7118,6 +7118,41 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "ballot-party-system-indices-2026-12-06",
+      "baseline": "dc335ae237ee7d7e4ef25aed7f77c9e92476035f",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved these exact four file hashes in chat on 2026-12-06 (\"批准这 4 个哈希\"); manifest sha256 8ad5a40908c9860a7dd9512af3febccce5485cc15026eb33a01c8c600001a93f.",
+      "purpose": "Add party-system indices (effective number of parties, Gallagher index, votes for lists without seats) to the Austrian, Croatian, Romanian and Slovenian ballot explorers. Each row states its scope: whole chamber, national list tier, or the unweighted mean of per-constituency indices where lists differ between constituencies (Croatia 2000 onward and the 1993 county chamber); lists are never merged across constituencies.",
+      "files": [
+        {
+          "path": "src/components/BallotPartySystemIndices.tsx",
+          "sha256": "48838be9871ad1bf5bc5e08ad2d271860fe68ee57e064b381df2ea0e2a2a3d10",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PartySystemIndices.tsx",
+          "sha256": "ac1ef9c93b1a16f77e02334ecdbae3d8166dbc4276bfaf547b98510059f4f15c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalBallotExplorer.tsx",
+          "sha256": "77170b77f3ba7e6997e84376a9837ac84c59d5fa6e82d2a7499a5e4fb331e8d5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/ballotPartySystem.ts",
+          "sha256": "7d80981c6b47eb0fa0e223f0b659bb3f233b38e9d873ede8762f75d5043889c5",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }
