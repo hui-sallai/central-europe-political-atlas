@@ -74,3 +74,38 @@ test('English fallback text loses Chinese punctuation once fully translated', ()
   assert.equal(englishText('选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。'),'Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side.');
   assert.doesNotMatch(englishText('规格：正式 baseline v1'),/[：（），；]/);
 });
+
+const {ballotPartySystem}=require('../../src/lib/ballotPartySystem.ts');
+const {politicalBallotElections}=require('../../src/lib/politicalBallots.ts');
+const ballot=(category,geography,totalSeats,rows,shareBasis='valid_votes')=>({category,geography,label:{en:geography,'zh-CN':geography},shareBasis,totalSeats,valid:rows.reduce((t,[v])=>t+v,0),results:rows.map(([votes,seats])=>({votes,seats}))});
+
+test('ballot party-system scope: whole chamber, list tier and constituency mean', () => {
+  const whole=ballotPartySystem({totalSeats:10,ballots:[ballot('national','national',10,[[500,6],[300,4],[200,0]])]});
+  assert.deepEqual(whole.scope,{kind:'whole_chamber',seats:10});
+  close(whole.indices.gallagher,Math.sqrt(0.5*(100+100+400)));
+  const tier=ballotPartySystem({totalSeats:12,ballots:[ballot('national','national',10,[[500,6],[300,4],[200,0]]),ballot('minority','m1',2,[[10,1]],'points')]});
+  assert.deepEqual(tier.scope,{kind:'list_tier',seats:10,chamberSeats:12});
+  // Lists are never merged across constituencies: the mean is taken over per-constituency indices.
+  const a=ballot('territorial','t1',2,[[60,1],[40,1]]), b=ballot('territorial','t2',2,[[90,2],[10,0]]);
+  const mean=ballotPartySystem({totalSeats:5,ballots:[a,b,ballot('diaspora','abroad',1,[[5,1]])]});
+  assert.deepEqual(mean.scope,{kind:'constituency_mean',constituencies:2,seats:4,chamberSeats:5});
+  close(mean.indices.enpVotes,(1/(0.36+0.16)+1/(0.81+0.01))/2);
+  close(mean.indices.votesWithoutSeats,(0+10)/2);
+  // One constituency without complete votes leaves the mean undefined.
+  const broken=ballot('territorial','t3',2,[[null,1],[40,1]]);
+  assert.equal(ballotPartySystem({totalSeats:6,ballots:[a,b,broken]}).indices.enpVotes,null);
+  assert.equal(ballotPartySystem({totalSeats:2,ballots:[ballot('minority','m1',2,[[10,1],[5,1]],'points')]}),null);
+});
+
+test('ballot party-system indices on admitted records', () => {
+  const at=politicalBallotElections('austria').find(e=>e.id==='el-at-nr-2019-09-29');
+  close(ballotPartySystem(at).indices.gallagher,1.89,0.01);
+  const si=ballotPartySystem(politicalBallotElections('slovenia').find(e=>e.id==='el-si-dz-2022-04-24'));
+  assert.deepEqual(si.scope,{kind:'list_tier',seats:88,chamberSeats:90});
+  close(si.indices.votesWithoutSeats,24.06,0.01);
+  const hr=ballotPartySystem(politicalBallotElections('croatia').find(e=>e.id==='el-hr-sabor-2024-04-17'));
+  assert.equal(hr.scope.kind,'constituency_mean');
+  assert.equal(hr.constituencies.length,10);
+  close(hr.indices.gallagher,hr.constituencies.reduce((t,c)=>t+c.indices.gallagher,0)/10);
+  for (const c of ['austria','croatia','romania','slovenia']) for (const e of politicalBallotElections(c)) assert.notEqual(ballotPartySystem(e)?.indices.enpVotes ?? null,null,e.id);
+});

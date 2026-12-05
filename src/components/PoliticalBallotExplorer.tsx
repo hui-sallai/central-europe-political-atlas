@@ -13,6 +13,7 @@ import { PoliticalElectionDataLink } from "./PoliticalElectionDataLink";
 import { BallotResults } from "./PoliticalBallotResults";
 import { PoliticalBallotExport } from "./PoliticalBallotExport";
 import { BarMeter } from "./ResearchCharts";
+import { BallotPartySystemIndices } from "./BallotPartySystemIndices";
 import { workspaceToolLink } from "./workspaceLinks";
 
 const selectionEvent = "politicalBallotSelection";
@@ -129,6 +130,7 @@ export function PoliticalBallotExplorer({ country, elections, locale }: { countr
         <ElectionHistoryFigures selected={election.id} rows={chamberHistory.map(e=>ballotHistoryObservation(e,ballot,locale))}
           locale={locale} select={id=>changeElection(elections.find(e=>e.id===id))}/>
       </div>}
+      {!invalid && <BallotPartySystemIndices elections={chamberHistory} selected={election} locale={locale}/>}
       <HistoricalRules election={election} locale={locale}/>
       <details className="editorial-panel p-4" data-ballot-sources><summary>{t("Official sources and observation definitions","官方来源与观测定义")} · {election.sources.length}</summary>
         <p className="mt-2 text-sm">{election.systemId} · {election.legislatureId}</p>
