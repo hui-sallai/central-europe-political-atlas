@@ -1,10 +1,11 @@
-// Inputs for the descriptive analyses shown in two question-first workspaces. Built at export time from
-// the published annual layers; the components receive only these compact rows.
+// Display data for the descriptive analyses shown in two question-first workspaces. Built at export time from
+// the published descriptive layers, like workspaceEvidence.ts; the panels receive only these compact rows.
+// Never read by composite indices, scenarios, panel, VAR or LP code.
 import annualHistory from "@/data/historical/annual_descriptive_history.json";
 import regionalHistory from "@/data/historical/regional_descriptive_history.json";
 import observationsJson from "@/data/observations/observations.json";
-import { williamsonSeries, type CountryYearValue, type WilliamsonPoint } from "./convergence";
-import { debtDecomposition, EURO_SINCE, type DebtGap, type DebtRow, type LayeredValue } from "./debtDynamics";
+import { williamsonSeries, type CountryYearValue, type WilliamsonPoint } from "@/lib/convergence";
+import { debtDecomposition, EURO_SINCE, type DebtGap, type DebtRow, type LayeredValue } from "@/lib/debtDynamics";
 
 type AnnualRecord = { country_slug: string; indicator: string; year: number; value: number | null };
 type RegionalRecord = { region_id: string; indicator: string; statistical_year: number; value: number | null; comparability_status: string };

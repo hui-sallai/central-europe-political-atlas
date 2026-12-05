@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localeNumber } from "@/i18n/config";
 import { balancedCountries, betaConvergence, sigmaSeries } from "@/lib/convergence";
-import type { ConvergenceInputs } from "@/lib/workspaceAnalyses";
+import type { ConvergenceInputs } from "@/components/workspaceAnalyses";
 import { ResearchTimeSeriesChart, type ChartSeries } from "./ResearchTimeSeriesChart";
 
 const lineColors = ["var(--accent)", "var(--chart-accent)", "var(--chart-sors)", "var(--chart-muted)", "var(--chart-faint)"];

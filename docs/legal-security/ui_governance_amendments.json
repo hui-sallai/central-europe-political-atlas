@@ -7034,7 +7034,7 @@
       "release_change_allowed": false,
       "status": "owner_approved",
       "created_at": "2026-12-06",
-      "approved_by": "Repository owner approved these exact files and the screenshot re-recording in chat on 2026-12-06 (\"批准文件与基线重录\"); manifest sha256 ee16d55ab03a291c716c2f20bb8133aae41f8dcfda5d44318e19e8c264df5eeb.",
+      "approved_by": "Repository owner approved these exact files and the screenshot re-recording in chat on 2026-12-06 (\"批准文件与基线重录\"); manifest sha256 ee16d55ab03a291c716c2f20bb8133aae41f8dcfda5d44318e19e8c264df5eeb. Follow-up approved in chat on 2026-12-06 (\"批准这 4 个哈希\"): the display-data builder moved from src/lib/ to src/components/workspaceAnalyses.ts to respect the descriptive-history isolation rule; ConvergencePanel.tsx, DebtDynamicsPanel.tsx and workspaceEvidence.ts re-hashed.",
       "purpose": "Fix seven site-audit issues (mixed-language Compare intro, election step links before a selection, VAR opening on a non-estimable profile, event list recency and titles, duplicated English option labels, internal version and machine text, method-owned URL parameters) and add three descriptive analyses: party-system indices on national election pages, cross-country and regional convergence in the regional workspace, and a debt-ratio change decomposition in the fiscal workspace",
       "files": [
         {
@@ -7049,12 +7049,12 @@
         },
         {
           "path": "src/components/ConvergencePanel.tsx",
-          "sha256": "7b8be8c49cf719a369b47fc4a549d4dbe049817020dc0760ad11a511515c7912",
+          "sha256": "bcf24cfe67f60f57945176c2f7eb65e899be232571f4481683bc39172eb9de6b",
           "classification": "DATA_PRESENTATION"
         },
         {
           "path": "src/components/DebtDynamicsPanel.tsx",
-          "sha256": "45f40a94910be57443fecdaf42501ac7072cc1a260b1029af94be1294ccdea60",
+          "sha256": "7ba737b0be0b2663923b9c0c566329aacde28a7f4ff04947e34f9dd029f688e6",
           "classification": "DATA_PRESENTATION"
         },
         {
@@ -7093,8 +7093,13 @@
           "classification": "DATA_PRESENTATION"
         },
         {
+          "path": "src/components/workspaceAnalyses.ts",
+          "sha256": "0090b630bd72c899651a81cde6e9d12703d72c80bb03a68526a605ed4fbbebeb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
           "path": "src/components/workspaceEvidence.ts",
-          "sha256": "1aeed1062ed61a88ba79276abfd299dedbc7c877e0159ffa376f6c5af47d2100",
+          "sha256": "e35d12d0a7a768520679605201c11a0999df0476c4e9184b2963e75c23dec7e8",
           "classification": "DATA_PRESENTATION"
         },
         {
@@ -7110,11 +7115,6 @@
         {
           "path": "src/lib/partySystemIndices.ts",
           "sha256": "c9a151ae160ecce3d09f100166a8aaf9be05c49cdf6985a43cc8e11d32320dfa",
-          "classification": "DATA_PRESENTATION"
-        },
-        {
-          "path": "src/lib/workspaceAnalyses.ts",
-          "sha256": "de2be667cb3d125df6983c5558760d3cf55283050f7f75cc898f4b4b7a588d43",
           "classification": "DATA_PRESENTATION"
         }
       ]

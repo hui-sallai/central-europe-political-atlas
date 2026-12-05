@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localeNumber } from "@/i18n/config";
-import type { DebtCountry } from "@/lib/workspaceAnalyses";
+import type { DebtCountry } from "@/components/workspaceAnalyses";
 
 type Part = { key: "deficit" | "growth" | "stockFlow" | "other"; color: string };
 

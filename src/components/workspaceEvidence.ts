@@ -4,7 +4,7 @@ import { researchCountries, researchIndicators, researchObservations, researchEv
 // Workspace evidence keeps its published data basis; Phase R recoveries (recovery_phase "R", 2026-11-10) appear in
 // the data explorers, comparisons and charts.
 import annualHistory from "@/data/historical/annual_descriptive_history.json";
-import { convergenceInputs, debtInputs, type ConvergenceInputs, type DebtCountry } from "@/lib/workspaceAnalyses";
+import { convergenceInputs, debtInputs, type ConvergenceInputs, type DebtCountry } from "@/components/workspaceAnalyses";
 import monthlyHistory from "@/data/historical/monthly_descriptive_history.json";
 import highFrequency from "@/data/high-frequency/high_frequency_observations.json";
 import seriesDictionary from "@/data/high-frequency/series_dictionary.json";
