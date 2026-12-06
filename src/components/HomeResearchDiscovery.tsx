@@ -10,7 +10,7 @@ import { researchCountries, researchEvents } from "@/lib/researchData";
 export function FeaturedResearchSection({ locale }: { locale: Locale }) {
   const en = locale === "en", textKey = en ? "en" : "zh";
   return <section className="editorial-section mt-10" aria-labelledby="featured-research-title" data-home-research>
-    <h2 id="featured-research-title" className="text-3xl font-semibold">{en ? "Featured research cases" : "专题研究案例"}</h2>
+    <h2 id="featured-research-title" className="text-2xl font-semibold">{en ? "Featured research cases" : "专题研究案例"}</h2>
     <p className="mt-3 max-w-4xl leading-7 text-[var(--muted)]">{en ? "Worked analyses with sources and CSV / JSON downloads. They are descriptive and do not estimate causal effects." : "附来源与 CSV / JSON 下载的已完成分析。均为描述性分析，不估计因果效应。"}</p>
     <div className="mt-5 grid gap-4 lg:grid-cols-3">
       <article className="card p-5" data-home-case="d4">

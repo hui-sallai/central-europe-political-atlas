@@ -7313,6 +7313,61 @@
           "classification": "SECURITY_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "heading-consistency-2026-12-06",
+      "baseline": "1a9f591a4896b844b0c7f8c7ed33c96957451021",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved these 8 exact file hashes and the screenshot baselines in chat on 2026-12-06 (\"批准这 8 个哈希与基线\"); manifest sha256 fd98f4701bf5e3a0eefe8be2f917a666bd1257534547e64351ae9afecdff670e.",
+      "purpose": "Align heading styles: every page h1 uses the same semibold style without extra letter-spacing (research notebook, thematic workspaces), and section h2s plus the country names on the countries index use 24px instead of 30px. Class names only; text, data, models and release are unchanged. Stacked on en-historical-extension-2026-12-06, whose English page hash this entry supersedes.",
+      "files": [
+        {
+          "path": "src/app/(english)/en/countries/page.tsx",
+          "sha256": "da0035b63ac3e77819a113d238f3b0e191285349485497586f9128cd9c096f5d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/historical-extension/page.tsx",
+          "sha256": "317032d88033e044d183a42c51fa6df26fb63d2b7d503ab28b970e1ef9552775",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/countries/page.tsx",
+          "sha256": "a68ffdc762000c23432747f24218ab22694787cd6061d661f5e9bdc8e745eb48",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/historical-extension/page.tsx",
+          "sha256": "69f881b2805c613ff4300350cd438e43b6de35287d2475e99a18ec736b473eb3",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/HomeResearchDiscovery.tsx",
+          "sha256": "818dc1c0488a99f489a89bed9d57ed9d3372bd361d924985d96942f1ca272a62",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "c595608b737359145fc4fd1e1e325037921edb68f671856ba74a9cd2db6ae102",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchNotebookPage.tsx",
+          "sha256": "818f261176193808ade675f351dbfdf893159becfcf9d501042d386840ecd37f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchWorkspace.tsx",
+          "sha256": "18fa1337f3fe47f2ebb3797517f3f943364038d433754076df6b7c5b8fd5feed",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }
