@@ -28,7 +28,7 @@ export const varText: Record<string, string> = {
   "历史参考标记": "Historical reference markers", "COVID-19 历史参考": "COVID-19 historical reference", "2021 H2 通胀上行历史参考": "2021 H2 inflation rise: historical reference", "乌克兰战争 / 能源价格冲击历史参考": "War in Ukraine / energy-price shock: historical reference", "缺失": "Missing", "每条变换后观测可追溯到原始观测 ID（共": "Each transformed observation is traceable to original observation IDs (", "条，见下载结果）。": "records; see downloads).",
   "本模型是单国月度简化式 VAR：每个方程使用相同滞后和确定性项做 OLS 估计，滞后阶数由共同有效样本上的": "This is a country-specific monthly reduced-form VAR. Each equation uses OLS with the same lags and deterministic terms. Lag order is selected on the common effective sample by",
   "选择，稳定性按伴随矩阵特征根判定。调整 Portmanteau 的 h=12 是主诊断，h=18/24 是较长视野敏感性门。当前未实现多元残差 LM。": "; stability is assessed using companion-matrix roots. Adjusted Portmanteau at h=12 is primary; h=18/24 are longer-horizon sensitivity gates. Multivariate residual LM is not implemented.",
-  "动态响应为正交化简化式 IRF（Cholesky）：结果依赖变量排序，排序见「变量顺序」。当前版本不提供置信区间。SVAR（结构识别）保持 registry_only；Local Projections 使用独立的 JK 识别冲击与门禁，不能由 Cholesky 排序自动替代。": "Dynamic responses, when eligible, are orthogonalised reduced-form IRFs (Cholesky) and depend on the displayed variable ordering. No confidence intervals are provided. SVAR remains registry_only. Local Projections use separate JK-identified shocks and gates, which Cholesky ordering cannot replace.",
+  "动态响应为正交化简化式 IRF（Cholesky）：结果依赖变量排序，排序见「变量顺序」。当前版本不提供置信区间。SVAR（结构识别）已登记但未运行；Local Projections 使用独立的 JK 识别冲击与门禁，不能由 Cholesky 排序自动替代。": "Dynamic responses, when eligible, are orthogonalised reduced-form IRFs (Cholesky) and depend on the displayed variable ordering. No confidence intervals are provided. SVAR is registered but not run. Local Projections use separate JK-identified shocks and gates, which Cholesky ordering cannot replace.",
   "正式 baseline v1 与 v2 均预注册且并列保留：v1 使用 constant VAR + constant ADF；v2 使用 seasonal-control VAR + finite-sample calibrated seasonal-dummy ADF。v2 的 11 个月份虚拟变量是系统级确定性控制，主要吸收剩余 calendar/month effects，不把 NSA HICP 改称季调序列，也不重新季调已经是 SCA 的工业生产或 SA 的失业率。": "Both v1 and v2 formal baselines are preregistered and retained side by side: v1 uses constant VAR + constant ADF; v2 uses seasonal-control VAR + finite-sample calibrated seasonal-dummy ADF. v2's 11 month dummies are system-level deterministic controls for remaining calendar/month effects. They do not relabel NSA HICP as seasonally adjusted or re-adjust SCA industrial production or SA unemployment.",
   "Deterministic seasonality、seasonal unit root、structural break 与 persistent stationary process 是不同概念。当前 HEGY 与 Zivot–Andrews 未激活；2020/2021/2022 标记只是 historical reference marker，不是 estimated structural break。": "Deterministic seasonality, seasonal unit roots, structural breaks and persistent stationary processes are distinct. HEGY and Zivot–Andrews remain inactive. The 2020/2021/2022 markers are historical references, not estimated structural breaks.",
   "不能拒绝零频单位根": "cannot reject a zero-frequency unit root", "临界值": "critical value", "）；请按预注册 profile 处理。": "); follow the preregistered profile.",
@@ -74,3 +74,24 @@ export function readableVarReason(reason: string, locale: "en" | "zh-CN"): strin
   if (reason === "至少一个变量的 ADF 结果为 borderline；可估计但不开放动态响应") return en ? "At least one variable's ADF result is borderline; the model can be estimated but dynamic responses are not available." : "至少一个变量的 ADF 结果处于临界区间；可估计但不开放动态响应";
   return reason;
 }
+
+// Readable status values for VAR diagnostic tables. Engine values stay unchanged in results and exports.
+const VAR_VALUES: Record<string, { en: string; zh: string }> = {
+  adf_constant: { en: "ADF (constant)", zh: "ADF（常数项）" },
+  adf_constant_seasonal_dummies: { en: "ADF (constant + monthly dummies)", zh: "ADF（常数项 + 月度虚拟变量）" },
+  adf_constant_seasonal_dummies_mc: { en: "ADF (constant + monthly dummies, simulated critical values)", zh: "ADF（常数项 + 月度虚拟变量，模拟临界值）" },
+  adf_constant_trend: { en: "ADF (constant + trend)", zh: "ADF（常数项 + 趋势项）" },
+  stationary: { en: "stationary", zh: "平稳" },
+  stationary_with_seasonal_controls: { en: "stationary with seasonal controls", zh: "控制季节因素后平稳" },
+  non_stationary: { en: "non-stationary", zh: "非平稳" },
+  borderline: { en: "borderline", zh: "临界" },
+  inconclusive: { en: "inconclusive", zh: "无定论" },
+  break_sensitive: { en: "sensitive to structural breaks", zh: "对结构突变敏感" },
+  not_tested: { en: "not tested", zh: "未检验" },
+  passed: { en: "passed", zh: "通过" },
+  failed: { en: "failed", zh: "未通过" },
+  registry_only: { en: "registered, not run", zh: "已登记、未运行" },
+  not_available: { en: "not provided", zh: "未提供" },
+  unavailable: { en: "unavailable", zh: "不可用" },
+};
+export const varValue = (value: string | null | undefined, locale: "en" | "zh-CN") => value == null ? "—" : VAR_VALUES[value]?.[locale === "en" ? "en" : "zh"] ?? value;
