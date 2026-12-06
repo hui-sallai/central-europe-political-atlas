@@ -7258,6 +7258,26 @@
           "classification": "METHODOLOGY_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "var-diagnostic-values-2026-12-06",
+      "baseline": "1a9f591a4896b844b0c7f8c7ed33c96957451021",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved this exact file hash in chat on 2026-12-06 (\"批准这个哈希\"); manifest sha256 1b252098d058c57dd160c0e498fce58ffee6cd928e54c4785b527c74f57d7016.",
+      "purpose": "Show VAR diagnostic status values (stationarity specification, formal decision, historical reference, structural-break status, Portmanteau horizon statuses, residual LM status) as readable labels in both locales via src/i18n/varText.ts, and replace the Method-tab registry_only wording. Engine values, frozen engine and data are unchanged.",
+      "files": [
+        {
+          "path": "src/components/VarWorkbench.tsx",
+          "sha256": "195d588107fc22e025611648cb7d5c0c466649a6d3804cadb6c02b1c2057ceb6",
+          "classification": "METHODOLOGY_PRESENTATION"
+        }
+      ]
     }
   ]
 }

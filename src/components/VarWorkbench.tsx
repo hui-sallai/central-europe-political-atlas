@@ -1,6 +1,6 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
-import { readableVarReason } from "@/i18n/varText";
+import { readableVarReason, varValue } from "@/i18n/varText";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 import Link from "next/link";
@@ -316,7 +316,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
           <ul className="mt-2 grid gap-1 text-sm text-[var(--muted)]">{outcome.reasons.map((reason) => <li key={reason}>{readableVarReason(reason, locale)}</li>)}</ul>
           {outcome.stationarity?.length ? (
             <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="research-data-table w-full min-w-[900px] text-left text-sm"><thead><tr>{["指标", "变换", "平稳性规格", "ADF 统计量", "5% 临界值", "p 值", "正式判断"].map((header) => <th key={header} className="px-3 py-2">{header}</th>)}</tr></thead>
-              <tbody>{outcome.stationarity.map((entry) => <tr key={`${entry.indicator}-${entry.transformation}`}><td className="px-3 py-2">{indicatorLabels[entry.indicator] ?? entry.indicator}</td><td className="px-3 py-2">{transformationLabels[entry.transformation]}</td><td className="px-3 py-2">{entry.stationarity_specification_id}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.statistic) ? entry.adf.statistic.toFixed(3) : "—"}</td><td className="metric-number px-3 py-2">{entry.adf.critical_values["5%"].toFixed(3)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.p_value) ? entry.adf.p_value?.toFixed(4) : "不提供伪精确值"}</td><td className="px-3 py-2">{entry.formal_decision}</td></tr>)}</tbody></table></div>
+              <tbody>{outcome.stationarity.map((entry) => <tr key={`${entry.indicator}-${entry.transformation}`}><td className="px-3 py-2">{indicatorLabels[entry.indicator] ?? entry.indicator}</td><td className="px-3 py-2">{transformationLabels[entry.transformation]}</td><td className="px-3 py-2">{varValue(entry.stationarity_specification_id, locale)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.statistic) ? entry.adf.statistic.toFixed(3) : "—"}</td><td className="metric-number px-3 py-2">{entry.adf.critical_values["5%"].toFixed(3)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.p_value) ? entry.adf.p_value?.toFixed(4) : "不提供伪精确值"}</td><td className="px-3 py-2">{varValue(entry.formal_decision, locale)}</td></tr>)}</tbody></table></div>
           ) : null}
         </section>
       ) : null}
@@ -408,7 +408,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <div>
                 <p className="text-xs font-semibold text-[var(--muted)]">{varLabels.stationarityTable}</p>
                 <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="research-data-table w-full min-w-[1320px] text-left text-sm"><thead><tr>{["指标", "变换", "平稳性规格", "ADF 统计量", "1% / 5% / 10% 临界值", "p 值", "滞后", "正式判断", "校准 / 历史参考", "季节持续性", "结构突变状态"].map((header) => <th key={header} className="px-3 py-2">{header}</th>)}</tr></thead>
-                  <tbody>{result.stationarity.map((entry) => <tr key={`${entry.indicator}-${entry.transformation}`}><td className="px-3 py-2">{indicatorLabels[entry.indicator] ?? entry.indicator}</td><td className="px-3 py-2">{transformationLabels[entry.transformation]}</td><td className="px-3 py-2">{entry.stationarity_specification_id}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.statistic) ? entry.adf.statistic.toFixed(3) : "—"}</td><td className="metric-number px-3 py-2">{entry.adf.critical_values["1%"].toFixed(2)} / {entry.adf.critical_values["5%"].toFixed(2)} / {entry.adf.critical_values["10%"].toFixed(2)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.p_value) ? entry.adf.p_value?.toFixed(4) : "不提供伪精确值"}</td><td className="metric-number px-3 py-2">{entry.adf.used_lag}</td><td className="px-3 py-2">{entry.formal_decision}</td><td className="px-3 py-2">{entry.adf.calibration ? `MC N=${entry.adf.calibration.calibration_n_lower}–${entry.adf.calibration.calibration_n_upper} · w=${entry.adf.calibration.interpolation_weight.toFixed(3)} · 旧参考 ${entry.legacy_seasonal_adf?.status ?? "—"}` : "MacKinnon-c"}</td><td className="px-3 py-2">lag 12 = {entry.persistence.seasonal_lag_12_autocorrelation?.toFixed(3) ?? "—"}{entry.persistence.seasonal_persistence_warning ? " · 警示" : ""}</td><td className="px-3 py-2">{entry.structural_break_status}</td></tr>)}</tbody></table></div>
+                  <tbody>{result.stationarity.map((entry) => <tr key={`${entry.indicator}-${entry.transformation}`}><td className="px-3 py-2">{indicatorLabels[entry.indicator] ?? entry.indicator}</td><td className="px-3 py-2">{transformationLabels[entry.transformation]}</td><td className="px-3 py-2">{varValue(entry.stationarity_specification_id, locale)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.statistic) ? entry.adf.statistic.toFixed(3) : "—"}</td><td className="metric-number px-3 py-2">{entry.adf.critical_values["1%"].toFixed(2)} / {entry.adf.critical_values["5%"].toFixed(2)} / {entry.adf.critical_values["10%"].toFixed(2)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.p_value) ? entry.adf.p_value?.toFixed(4) : "不提供伪精确值"}</td><td className="metric-number px-3 py-2">{entry.adf.used_lag}</td><td className="px-3 py-2">{varValue(entry.formal_decision, locale)}</td><td className="px-3 py-2">{entry.adf.calibration ? `MC N=${entry.adf.calibration.calibration_n_lower}–${entry.adf.calibration.calibration_n_upper} · w=${entry.adf.calibration.interpolation_weight.toFixed(3)} · 旧参考 ${varValue(entry.legacy_seasonal_adf?.status, locale)}` : "MacKinnon-c"}</td><td className="px-3 py-2">lag 12 = {entry.persistence.seasonal_lag_12_autocorrelation?.toFixed(3) ?? "—"}{entry.persistence.seasonal_persistence_warning ? " · 警示" : ""}</td><td className="px-3 py-2">{varValue(entry.structural_break_status, locale)}</td></tr>)}</tbody></table></div>
                 <p className="mt-2 text-xs leading-6 text-[var(--muted)]">正式基线 v1 使用含常数项的 ADF 检验；v2 使用含月度虚拟变量的 ADF 检验，临界值按每个样本节点 50,000 次模拟校准（以 1 月为参照月），并保留此前按 MacKinnon 常规临界值作出的历史判断。经验分布未发布，因此 p 值留空；HEGY 季节单位根检验未提供，Zivot–Andrews 结构突变检验已登记但未运行。</p>
               </div>
               <div>
@@ -423,9 +423,9 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
                       <td className="metric-number px-3 py-2">{candidate.nobs}</td>
                       <td className="metric-number px-3 py-2">{candidate.free_parameters}</td>
                       <td className="px-3 py-2">{candidate.stable ? "通过" : "未通过"}</td>
-                      <td className="px-3 py-2">{candidate.portmanteau_h12_status}</td>
-                      <td className="px-3 py-2">{candidate.portmanteau_h18_status}</td>
-                      <td className="px-3 py-2">{candidate.portmanteau_h24_status}</td>
+                      <td className="px-3 py-2">{varValue(candidate.portmanteau_h12_status, locale)}</td>
+                      <td className="px-3 py-2">{varValue(candidate.portmanteau_h18_status, locale)}</td>
+                      <td className="px-3 py-2">{varValue(candidate.portmanteau_h24_status, locale)}</td>
                       <td className="px-3 py-2">{candidate.is_bic_baseline ? "BIC 正式基线" : candidate.is_diagnostically_adequate_alternative ? "诊断充分备选（探索性）" : "候选"}</td>
                     </tr>
                   ))}</tbody></table></div>
@@ -435,7 +435,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
                 <p className="text-xs font-semibold text-[var(--muted)]">残差自相关敏感性（调整 Portmanteau）</p>
                 <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="research-data-table w-full min-w-[640px] text-left text-sm"><thead><tr>{["VAR 滞后", "诊断视野 h", "Q", "df", "p 值", "状态"].map((header) => <th key={header} className="px-3 py-2">{header}</th>)}</tr></thead>
                   <tbody>{result.diagnostics.residual_autocorrelation_sensitivity.map((item) => <tr key={item.lags}><td className="metric-number px-3 py-2">{result.selected_lag}</td><td className="metric-number px-3 py-2">{item.lags}</td><td className="metric-number px-3 py-2">{Number.isFinite(item.statistic) ? item.statistic.toFixed(2) : "—"}</td><td className="metric-number px-3 py-2">{item.degrees_of_freedom}</td><td className="metric-number px-3 py-2">{Number.isFinite(item.p_value) ? item.p_value.toFixed(4) : "—"}</td><td className="px-3 py-2">{item.status === "passed" ? "通过" : item.status === "failed" ? "未通过" : "未检验"}</td></tr>)}</tbody></table></div>
-                <p className="mt-2 text-xs text-[var(--muted)]">h=12 为主诊断；h=18/24 是视野敏感性门。残差 LM：{result.diagnostics.residual_lm.status}。{readableVarReason(result.diagnostics.residual_lm.note, locale)}</p>
+                <p className="mt-2 text-xs text-[var(--muted)]">h=12 为主诊断；h=18/24 是视野敏感性门。残差 LM：{varValue(result.diagnostics.residual_lm.status, locale)}。{readableVarReason(result.diagnostics.residual_lm.note, locale)}</p>
               </div>
               <dl className="grid gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
                 {([
@@ -475,7 +475,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
             <div className="mt-6 max-w-3xl text-sm leading-7 text-[var(--muted)]">
               <p>本模型是单国月度简化式 VAR：每个方程使用相同滞后和确定性项做 OLS 估计，滞后阶数由共同有效样本上的 {result.lag_selection.criterion.toUpperCase()} 选择，稳定性按伴随矩阵特征根判定。调整 Portmanteau 的 h=12 是主诊断，h=18/24 是较长视野敏感性门。当前未实现多元残差 LM。</p>
               <p className="mt-3">{varLabels.noStructuralNote}</p>
-              <p className="mt-3">动态响应为正交化简化式 IRF（Cholesky）：结果依赖变量排序，排序见「变量顺序」。当前版本不提供置信区间。SVAR（结构识别）保持 registry_only；Local Projections 使用独立的 JK 识别冲击与门禁，不能由 Cholesky 排序自动替代。</p>
+              <p className="mt-3">动态响应为正交化简化式 IRF（Cholesky）：结果依赖变量排序，排序见「变量顺序」。当前版本不提供置信区间。SVAR（结构识别）已登记但未运行；Local Projections 使用独立的 JK 识别冲击与门禁，不能由 Cholesky 排序自动替代。</p>
                <p className="mt-3">正式 baseline v1 与 v2 均预注册且并列保留：v1 使用 constant VAR + constant ADF；v2 使用 seasonal-control VAR + finite-sample calibrated seasonal-dummy ADF。v2 的 11 个月份虚拟变量是系统级确定性控制，主要吸收剩余 calendar/month effects，不把 NSA HICP 改称季调序列，也不重新季调已经是 SCA 的工业生产或 SA 的失业率。</p>
                <p className="mt-3">Deterministic seasonality、seasonal unit root、structural break 与 persistent stationary process 是不同概念。当前 HEGY 与 Zivot–Andrews 未激活；2020/2021/2022 标记只是 historical reference marker，不是 estimated structural break。</p>
                <p className="mt-3 font-mono text-xs">engine={result.engine_version} · dataset={result.dataset_version} · calibrated stationarity v1.44</p>
