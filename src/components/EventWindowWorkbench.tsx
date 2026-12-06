@@ -162,7 +162,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
     const lang = typeof title === "string" ? (en ? "en" : "zh-CN") : title.lang;
     return (
       <option lang={lang} data-original-language={lang} key={event.event_id} value={event.event_id} disabled={!eligibility.eligible} title={eligibility.reason ?? undefined}>
-        {event.date} · {text}{eligibility.eligible ? "" : "（不可分析）"}
+        {event.date} · {text}{eligibility.eligible ? "" : en ? " (not analysable)" : "（不可分析）"}
       </option>
     );
   };
@@ -282,8 +282,8 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
       {result ? (
         <section className="editorial-panel p-5">
           <div className="border-b border-[var(--line)] pb-4">
-            <p className="editorial-kicker">{result.event_date} · {countries.find((item) => item.slug === result.country)?.name_zh ?? result.country}</p>
-            <h3 lang="zh-CN" data-original-language="zh-CN" className="mt-2 text-xl font-semibold">{result.event_title}</h3>
+            <p className="editorial-kicker">{result.event_date} · {(() => { const item = countries.find((entry) => entry.slug === result.country); return (en ? item?.name : item?.name_zh) ?? result.country; })()}</p>
+            {(() => { const title = eventPresentation({ id: result.event_id, title: result.event_title, summary: "" }, locale).title; return <h3 lang={title.lang} data-original-language={title.originalLabel ? title.lang : undefined} className="mt-2 text-xl font-semibold">{title.text}</h3>; })()}
             <p className="mt-1 text-sm text-[var(--muted)]">观察指标：{outcomeLabels[result.outcome] ?? result.outcome} · 窗口：-{result.window.pre_months} / +{result.window.post_months} 个月</p>
           </div>
 
@@ -298,7 +298,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
                   <p className="font-semibold">同期其他事件（{result.overlapping_events.length}）</p>
                   <p className="mt-1">{result.overlapping_event_warning}</p>
                   <ul className="mt-2 grid gap-1 text-xs">
-                    {result.overlapping_events.map((overlap) => <li key={overlap.event_id}>{overlap.date} · {eventTypeLabels[overlap.event_type]?.[en ? "en" : "zh"] ?? overlap.event_type} · <span lang="zh-CN" data-original-language="zh-CN">{overlap.title}</span></li>)}
+                    {result.overlapping_events.map((overlap) => <li key={overlap.event_id}>{overlap.date} · {eventTypeLabels[overlap.event_type]?.[en ? "en" : "zh"] ?? overlap.event_type} · {(() => { const title = eventPresentation({ id: overlap.event_id, title: overlap.title, summary: "" }, locale).title; return <span lang={title.lang} data-original-language={title.originalLabel ? title.lang : undefined}>{title.text}</span>; })()}</li>)}
                   </ul>
                 </div>
               ) : null}

@@ -5,6 +5,7 @@ import { formatWithUnit } from "@/lib/format";
 import { getCountryObservations, getResearchIndicator, researchCountries } from "@/lib/researchData";
 import { isPublished } from "@/lib/freshnessCore";
 import { newsTranslations } from "@/lib/newsTranslations";
+import { eventPresentation } from "@/lib/eventPresentation";
 import { eventActors, eventAnalysisLevels, getEventAnalysis, type Bi, type EvidenceKind, type LinkBasis, type MeasureStatus } from "@/lib/eventAnalysisLinks";
 import type { Event } from "@/types/Event";
 import type { EventWindowGate } from "@/types/EventWindow";
@@ -50,12 +51,14 @@ function Level({ n, title, state, children }: { n: number; title: string; state:
 }
 
 export function EventAnalysisPanel({ event, availability, onOpenWindow }: { event: Event; availability: WindowAvailability[] | null; onOpenWindow?: (outcome: string) => void }) {
-  const en = useLocale() === "en";
+  const locale = useLocale();
+  const en = locale === "en";
   const t = (text: Bi) => (en ? text.en : text.zh);
   const record = getEventAnalysis(event.event_id);
   const levels = eventAnalysisLevels(event);
   const { actors, publisher } = eventActors(event);
   const translation = en ? newsTranslations[event.id] : undefined;
+  const heading = eventPresentation({ id: event.event_id, title: event.title, summary: event.summary ?? "" }, locale).title;
   const country = researchCountries.find((item) => item.slug === event.country_slug);
   const countryName = en ? country?.name ?? event.country_slug : event.country_name;
   const available = en ? "Available" : "可用";
@@ -82,7 +85,7 @@ export function EventAnalysisPanel({ event, availability, onOpenWindow }: { even
   return (
     <article className="editorial-panel p-5" data-event-analysis={event.event_id}>
       <p className="editorial-kicker">{event.date} · {countryName}{record?.representative ? (en ? " · Representative event study" : " · 代表性事件研究") : ""}</p>
-      {translation ? <h3 className="mt-2 text-xl font-semibold">{translation.title}</h3> : <h3 lang="zh-CN" data-original-language="zh-CN" className="mt-2 text-xl font-semibold">{event.title}</h3>}
+      <h3 lang={heading.lang} data-original-language={heading.originalLabel ? heading.lang : undefined} className="mt-2 text-xl font-semibold">{heading.text}</h3>
       <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
         {en ? "Four levels are shown separately. Background and mechanism are qualitative; only the event-window level is statistical, and it stays descriptive." : "四个层次分开显示。事件背景与传导机制是定性内容；只有事件窗口属于统计描述，且不构成因果结论。"}
       </p>
