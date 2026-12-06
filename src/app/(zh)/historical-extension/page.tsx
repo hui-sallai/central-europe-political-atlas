@@ -30,7 +30,7 @@ export default function HistoricalExtensionPage() {
     </header>
 
     <section className="max-w-5xl border-b border-[var(--line)] py-10">
-      <h2 className="text-3xl font-semibold">数据存在，不等于定义兼容</h2>
+      <h2 className="text-2xl font-semibold">数据存在，不等于定义兼容</h2>
       <p className="mt-4 text-sm leading-7 text-[var(--muted)]">Eurostat 最新修订序列在 2015 年前已有月度值。HICP 和长期收益率已核清八国历史序列；工业生产指数核清六国；失业率核清奥地利、德国、斯洛文尼亚、捷克、匈牙利和罗马尼亚。波兰、罗马尼亚工业生产及斯洛伐克、波兰失业率的更早延伸明确受阻，不以插值或相邻国家数据填补。</p>
       <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="min-w-full text-left text-sm"><thead><tr className="border-b border-[var(--line)]"><th className="py-3 pr-5">指标</th><th className="py-3 pr-5">国家</th><th className="py-3 pr-5">最早有值</th><th className="py-3 pr-5">已核清起点</th></tr></thead><tbody>{outcomes.flatMap((outcome) => countries.map((country) => {
         const record = outcome.records.find((item) => item.country === country);
@@ -40,13 +40,13 @@ export default function HistoricalExtensionPage() {
     </section>
 
     <section className="max-w-5xl border-b border-[var(--line)] py-10">
-      <h2 className="text-3xl font-semibold">更多月份只是潜在信息增量</h2>
+      <h2 className="text-2xl font-semibold">更多月份只是潜在信息增量</h2>
       <p className="mt-4 text-sm leading-7 text-[var(--muted)]">当前冻结样本在 h=0 有 129 个有效月份，在 h=24 有 100 个；相应非零 MP 与 CBI 冲击月份分别为 86 和 67。若只按日历做 2009-01 起点的预检，h=24 可能增加 71 个有效月份、两类冲击各增加 69 个非零月份。但 2009 年并非已核清的共同起点，这些数字不是新的估计或统计有效性证据。</p>
       <p className="mt-3 text-sm leading-7 text-[var(--muted)]">斯洛文尼亚于 2007 年、斯洛伐克于 2009 年加入欧元；保持现有固定欧元组解释的设计不能把加入前月份追溯视为直接受 ECB 政策覆盖。历史延伸也不能改变已结案的全路径联合推断结论。</p>
     </section>
 
     <section className="max-w-5xl py-10">
-      <h2 className="text-3xl font-semibold">研究结论</h2>
+      <h2 className="text-2xl font-semibold">研究结论</h2>
       <p className="mt-4 text-sm leading-7 text-[var(--muted)]">HICP 与长期收益率已经核清；工业生产和失业率仍有终局性定义证据缺口。尚无获准的八国四指标历史共同起点，固定组 Design A 不会启动，当前 2015 基线继续保持。</p>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[var(--muted)]"><li>A：继续使用当前 2015 四指标基线。</li><li>B：缩减结果变量的历史研究必须形成新的研究问题，经负责人批准并重新预注册。</li><li>C：只有出现新的官方协调桥接或来源时才重新评估；这不是当前待办。</li></ul>
       <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-[var(--accent)]"><Link href="/methodology">正式方法与推断边界</Link><a href={`${basePath}/research-data/${getResearchPackageFilename()}`}>下载研究数据包与审计记录</a><a href="https://ec.europa.eu/eurostat/cache/metadata/en/une_rt_m_esms.htm">Eurostat 失业率元数据</a></div>

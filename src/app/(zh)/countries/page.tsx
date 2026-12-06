@@ -35,7 +35,7 @@ export default function CountriesPage() {
               <div className="flex items-start justify-between gap-5">
                 <div>
                   <p className="text-sm text-[var(--muted)]">{country.iso2} · {country.region}</p>
-                  <h2 className="mt-2 text-3xl font-semibold">{country.name_zh}</h2>
+                  <h2 className="mt-2 text-2xl font-semibold">{country.name_zh}</h2>
                   <p className="mt-1 text-sm text-[var(--muted)]">{country.name}</p>
                 </div>
                 <Link href={`/countries/${country.slug}`} className="rounded border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]">打开档案</Link>

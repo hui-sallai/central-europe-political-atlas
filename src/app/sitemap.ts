@@ -39,16 +39,16 @@ const routes = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const atlas: MetadataRoute.Sitemap = routes.flatMap((route) => route === "historical-extension/" ? [route] : [route, `en/${route}`]).map((route) => ({
+  const atlas: MetadataRoute.Sitemap = routes.flatMap((route) => [route, `en/${route}`]).map((route) => ({
     url: new URL(route, PLATFORM_BASE_URL).toString(),
     lastModified: PLATFORM_RELEASE_DATE,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route === "data/" || route === "methodology/" ? 0.9 : 0.7,
-    ...(route === "historical-extension/" ? {} : { alternates: { languages: {
+    alternates: { languages: {
       "zh-CN": new URL(localizedRoute(`/${route}`, "zh-CN").slice(1), PLATFORM_BASE_URL).toString(),
       en: new URL(localizedRoute(`/${route}`, "en").slice(1), PLATFORM_BASE_URL).toString(),
       "x-default": new URL(localizedRoute(`/${route}`, "zh-CN").slice(1), PLATFORM_BASE_URL).toString(),
-    } } }),
+    } },
   }));
   return [...atlas, ...["portfolio/", ...portfolioCases.map(item => `portfolio/${item.slug}/`)].map(route => ({ url: new URL(route, PLATFORM_BASE_URL).toString(), lastModified: "2026-10-11", changeFrequency: "monthly" as const, priority: 0.6 }))];
 }

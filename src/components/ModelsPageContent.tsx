@@ -80,7 +80,7 @@ export function ModelsPageContent() {
           compareCountries={
           <section aria-labelledby="cross-country-comparison-title">
             <header className="max-w-4xl pb-6">
-              <h2 id="cross-country-comparison-title" className="text-3xl font-semibold">指标与综合指数比较</h2>
+              <h2 id="cross-country-comparison-title" className="text-2xl font-semibold">指标与综合指数比较</h2>
               <p className="mt-4 text-base leading-8 text-[var(--muted)]">选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。</p>
             </header>
             <NationalComparisonWorkspace countries={researchCountries} indicators={researchIndicators} observations={researchObservations} payload={monthlyComparisonData()}/>
