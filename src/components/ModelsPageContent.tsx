@@ -8,10 +8,8 @@ import { ModelsPageTabs } from "@/components/ModelsPageTabs";
 import { buildIndicatorComparisonColumn } from "@/lib/indicatorComparison";
 import { buildModelComparison, type ModelComparisonResult } from "@/lib/modelComparisonGate";
 import { modelCards, modelOutputs } from "@/lib/modelFramework";
-import { eventMechanismRecords } from "@/lib/eventMechanismResearch.server";
-import { researchCountries, researchEvents, researchIndicators, researchObservations } from "@/lib/researchData";
+import { researchCountries, researchIndicators, researchObservations } from "@/lib/researchData";
 import { NationalComparisonWorkspace } from "./NationalComparisonWorkspace";
-import { monthlyComparisonData } from "@/lib/monthlyComparisonData.server";
 
 
 const matrixIndicatorIds = ["real_gdp_growth", "hicp_inflation", "unemployment_rate", "gdp_per_capita_eur"] as const;
@@ -76,14 +74,14 @@ export function ModelsPageContent() {
       </header>
       <Suspense fallback={<p className="mt-8 min-h-[75vh] border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载分析工作台…</p>}>
         <ModelsPageTabs
-          runAnalysis={<AnalysisWorkbench countries={researchCountries} cards={modelCards} outputs={modelOutputs} events={researchEvents} mechanisms={eventMechanismRecords()} />}
+          runAnalysis={<AnalysisWorkbench countries={researchCountries} cards={modelCards} outputs={modelOutputs} />}
           compareCountries={
           <section aria-labelledby="cross-country-comparison-title">
             <header className="max-w-4xl pb-6">
               <h2 id="cross-country-comparison-title" className="text-2xl font-semibold">指标与综合指数比较</h2>
               <p className="mt-4 text-base leading-8 text-[var(--muted)]">选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。</p>
             </header>
-            <NationalComparisonWorkspace countries={researchCountries} indicators={researchIndicators} observations={researchObservations} payload={monthlyComparisonData()}/>
+            <NationalComparisonWorkspace countries={researchCountries} indicators={researchIndicators} observations={researchObservations}/>
             <details className="mt-6"><summary className="cursor-pointer font-semibold">已发布模型结果的比较与方法限制</summary><ModelComparisonBoard comparisons={comparisons}/><CountryComparisonMatrix data={matrixData}/></details>
           </section>
           }
