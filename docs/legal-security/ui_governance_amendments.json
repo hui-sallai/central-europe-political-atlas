@@ -7238,6 +7238,26 @@
           "classification": "METHODOLOGY_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "var-workbench-versions-2026-12-06",
+      "baseline": "390935c087107efab688a92ae99c4dcb8b36c007",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved this exact file hash in chat on 2026-12-06 (\"批准这个哈希\"); manifest sha256 762ee9773fa68c9445ecaf084404bc34876f37454858f76cce7ec9990b9d4793.",
+      "purpose": "Remove internal version numbers from VAR workbench prose in both locales: the calibration-study range, the stationarity note (rewritten in plain language) and the engine's residual LM note (rendered without its version via src/i18n/varText.ts). The run-provenance line, frozen engine and data are unchanged.",
+      "files": [
+        {
+          "path": "src/components/VarWorkbench.tsx",
+          "sha256": "21912911e8af2c1de024e83213459f4b041dbdc5e39c2606685681c59c660fc8",
+          "classification": "METHODOLOGY_PRESENTATION"
+        }
+      ]
     }
   ]
 }
