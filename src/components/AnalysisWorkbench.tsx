@@ -4,7 +4,7 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { analysisNames } from "@/i18n/presentation";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { EcbIdentificationStatus } from "@/components/EcbIdentificationStatus";
@@ -41,7 +41,10 @@ const LocalProjectionWorkbench = dynamic(() => import("@/components/LocalProject
   loading: () => <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载本地投影工作区…</p>,
 });
 
-type WorkbenchProps = { countries: Country[]; cards: ModelCard[]; outputs: ModelOutput[]; events: Event[]; mechanisms?: EventMechanismRecord[] };
+type WorkbenchProps = { countries: Country[]; cards: ModelCard[]; outputs: ModelOutput[] };
+type EventWindowData = { events: Event[]; mechanisms: EventMechanismRecord[] };
+// Kept for the page lifetime: the workbench remounts on URL changes and must not refetch or flash a loading state.
+let eventDataCache: EventWindowData | null = null;
 export function AnalysisWorkbench(props: WorkbenchProps) {
   const query = useSearchParams();
   const routeKey=new URLSearchParams(query.toString());
@@ -54,7 +57,7 @@ export function AnalysisWorkbench(props: WorkbenchProps) {
   }
   return <LocalizedContent>{<AnalysisWorkbenchContent key={routeKey.toString()} {...props} />}</LocalizedContent>;
 }
-function AnalysisWorkbenchContent({ countries, cards, events, mechanisms = [] }: WorkbenchProps) {
+function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const locale = useLocale();
   const searchParams = useSearchParams();
   const requestedSkill = searchParams.get("skill");
@@ -67,6 +70,20 @@ function AnalysisWorkbenchContent({ countries, cards, events, mechanisms = [] }:
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
   const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.name;
   const unavailableSkills = runtimeAnalysisSkills.filter((skill) => skill.state !== "active");
+  // The event list and mechanism chains are large and only used by event-analysis methods, so they load when one opens.
+  const needsEventData = category === "event_analysis" && selectedSkill.state === "active";
+  const [eventData, setEventData] = useState<EventWindowData | null>(eventDataCache);
+  const [eventLoadFailed, setEventLoadFailed] = useState(false);
+  const [eventRetry, setEventRetry] = useState(0);
+  useEffect(() => {
+    if (!needsEventData || eventData) return;
+    const controller = new AbortController();
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/event-window-data.json`, { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw Error("event-window-data.json"); return response.json(); })
+      .then((data: EventWindowData) => { eventDataCache = data; setEventData(data); })
+      .catch(() => { if (!controller.signal.aborted) setEventLoadFailed(true); });
+    return () => controller.abort();
+  }, [needsEventData, eventData, eventRetry]);
   // A method switch keeps only the shared tab and country; parameters owned by the previous method are dropped.
   function selectSkill(id:string){
     setSelectedSkillId(id);const u=new URL(location.href);const kept=new URLSearchParams();
@@ -95,14 +112,15 @@ function AnalysisWorkbenchContent({ countries, cards, events, mechanisms = [] }:
       ) : category === "network_analysis" ? (
         <TradeNetworkWorkbench countries={countries} initialCountry={route.countrySlug} />
       ) : category === "event_analysis" ? (
-        <EventWindowWorkbench
+        eventData ? <EventWindowWorkbench
           countries={countries}
-          events={events}
+          events={eventData.events}
           initialCountry={route.countrySlug}
           initialEvent={searchParams.get("event") ?? undefined}
           initialOutcome={searchParams.get("outcome") ?? undefined}
-          mechanisms={mechanisms}
-        />
+          mechanisms={eventData.mechanisms}
+        /> : eventLoadFailed ? <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm" role="status" data-event-data-load-failed>{locale === "en" ? "The event list could not be loaded. This is not evidence that no events are recorded. " : "事件列表读取失败；这不表示没有登记事件。"}<button type="button" className="underline" data-retry-event-data onClick={() => { setEventLoadFailed(false); setEventRetry((n) => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button></p>
+        : <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]" role="status" data-event-data-loading>{locale === "en" ? "Loading the event-window workspace…" : "正在加载事件窗口工作区…"}</p>
       ) : category === "macro_time_series" ? (
         <div className="mt-6 grid gap-6">
           {selectedSkillId === "monetary_policy_identification" ? <details><summary>{locale==='en'?'Identification methods and technical evidence':'识别方法与技术证据'}</summary><EcbIdentificationStatus/></details> : null}

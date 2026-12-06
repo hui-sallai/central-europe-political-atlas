@@ -7413,6 +7413,36 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "models-page-weight-2026-12-07",
+      "baseline": "6c48646e6b75654854c1d429b3889c43df2566c0",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-07",
+      "approved_by": "Repository owner approved these 3 exact file hashes in chat on 2026-12-07 (\"批准这 3 个哈希\"); manifest sha256 74a61be57bb9f8fa648d2e202e3107ba948e4915f0786d4030ae59ea605b0fcc.",
+      "purpose": "Reduce the analysis workbench page weight: the event list and mechanism chains are no longer inlined into /models and /en/models but served as static JSON (event-window-data.json) built from the same sources and loaded only when an event-analysis method opens; the comparison tab loads the shared monthly-comparison.json. Content is identical to what was inlined; loading, failure and retry states are shown. Data, models and release are unchanged.",
+      "files": [
+        {
+          "path": "src/app/event-window-data.json/route.ts",
+          "sha256": "89a7ad35780559154de29304197333d5bf271083b1789a01f42be4f25337f93b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "e63ecf9b9653a1abd03ab85ab20344958d1bec8f4aeb8cb4c54d661a0be2b71a",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "3f68a6cbb98f938084acb3a5c02abae7c3ccc3b64e43ce6e990da4c6ab1e4057",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }
