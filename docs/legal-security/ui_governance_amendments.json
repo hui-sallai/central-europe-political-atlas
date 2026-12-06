@@ -7278,6 +7278,41 @@
           "classification": "METHODOLOGY_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "en-historical-extension-2026-12-06",
+      "baseline": "1a9f591a4896b844b0c7f8c7ed33c96957451021",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-06",
+      "approved_by": "Repository owner approved these 4 exact file hashes in chat on 2026-12-06 (\"批准这 4 个哈希\"); manifest sha256 cd8067493f014fb89ca81ea212085f26c9d024a5902ab93e679c43e1ea8a773a.",
+      "purpose": "Add an English version of the historical monthly data extension audit page (/en/historical-extension/) as a faithful translation reading the same audit JSON, link it from the English methodology page, and list both locales with hreflang alternates in the sitemap and page metadata. The Chinese page, audit data, models and release are unchanged.",
+      "files": [
+        {
+          "path": "src/app/(english)/en/historical-extension/page.tsx",
+          "sha256": "975d8548c4a0a89a8888ad96e9a95abb6c09c5a345e9888112c903a0381242c2",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/methodology/page.tsx",
+          "sha256": "c6333cd0eb8829fb5570f198fa2bbe6a43b4ad4b042851280d03fbcb8c20034d",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/sitemap.ts",
+          "sha256": "cb987eb53d91079dc6a43482cfd1d9c769e571f1841255a035bcab22c6cc18c0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/seo.ts",
+          "sha256": "2836dc885a7049d0c3b921c6f5f96ff3657804ff68e6de667d76e3018212d6e3",
+          "classification": "SECURITY_PRESENTATION"
+        }
+      ]
     }
   ]
 }

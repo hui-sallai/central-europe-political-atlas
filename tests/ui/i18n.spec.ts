@@ -8,7 +8,8 @@ import { buildSnapshot, type SnapshotInput } from "../../src/lib/researchSnapsho
 test("locale route and formatting contracts", () => {
   expect(localizedRoute("/data/?country=poland#series", "en")).toBe("/en/data/?country=poland#series");
   expect(localizedRoute("/en/countries/hungary/?compare=poland", "zh-CN")).toBe("/countries/hungary/?compare=poland");
-  for (const path of ["/research-data/package.zip", "/geo/boundary.json", "/og/site.png", "/favicon.ico", "/historical-extension/", "https://example.org/", "#spatial"]) expect(localizedRoute(path, "en")).toBe(path);
+  for (const path of ["/research-data/package.zip", "/geo/boundary.json", "/og/site.png", "/favicon.ico", "https://example.org/", "#spatial"]) expect(localizedRoute(path, "en")).toBe(path);
+  expect(localizedRoute("/historical-extension/", "en")).toBe("/en/historical-extension/");
   expect(localeNumber(null, "en")).toBe("—");
   expect(localeNumber(-1234.5, "en")).toBe("−1,234.5");
   expect(localeDate("2026-10-01T00:00:00Z", "en")).toContain("2026");
