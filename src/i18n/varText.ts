@@ -33,3 +33,43 @@ export const varText: Record<string, string> = {
   "Deterministic seasonality、seasonal unit root、structural break 与 persistent stationary process 是不同概念。当前 HEGY 与 Zivot–Andrews 未激活；2020/2021/2022 标记只是 historical reference marker，不是 estimated structural break。": "Deterministic seasonality, seasonal unit roots, structural breaks and persistent stationary processes are distinct. HEGY and Zivot–Andrews remain inactive. The 2020/2021/2022 markers are historical references, not estimated structural breaks.",
   "不能拒绝零频单位根": "cannot reject a zero-frequency unit root", "临界值": "critical value", "）；请按预注册 profile 处理。": "); follow the preregistered profile.",
 };
+
+// Readable VAR blocking reasons. The frozen engine and readiness files keep their machine IDs; only the display changes.
+const VAR_INDICATORS: Record<string, { en: string; zh: string }> = {
+  hicp_monthly_index: { en: "Monthly HICP index", zh: "HICP 月度指数" },
+  hicp_annual_rate: { en: "HICP annual inflation rate", zh: "HICP 年通胀率" },
+  unemployment_rate_monthly: { en: "Monthly unemployment (seasonally adjusted)", zh: "月度失业率（季调）" },
+  industrial_production_index: { en: "Industrial production (seasonally and calendar adjusted)", zh: "工业生产指数（季调日历调整）" },
+};
+const VAR_TRANSFORMATIONS: Record<string, { en: string; zh: string }> = {
+  level: { en: "level", zh: "水平值" },
+  first_difference: { en: "first difference", zh: "一阶差分" },
+  log_difference: { en: "monthly log difference", zh: "月度对数差分" },
+  log_difference_12: { en: "12-month log change", zh: "12个月对数变化" },
+};
+const ADF_SPECIFICATIONS: Record<string, { en: string; zh: string }> = {
+  adf_constant: { en: "the ADF test with a constant", zh: "含常数项的 ADF 检验" },
+  adf_constant_seasonal_dummies: { en: "the ADF test with a constant and monthly dummies", zh: "含常数项与月度虚拟变量的 ADF 检验" },
+  adf_constant_seasonal_dummies_mc: { en: "the ADF test with a constant and monthly dummies (simulated critical values)", zh: "含常数项与月度虚拟变量的 ADF 检验（模拟临界值）" },
+  adf_constant_trend: { en: "the ADF test with a constant and trend", zh: "含常数项与趋势项的 ADF 检验" },
+};
+const pick = (map: Record<string, { en: string; zh: string }>, id: string, en: boolean) => map[id] ? (en ? map[id].en : map[id].zh) : id;
+export function readableVarReason(reason: string, locale: "en" | "zh-CN"): string {
+  const en = locale === "en";
+  const unitRoot = /^([a-z0-9_]+)（([a-z0-9_]+)）(adf_[a-z_]+) 不能拒绝零频单位根（stat=(-?[\d.]+)，5% 临界值 (-?[\d.]+)）；请按预注册 profile 处理。$/.exec(reason);
+  if (unitRoot) {
+    const [, indicator, transformation, specification, stat, critical] = unitRoot;
+    const series = `${pick(VAR_INDICATORS, indicator, en)} · ${pick(VAR_TRANSFORMATIONS, transformation, en)}`;
+    return en
+      ? `${series}: ${pick(ADF_SPECIFICATIONS, specification, true)} cannot reject a zero-frequency unit root (statistic ${stat}, 5% critical value ${critical}); the preregistered specification is kept.`
+      : `${series}：${pick(ADF_SPECIFICATIONS, specification, false)}不能拒绝零频单位根（统计量 ${stat}，5% 临界值 ${critical}）；保留预注册规格。`;
+  }
+  const notTested = /^([a-z0-9_]+)（([a-z0-9_]+)）ADF 无法完成，未建立平稳性证据；当前规格不能进入正式 VAR。$/.exec(reason);
+  if (notTested) {
+    const series = `${pick(VAR_INDICATORS, notTested[1], en)} · ${pick(VAR_TRANSFORMATIONS, notTested[2], en)}`;
+    return en ? `${series}: the ADF test could not be completed, so there is no evidence of stationarity; this specification cannot enter the formal VAR.` : `${series}：ADF 检验无法完成，未建立平稳性证据；当前规格不能进入正式 VAR。`;
+  }
+  if (reason === "主残差 Portmanteau 诊断 h=12 未通过；动态响应暂不可用") return en ? "The main residual-autocorrelation test (Portmanteau, 12 months) did not pass; dynamic responses are unavailable." : "12 个月主残差自相关检验（Portmanteau）未通过；动态响应暂不可用";
+  if (reason === "至少一个变量的 ADF 结果为 borderline；可估计但不开放动态响应") return en ? "At least one variable's ADF result is borderline; the model can be estimated but dynamic responses are not available." : "至少一个变量的 ADF 结果处于临界区间；可估计但不开放动态响应";
+  return reason;
+}

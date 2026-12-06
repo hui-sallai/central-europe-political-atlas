@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
-import { englishAnalysisSkill } from "@/i18n/analysisPresentation";
+import { analysisGate, analysisTermLabel, chineseAnalysisLimitations, englishAnalysisSkill } from "@/i18n/analysisPresentation";
 import { methodStateLabels } from "@/lib/analysisSkills";
 import { getResearchPackageFilename } from "@/lib/releaseMetadata";
 import type { AnalysisSkillRuntimeManifest } from "@/types/AnalysisSkill";
@@ -31,11 +31,11 @@ export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSk
     {skill.skill_id==='reduced_form_var'?<p role="note" className="mt-3 text-sm">{en?'Coefficient estimation remains separate from publication: formal dynamic responses and IRFs are blocked.':'系数估计与结果发布分开：正式动态响应与 IRF 仍禁止发布。'}</p>:null}
     <details className="advanced-disclosure mt-4" data-method-scope><summary>{en?'Scope, data and diagnostics':'适用范围、数据与诊断'}</summary>
       {skill.reason_zh?<p role="note" className="mt-2 text-sm">{skill.reason_zh}</p>:null}
-      <ul className="mt-2 space-y-2 text-sm text-[var(--muted)]">{skill.limitations.map((line) => <li key={line}>{line}</li>)}</ul>
+      <ul className="mt-2 space-y-2 text-sm text-[var(--muted)]">{(en ? skill.limitations : chineseAnalysisLimitations[skill.skill_id] ?? skill.limitations).map((line) => <li key={line}>{line}</li>)}</ul>
       {skill.supported_frequency?.length?<p className="mt-3 text-sm">{en?'Frequency: ':'频率：'}{skill.supported_frequency.map(f=>en?f:FREQUENCY_ZH[f]??f).join(' / ')}</p>:null}
-      <p className="mt-2 text-sm">{en?'Data needed: ':'数据需求：'}{skill.required_data.join(" / ") || (en?"published, validated data outputs":"已发布、已验证的数据输出")}</p>
-      <p className="mt-2 text-sm">{en?'Eligibility: ':'准入条件：'}{skill.gate ?? (en?"the method registry state and data validation results":"以方法登记状态及数据验证结果为准")}</p>
-      <p className="mt-2 text-sm">{en?'Diagnostics: ':'诊断：'}{skill.diagnostics.join(" / ")}</p>
+      <p className="mt-2 text-sm">{en?'Data needed: ':'数据需求：'}{skill.required_data.map((id) => analysisTermLabel(id, locale)).join(en ? "; " : "；") || (en?"published, validated data outputs":"已发布、已验证的数据输出")}</p>
+      <p className="mt-2 text-sm">{en?'Eligibility: ':'准入条件：'}{analysisGate(skill, locale) ?? (en?"the method registry state and data validation results":"以方法登记状态及数据验证结果为准")}</p>
+      <p className="mt-2 text-sm">{en?'Diagnostics: ':'诊断：'}{skill.diagnostics.map((id) => analysisTermLabel(id, locale)).join(en ? "; " : "；")}</p>
       <div className="mt-3 flex flex-wrap gap-4 text-sm"><Link href={en?'/en/methodology#analysis-registry':'/methodology#analysis-registry'}>{en?'Methodology':'方法说明'}</Link><a href="/research-data/analysis_skill_registry.json">{en?'Machine-readable method registry':'机器可读方法登记'}</a><a href={`/research-data/${getResearchPackageFilename()}`}>{en?'Research data package':'研究数据包'}</a></div>
     </details>
   </article></LocalizedContent>;

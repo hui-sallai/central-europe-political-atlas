@@ -1,5 +1,6 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
+import { readableVarReason } from "@/i18n/varText";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 import Link from "next/link";
@@ -287,7 +288,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <p className="text-xs font-semibold text-[var(--muted)]">{title}</p>
               <p className={`mt-1 text-sm font-semibold ${stateClass[record.readiness_state] ?? "text-[var(--warning)]"}`}>{varLabels.readinessStates[record.readiness_state]}</p>
               <p className="mt-1 text-xs leading-6 text-[var(--muted)]">VAR 可估计：{record.estimable ? "是" : "否"} · 动态响应可用：{record.dynamic_response_ready ? "是" : "否"} · 有效观测：{record.effective_observations || "—"}</p>
-              {record.blocking_reasons.length ? <p className="mt-1 text-xs leading-6 text-[var(--muted)]">{record.blocking_reasons.join("；")}</p> : null}
+              {record.blocking_reasons.length ? <p className="mt-1 text-xs leading-6 text-[var(--muted)]">{record.blocking_reasons.map((reason) => readableVarReason(reason, locale)).join(locale === "en" ? " " : "；")}</p> : null}
               <p className="mt-2 text-xs leading-6 text-[var(--muted)]">{record.variables.map((entry) => `${indicatorLabels[entry.indicator] ?? entry.indicator} · ${transformationLabels[entry.transformation]}`).join("；")}</p>
               <p className="mt-1 text-xs text-[var(--muted)]">季节控制：{deterministic === "constant_month_dummies" ? "月度虚拟变量（11）" : "无"}</p>
               {kind === "exploratory_fallback" ? <p className="mt-1 text-xs font-semibold text-[var(--warning)]">探索性规格不能替代正式基线，也不能据此激活正式 IRF。</p> : null}
@@ -312,7 +313,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
       {outcome?.status === "blocked" ? (
         <section className="editorial-panel border-l-4 border-[var(--warning)] p-5" role="alert">
           <p className="font-semibold">{varLabels.blockedTitle}：{varLabels.readinessStates[outcome.reason_code] ?? outcome.reason_code}</p>
-          <ul className="mt-2 grid gap-1 text-sm text-[var(--muted)]">{outcome.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+          <ul className="mt-2 grid gap-1 text-sm text-[var(--muted)]">{outcome.reasons.map((reason) => <li key={reason}>{readableVarReason(reason, locale)}</li>)}</ul>
           {outcome.stationarity?.length ? (
             <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="research-data-table w-full min-w-[900px] text-left text-sm"><thead><tr>{["指标", "变换", "平稳性规格", "ADF 统计量", "5% 临界值", "p 值", "正式判断"].map((header) => <th key={header} className="px-3 py-2">{header}</th>)}</tr></thead>
               <tbody>{outcome.stationarity.map((entry) => <tr key={`${entry.indicator}-${entry.transformation}`}><td className="px-3 py-2">{indicatorLabels[entry.indicator] ?? entry.indicator}</td><td className="px-3 py-2">{transformationLabels[entry.transformation]}</td><td className="px-3 py-2">{entry.stationarity_specification_id}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.statistic) ? entry.adf.statistic.toFixed(3) : "—"}</td><td className="metric-number px-3 py-2">{entry.adf.critical_values["5%"].toFixed(3)}</td><td className="metric-number px-3 py-2">{Number.isFinite(entry.adf.p_value) ? entry.adf.p_value?.toFixed(4) : "不提供伪精确值"}</td><td className="px-3 py-2">{entry.formal_decision}</td></tr>)}</tbody></table></div>
