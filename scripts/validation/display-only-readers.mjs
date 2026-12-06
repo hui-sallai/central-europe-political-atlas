@@ -1,5 +1,7 @@
 // Build-time display helpers that may read descriptive stores although they live outside src/app and src/components.
-// Each entry pins one reviewed file and the exact Data Explorer pages that import it.
+// Each entry pins one reviewed file and the exact app route that imports it.
+// The source-provenance manifest is emitted once as a static JSON route that the Data Explorer loads on demand
+// (owner-approved 2026-12-07); the data pages themselves no longer import the helper.
 // Models, scenarios, barrels and other routes cannot use this exception.
 import fs from "node:fs";
 import path from "node:path";
@@ -10,13 +12,13 @@ export const DISPLAY_ONLY_READERS = [
   {
     file: "src/lib/refreshProvenance.server.ts",
     sha256: "e7d36d44285c26d44925553de09038e7cf3a838bfe23582244748c194b203bae",
-    importers: ["src/app/(zh)/data/page.tsx", "src/app/(english)/en/data/page.tsx"],
+    importers: ["src/app/source-provenance.json/route.ts"],
   },
 ];
 
 export const displayOnlyPatterns = () => DISPLAY_ONLY_READERS.map((r) => new RegExp(`^${r.file.replaceAll(".", "\\.")}$`));
 
-/** Pin the reviewed helper and its two Data Explorer consumers; no other app route is admitted. */
+/** Pin the reviewed helper and its single static-JSON route consumer; no other app route is admitted. */
 export function displayOnlyViolations(root) {
   const files = [];
   const walk = (dir) => { for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) { const rel = path.join(dir, e.name).split(path.sep).join("/"); if (e.isDirectory()) { if (!["node_modules", "raw", "snapshots"].includes(e.name)) walk(rel); } else if (/\.(m?js|ts|tsx)$/.test(e.name)) files.push(rel); } };
