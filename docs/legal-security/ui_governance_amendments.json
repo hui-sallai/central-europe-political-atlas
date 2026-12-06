@@ -7368,6 +7368,51 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "data-page-weight-2026-12-07",
+      "baseline": "d6ccd709cf7e274a1640f24f1c7501f49570fbd4",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-07",
+      "approved_by": "Repository owner approved these 6 exact file hashes and the display-only importer change in chat on 2026-12-07 (\"改门禁并批准 6 个哈希\"); manifest sha256 4d58bda9ef60c506e8d35b5e6fb939b22d897625dcc977bc22c89ed47e254457.",
+      "purpose": "Reduce the data page weight: the source-provenance manifest and the monthly comparison payload are no longer inlined into /data and /en/data but served as static JSON (source-provenance.json, monthly-comparison.json) built from the same server functions, and loaded on demand (provenance when the source-records section opens; the monthly payload with the other comparison runtime files). Content is byte-identical to what was inlined; loading and failure states are shown. Data, models and release are unchanged.",
+      "files": [
+        {
+          "path": "src/app/monthly-comparison.json/route.ts",
+          "sha256": "26e38a2cda878610312f0196174b7f67a205bf6e82462701773f2c9196df02a6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/source-provenance.json/route.ts",
+          "sha256": "45a06e7a7a0bb53e80f2ce8ecf24e0b279c0dfdd46a4c66aebd2322efc3586af",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "7a09f1291a75a4a3fb3866ada744d675eaa5afde42fed859832f4cdeb43e6325",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "58e957e0655666ffc6815757d12b990ccb3c5d390dac8a658393b13154ef00d7",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/data/page.tsx",
+          "sha256": "0d2ec83549b2717e45513dc1f5c7a8b84236e114e344fee5066870eba4fc48b0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/data/page.tsx",
+          "sha256": "a3874a5b22c75f08f579bca0282161c5ca2816ee49a68a4d5f5dead4421dc65c",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }

@@ -17,11 +17,13 @@ import {sourceInstitution,type SnapshotInput} from '@/lib/researchSnapshot';
 import {NotebookCollect} from './NotebookCollect';
 import {ElectionDataOrigin} from './ElectionDataOrigin';
 import {ScrollableTableRegion} from './ScrollableTableRegion';
+const EMPTY_MONTHLY:MonthlyPayload={schema:'',sources:[],rows:[]};
 const colors=['#a6453c','#246a87','#64803c','#8753a1','#b06d20','#287e71','#b34579','#555f9a','#756047','#53656b'];
-type Props={countries:{slug:string;name:string;name_zh:string}[];indicators:{id:string;name:string;name_zh:string;frequency?:string}[];observations:Observation[];payload:MonthlyPayload;discovery?:boolean};
+type Props={countries:{slug:string;name:string;name_zh:string}[];indicators:{id:string;name:string;name_zh:string;frequency?:string}[];observations:Observation[];payload?:MonthlyPayload;discovery?:boolean};
 export function NationalComparisonWorkspace({countries,indicators,observations,payload,discovery=false}:Props){
  const en=useLocale()==='en',t=(zh:string,enText:string)=>en?enText:zh;
  const {inventory,error:coverageError}=useHistoricalCoverage();
+ const [fetchedMonthly,setFetchedMonthly]=useState<MonthlyPayload|null>(null);
  const [loaded,setLoaded]=useState<Pick<NationalData,'annual'|'macro'|'macroDefinitions'|'sors'|'history'>>({annual:null,macro:[],macroDefinitions:[],sors:[],history:null});
  const [loadFailures,setLoadFailures]=useState<string[]>([]),[loadedReady,setLoadedReady]=useState(false),[macroStatus,setMacroStatus]=useState<'idle'|'loading'|'loaded'|'partial'|'failed'>('idle'),[macroRetry,setMacroRetry]=useState(0),[ready,setReady]=useState(false);
  const macroLoadedRef=useRef({macro:false,history:false});
@@ -30,8 +32,10 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
  const [topic,setTopic]=useState('all'),[search,setSearch]=useState(''),[from,setFrom]=useState(''),[to,setTo]=useState(''),[period,setPeriod]=useState('');
  const [mode,setMode]=useState('harmonized'),[view,setView]=useState('line'),[recordSearch,setRecordSearch]=useState(''),[page,setPage]=useState(0),[invalid,setInvalid]=useState(false),[message,setMessage]=useState(''),[yearTransfer,setYearTransfer]=useState(false);
  useEffect(()=>{const controller=new AbortController();const base=process.env.NEXT_PUBLIC_BASE_PATH??'';const files=['annual_history_runtime.json','macro_driver_dictionary.json','serbia_sors_runtime.json'];
-  Promise.all(files.map(async file=>{try{const response=await fetch(`${base}/research-data/${file}`,{signal:controller.signal});if(!response.ok)throw Error(file);return await response.json();}catch{ return null;}})).then(([annual,definitions,sors])=>{if(controller.signal.aborted)return;setLoaded(prev=>({...prev,annual,macroDefinitions:definitions?.records??[],sors:sors?.series??[]}));setLoadFailures(files.filter((_,i)=>![annual,definitions,sors][i]));setLoadedReady(true);});return()=>controller.abort();
- },[]);
+  const fetchJson=async(url:string,file:string)=>{try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error(file);return await response.json();}catch{ return null;}};
+  // Pages that do not pass the monthly payload load the same static file on demand, together with the other runtime sources.
+  Promise.all([...files.map(file=>fetchJson(`${base}/research-data/${file}`,file)),payload?Promise.resolve(null):fetchJson(`${base}/monthly-comparison.json`,'monthly-comparison.json')]).then(([annual,definitions,sors,monthly])=>{if(controller.signal.aborted)return;setLoaded(prev=>({...prev,annual,macroDefinitions:definitions?.records??[],sors:sors?.series??[]}));if(monthly)setFetchedMonthly(monthly);setLoadFailures([...files.filter((_,i)=>![annual,definitions,sors][i]),...(!payload&&!monthly?['monthly-comparison.json']:[])]);setLoadedReady(true);});return()=>controller.abort();
+ },[payload]);
  const needsMacro=metricKey.startsWith('macro:');
  useEffect(()=>{
   if(!needsMacro)return;
@@ -70,7 +74,7 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
   setYearTransfer(f!=='annual'&&[p.get('from'),p.get('to')].some(v=>!!v&&/^\d{4}$/.test(v)));
   setPeriod(p.get('comparison_period')??p.get('macro_year')?.replace('auto','')??p.get('monthly_month')??p.get('year')??'');setView(p.get('comparison_view')??'line');setMode((p.get('comparison_mode')==='side_by_side'||p.get('macro_mode')==='latest_available'||p.get('monthly_mode')==='partial')?'side_by_side':'harmonized');setReady(true);};restore();window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);
  },[countries,loadedReady,loaded.sors]);
- const data=useMemo(()=>({observations,monthly:payload,inventory,...loaded}),[observations,payload,inventory,loaded]);
+ const data=useMemo(()=>({observations,monthly:payload??fetchedMonthly??EMPTY_MONTHLY,inventory,...loaded}),[observations,payload,fetchedMonthly,inventory,loaded]);
  const macroPending=needsMacro&&(macroStatus==='idle'||macroStatus==='loading');
  const exportReady=loadedReady&&!macroPending&&(!!inventory||coverageError);
  const metrics=useMemo(()=>nationalMetrics(indicators,data),[indicators,data]);
