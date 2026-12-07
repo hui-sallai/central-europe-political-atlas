@@ -41,6 +41,7 @@ test("politics landing lists Serbia as admitted and no longer outside the pipeli
 test("other countries' pages offer Serbia in the country comparison, side by side and without personal names", async ({ page }) => {
   await page.goto("/en/politics/poland/", { waitUntil: "networkidle" });
   const section = page.locator("[data-politics-cross-country]");
+  await section.scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   const country = section.getByLabel("Compare with country");
   await expect(country.locator("option[value=serbia]")).toHaveText("Serbia");
   await country.selectOption("serbia");
@@ -50,6 +51,7 @@ test("other countries' pages offer Serbia in the country comparison, side by sid
   expect(await section.innerText()).not.toMatch(PERSONAL_NAMES);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.goto("/politics/germany/", { waitUntil: "networkidle" });
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded();
   await expect(page.locator("[data-politics-cross-country] select").first().locator("option[value=serbia]")).toHaveText("塞尔维亚");
 });
 

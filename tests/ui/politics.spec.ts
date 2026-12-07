@@ -64,6 +64,7 @@ for (const locale of ["zh-CN", "en"] as const) {
     await expect(lists.locator('tbody tr').filter({hasText:/^DIE LINKE/})).toHaveAttribute('data-label-row','one');
     await expect(lists.locator('thead th')).toHaveCount(5);
     await expect(panel.locator('[data-identity-limitation]')).toBeVisible();
+    await panel.locator('[data-politics-cross-country]').scrollIntoViewIfNeeded(); // the shared country views load near the viewport
     await expect(panel.locator('[data-politics-cross-country] [data-country-comparison]')).toBeVisible();
     await expect(panel.locator('select').first().locator('option')).toHaveCount(1);
     expect(new URL(page.url()).searchParams.get('compare')).toBe('el-de-bt-2021-09-26');

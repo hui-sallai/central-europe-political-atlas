@@ -7468,6 +7468,126 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "election-page-weight-2026-12-07",
+      "baseline": "67960c333eac13e6602be8fbcf341030c0926893",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-07",
+      "approved_by": "Repository owner approved these 21 exact file hashes in chat on 2026-12-07 (\"批准 21 个哈希并推送上线\"); manifest sha256 e9b68a87417f474b3ff24616dfe1be054b19f183a9fc3671f220628ebc2e4deb.",
+      "purpose": "Reduce the weight of the six election-explorer pages (Germany, Czechia, Poland, Slovakia, Hungary, Serbia; zh and en). Each page keeps its own election results in the HTML. Other countries' complete election views move to one shared static JSON (politics-country-views.json), loaded when the cross-country section approaches the viewport, on comparison deep links, or when the economic context opens. Economic-context inputs move to one static JSON per country (politics-context/<country>.json), loaded when the context section opens, including deep links (context, research_q, research_study=d4). Both are built by the same functions that were inlined, and the content is identical. Research workflows never run on partially loaded data; loading, failure and retry states are shown. Croatia, the political data, the statistical methods and the research outputs are unchanged.",
+      "files": [
+        {
+          "path": "src/app/(english)/en/politics/czechia/page.tsx",
+          "sha256": "80f9c2a8f86a6864ef0dd02455c53443a64523906221aeeb0ccd498352e28aca",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/germany/page.tsx",
+          "sha256": "1540121ced856bfd55fe6f9a1121aaf25e7e5726a762c5e6914e67e72367e501",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/hungary/page.tsx",
+          "sha256": "8f135d4558b875cba69b42e626d2ff40d03c46ac3bdd5ca6d65ce38bf1acfb26",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/poland/page.tsx",
+          "sha256": "6d9f4d963b6a8c0e97038f1edc6d1170ff1b9bb7e743dc75c51570974026ada0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/serbia/page.tsx",
+          "sha256": "bd90fa02bf613287e167d0c34aa3b43a90a37b90372a0da46934bcc53447aa10",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/slovakia/page.tsx",
+          "sha256": "a9beea2c8bb25b7038806e7537d5c83fb27ef46076ab5a6180183cf6cd05afbc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/czechia/page.tsx",
+          "sha256": "bffcbe06522f959169f85f2b08097e6f038e9456933a55a61ad8913df9b2aa8e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/germany/page.tsx",
+          "sha256": "e9b7bf97a59b75df1fa19ddfd8d89cd37a650c8d2913fff0ba3042ef68f34cc6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/hungary/page.tsx",
+          "sha256": "a126fe8b21605b682fcd629e34f5748edae7aa1f8fd10e84b04457c7be050c0c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/poland/page.tsx",
+          "sha256": "e0ecdc853ff1379724136c92b524e1d2c4765c746aadb7f9a894b58232049cff",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/serbia/page.tsx",
+          "sha256": "08ec13abddb63144f680a7318d69f32d9bf0e4580b5b3d173f4297536983b006",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/slovakia/page.tsx",
+          "sha256": "6cf7ddf39366ee13938159cc201725765cb4a4cde1c463ecc6fd2fa8b79b7a25",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/czechia.json/route.ts",
+          "sha256": "ba303ee741ccd344a743dba1490ed9a06a3d7f4f919324f9cdc81e220a8212a2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/germany.json/route.ts",
+          "sha256": "90e84ae511e0f9b412f9db0f79f682fbf4e7628fd829008d2b4e220f28ae558e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/hungary.json/route.ts",
+          "sha256": "3751ac9f47430de1a5ecd7d6b12d56a30b17196975bd033614fe678e3ab6b2bb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/poland.json/route.ts",
+          "sha256": "644901b62053f30b26aee588d50cb349d9a1142711329a7d0db56325e0d31bde",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/serbia.json/route.ts",
+          "sha256": "ebfb6f3d9c96f4ac74fdf4cd505f1a46fd7109f5e9e97b20bd23cd3d8fd3e8f0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-context/slovakia.json/route.ts",
+          "sha256": "457f3f1cf19f50a0fa51befc25d62131a07587c10997e7fc2e5ccc142897712d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/politics-country-views.json/route.ts",
+          "sha256": "fe835c10963b2251b8d5dae7f95c4a42e5fa2717239cacef19607a09d9f4b7f9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "ae6e7cc748aaf5116027c1b5f29f75a4b4dfd4abf7717bf67bdc8c3a703a529e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/politicalOnDemand.ts",
+          "sha256": "9d013c5d79797dfee672adce090ec6983a78a3ed69645421eaf23d05f7665ec5",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }

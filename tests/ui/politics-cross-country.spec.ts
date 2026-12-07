@@ -45,6 +45,7 @@ for (const locale of ["zh-CN", "en"] as const) test(`live politics page compares
   await expect(panel.locator("[data-cross-country-disabled]")).toHaveCount(0);
   await expect(panel.locator("select").first().locator("option")).toHaveCount(1); // Germany stays the primary country
   const comparison = panel.locator("[data-country-comparison]");
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   await expect(comparison).toBeVisible();
   await expect(comparison.locator("[data-comparison-caveat]")).toBeVisible();
   await expect(comparison.locator("[data-country-lists='czechia']")).toContainText("ANO 2011");
@@ -116,6 +117,7 @@ for (const locale of ["zh-CN", "en"] as const) test(`Czech view: real 2017–202
   await expect(compare.locator('[data-aggregate="turnout"] td')).toHaveText(["60.84", "65.43", locale === "en" ? "+4.59 pp" : "+4.59 个百分点"]);
   // Only the seven register-verified party series are offered, after the empty choice.
   await expect(panel.locator("[data-politics-history] select").first().locator("option")).toHaveCount(8);
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   await expect(panel.locator("[data-country-comparison]")).toBeVisible();
   await expect(panel.locator("[data-country-lists='germany']")).toBeVisible();
   await expect(panel).not.toContainText("Bundeswahlleiterin, Wiesbaden. Source links");
@@ -150,6 +152,7 @@ test("Poland: national results, whole coalition lists, register-verified series,
   await expect(explorer).toContainText("KOMITET WYBORCZY PRAWO I SPRAWIEDLIWOŚĆ");
   await expect(explorer).toContainText("Coalition list");
   await expect(page.locator("[data-politics-history] select").first().locator("option")).toHaveCount(6);
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   await expect(page.locator("[data-country-comparison]")).toBeVisible();
   await expect(page.locator("[data-continuity-entity]")).toHaveCount(5);
   const po = page.locator('[data-continuity-entity="Platforma Obywatelska RP"]');
@@ -167,6 +170,7 @@ test("Slovakia: 2023 list results, stated kinds only, and comparison with three 
   const explorer = page.locator("[data-politics-explorer]");
   await expect(explorer).toContainText("SMER - sociálna demokracia");
   await expect(explorer).toContainText("Coalition list");
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   await expect(page.locator("[data-country-comparison]")).toBeVisible();
   for (const slug of ["germany", "czechia", "poland", "serbia"]) await expect(page.locator(`[data-politics-country-view="${slug}"]`)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
