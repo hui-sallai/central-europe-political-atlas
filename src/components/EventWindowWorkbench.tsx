@@ -1,6 +1,7 @@
 "use client";
 import type { EventMechanismRecord } from "@/lib/eventMechanismResearch";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
+import { MethodResultDownload } from "./MethodResultDownload";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { englishText } from "@/i18n/reviewedText";
 import { eventPresentation } from "@/lib/eventPresentation";
@@ -30,7 +31,7 @@ type RuntimeRow = [string, string, string, string, number | null, string, string
 
 const outcomeLabels: Record<string, string> = {
   hicp_monthly_index: "HICP 月度指数",
-  hicp_annual_rate: "HICP 年通胀率",
+  hicp_annual_rate: "HICP 月度同比通胀率",
   unemployment_rate_monthly: "月度失业率（季调）",
   industrial_production_index: "工业生产指数（季调日历调整）",
   "policy_rate:level": "政策利率水平",
@@ -91,6 +92,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
 }) {
   const locale = useLocale();
   const en = locale === "en";
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [series, setSeries] = useState<HighFrequencyPoint[]>([]);
   const [sources, setSources] = useState<Record<string, string>>({});
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
@@ -147,7 +149,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
       })
       .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setLoadState("error"); });
     return () => controller.abort();
-  }, [countries]);
+  }, [countries, loadAttempt]);
 
   // Latest month with any published monthly observation for the selected country.
   const latestCountryPeriod = useMemo(() => series.reduce((latest, point) => point.country === country && point.value !== null && point.period > latest ? point.period : latest, ""), [series, country]);
@@ -204,6 +206,9 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
   const pointY = (value: number) => plotBottom - ((value - chartMin) / chartRange) * (plotBottom - plotTop);
   const axisValue = (value: number) => value.toLocaleString("zh-CN", { maximumFractionDigits: 1 });
   const segments = result ? buildLineSegments(result.points) : [];
+  const displayUnit = result?.unit === "RCH_A" ? (en ? "% year on year (RCH_A)" : "同比 %（RCH_A）")
+    : result?.unit === "I15" ? (en ? "index, 2015 = 100 (I15)" : "指数，2015 = 100（I15）")
+    : (en && result?.unit ? englishText(result.unit) : result?.unit);
   const resultPeriods = new Set(result?.points.map((point) => point.period) ?? []);
   const resultSeries = series.filter((item) => item.country === country && item.indicator === outcome && resultPeriods.has(item.period));
   const policyRegimes = new Set(resultSeries.map((item) => item.policy_regime_id).filter(Boolean));
@@ -244,6 +249,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
         <button type="button" className="mt-5 rounded-lg cta-dark px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50" onClick={() => run()} disabled={!selectedEvent || !outcome || loadState !== "ready"}>
           {loadState === "loading" ? "正在加载高频数据…" : loadState === "error" ? "高频数据不可用" : "运行事件窗口分析"}
         </button>
+      {loadState === "error" && <button type="button" className="my-2 underline" onClick={() => { setLoadState("loading"); setLoadAttempt(n => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button>}
         {loadState === "error" ? <p className="mt-4 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">无法运行事件窗口分析：高频月度数据未能加载。请稍后重试，或在研究数据包中查看原始序列。</p> : null}
       </section>
 
@@ -323,7 +329,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
                   ))}
                   <line x1={pointX(result.window.pre_months)} y1={plotTop} x2={pointX(result.window.pre_months)} y2={plotBottom} stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="4 3" />
                   <text x={pointX(result.window.pre_months)} y={14} textAnchor="middle" fontSize="10" fill="var(--accent)">{en ? `Event month ${result.event_period} (event date ${result.event_date})` : `事件月 ${result.event_period}（事件日期 ${result.event_date}）`}</text>
-                  {result.unit ? <text x={4} y={14} fontSize="9" fill="var(--muted)" data-chart-unit>{en ? `Unit: ${englishText(result.unit)}` : `单位：${result.unit}`}</text> : null}
+                  {result.unit ? <text x={4} y={14} fontSize="9" fill="var(--muted)" data-chart-unit>{en ? `Unit: ${displayUnit}` : `单位：${displayUnit}`}</text> : null}
                   {result.pre_period_mean !== null ? <line x1={plotLeft} y1={pointY(result.pre_period_mean)} x2={pointX(result.window.pre_months)} y2={pointY(result.pre_period_mean)} stroke="var(--muted)" strokeWidth="1" strokeDasharray="2 3" /> : null}
                   {result.post_period_mean !== null ? <line x1={pointX(result.window.pre_months)} y1={pointY(result.post_period_mean)} x2={plotRight} y2={pointY(result.post_period_mean)} stroke="var(--muted)" strokeWidth="1" strokeDasharray="2 3" /> : null}
                   {result.points.filter((_, index) => index % Math.ceil(result.points.length / 8) === 0).map((point) => (
@@ -360,8 +366,9 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
                   </div>
                 ))}
               </dl>
+              <MethodResultDownload filename={`event-window-${result.event_id}-${result.outcome.replaceAll(":", "-")}.json`} result={result} />
               <p className="mt-3 text-xs text-[var(--muted)]" data-window-source>{en ? `Observation period: ${result.points[0]?.period} to ${result.points.at(-1)?.period} · Source: ${sources[result.outcome] ?? "see the macro-driver dictionary in the research data package"}` : `观测期：${result.points[0]?.period} 至 ${result.points.at(-1)?.period} · 来源：${sources[result.outcome] ?? "见研究数据包中的宏观驱动字典"}`}</p>
-              <p className="mt-3 text-xs text-[var(--muted)]">缺失月份：{result.missing_periods.length ? result.missing_periods.join("、") : "无"} · 单位：{result.unit ?? "—"} · 事件月不计入事件后均值与事件后观测数。</p>
+              <p className="mt-3 text-xs text-[var(--muted)]">缺失月份：{result.missing_periods.length ? result.missing_periods.join("、") : "无"} · 单位：{displayUnit ?? "—"} · 事件月不计入事件后均值与事件后观测数。</p>
               <p className="mt-5 text-sm leading-7 text-[var(--muted)]">{result.interpretation_boundary}</p>
               <details className="advanced-disclosure mt-4"><summary>数据溯源（{result.data_trace.length} 条月度观测）</summary><p className="mt-3 break-words font-mono text-[10px] leading-5 text-[var(--muted)]">{result.data_trace.join(" · ")}</p></details>
             </>

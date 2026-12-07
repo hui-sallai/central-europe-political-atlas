@@ -35,6 +35,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
   const format = (value: number) => Number.isFinite(value) ? localeNumber(value, locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : "—";
   const label = (id: string) => locale === "en" ? englishText(panelIndicatorLabels[id] ?? id) : panelIndicatorLabels[id] ?? id;
   const panelCountries = countries.map((country) => country.slug);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [panelObservations, setPanelObservations] = useState<PanelRuntimeObservation[]>([]);
   const [dataLoadState, setDataLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [outcome, setOutcome] = useState("real_gdp_growth");
@@ -58,7 +59,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
       })
       .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setDataLoadState("error"); });
     return () => controller.abort();
-  }, []);
+  }, [loadAttempt]);
 
   function toggleVariable(indicator: string) {
     setVariables((current) => current.includes(indicator) ? current.filter((item) => item !== indicator) : [...current, indicator]);
@@ -100,6 +101,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
         </div>
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">解释变量</legend><div className="mt-2 flex flex-wrap gap-2">{panelRunnableIndicators.filter((indicator) => indicator !== outcome).map((indicator) => <label key={indicator} className="rounded border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={variables.includes(indicator)} onChange={() => toggleVariable(indicator)} />{panelIndicatorLabels[indicator] ?? indicator}</label>)}</div></fieldset>
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">纳入国家（按国家聚类标准误至少需要 8 个国家）</legend><div className="mt-2 flex flex-wrap gap-2">{panelCountries.map((slug) => <label key={slug} className="rounded border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={selectedCountries.includes(slug)} onChange={() => toggleCountry(slug)} />{countries.find((country) => country.slug === slug)?.name_zh ?? slug}</label>)}</div></fieldset>
+      {dataLoadState === "error" && <button type="button" className="my-2 underline" onClick={() => { setDataLoadState("loading"); setLoadAttempt(n => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button>}
         <button type="button" onClick={run} disabled={dataLoadState !== "ready"} className="mt-5 rounded-lg cta-dark px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50">{dataLoadState === "loading" ? "正在加载面板数据…" : dataLoadState === "error" ? "面板数据不可用" : "运行面板模型"}</button>
         <p className="mt-4 text-sm"><a className="underline" href="?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=production">{locale === "en" ? "Explore annual production and energy panels" : "探索生产结构与能源的年度面板"}</a></p>
         {error ? <p className="mt-4 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">未运行：{error}</p> : null}

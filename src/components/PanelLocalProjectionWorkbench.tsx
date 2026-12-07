@@ -1,6 +1,8 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useState } from "react";
+import { MethodResultDownload } from "./MethodResultDownload";
+import { usePublishedResultFilters } from "./usePublishedResultFilters";
 import data from "@/data/panel-local-projections/panel_lp_results.json";
 import readiness from "@/data/panel-local-projections/panel_lp_readiness_registry.json";
 import { PanelCompositionDiagnostics } from "./PanelCompositionDiagnostics";
@@ -16,16 +18,17 @@ const colors = { euro: "#2563eb", non_euro: "#c2410c", difference: "#7c3aed" };
 const dashes = { euro: undefined, non_euro: "8 4", difference: undefined };
 const outcomes: Record<string,string> = { hicp_price_level: "HICP 价格水平", industrial_production: "工业生产", unemployment: "失业率", long_term_yield: "长期国债收益率" };
 export function PanelLocalProjectionWorkbench() {
-  const [selected,setSelected] = useState("hicp_price_level");
-  const [shock,setShock] = useState("MP");
-  const [confidence,setConfidence] = useState<90|95>(95);
-  const [difference,setDifference] = useState(false);
+  const {params, update} = usePublishedResultFilters();
+  const selected = params.get("outcome") ?? "hicp_price_level";
+  const shock = params.get("component") === "CBI" ? "CBI" : "MP";
+  const confidence = params.get("confidence") === "90" ? 90 : 95;
+  const difference = params.get("view") === "difference";
   const [advanced,setAdvanced] = useState(false);
-  const [showModel,setShowModel] = useState(false);
+  const showModel = params.get("overlay") === "1";
   const model = data.records.find(r => r.outcome_id === selected);
   const gate = readiness.records.find(r => r.outcome_id === selected);
   // Protect direct mounting as well as the canonical route.
-  if (!gate?.publication_ready || !model) return <LocalizedContent>{<section className="mt-6 border p-6"><h2>Panel Local Projections 尚未发布</h2><p>离线数值验证通过不等于发布批准；完成全部发布门禁前不展示正式结果。</p></section>}</LocalizedContent>;
+  if (!gate?.publication_ready || !model) return <LocalizedContent>{<section className="mt-6 border p-6"><h2>Panel Local Projections 尚未发布</h2><p>离线数值验证通过不等于发布批准；完成全部发布门禁前不展示正式结果。</p><button className="underline" onClick={() => update({outcome: "hicp_price_level"})}>HICP</button></section>}</LocalizedContent>;
   const rows = model.records.filter(r => r.shock === shock);
   const compositionSummary = composition.records.find(r => r.outcome === selected && r.shock === shock);
   const specificationSummary = specification.records.find(r => r.outcome === selected && r.shock === shock);
@@ -39,11 +42,11 @@ export function PanelLocalProjectionWorkbench() {
   return <LocalizedContent>{<section className="mt-6 border-t border-[var(--line)] pt-6">
     <h2 className="text-2xl font-semibold">共同 ECB 冲击：固定两组动态响应</h2>
     <div className="mt-5 flex flex-wrap gap-5">
-      <label>结果变量<select className="ml-2 border p-2" value={selected} onChange={e => setSelected(e.target.value)}>{Object.entries(outcomes).map(([id,label]) => <option value={id} key={id}>{label}</option>)}</select></label>
-      <label>共同冲击<select className="ml-2 border p-2" value={shock} onChange={e => setShock(e.target.value)}><option value="MP">MP：纯紧缩 +25bp</option><option value="CBI">CBI：正向信息分量 +0.25</option></select></label>
-      <label>点态置信水平<select className="ml-2 border p-2" value={confidence} onChange={e => setConfidence(Number(e.target.value) as 90|95)}><option value="90">90%</option><option value="95">95%</option></select></label>
+      <label>结果变量<select className="ml-2 border p-2" value={selected} onChange={e => update({outcome: e.target.value})}>{Object.entries(outcomes).map(([id,label]) => <option value={id} key={id}>{label}</option>)}</select></label>
+      <label>共同冲击<select className="ml-2 border p-2" value={shock} onChange={e => update({component: e.target.value})}><option value="MP">MP：纯紧缩 +25bp</option><option value="CBI">CBI：正向信息分量 +0.25</option></select></label>
+      <label>点态置信水平<select className="ml-2 border p-2" value={confidence} onChange={e => update({confidence: e.target.value})}><option value="90">90%</option><option value="95">95%</option></select></label>
     </div>
-    <div role="group" aria-label="响应图视图" className="mt-5 flex flex-wrap gap-3">{[false,true].map(value => <button type="button" key={String(value)} aria-pressed={difference === value} onClick={() => setDifference(value)} className={`border px-4 py-2 ${difference === value ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--line)]"}`}>{value ? "组间差异" : "两组响应"}</button>)}<button type="button" aria-pressed={showModel} onClick={() => setShowModel(!showModel)} className={`border px-4 py-2 ${showModel ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--line)]"}`}>叠加拟合模型路径（描述性）</button></div>
+    <div role="group" aria-label="响应图视图" className="mt-5 flex flex-wrap gap-3">{[false,true].map(value => <button type="button" key={String(value)} aria-pressed={difference === value} onClick={() => update({view: value ? "difference" : "groups"})} className={`border px-4 py-2 ${difference === value ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--line)]"}`}>{value ? "组间差异" : "两组响应"}</button>)}<button type="button" aria-pressed={showModel} onClick={() => update({overlay: showModel ? "0" : "1"})} className={`border px-4 py-2 ${showModel ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]" : "border-[var(--line)]"}`}>叠加拟合模型路径（描述性）</button></div>
     <div className="mt-5"><ResearchTimeSeriesChart
       title={`${difference ? "组间响应差异" : "固定两组响应"}：${confidence}% 点态区间`}
       series={[
@@ -76,6 +79,13 @@ export function PanelLocalProjectionWorkbench() {
       <h3 className="font-semibold">整条路径推断：研究结论</h3>
       <p>图中区间均为逐期（点态）区间，不能合起来当作整条反应路径（0–24 个月）的置信带。我们检验了构造联合置信带的方法：按现有标准误，高斯联合临界值约为 {joint.frozen_gaussian_joint_critical_range[0].toFixed(2)}–{joint.frozen_gaussian_joint_critical_range[1].toFixed(2)}，而在拟合模型下模拟所需的临界值约为 {joint.bootstrap_required_joint_critical_range[0].toFixed(2)}–{joint.bootstrap_required_joint_critical_range[1].toFixed(2)}；改进后的 bootstrap 联合带在模拟中的实际覆盖约 {(100*joint.best_bootstrap_joint_coverage).toFixed(1)}%（90% 区间 {(100*joint.best_bootstrap_joint_coverage_90ci[0]).toFixed(1)}–{(100*joint.best_bootstrap_joint_coverage_90ci[1]).toFixed(1)}%），低于名义 95%。因此本页不提供联合置信带，也不提供整条路径的显著性检验。</p>
     </aside>
+    <MethodResultDownload filename={`panel-lp-${selected}-${shock}.json`} result={{
+      outcome: selected, shock, response_unit: model.response_unit, confidence, interval: "pointwise",
+      series, rows: rows.map(row => ({horizon: row.horizon, responses: Object.fromEntries(series.map(id => [id, {
+        estimate: row[`${id}_estimate`], interval: row[`${id}_ci${confidence}`],
+      }])), effective_months: row.effective_time_clusters, panel_rows: row.panel_rows, sample_start: row.sample_start, sample_end: row.sample_end})),
+      fitted_overlay: showModel ? modelRows : null,
+    }}/>
     <details className="mt-5"><summary>逐期数值与样本诊断</summary><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="数据表（可横向滚动）"><table className="research-data-table w-full text-left text-sm"><thead><tr>{["月数","欧元组","非欧元组","差异","差异 p 值","有效月份","行数","滞后数","样本"].map(v => <th className="p-2" key={v}>{v}</th>)}</tr></thead><tbody>{rows.map(r => <tr key={r.horizon}><td className="p-2">{r.horizon}</td><td>{r.euro_estimate.toFixed(3)}</td><td>{r.non_euro_estimate.toFixed(3)}</td><td>{r.difference_estimate.toFixed(3)}</td><td>{r.difference_p_value.toFixed(4)}</td><td>{r.effective_time_clusters}</td><td>{r.panel_rows}</td><td>{r.p_h}</td><td className="whitespace-nowrap">{r.sample_start}–{r.sample_end}</td></tr>)}</tbody></table></div></details>
     <button type="button" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)} className="mt-5 border px-4 py-3">{advanced ? "收起" : "展开"}组成与规格敏感性</button>
     {advanced && <PanelCompositionDiagnostics outcome={selected} shock={shock} unit={unit}/>}

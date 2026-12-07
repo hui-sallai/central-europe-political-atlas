@@ -11,6 +11,18 @@ import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
 
 const FREQUENCY_ZH: Record<string, string> = { annual: "年度", quarterly: "季度", monthly: "月度", daily: "日度", event: "事件" };
 
+const workbenchActions: Record<string, [string, string]> = {
+  composite_indicators: ["按所选国家和年份计算固定规则分数。可用的情景按输入假设重算。", "Calculate a fixed-rule score for a country and year. Available scenarios recalculate the score under your assumption."],
+  panel_econometrics: ["按所选国家、年份和解释变量重新估计年度面板系数。", "Re-estimate annual panel coefficients for the selected countries, years and explanatory variables."],
+  reduced_form_var: ["用所选月度数据估计 VAR 系数。能否出数取决于样本和平稳性检验。", "Estimate VAR coefficients from the selected monthly series, subject to sample and stationarity checks."],
+  local_projections: ["切换国家、指标和冲击分量，查看已发布的逐月响应及区间。", "Select a country, outcome and shock component to view published monthly responses and intervals."],
+  panel_local_projections: ["选择指标与冲击分量，查看已发布的两组响应、组间差值及逐期区间。", "Choose an outcome and shock component to view published group responses, differences and pointwise intervals."],
+  monetary_policy_identification: ["按月份查看已发布的货币政策冲击或央行信息冲击。", "View the published monetary policy or central bank information shock for a month."],
+  network_dependency: ["按国家、年份和进出口方向查看已发布的贸易份额与集中度，并计算所选差值。", "View published trade shares and concentration by country, year and trade flow, and compare their differences."],
+  event_window_analysis: ["选择事件和月度序列，计算事件前后的观测均值与差值。", "Choose an event and monthly series to calculate observed averages and changes around the event."],
+  macro_driver_explorer: ["按国家或地区与变换口径查看已发布的月度观测。", "View published monthly observations by country or area and transformation."],
+};
+
 export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSkillRuntimeManifest }) {
   const locale = useLocale();
   const skill = locale === "en" ? englishAnalysisSkill(canonicalSkill) : canonicalSkill;
@@ -25,7 +37,7 @@ export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSk
   return <LocalizedContent><article className="editorial-panel mt-6 p-5" id={skill.skill_id}>
     {skill.state!=="active" ? <p className="editorial-kicker">{en?'Research method':'研究方法'} · {methodStateLabels[skill.state]}</p> : null}
     <h2 className={skill.state!=="active" ? "mt-3 text-2xl font-semibold" : "text-2xl font-semibold"}>{skill.name}</h2>
-    <p className="mt-3 text-sm leading-7">{skill.description}</p>
+    <p className="mt-3 text-sm leading-7">{workbenchActions[skill.skill_id]?.[en ? 1 : 0] ?? skill.description}</p>
     <div className="mt-3"><NotebookCollect create={() => ({ type: "method", title: canonicalSkill.name, labels: { "zh-CN": canonicalSkill.name, en: englishAnalysisSkill(canonicalSkill).name }, url: `${PLATFORM_BASE_URL.replace(/\/$/, "")}${en ? "/en" : ""}/models/?tab=run&skill=${canonicalSkill.skill_id}`, canonical_ids: [canonicalSkill.skill_id], countries: [], periods: [], sources: [], layer: "method_registry", comparability: "methodological_reference_not_a_result", warnings: notebookWarnings["zh-CN"], warning_labels: notebookWarnings, metadata: { state: canonicalSkill.state, purpose: skill.description, supported_data: skill.required_data, readiness: canonicalSkill.gate ?? canonicalSkill.readiness_reference ?? "", reference: canonicalSkill.citation } })} /></div>
     {skill.state!=="active" ? <p role="status" className="mt-3 text-sm">{en?"This method is not available for calculation. Registration does not constitute publication approval.":"此方法当前不提供计算；登记不代表通过发布准入。"}</p> : null}
     {skill.skill_id==='reduced_form_var'?<p role="note" className="mt-3 text-sm">{en?'Coefficient estimation remains separate from publication: formal dynamic responses and IRFs are blocked.':'系数估计与结果发布分开：正式动态响应与 IRF 仍禁止发布。'}</p>:null}

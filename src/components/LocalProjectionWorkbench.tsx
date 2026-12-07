@@ -3,7 +3,7 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 import { ResearchTimeSeriesChart } from "@/components/ResearchTimeSeriesChart";
-import { useState } from "react";
+import { usePublishedResultFilters } from "./usePublishedResultFilters";
 import results from "@/data/local-projections/lp_results.json";
 import lagSensitivity from "@/data/local-projections/lp_lag_sensitivity_results.json";
 import controlSensitivity from "@/data/local-projections/lp_control_sensitivity_results.json";
@@ -18,7 +18,7 @@ type Uncertainty = "pointwise" | "simultaneous";
 type HorizonRow = (typeof results.records)[number]["horizons"][number];
 
 const countryNames: Record<string, string> = {
-  austria: "奥地利 / Austria", germany: "德国 / Germany", slovakia: "斯洛伐克 / Slovakia", slovenia: "斯洛文尼亚 / Slovenia",
+  croatia: "克罗地亚 / Croatia", austria: "奥地利 / Austria", germany: "德国 / Germany", slovakia: "斯洛伐克 / Slovakia", slovenia: "斯洛文尼亚 / Slovenia",
   czechia: "捷克 / Czechia", hungary: "匈牙利 / Hungary", poland: "波兰 / Poland", romania: "罗马尼亚 / Romania", serbia: "塞尔维亚 / Serbia",
 };
 const outcomeNames: Record<string, string> = {
@@ -49,16 +49,30 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
   // English pages show the English name once; Chinese pages keep the bilingual label.
   const countryLabel = (id: string) => locale === "en" ? countryNames[id]?.split(" / ")[1] ?? id : countryNames[id] ?? id;
   const active = results.records;
-  const countries = [...new Set(active.map((row) => row.country))];
-  const [country, setCountry] = useState(initialCountry && countries.includes(initialCountry) ? initialCountry : countries.includes("poland") ? "poland" : countries[0]);
-  const availableOutcomes = active.filter((row) => row.country === country).map((row) => row.outcome_id);
-  const [outcome, setOutcome] = useState("hicp_price_level");
-  const [component, setComponent] = useState<ShockComponent>("mp");
-  const [confidence, setConfidence] = useState<Confidence>("95");
-  const [uncertainty, setUncertainty] = useState<Uncertainty>("pointwise");
-  const [chartHorizon, setChartHorizon] = useState(24);
-  const validOutcome = availableOutcomes.includes(outcome) ? outcome : availableOutcomes[0];
-  const model = active.find((row) => row.country === country && row.outcome_id === validOutcome)!;
+  const {params, update} = usePublishedResultFilters();
+  const country = params.get("country") ?? initialCountry ?? "poland";
+  const availableOutcomes = active.filter(row => row.country === country).map(row => row.outcome_id);
+  const validOutcome = params.get("outcome") ?? availableOutcomes[0];
+  const component: ShockComponent = params.get("component") === "cbi" ? "cbi" : "mp";
+  const uncertainty: Uncertainty = params.get("uncertainty") === "simultaneous" ? "simultaneous" : "pointwise";
+  const confidence: Confidence = uncertainty === "pointwise" && params.get("confidence") === "90" ? "90" : "95";
+  const model = active.find(row => row.country === country && row.outcome_id === validOutcome);
+  const countryPicker = <label className="text-xs font-semibold text-[var(--muted)]">{locale === "en" ? "Country" : "国家"}
+    <select className="field-control mt-2" value={country} onChange={event => {
+      const next = event.target.value;
+      const outcomes = active.filter(row => row.country === next).map(row => row.outcome_id);
+      update({country: next, outcome: outcomes.includes(validOutcome) ? validOutcome : outcomes[0] ?? ""});
+    }}>
+      {Array.from(new Set([country, ...Object.keys(countryNames)])).map(id => <option key={id} value={id}>{countryLabel(id)}</option>)}
+    </select>
+  </label>;
+  if (!model) return <section className="editorial-panel p-5">{countryPicker}
+    <p role="status" className="mt-4">{locale === "en" ? "No published local projection for this country and outcome. Select a country with a published result." : "该国家与指标组合尚无已发布的局部投影。请选择有已发布结果的国家。"}</p>
+    {availableOutcomes.length > 0 && <button className="mt-2 underline" onClick={() => update({outcome: availableOutcomes[0]})}>{locale === "en" ? "View an available outcome" : "查看可用指标"}</button>}
+  </section>;
+  const horizons = [6, 12, 18, 24].filter(h => h <= model.maximum_horizon);
+  const requestedHorizon = Number(params.get("horizon"));
+  const chartHorizon = horizons.includes(requestedHorizon) ? requestedHorizon : model.maximum_horizon;
   const lagRobustness = lagSensitivity.records.find((row) => row.model_id === model.model_id)!;
   const controlRobustness = controlSensitivity.records.find((row) => row.model_id === model.model_id)!;
   const influence = influenceDiagnostics.records.find((row) => row.model_id === model.model_id)!;
@@ -72,17 +86,16 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
 
   return <LocalizedContent>{(
     <section className="editorial-panel p-5">
-      {initialCountry && !countries.includes(initialCountry) ? <p role="status" className="mb-4 text-sm">所选国家暂无通过准入的 LP 输出，已展示一个可用国家。</p> : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><h2 className="mt-2 text-2xl font-semibold">本地投影：ECB 冲击与跨境传导</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-[var(--muted)]">单国、单结果的联合 MP/CBI lag-augmented Local Projection。默认区间是逐 horizon 点态不确定性；95% sup-t 联合带用于整条显示路径的联合覆盖。h=0 是同一日历月反应，不是瞬时反应。</p></div>
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-        <label className="text-xs font-semibold text-[var(--muted)]">国家<select className="field-control mt-2" value={country} onChange={(event) => { const next = event.target.value; setCountry(next); const first = active.find((row) => row.country === next)?.outcome_id; if (first && !active.some((row) => row.country === next && row.outcome_id === outcome)) setOutcome(first); }}>{countries.map((item) => <option key={item} value={item}>{countryLabel(item)}</option>)}</select></label>
-        <label className="text-xs font-semibold text-[var(--muted)]">结果变量<select className="field-control mt-2" value={validOutcome} onChange={(event) => setOutcome(event.target.value)}>{availableOutcomes.map((item) => <option key={item} value={item}>{outcomeNames[item] ?? item}</option>)}</select></label>
-        <label className="text-xs font-semibold text-[var(--muted)]">冲击分量<select className="field-control mt-2" value={component} onChange={(event) => setComponent(event.target.value as ShockComponent)}><option value="mp">纯货币政策 MP（0.25 归一化）</option><option value="cbi">央行信息 CBI（0.25 归一化）</option></select></label>
-        <label className="text-xs font-semibold text-[var(--muted)]">不确定性类型<select className="field-control mt-2" value={uncertainty} onChange={(event) => { const value = event.target.value as Uncertainty; setUncertainty(value); if (value === "simultaneous") setConfidence("95"); }}><option value="pointwise">Pointwise uncertainty</option><option value="simultaneous">Simultaneous path uncertainty</option></select></label>
-        <label className="text-xs font-semibold text-[var(--muted)]">置信水平<select className="field-control mt-2" value={confidence} disabled={uncertainty === "simultaneous"} onChange={(event) => setConfidence(event.target.value as Confidence)}><option value="95">95%</option><option value="90">90%</option></select></label>
-        <label className="text-xs font-semibold text-[var(--muted)]">图表 horizon<select className="field-control mt-2" value={chartHorizon} onChange={(event) => setChartHorizon(Number(event.target.value))}>{[6, 12, 18, 24].filter((h) => h <= model.maximum_horizon).map((h) => <option key={h} value={h}>h=0…{h}</option>)}</select></label>
+        {countryPicker}
+        <label className="text-xs font-semibold text-[var(--muted)]">结果变量<select className="field-control mt-2" value={validOutcome} onChange={(event) => update({outcome: event.target.value})}>{availableOutcomes.map((item) => <option key={item} value={item}>{outcomeNames[item] ?? item}</option>)}</select></label>
+        <label className="text-xs font-semibold text-[var(--muted)]">冲击分量<select className="field-control mt-2" value={component} onChange={(event) => update({component: event.target.value})}><option value="mp">纯货币政策 MP（0.25 归一化）</option><option value="cbi">央行信息 CBI（0.25 归一化）</option></select></label>
+        <label className="text-xs font-semibold text-[var(--muted)]">不确定性类型<select className="field-control mt-2" value={uncertainty} onChange={(event) => update({uncertainty: event.target.value, confidence: event.target.value === "simultaneous" ? "95" : confidence})}><option value="pointwise">Pointwise uncertainty</option><option value="simultaneous">Simultaneous path uncertainty</option></select></label>
+        <label className="text-xs font-semibold text-[var(--muted)]">置信水平<select className="field-control mt-2" value={confidence} disabled={uncertainty === "simultaneous"} onChange={(event) => update({confidence: event.target.value})}><option value="95">95%</option><option value="90">90%</option></select></label>
+        <label className="text-xs font-semibold text-[var(--muted)]">图表 horizon<select className="field-control mt-2" value={chartHorizon} onChange={(event) => update({horizon: event.target.value})}>{horizons.map((h) => <option key={h} value={h}>h=0…{h}</option>)}</select></label>
       </div>
       <div className="mt-6">
         <ResearchTimeSeriesChart

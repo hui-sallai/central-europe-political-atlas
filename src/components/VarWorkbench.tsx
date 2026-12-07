@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { isValidMonthPeriod, maximumAllowedVarLag, runReducedFormVar, type VarRunOutcome, type VarSpecification } from "@/lib/varEngine";
 import { applyTransformation, TIME_SERIES_TRANSFORMATION_REGISTRY, transformationLabels, transformationSpec } from "@/lib/timeSeriesTransforms";
 import type { HighFrequencyPoint } from "@/lib/eventWindowEngine";
+import { BASELINE_VAR_PROFILE, VAR_SPECIFICATION_PROFILES } from "@/lib/varSpecifications";
 import type { InformationCriterion, TransformationId, VarCountryReadiness, VarDeterministicTerms, VarIrfHorizon, VarReadinessPayload, VarSpecificationKind } from "@/types/MacroDynamics";
 import type { Country } from "@/types/Country";
 import { actionLabels, varLabels } from "@/lib/uiLabels";
@@ -26,11 +27,13 @@ const profileNames: Record<string, string> = { baseline_monthly_macro_v1: "正�
 
 type RuntimeRow = [string, string, string, string, number | null, string, string, HighFrequencyPoint["value_semantics"], string, string, string, string];
 
+type RegisteredInputs = {country: string; id: string; windowEnd: string; rows: [string, string, string, number | null][]};
+
 type ResultTab = keyof typeof varLabels.resultTabs;
 
 const indicatorLabels: Record<string, string> = {
   hicp_monthly_index: "HICP 月度指数",
-  hicp_annual_rate: "HICP 年通胀率",
+  hicp_annual_rate: "HICP 月度同比通胀率",
   unemployment_rate_monthly: "月度失业率（季调）",
   industrial_production_index: "工业生产指数（季调日历调整）",
 };
@@ -58,6 +61,8 @@ function downloadJson(value: unknown, fileName: string) {
 
 export function VarWorkbench({ countries, initialCountry }: { countries: Country[]; initialCountry?: string }) {
   const locale = useLocale();
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [registeredInputs, setRegisteredInputs] = useState<RegisteredInputs[]>([]);
   const [series, setSeries] = useState<HighFrequencyPoint[]>([]);
   const [baselineReadiness, setBaselineReadiness] = useState<VarCountryReadiness[]>([]);
   const [baselineV2Readiness, setBaselineV2Readiness] = useState<VarCountryReadiness[]>([]);
@@ -72,7 +77,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
   const [startPeriod, setStartPeriod] = useState("2015-01");
   const [endPeriod, setEndPeriod] = useState("2026-06");
   const [criterion, setCriterion] = useState<InformationCriterion>("bic");
-  const [maxLag, setMaxLag] = useState(6);
+  const [maxLag, setMaxLag] = useState(BASELINE_VAR_PROFILE.lag_policy.max_lag);
   const [outcome, setOutcome] = useState<VarRunOutcome | null>(null);
   const [tab, setTab] = useState<ResultTab>("results");
   const [shockIndex, setShockIndex] = useState(0);
@@ -88,39 +93,40 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
     Promise.all([
       fetch(`${basePath}/research-data/high_frequency_runtime.json`, { signal: controller.signal }).then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); }),
       fetch(`${basePath}/research-data/var_country_readiness.json`, { signal: controller.signal }).then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); }),
+      fetch(`${basePath}/var-registered-inputs.json`, {signal: controller.signal}).then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json(); }),
     ])
-      .then(([runtime, readinessPayload]: [{ records: RuntimeRow[] }, VarReadinessPayload]) => {
+      .then(([runtime, readinessPayload, inputs]: [{ records: RuntimeRow[] }, VarReadinessPayload, RegisteredInputs[]]) => {
         const loadedSeries = runtime.records.map((row) => ({ observation_id: row[0], country: row[1], period: row[2], indicator: row[3], value: row[4], transformation: row[5], unit: row[6], value_semantics: row[7] ?? undefined }));
         setSeries(loadedSeries);
+        setRegisteredInputs(inputs);
         setBaselineReadiness(readinessPayload.baseline_profile_readiness.records);
         setBaselineV2Readiness(readinessPayload.baseline_v2_profile_readiness.records);
         setExploratoryReadiness(readinessPayload.exploratory_profile_readiness.records);
         const startCountry = initialCountry ?? "poland";
         const opening = defaultProfile(startCountry, readinessPayload.baseline_profile_readiness.records, readinessPayload.baseline_v2_profile_readiness.records, readinessPayload.exploratory_profile_readiness.records);
-        if (opening.record?.variables.length) setSelected(opening.record.variables);
-        setSpecificationKind(opening.kind);
-        setProfileId(opening.id);
-        setDeterministicTerms(opening.deterministic);
-        const latestStartPeriod = loadedSeries.filter((point) => point.country === startCountry && point.value !== null).map((point) => point.period).sort().at(-1);
-        if (latestStartPeriod) setEndPeriod(latestStartPeriod);
+        loadProfile(opening.record, opening.kind, opening.id, opening.deterministic, inputs);
         setLoadState("ready");
       })
       .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setLoadState("error"); });
     return () => controller.abort();
-  }, [initialCountry]);
+  }, [initialCountry, loadAttempt]);
 
   const countryBaseline = baselineReadiness.find((entry) => entry.country === country) ?? null;
   const countryBaselineV2 = baselineV2Readiness.find((entry) => entry.country === country) ?? null;
   const countryExploratory = exploratoryReadiness.find((entry) => entry.country === country) ?? null;
+  const registered = registeredInputs.find(p => p.country === country && p.id === profileId);
   const seriesByIndicator = useMemo(() => {
     const map = new Map<string, HighFrequencyPoint[]>();
-    for (const point of series) {
+    const observations = profileId === null ? series : registered?.rows.map(([observation_id, indicator, period, value]) => ({
+      observation_id, country, indicator, period, value,
+    })) ?? [];
+    for (const point of observations) {
       const list = map.get(point.indicator) ?? [];
       list.push(point);
       map.set(point.indicator, list);
     }
     return map;
-  }, [series]);
+  }, [series, profileId, registered, country]);
 
   const preflight = useMemo(() => {
     const validPeriod = isValidMonthPeriod(startPeriod) && isValidMonthPeriod(endPeriod) && startPeriod <= endPeriod;
@@ -186,16 +192,17 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
     setCountry(nextCountry);
     setOutcome(null);
     const opening = defaultProfile(nextCountry, baselineReadiness, baselineV2Readiness, exploratoryReadiness);
-    if (opening.record?.variables.length) setSelected(opening.record.variables);
-    setSpecificationKind(opening.kind);
-    setProfileId(opening.id);
-    setDeterministicTerms(opening.deterministic);
-    const latestPeriod = series.filter((point) => point.country === nextCountry && point.value !== null).map((point) => point.period).sort().at(-1);
-    if (latestPeriod) setEndPeriod(latestPeriod);
+    loadProfile(opening.record, opening.kind, opening.id, opening.deterministic, registeredInputs);
   }
 
-  function loadProfile(record: VarCountryReadiness | null, kind: VarSpecificationKind, id: string, deterministic: VarDeterministicTerms) {
-    if (!record) return;
+  function loadProfile(record: VarCountryReadiness | undefined | null, kind: VarSpecificationKind, id: string, deterministic: VarDeterministicTerms, inputs: RegisteredInputs[]) {
+    const profile = VAR_SPECIFICATION_PROFILES.find(p => p.profile_id === id);
+    if (!record || !profile) return;
+    setStartPeriod(profile.sample_policy.start_period);
+    const vintage = inputs.find(input => input.country === record.country && input.id === id);
+    setEndPeriod(vintage?.windowEnd ?? record.end_period ?? "");
+    setCriterion(profile.lag_policy.criterion);
+    setMaxLag(profile.lag_policy.max_lag);
     setSelected(record.variables);
     setSpecificationKind(kind);
     setProfileId(id);
@@ -292,11 +299,22 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <p className="mt-2 text-xs leading-6 text-[var(--muted)]">{record.variables.map((entry) => `${indicatorLabels[entry.indicator] ?? entry.indicator} · ${transformationLabels[entry.transformation]}`).join("；")}</p>
               <p className="mt-1 text-xs text-[var(--muted)]">季节控制：{deterministic === "constant_month_dummies" ? "月度虚拟变量（11）" : "无"}</p>
               {kind === "exploratory_fallback" ? <p className="mt-1 text-xs font-semibold text-[var(--warning)]">探索性规格不能替代正式基线，也不能据此激活正式 IRF。</p> : null}
-              <button type="button" onClick={() => loadProfile(record, kind, id, deterministic)} className="mt-2 rounded border border-[var(--line)] px-3 py-1.5 text-xs font-semibold">{action}</button>
+              <button type="button" onClick={() => loadProfile(record, kind, id, deterministic, registeredInputs)} className="mt-2 rounded border border-[var(--line)] px-3 py-1.5 text-xs font-semibold">{action}</button>
             </div>
           ) : null)}
         </div>
 
+        {loadState === "ready" && <div className="mt-4 text-sm">
+          <p>{profileId === null
+            ? locale === "en" ? "This custom specification uses the current monthly observations." : "此自定义规格使用当前月度观测。"
+            : registered ? locale === "en" ? "This run reproduces the registered fit with its original observations." : "本次计算使用登记估计时的原始观测，复算登记系数。"
+            : locale === "en" ? "No registered fit is available for this country and profile." : "此国家和规格尚无通过准入的登记估计。"}</p>
+          {profileId !== null && <button type="button" className="mt-2 underline" onClick={() => {
+            markCustom();
+            const latest = series.filter(row => row.country === country && row.value !== null).map(row => row.period).sort().at(-1);
+            if (latest) setEndPeriod(latest);
+          }}>{locale === "en" ? "Use current observations in a custom specification" : "用当前观测运行自定义规格"}</button>}
+        </div>}
         <div className={`mt-4 rounded-lg border px-4 py-3 text-xs leading-6 ${preflight.valid ? "border-[var(--line)] bg-white" : "border-[var(--warning)] bg-amber-50"}`}>
           <p className="font-semibold">运行前检查 · {specificationKind === "baseline_prespecified" ? "正式 baseline" : specificationKind === "exploratory_fallback" ? "探索性规格" : "用户自定义规格"}</p>
           <p>{preflight.message} 请求最大滞后 {maxLag} 阶，实际将不超过 {preflight.maximumLag || "—"} 阶。</p>
@@ -307,6 +325,7 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
         <button type="button" onClick={run} disabled={loadState !== "ready" || !preflight.valid} className="mt-5 rounded-lg cta-dark px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50">
           {loadState === "loading" ? "正在加载高频数据…" : loadState === "error" ? "高频数据不可用" : actionLabels.runVar}
         </button>
+      {loadState === "error" && <button type="button" className="my-2 underline" onClick={() => { setLoadState("loading"); setLoadAttempt(n => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button>}
         {loadState === "error" ? <p className="mt-4 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">无法运行 VAR：高频月度数据未能加载。</p> : null}
       </section>
 

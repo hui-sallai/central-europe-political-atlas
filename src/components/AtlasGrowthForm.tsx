@@ -3,6 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { runGrowthEmployment, type GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
+import { niceTicks } from "./ResearchTimeSeriesChart";
+import { MethodResultDownload } from "./MethodResultDownload";
+import { atlasModels } from "@/lib/atlasModels/catalog";
+import { useScenarioParameters } from "./useScenarioParameters";
 import { panelGate } from "@/lib/panelData";
 import type { Country } from "@/types/Country";
 
@@ -18,16 +22,23 @@ export function AtlasGrowthForm({ records, countries }: Props) {
   const en = locale === "en";
   const rawYears = [...new Set(records.map(row => row.year))].sort((a, b) => a - b);
   const years = rawYears.filter(year => rawYears.includes(year - 1));
-  const [startYear, setStartYear] = useState(years[0]);
-  const [endYear, setEndYear] = useState(years[years.length - 1]);
+  const { query, update } = useScenarioParameters();
+  const requestedFrom = query.get("growth_from") ?? String(years[0]);
+  const requestedTo = query.get("growth_to") ?? String(years.at(-1));
+  const inPeriod = years.filter(year => year >= Number(requestedFrom) && year <= Number(requestedTo));
+  const startYear = inPeriod[0];
+  const endYear = inPeriod.at(-1);
+  const clipped = inPeriod.length > 0 && (startYear !== Number(requestedFrom) || endYear !== Number(requestedTo));
+
   const available = new Set(records.map(row => row.country));
   const options = countries.filter(country => available.has(country.slug));
   const [selection, setSelection] = useState(options.map(country => country.slug));
-  const [estimate, setEstimate] = useState<Estimate | null>(null);
+  const [submitted, setSubmitted] = useState<{ value: Estimate; from: number; to: number } | null>(null);
+  const estimate = submitted?.from === startYear && submitted?.to === endYear ? submitted?.value : undefined;
   const [error, setError] = useState("");
 
   function clearResult() {
-    setEstimate(null);
+    setSubmitted(null);
     setError("");
   }
 
@@ -38,12 +49,12 @@ export function AtlasGrowthForm({ records, countries }: Props) {
       setError(en ? `Select at least ${panelGate.minimum_countries} countries.` : `请至少选择 ${panelGate.minimum_countries} 个国家。`);
       return;
     }
-    if (!years.length || endYear - startYear + 1 < panelGate.minimum_years) {
+    if (startYear === undefined || endYear === undefined || endYear - startYear + 1 < panelGate.minimum_years) {
       setError(en ? `Choose a period of at least ${panelGate.minimum_years} years.` : `请选择至少 ${panelGate.minimum_years} 年的时期。`);
       return;
     }
     try {
-      setEstimate(runGrowthEmployment(records, { countries: selection, startYear, endYear }));
+      setSubmitted({ value: runGrowthEmployment(records, { countries: selection, startYear, endYear }), from: startYear, to: endYear });
     } catch {
       setError(en ? "An estimate is unavailable for this sample. Try more countries or a longer period." : "当前样本无法估计。可增加国家或延长时期后再试。");
     }
@@ -54,6 +65,9 @@ export function AtlasGrowthForm({ records, countries }: Props) {
 
   return (
     <div className="mt-6 max-w-3xl">
+      {(clipped || !inPeriod.length) && <p className="mb-3 text-sm" role="status">{en
+        ? `Selected period: ${requestedFrom}–${requestedTo}. ${inPeriod.length ? "Matched annual changes cover " + startYear + "–" + endYear + "." : "There are no matched annual changes in that range."}`
+        : `所选时期为 ${requestedFrom}–${requestedTo}。${inPeriod.length ? "有配对年度变化的时期为 " + startYear + "–" + endYear + "。" : "此范围没有配对的年度变化。"}`}</p>}
       <form onSubmit={submit} onChange={clearResult}>
         <details className="mb-4">
           <summary className="w-fit cursor-pointer py-2 font-semibold">
@@ -73,12 +87,14 @@ export function AtlasGrowthForm({ records, countries }: Props) {
         </details>
         <div className="flex flex-wrap items-end gap-4">
           <label>{en ? "Start year" : "起始年份"}
-            <select className="field-control mt-1 block" value={startYear} onChange={event => setStartYear(Number(event.target.value))}>
+            <select className="field-control mt-1 block" value={startYear ?? requestedFrom} onChange={event => update({ growth_from: event.target.value })}>
+              {!inPeriod.length && !years.includes(Number(requestedFrom)) && <option value={requestedFrom}>{requestedFrom} —</option>}
               {years.map(year => <option key={year} value={year}>{year}</option>)}
             </select>
           </label>
           <label>{en ? "End year" : "结束年份"}
-            <select className="field-control mt-1 block" value={endYear} onChange={event => setEndYear(Number(event.target.value))}>
+            <select className="field-control mt-1 block" value={endYear ?? requestedTo} onChange={event => update({ growth_to: event.target.value })}>
+              {!inPeriod.length && !years.includes(Number(requestedTo)) && <option value={requestedTo}>{requestedTo} —</option>}
               {years.map(year => <option key={year} value={year}>{year}</option>)}
             </select>
           </label>
@@ -106,12 +122,31 @@ export function AtlasGrowthForm({ records, countries }: Props) {
               {en ? `${estimate.diagnostics.countries} countries · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} country-years`
                 : `${estimate.diagnostics.countries} 国 · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} 个国家年度观测`}
             </p>
-            <p className="mt-3">{interpretation(estimate, en)}</p>
+            <GrowthInterval estimate={estimate} en={en} />
+            <p className="my-3">{interpretation(estimate, en)}</p>
+            <p className="text-sm">{en ? "With few country clusters, the interval is approximate. Source: World Bank, real GDP growth and unemployment." : "国家聚类数较少，区间为近似估计。来源为世界银行实际 GDP 增长率与失业率。"}</p>
+            <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
           </section>
         )}
       </div>
     </div>
   );
+}
+
+function GrowthInterval({ estimate, en }: { estimate: Estimate; en: boolean }) {
+  const { lower, upper } = estimate.confidenceInterval95;
+  const { ticks, domain: [low, high] } = niceTicks(Math.min(0, lower), Math.max(0, upper));
+  const x = (n: number) => 30 + 300 * (n - low) / (high - low || 1);
+  const label = en ? "Estimated slope and approximate 95% interval (percentage points per point of GDP growth)"
+    : "估计斜率及近似 95% 区间（GDP 增速每高一个百分点对应的失业率变化，百分点）";
+  return <figure className="my-4 max-w-md"><figcaption className="text-sm">{label}</figcaption>
+    <svg viewBox="0 0 360 70" role="img" aria-label={label} className="w-full">
+      <line x1={x(0)} x2={x(0)} y1="8" y2="39" stroke="currentColor" strokeDasharray="3 3" />
+      <line x1={x(lower)} x2={x(upper)} y1="23" y2="23" stroke="var(--accent)" strokeWidth="4" />
+      <circle cx={x(estimate.coefficient)} cy="23" r="5" fill="currentColor" />
+      {ticks.map(tick => <text key={tick} x={x(tick)} y="56" textAnchor="middle" fill="currentColor" fontSize="12">{Number(tick.toPrecision(3))}</text>)}
+    </svg>
+  </figure>;
 }
 
 function interpretation(estimate: Estimate, en: boolean) {

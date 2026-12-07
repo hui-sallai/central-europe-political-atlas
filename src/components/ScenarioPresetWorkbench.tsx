@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useScenarioParameters } from "./useScenarioParameters";
+import { ScenarioGapAction } from "./ScenarioGapAction";
+import { ScenarioResultCsv } from "./ScenarioResultCsv";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localeNumber } from "@/i18n/config";
 import { englishUnit } from "@/i18n/presentation";
@@ -11,18 +13,6 @@ import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 import type { Country } from "@/types/Country";
 import type { ModelCard, ModelOutput } from "@/types/ModelOutput";
 import type { ScenarioDefinition, ScenarioEvidenceLink, ScenarioRegionalContext } from "@/types/Scenario";
-
-const queryChanged = "atlas-scenario-parameters";
-function subscribe(listener: () => void) {
-  window.addEventListener("popstate", listener);
-  window.addEventListener(queryChanged, listener);
-  return () => {
-    window.removeEventListener("popstate", listener);
-    window.removeEventListener(queryChanged, listener);
-  };
-}
-const readQuery = () => window.location.search;
-const serverQuery = () => "";
 
 const shockLabels = {
   inflation_resurgence: ["通胀率上升（百分点）", "Inflation increase (percentage points)"],
@@ -37,10 +27,11 @@ type ScenarioProps = {
 };
 
 export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs, evidence, regionalContexts }: ScenarioProps) {
-  const en = useLocale() === "en";
+  const locale = useLocale();
+  const en = locale === "en";
   const t = (zh: string, english: string) => en ? english : zh;
   const number = (value: number | null) => localeNumber(value, en ? "en" : "zh-CN", {maximumFractionDigits: 5});
-  const query = new URLSearchParams(useSyncExternalStore(subscribe, readQuery, serverQuery));
+  const { query, update: updateParameters } = useScenarioParameters();
   const countrySlug = query.get("country") ?? "poland";
   const country = countries.find(item => item.slug === countrySlug);
   const scenarioId = query.get("scenario") ?? query.get("preset") ?? query.get("model_scenario") ?? definitions[0]?.scenario_id;
@@ -63,14 +54,10 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   }) : [];
 
   function update(countryValue: string, scenarioValue: string, shockValue: string, run: boolean) {
-    const url = new URL(window.location.href);
-    for (const key of ["preset", "model_scenario", "model_shock"]) url.searchParams.delete(key);
-    url.searchParams.set("country", countryValue);
-    url.searchParams.set("scenario", scenarioValue);
-    url.searchParams.set("shock", shockValue);
-    url.searchParams.set("run", run ? "1" : "0");
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    window.dispatchEvent(new Event(queryChanged));
+    updateParameters({
+      preset: null, model_scenario: null, model_shock: null,
+      country: countryValue, scenario: scenarioValue, shock: shockValue, run: run ? "1" : "0",
+    });
   }
 
   const card = cards.find(item => item.model_id === definition?.reference_model_id);
@@ -83,6 +70,19 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     params.set("model_shock", shockText);
     if (result?.baseline_date) params.set("model_year", result.baseline_date);
   }
+
+  const adjusted = result?.adjusted_input;
+  const normalization = card?.inputs.find(input => input.indicator_id === adjusted?.indicator_id)?.normalization;
+  const baseline = outputs.find(item => item.country_slug === countrySlug && item.model_id === card?.model_id);
+  const scoreRows = (result?.baseline_input_values ?? []).map(input => ({
+    country: countrySlug, scenario: scenarioId, model: card?.model_id, model_version: result?.model_version,
+    formula_version: result?.formula_version, weight_version: result?.weight_version,
+    year: input.year, assumption: shock, assumption_unit: definition?.shock_unit,
+    indicator: input.indicator_id, observation: input.observation_id, input_unit: input.unit, weight: input.weight,
+    baseline_input: input.value, adjusted_input: input.indicator_id === adjusted?.indicator_id ? adjusted.adjusted_value : input.value,
+    baseline_score: result?.baseline_score, scenario_score: result?.scenario_score, change_index_points: result?.score_change,
+    source_url: baseline?.inputs.find(row => row.observation_id === input.observation_id)?.source_url,
+  }));
 
   return <section className="mt-8 grid gap-6" data-scenario-workbench>
     <form className="grid gap-4 md:grid-cols-4" noValidate onSubmit={event => {
@@ -104,12 +104,19 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
       <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>
     </form>
     {!valid && <p role="status">{!country || !definition ? t("请选择有效的国家和情景。", "Select a valid country and scenario.") : t(`请输入 ${definition.shock_min} 至 ${definition.shock_max} 之间的数值。`, `Enter a value between ${definition.shock_min} and ${definition.shock_max}.`)}</p>}
-    {result?.status === "unavailable" && <p role="status">{en ? (definition?.affected_country_slugs !== "all" && !definition?.affected_country_slugs.includes(countrySlug) ? "This country is outside the scope of this scenario." : "The required baseline model inputs are unavailable for this country.") : result.unavailable_reason}</p>}
+    {result?.status === "unavailable" && definition && <ScenarioGapAction country={countrySlug} scenario={definition.scenario_id} shock={shock} locale={locale}/>}
     {result?.status === "available" && definition && card && <>
       <article aria-live="polite" data-scenario-result className="border-y border-[var(--line)] py-5">
         <h2 className="text-xl font-semibold">{en ? card.name : card.name_zh}</h2>
         <p className="metric-number mt-2 text-2xl">{number(result.baseline_score)} → {number(result.scenario_score)} / 100</p>
         <p className="mt-2">{t("变化", "Change")} {result.score_change !== null && result.score_change > 0 ? "+" : ""}{number(result.score_change)} {t("指数分", "index points")} · {result.baseline_date}</p>
+        {adjusted && result.saturation_status === "normalization_boundary_reached" && normalization && <p className="mt-2 text-sm" data-normalization-bound>
+          {t("该输入的标准化范围", "Normalization range for the adjusted input")} {normalization.lower}–{normalization.upper} {en ? englishUnit(adjusted.unit) : adjusted.unit}.
+          {" "}{t("调整后标准化分数已达边界", "The adjusted normalized score reaches the boundary at")} {number(adjusted.normalized_adjusted)} / 100.
+        </p>}
+        {result.score_change === 0 && <p className="mt-2 text-sm">{shock === 0
+          ? t("零变动复现原始输入和基线分数。", "A zero change reproduces the original inputs and baseline score.")
+          : result.saturation_status !== "normalization_boundary_reached" ? t("按已登记的精度调整输入并将模型得分保留一位小数后，得分与基线相同。", "After the registered input rounding and rounding the final score to one decimal, the score equals the baseline.") : null}</p>}
         <svg viewBox="0 0 500 77" className="mt-4 w-full max-w-xl" role="img" aria-label={t("基线与情景得分，0–100", "Baseline and scenario scores, 0–100")}>
           {[{name:t("基线","Baseline"),score:result.baseline_score,color:"#64748b"}, {name:t("情景","Scenario"),score:result.scenario_score,color:"#1f4d8a"}].map((item, index) => <g key={item.name}>
             <text x="0" y={18 + index * 30} fontSize="13" fill="var(--foreground)">{item.name}</text>
@@ -126,14 +133,22 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
       ]}/>
       <section>
         <h2 className="text-xl font-semibold">{t("基线输入与情景假设", "Inputs and assumptions")}</h2>
-        <p className="mt-2 text-sm">{t("仅调整指定输入，其他输入保持不变。", "Only the selected input changes; all other inputs are held fixed.")}</p>
+        <p className="mt-2 text-sm">{{
+          inflation_resurgence: t("在年度 HICP 通胀率上加指定百分点，失业率固定。", "Add the specified percentage points to the annual HICP inflation rate. Hold unemployment fixed."),
+          eu_funds_delay: t("按指定的 GDP 百分点下调预算余额，债务率固定。资金延迟与余额变化之间的关系由用户假设。", "Reduce the budget balance by the assumed percentage points of GDP and hold the debt ratio fixed. The user supplies the assumed fiscal deterioration."),
+          energy_price_shock: t("工业电价乘以 1 加指定涨幅，其他产业输入固定。", "Multiply the industrial electricity price by one plus the assumed proportional increase. Hold other industrial inputs fixed."),
+          germany_demand_slowdown: t("将对德货物出口占比乘以 1 加指定降幅的绝对值，作为暴露压力输入，其余输入固定。", "Multiply the share of goods exports to Germany by one plus the magnitude of the assumed decline. This gives an exposure-pressure input with the other inputs held fixed."),
+        }[definition.scenario_id]}</p>
         <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t("情景输入对照", "Scenario input comparison")}><table className="research-data-table w-full text-sm"><thead><tr>{[t("指标","Indicator"),t("年份","Year"),t("基线","Baseline"),t("调整后","Adjusted"),t("单位","Unit")].map(label=><th key={label} scope="col" className="p-2 text-left">{label}</th>)}</tr></thead><tbody>
           {result.baseline_input_values.map(input => {
             const indicator=indicatorStore.records.find(i=>i.id===input.indicator_id);
-            return <tr key={input.observation_id}><th scope="row" className="p-2 text-left">{indicator?.[en?"name":"name_zh"] ?? input.indicator_id}</th><td>{input.year}</td><td>{number(input.value)}</td><td>{number(result.adjusted_input?.indicator_id===input.indicator_id ? result.adjusted_input.adjusted_value : input.value)}</td><td>{en ? englishUnit(input.unit) : input.unit}</td></tr>;
+            return <tr key={input.observation_id}><th scope="row" className="p-2 text-left">{input.indicator_id === "hicp_inflation" ? t("HICP 年度通胀率", "Annual HICP inflation rate") : input.indicator_id === "fiscal_balance_gdp" ? t("财政余额占 GDP 比重", "Budget balance as a share of GDP") : indicator?.[en?"name":"name_zh"] ?? input.indicator_id}</th><td>{input.year}</td><td>{number(input.value)}</td><td>{number(result.adjusted_input?.indicator_id===input.indicator_id ? result.adjusted_input.adjusted_value : input.value)}</td><td>{en ? englishUnit(input.unit) : input.unit}</td></tr>;
           })}
         </tbody></table></div>
-        <Link className="mt-4 inline-block text-sm font-semibold text-[var(--accent)]" href={`${en ? "/en" : ""}/models/?${params}`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
+        <div className="mt-4 flex flex-wrap items-center gap-5">
+        <ScenarioResultCsv rows={scoreRows} name={`atlas-${countrySlug}-${scenarioId}-${result.baseline_date}`}/>
+        <Link className="inline-block text-sm font-semibold text-[var(--accent)]" href={`${en ? "/en" : ""}/models/?${params}`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
+        </div>
       </section>
     </>}
   </section>;

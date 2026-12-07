@@ -19,7 +19,7 @@ export type HouseholdSession = { country: string; year: number; from: number; to
 export function restoreHouseholdSession(p: URLSearchParams): HouseholdSession {
   const country = p.get("country") ?? "poland";
   const latest = eligibleModelYears(country, householdCard.inputs)[0] ?? householdYears.at(-1)!;
-  const number = (key:string, fallback:number) => p.has(key) ? Number(p.get(key)) : fallback;
+  const number = (key:string, fallback:number) => p.has(key) ? (p.get(key)?.trim() ? Number(p.get(key)) : NaN) : fallback;
   const s:HouseholdSession = {country,year:number("pressure_year",latest),from:number("pressure_from",householdYears[0]),to:number("pressure_to",householdYears.at(-1)!),compare:p.has("pressure_compare") ? p.get("pressure_compare")!.split(",").filter(Boolean) : [],shock:number("pressure_shock",2),issues:[]};
   if(!countries.some(c => c.slug === country))s.issues.push("country");
   if(!householdYears.includes(s.year))s.issues.push("year");

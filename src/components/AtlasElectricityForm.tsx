@@ -1,6 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
+import { useScenarioParameters } from "./useScenarioParameters";
+import { BarMeter } from "./ResearchCharts";
+import { MethodResultDownload } from "./MethodResultDownload";
+import { atlasModels } from "@/lib/atlasModels/catalog";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { runElectricity, type ElectricityInput, type ElectricityObservation } from "@/lib/atlasModels/electricity";
 import type { Country } from "@/types/Country";
@@ -12,47 +16,48 @@ type Result = ReturnType<typeof runElectricity>;
 export function AtlasElectricityForm({ records, countries, initialCountry }: Props) {
   const locale = useLocale();
   const en = locale === "en";
-  const [country, setCountry] = useState(
-    countries.some(row => row.slug === initialCountry) ? initialCountry! :
-    countries.some(row => row.slug === "serbia") ? "serbia" : countries[0]?.slug ?? "",
-  );
-  const [sector, setSector] = useState<Sector>("household");
-  const [chosenYear, setYear] = useState<number | null>(null);
-  const [shock, setShock] = useState("20");
-  const [volumes, setVolumes] = useState({ household: "3000", non_household: "1000" });
-  const [halfShare, setHalfShare] = useState("50");
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState("");
-  const household = sector === "household";
+  const { query, update } = useScenarioParameters();
+  const country = query.get("country") ?? initialCountry ?? "serbia";
+  const sectorParam = query.get("sector") ?? "household";
+  const household = sectorParam === "household";
+  const sector: Sector = household ? "household" : "non_household";
   const indicator = household ? "household_electricity_price" : "industrial_electricity_price";
   const years = [...new Set(records.filter(row => row.country_slug === country && row.indicator === indicator
     && row.value !== null).map(row => row.year))].sort((a, b) => b - a);
-  const year = chosenYear !== null && years.includes(chosenYear) ? chosenYear : years[0];
+  const yearParam = query.get("year") ?? String(years[0] ?? "");
+  const year = Number(yearParam);
   const unit = household ? "kWh" : "MWh";
-  const volume = volumes[sector];
-
+  const shock = query.get("shock") ?? "20";
+  const volume = query.get("annual_use") ?? (household ? "3000" : "1000");
+  const halfShare = query.get("first_half_share") ?? "50";
+  const validCountry = countries.some(row => row.slug === country);
+  const validSector = ["household", "non_household"].includes(sectorParam);
+  const validYear = years.includes(year) && /^\d{4}$/.test(yearParam);
+  function edit(fields: Record<string, string | null>) { update({ ...fields, run: null }); }
   function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setResult(null);
-    setError("");
+    update({ country, year: yearParam, sector: sectorParam, shock, annual_use: volume, first_half_share: halfShare, run: "1" });
+  }
+  let result: Result | null = null;
+  let error = "";
+  if (!validCountry || !validSector || !validYear) {
+    error = en ? "No published tariff matches the selected country, customer type and year. Choose an available combination."
+      : "所选国家、用户类型和年份没有匹配的已公布电价，请选择可用组合。";
+  } else if (query.get("run") === "1") {
     const quantity = volume.trim() === "" ? undefined : Number(volume);
     const min = household ? 2500 : 500;
     const max = household ? 5000 : 2000;
-    if (quantity !== undefined && (quantity < min || quantity >= max)) {
-      const low = min.toLocaleString(locale);
-      const high = max.toLocaleString(locale);
-      setError(en ? `Enter annual use from ${low} to below ${high} ${unit}, or leave it blank for a unit price.`
-        : `年用电量须达到 ${low} 且低于 ${high} ${unit}；留空可计算单价。`);
-      return;
-    }
-    try {
-      setResult(runElectricity(records, {
-        country, year, sector, shockPercent: Number(shock), firstHalfShare: Number(halfShare) / 100,
-        annualKwh: quantity === undefined ? undefined : quantity * (household ? 1 : 1000),
-      }));
-    } catch {
-      setError(en ? "A result is unavailable for these inputs. Check the price change, country and year."
-        : "这组输入无法计算，请检查调价幅度、国家和年份。");
+    if (quantity !== undefined && (!Number.isFinite(quantity) || quantity < min || quantity >= max)) {
+      error = en ? `Enter annual use from ${min.toLocaleString(locale)} to below ${max.toLocaleString(locale)} ${unit}, or leave it blank for a unit price.`
+        : `年用电量须达到 ${min.toLocaleString(locale)} 且低于 ${max.toLocaleString(locale)} ${unit}；留空可计算单价。`;
+    } else {
+      try {
+        result = runElectricity(records, { country, year, sector, shockPercent: shock.trim() ? Number(shock) : NaN,
+          firstHalfShare: halfShare.trim() ? Number(halfShare) / 100 : NaN,
+          annualKwh: quantity === undefined ? undefined : quantity * (household ? 1 : 1000) });
+      } catch {
+        error = en ? "Check the price change and first-half consumption share." : "请检查调价幅度与上半年用电占比。";
+      }
     }
   }
 
@@ -68,43 +73,46 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
 
   return (
     <section className="my-6 max-w-4xl" data-atlas-electricity>
-      <form onSubmit={calculate} onChange={() => { setResult(null); setError(""); }}>
+      <form onSubmit={calculate}>
         <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           <label>{en ? "Country" : "国家"}
-            <select className="field-control mt-1" value={country} onChange={e => setCountry(e.target.value)}>
+            <select className="field-control mt-1" value={country} onChange={e => edit({ country: e.target.value })}>
+              {!validCountry && <option value={country}>{country} —</option>}
               {countries.map(row => <option key={row.slug} value={row.slug}>{en ? row.name : row.name_zh}</option>)}
             </select>
           </label>
           <label>{en ? "Price year" : "电价年份"}
-            <select className="field-control mt-1" value={year ?? ""} onChange={e => setYear(Number(e.target.value))} disabled={!years.length}>
+            <select className="field-control mt-1" value={yearParam} onChange={e => edit({ year: e.target.value })} disabled={!years.length}>
+              {!validYear && yearParam && <option value={yearParam}>{yearParam} —</option>}
               {years.length ? years.map(value => <option key={value}>{value}</option>) : <option value="">—</option>}
             </select>
           </label>
           <label>{en ? "Customer type" : "用户类型"}
-            <select className="field-control mt-1" value={sector} onChange={e => setSector(e.target.value as Sector)}>
+            <select className="field-control mt-1" value={sectorParam} onChange={e => edit({ sector: e.target.value, annual_use: null })}>
+              {!validSector && <option value={sectorParam}>{sectorParam} —</option>}
               <option value="household">{en ? "Household" : "居民"}</option>
               <option value="non_household">{en ? "Non-household" : "非居民"}</option>
             </select>
           </label>
           <label>{en ? "Price change (%)" : "电价变动（%）"}
-            <input className="field-control mt-1" type="number" min="-100" step="any" required value={shock} onChange={e => setShock(e.target.value)}/>
+            <input className="field-control mt-1" type="number" min="-100" step="any" required value={shock} onChange={e => edit({ shock: e.target.value })}/>
           </label>
           <label>{en ? `Annual use (${unit}, optional)` : `年用电量（${unit}，选填）`}
             <input className="field-control mt-1" type="number" step="any" min="0" value={volume}
-              onChange={e => setVolumes({ ...volumes, [sector]: e.target.value })}/>
+              onChange={e => edit({ annual_use: e.target.value })}/>
           </label>
           <label>{en ? "Used in first half of year (%)" : "上半年用电占比（%）"}
-            <input className="field-control mt-1" type="number" min="0" max="100" step="any" required value={halfShare} onChange={e => setHalfShare(e.target.value)}/>
+            <input className="field-control mt-1" type="number" min="0" max="100" step="any" required value={halfShare} onChange={e => edit({ first_half_share: e.target.value })}/>
           </label>
         </div>
-        <button className="cta-dark mt-5 rounded px-4 py-2 font-semibold" type="submit" disabled={!years.length}>
+        <button className="cta-dark mt-5 rounded px-4 py-2 font-semibold" type="submit" disabled={!validCountry || !validSector || !validYear}>
           {en ? "Calculate" : "计算"}
         </button>
       </form>
       {!years.length && <p className="mt-4" role="status">{en ? "No electricity price is available for this selection." : "当前选择没有可用电价。"}</p>}
       <div aria-live="polite" aria-atomic="true">
         {error && <p className="mt-4" role="alert">{error}</p>}
-        {amounts && <div className="mt-6 border-t border-[var(--line)] pt-5">
+        {amounts && result && <div className="mt-6 border-t border-[var(--line)] pt-5">
           <h3 className="font-semibold">{annual
             ? en ? "Change in annual spending, including tax" : "全年含税电费变化"
             : en ? "Change in price, including tax" : "含税单价变化"}</h3>
@@ -112,6 +120,16 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
           <p className="mt-2 text-sm text-[var(--muted)]">
             {en ? "Before" : "调整前"} {formatAmount(amounts.baseline)} · {en ? "After" : "调整后"} {formatAmount(amounts.scenario)}
           </p>
+          <figure className="my-4 space-y-2" aria-label={en ? "Spending or price at fixed consumption" : "用量固定时的支出或单价"}>
+            {(["baseline", "scenario"] as const).map(key => {
+              const label = key === "baseline" ? (en ? "Before" : "调整前") : (en ? "After" : "调整后");
+              return <div key={key}><span className="text-sm">{label} · {formatAmount(amounts[key])}</span>
+                <BarMeter value={amounts[key]} max={Math.max(amounts.baseline, amounts.scenario) || 1} label={label} /></div>;
+            })}
+            <figcaption className="text-sm">{result.year} · Eurostat {result.trace.dataset} · {result.trace.band}</figcaption>
+          </figure>
+          <p className="mb-3 text-sm">{en ? "Both half-year retail prices change by the selected percentage. Consumption and its seasonal split stay fixed." : "两个半年的含税电价都按所选比例调整，用电量及其季节分布保持固定。"}</p>
+          <MethodResultDownload filename="electricity-cost.json" result={{ model: "electricity-cost", version: atlasModels["electricity-cost"].version, result }} />
         </div>}
       </div>
     </section>

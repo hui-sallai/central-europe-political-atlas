@@ -5,7 +5,7 @@ import type { ScenarioCalculationContext, ScenarioResult } from "@/types/Scenari
 export function calculateLiveScenario(context: ScenarioCalculationContext): ScenarioResult {
   const result = calculateScenario(context);
   const input = result.adjusted_input;
-  if (context.shockValue !== 0 || result.status !== "available" || result.baseline_score === null || !input) return result;
+  if (result.shock_value !== 0 || result.status !== "available" || result.baseline_score === null || !input) return result;
   const normalization = context.cards.find(card => card.model_id === result.model_id)?.inputs
     .find(item => item.indicator_id === input.indicator_id)?.normalization;
   const saturated = normalization && (input.baseline_value <= normalization.lower || input.baseline_value >= normalization.upper);

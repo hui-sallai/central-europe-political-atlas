@@ -19,6 +19,26 @@ export const atlasModels = {
     },
     sourceFile: "src/data/panel/panel_observations.json",
   },
+  "serbia-hicp-index": {
+    kind: "conditional_scenario",
+    version: 1,
+    stage: "research_prototype",
+    question: {
+      "zh-CN": "如果塞尔维亚某个月的同比通胀率更高，当月 HICP 指数会是多少？",
+      en: "What would Serbia’s monthly HICP index be at a higher year-on-year inflation rate?",
+    },
+    sourceFile: "public/research-data/high_frequency_runtime.json",
+  },
+  "german-export-exposure": {
+    kind: "conditional_scenario",
+    version: 1,
+    stage: "research_prototype",
+    question: {
+      "zh-CN": "一个目的地减少购买德国货物，德国货物出口总额会变化多少？",
+      en: "How would German goods exports change if one destination bought less?",
+    },
+    sourceFile: "public/research-data/network_ui_pack.json",
+  },
 } as const;
 
 export type AtlasModelId = keyof typeof atlasModels;

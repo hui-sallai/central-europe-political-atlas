@@ -17,9 +17,10 @@ import type { Event } from "@/types/Event";
 import type { ModelCard, ModelId, ModelOutput } from "@/types/ModelOutput";
 import { TRADE_SESSION_PARAMS } from "@/lib/tradeNetworkPresentation";
 import {TransparentModelResearchWorkbench} from "@/components/TransparentModelResearchWorkbench";
-import {MODEL_RESEARCH_PARAMS} from "@/lib/transparentModelResearch";
 import { atlasModels, isAtlasModelId } from "@/lib/atlasModels/catalog";
 import { HouseholdPressureWorkbench } from "@/components/HouseholdPressureWorkbench";
+
+const PublishedMonetaryShocks = dynamic(() => import("./PublishedMonetaryShocks").then(module => module.PublishedMonetaryShocks));
 
 const AtlasModelWorkbench = dynamic(() => import("./AtlasModelWorkbench").then(module => module.AtlasModelWorkbench));
 
@@ -51,11 +52,21 @@ let eventDataCache: EventWindowData | null = null;
 export function AnalysisWorkbench(props: WorkbenchProps) {
   const query = useSearchParams();
   const routeKey=new URLSearchParams(query.toString());
-  // Trade-owned filters must not remount the workbench on each native-history update.
-  // Method/tab routing and every other method retain their existing remount behaviour.
-  if(routeKey.get("skill")==="network_dependency"){
-    for(const key of ["country",...TRADE_SESSION_PARAMS])routeKey.delete(key);
-    if(routeKey.get("tab")!=="compare")routeKey.set("tab","run");
+  // These workbenches read their own URL inputs. Rebuilding the form for each
+  // keystroke discards the focused control while the user is still editing.
+  const method = routeKey.get("skill") ?? "composite_indicators";
+  if (["composite_indicators", "local_projections", "panel_local_projections", "monetary_policy_identification"].includes(method) || isAtlasModelId(method)) {
+    const model = routeKey.get("model") ?? "household_economic_pressure";
+    const tab = routeKey.get("tab") ?? "run";
+    const key = method === "composite_indicators" ? [method, model, tab] : [method, tab];
+    return <LocalizedContent><AnalysisWorkbenchContent key={key.join("/")} {...props} /></LocalizedContent>;
+  }
+  if (method === "macro_driver_explorer") {
+    for (const key of ["driver", "area", "transformation", "history"]) routeKey.delete(key);
+  }
+  if (method === "network_dependency") {
+    for (const key of ["country", ...TRADE_SESSION_PARAMS]) routeKey.delete(key);
+    if (routeKey.get("tab") !== "compare") routeKey.set("tab", "run");
     routeKey.sort();
   }
   return <LocalizedContent>{<AnalysisWorkbenchContent key={routeKey.toString()} {...props} />}</LocalizedContent>;
@@ -94,8 +105,12 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
   function selectModel(id:ModelId){
-    setModelId(id);const u=new URL(window.location.href);u.searchParams.set("model",id);
-    for(const key of MODEL_RESEARCH_PARAMS)u.searchParams.delete(key);
+    setModelId(id);
+    const u = new URL(window.location.href);
+    const params = new URLSearchParams({tab: "run", skill: "composite_indicators", model: id});
+    const country = u.searchParams.get("country");
+    if (country) params.set("country", country);
+    u.search = params.toString();
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
 
@@ -144,7 +159,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
         : <p className="mt-6 border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]" role="status" data-event-data-loading>{locale === "en" ? "Loading the event-window workspace…" : "正在加载事件窗口工作区…"}</p>
       ) : category === "macro_time_series" ? (
         <div className="mt-6 grid gap-6">
-          {selectedSkillId === "monetary_policy_identification" ? <details><summary>{locale==='en'?'Identification methods and technical evidence':'识别方法与技术证据'}</summary><EcbIdentificationStatus/></details> : null}
+          {selectedSkillId === "monetary_policy_identification" ? <><PublishedMonetaryShocks /><details><summary>{locale==='en'?'Identification methods and technical evidence':'识别方法与技术证据'}</summary><EcbIdentificationStatus/></details></> : null}
           {selectedSkillId === "local_projections" ? <LocalProjectionWorkbench initialCountry={route.countrySlug} /> : null}
           {selectedSkillId === "macro_driver_explorer" ? <MacroDriverWorkbench countries={countries} initialCountry={route.countrySlug} /> : null}
           {selectedSkillId === "reduced_form_var" ? <VarWorkbench countries={countries} initialCountry={route.countrySlug} /> : null}

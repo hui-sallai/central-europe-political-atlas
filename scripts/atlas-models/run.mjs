@@ -9,6 +9,8 @@ const help = `Usage (Node 24+)
   node scripts/atlas-models/run.mjs list
   node scripts/atlas-models/run.mjs electricity-cost --country serbia --year 2024 --sector household --shock 20 [--kwh 3000] [--first-half-share 0.5]
   node scripts/atlas-models/run.mjs growth-unemployment --countries all --from 2016 --to 2025
+  node scripts/atlas-models/run.mjs serbia-hicp-index --month 2026-09 --shock 2
+  node scripts/atlas-models/run.mjs german-export-exposure --year 2025 --partner usa --shock=-5
 
 Use household or non_household for --sector. Use --shock=-20 for a price cut.
 Use all or comma-separated Atlas country slugs for --countries.
@@ -31,6 +33,14 @@ function modelParameters(id, args) {
       shockPercent: numeric(values.shock, "shock"), annualKwh: numeric(values.kwh, "kwh", true),
       firstHalfShare: numeric(values["first-half-share"], "first-half-share", true),
     };
+  }
+  if (id === "serbia-hicp-index") {
+    const { values } = parseArgs({ args, options: stringOptions(["month", "shock"]) });
+    return { period: values.month, shockPercentagePoints: numeric(values.shock, "shock") };
+  }
+  if (id === "german-export-exposure") {
+    const { values } = parseArgs({ args, options: stringOptions(["year", "partner", "shock"]) });
+    return { year: numeric(values.year, "year"), partner: values.partner, shockPercent: numeric(values.shock, "shock") };
   }
   const { values } = parseArgs({ args, options: stringOptions(["countries", "from", "to"]) });
   if (!values.countries) throw new Error("Specify --countries all or a comma-separated country list.");
@@ -57,6 +67,7 @@ function execute([id, ...args]) {
   }
   const run = runAtlasModel({ id, parameters }, {
     electricity: () => observations("electricity-cost"), panel: () => observations("growth-unemployment"),
+    hicp: () => observations("serbia-hicp-index"), trade: () => observations("german-export-exposure"),
   });
   return { ...run, sourceSha256 };
 }
