@@ -26,7 +26,7 @@ export const reviewedText: Record<string, string> = {
   "当前没有足够输入生成主要驱动。": "Insufficient inputs to identify leading drivers.", "计算逻辑": "Calculation rules", "输入与权重": "Inputs and weights",
   "数据表（可横向滚动）": "Data table (horizontally scrollable)", "贡献": "Contribution", "登记的需求与诊断": "Registered requirements and diagnostics",
   "（正式观测）": "(Formal observations)",
-  "选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。": "Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side.",
+  "选择指标、2–10 个国家与时期。": "Choose an indicator, 2–10 countries and a period.",
   "自定义规格": "Custom specification",
   "分析工作台": "Analysis Workbench", "运行分析": "Run analysis", "指标与综合指数比较": "Indicator and composite-index comparison",
   "分析工作台导航": "Analysis Workbench navigation", "分析方法类别": "Analysis method categories",

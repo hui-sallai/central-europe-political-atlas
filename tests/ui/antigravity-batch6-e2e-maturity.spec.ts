@@ -322,12 +322,15 @@ for (const prefix of ["/en", ""]) {
       test.skip(info.project.name !== "desktop-1440", "Journey E runs under desktop-1440");
 
       await page.goto(`${prefix}/models/?tab=run&skill=composite_indicators&model=fiscal_pressure&country=poland&model_year=2025`, { waitUntil: "networkidle" });
-      // Verify prohibited VAR dynamic response / IRF restriction notice remains intact
-      await expect(page.locator("main > header")).toContainText(en ? /Formal VAR dynamic responses and IRFs are not published/i : /正式 VAR 动态响应与 IRF 不予发布/);
+      // The page header stays short; the prohibited VAR dynamic response / IRF restriction lives on the VAR method card.
+      await expect(page.locator("main > header")).not.toContainText(/IRF/);
 
       // Verify supported transparent composite model runs and reports score
       const panel = page.locator('[data-transparent-research="fiscal_pressure"]');
       await expect(panel.locator("[data-rule-score]")).toContainText("61.3");
+
+      await page.goto(`${prefix}/models/?tab=run&skill=reduced_form_var`, { waitUntil: "networkidle" });
+      await expect(page.locator('main [role="note"]').filter({ hasText: "IRF" }).first()).toContainText(en ? "formal dynamic responses and IRFs are blocked" : "正式动态响应与 IRF 仍禁止发布");
     });
 
     test(`Journey F (${lang}): Research Notebook — multi-module collection, isolated project creation/switching, backup & restore`, async ({ page }, info) => {
