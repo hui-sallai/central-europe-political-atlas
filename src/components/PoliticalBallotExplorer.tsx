@@ -5,7 +5,9 @@ import { useSyncExternalStore } from "react";
 import { localeNumber, localizedRoute, type Locale } from "@/i18n/config";
 import { politicalAdmissions } from "@/lib/politicalAdmission";
 import type { BallotCategory, BallotCountrySlug, BallotElection } from "@/lib/politicalBallots";
-import { ElectionInstitutionalPeriod } from "./InstitutionalHistory";
+import { ElectionInstitutionalPeriod } from "./ElectionInstitutionalPeriod";
+import { electionInstitutions } from "@/lib/electionInstitutions";
+import { electionInstitutionalContext } from "@/lib/institutionalRegistry";
 import { PoliticalComparisonPicker } from "./PoliticalComparisonPicker";
 import { ballotHistoryObservation } from "@/lib/electionHistoryObservations";
 import { ElectionHistoryFigures } from "./ElectionHistoryFigures";
@@ -43,7 +45,7 @@ function HistoricalRules({ election, locale }: { election: BallotElection; local
   return <section className="min-w-0 space-y-2" data-ballot-rules={election.systemId}>
     <h2 className="text-xl font-semibold">{en ? "Electoral rules in this election" : "当届选举规则"}</h2>
     <p>{election.rules[locale]}</p>
-    <ElectionInstitutionalPeriod id={election.id} en={en}>
+    <ElectionInstitutionalPeriod id={election.id} en={en} data={electionInstitutions(election.country, [election.id])}>
       <ul className="mt-2 list-disc space-y-1 pl-5">{election.ruleDetails.map((d,i)=><li key={i}>{d[locale]}</li>)}</ul>
       {election.districts.length > 0 && <p className="mt-2">{en ? "Constituencies in the record" : "记录中的选区"} · {election.districts.join(" · ")}</p>}
       <Link href={workspaceToolLink("/politics/",locale,{institution_countries:election.country})+"#institutions"} className="mt-2 inline-block underline">{en?"Explore this country’s institutions":"查看该国制度资料"}</Link>
@@ -127,7 +129,7 @@ export function PoliticalBallotExplorer({ country, elections, locale }: { countr
         <BallotResults election={election} ballot={ballot} locale={locale}/>
       </> : !invalid && <p>{t("Select a constituency or ballot to inspect its contestants, vote results and turnout.","选择选区或选票，即可查看相应的参选者、票数和投票率。")}</p>}
       {!invalid && <div className="editorial-panel p-4" data-ballot-turnout-history>
-        <ElectionHistoryFigures selected={election.id} rows={chamberHistory.map(e=>ballotHistoryObservation(e,ballot,locale))}
+        <ElectionHistoryFigures selected={election.id} rows={chamberHistory.map(e=>ballotHistoryObservation(e,ballot,locale,electionInstitutionalContext(e.id)))}
           locale={locale} select={id=>changeElection(elections.find(e=>e.id===id))}/>
       </div>}
       {!invalid && <BallotPartySystemIndices elections={chamberHistory} selected={election} locale={locale}/>}

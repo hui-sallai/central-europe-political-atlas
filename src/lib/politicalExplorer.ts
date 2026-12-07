@@ -66,6 +66,9 @@ export type PoliticalElectionView = {
   resultCoverage?: "seat_winning_lists_only";
 };
 
+/** Election page route of a country; Germany's explorer lives on the politics landing page. */
+export const electionCountryRoute = (country: string) => (country === "germany" ? "/politics/" : `/politics/${country}/`);
+
 export function descriptiveShare(numerator: number | null, denominator: number | null): number | null {
   if (numerator === null || denominator === null) return null;
   if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator <= 0 || numerator > denominator) {

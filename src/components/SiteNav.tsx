@@ -1,12 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { type ComponentProps, type ReactNode, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { primaryNavItems } from "@/lib/siteStructure";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizedRoute, unlocalizedPath } from "@/i18n/config";
 const englishLabels: Record<string, string> = { "/": "Home", "/countries": "Countries", "/data": "Data", "/politics": "Politics", "/workspaces": "Workspaces", "/models": "Models", "/scenarios": "Scenarios", "/news": "Events", "/map": "Map", "/methodology": "Methodology" };
+
+/** Header link that Next prefetches on hover, keyboard focus or touch rather than whenever it is in the viewport, so a
+ * page visit does not download every navigation target. Uses Next's own router prefetch and cache. */
+export function IntentLink({ href, onMouseEnter, onFocus, onTouchStart, ...props }: Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & { href: string }) {
+  const router = useRouter();
+  return <Link {...props} href={href} prefetch={false}
+    onMouseEnter={(event) => { router.prefetch(href); onMouseEnter?.(event); }}
+    onFocus={(event) => { router.prefetch(href); onFocus?.(event); }}
+    onTouchStart={(event) => { router.prefetch(href); onTouchStart?.(event); }} />;
+}
 
 // Primary navigation: inline links from `sm` up; below that a "菜单" button that expands a vertical list.
 // The list closes on navigation and on Escape. Links are rendered in both states, so crawlers see them.
@@ -24,10 +34,10 @@ export function SiteNav({ children }: { children?: ReactNode }) {
   }, [open]);
 
   const links = (className: string) => primaryNavItems.map((item) => (
-    <Link key={item.href} href={localizedRoute(item.href, locale)} onClick={() => setOpen(false)} aria-current={isCurrent(item.href) ? "page" : undefined}
+    <IntentLink key={item.href} href={localizedRoute(item.href, locale)} onClick={() => setOpen(false)} aria-current={isCurrent(item.href) ? "page" : undefined}
       className={`${className} ${isCurrent(item.href) ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]" : "hover:text-[var(--foreground)]"}`}>
       {locale === "en" ? englishLabels[item.href.replace(/\/$/, "") || "/"] : item.label}
-    </Link>
+    </IntentLink>
   ));
 
   return (

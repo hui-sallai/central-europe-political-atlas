@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PLATFORM_BASE_URL, PLATFORM_NAME, PLATFORM_VERSION } from "@/lib/releaseMetadata";
-import { SiteNav } from "@/components/SiteNav";
+import { IntentLink, SiteNav } from "@/components/SiteNav";
 import { Geist_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { themeBootScript } from "@/lib/themeBoot";
@@ -55,9 +55,9 @@ export default function LocaleDocument({
         <a href="#main-content" className="skip-link">{en ? "Skip to main content" : "跳到主要内容"}</a>
         <header className="site-header sticky top-0 z-50 border-b border-[var(--line)]">
           <nav className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5 sm:px-6" aria-label={en ? "Main navigation" : "主导航"}>
-            <Link href={localizedRoute("/", locale)} className="editorial-headline text-[15px] font-semibold text-[var(--foreground)]">
+            <IntentLink href={localizedRoute("/", locale)} className="editorial-headline text-[15px] font-semibold text-[var(--foreground)]">
               Central Europe Political Atlas
-            </Link>
+            </IntentLink>
             <SiteNav>
               <NotebookEntry />
               <ThemeToggle />

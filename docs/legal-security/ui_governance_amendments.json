@@ -7588,6 +7588,166 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "initial-load-2026-12-07",
+      "baseline": "79d334c88c88dfdc7e30461b21140800ecfe9ee1",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-07",
+      "approved_by": "Owner, 2026-12-07: \"批准哈希与计数并推送上线\" (proposals 1A and 1B approved; manifest sha256 b89f5e25f3df42c6937632d6e959e481f72f2c0c0df2cabca2c87dc0da931d8f)",
+      "purpose": "Initial load: header links prefetch on hover, keyboard focus or touch instead of on viewport entry; election pages load the economic context and history charts on demand and receive build-time institutional records for their own elections instead of the full registry. No data, method, model output or translation changes.",
+      "files": [
+        {
+          "path": "src/app/(english)/en/politics/czechia/page.tsx",
+          "sha256": "0669431f7478f7297c2ca859c969ce0d75f5956562b094edeb3780c342dbd8e6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/germany/page.tsx",
+          "sha256": "095b8cbce829109b4b23ccf6e3b5d5590a1e5fee02a7f4dec05eecab87aa12cf",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/hungary/page.tsx",
+          "sha256": "8be3e7248d07a567b62bbd22e1a95ea969b718085cb7e44dd91dbdb58e8e979e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/poland/page.tsx",
+          "sha256": "a759da33dd88ee8473c620759408d4aecbd69d38cd8d759a7fdfb922aaa0de1f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/serbia/page.tsx",
+          "sha256": "3cf2eff961f6d71001f4b5de288583ea95bb004459d4486bf7e81c67a6d911e9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/slovakia/page.tsx",
+          "sha256": "1a6634c69f6d6b0560514ebcc3273e08bb28370a8a0e44e1093be12c23760078",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/czechia/page.tsx",
+          "sha256": "3e74d426b5011ad248fb3b5b5727ac62bf81b75c83383ca1f9270962801cedfd",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/germany/page.tsx",
+          "sha256": "98e589071e94428e089e9cd2874b1994e5fb344dc86f7821e7acbccd18ffcae1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/hungary/page.tsx",
+          "sha256": "31f9ca8895dccb1ca191694a7f86ee01c53f8fabab5a90fb9fbe904206f3fd35",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/poland/page.tsx",
+          "sha256": "20c729781d2d445a43b9ca94ec92738f5f2f9acdd518525c263dfddeefe29d8e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/serbia/page.tsx",
+          "sha256": "f8dafa7c925c61b855af2e920cc7c662298bc43f315a5e0d68ae786539645248",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/slovakia/page.tsx",
+          "sha256": "1429d0a7e6f687c729f679d8a0494b37e12f01dfd0171f3e8c117804d7d586e9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CzechElectionRuleComparison.tsx",
+          "sha256": "69a1d7bd2870313ababfb53e09c9cccb06dc20d28f9715dc319d2bd31100bcf9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ElectionInstitutionalPeriod.tsx",
+          "sha256": "5cd8bb0399294c636c50565d22a54f7a3b76d6747dc4ba4aa61d9509e4a124a3",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ElectoralSystemComparison.tsx",
+          "sha256": "efedbe245fb0f89079a7fed5ac3c3a87ce6ad9d858af47539cbf72159468fd61",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/GermanElectionRuleComparison.tsx",
+          "sha256": "8dfeaffd66c0b87a9299f727db75f0e349671f97f97a669fd16af7c138441100",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/InstitutionalHistory.tsx",
+          "sha256": "0ac7be43176b17ce2173e2697e39236f52ba16f71aa64526db182320b92c645b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/LocaleDocument.tsx",
+          "sha256": "1c23ed06fc643ebb495ce5eb0e46401d5ed45aec21ce2b0894f1d9c68c9e3390",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NotebookCollect.tsx",
+          "sha256": "c836c22a844695d004b84222077d6ea655ea00b7027d31bbc95ebb0f11a7feeb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalBallotExplorer.tsx",
+          "sha256": "203236996a1ca0318cfd89a258c0e53a20a2d9b8a2e07dec96eed6bb3d563aaa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "26a0df3b453e199b0bf7debedf6d4a7714ed20b1dce55e8ea3715e72a6992d61",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalPartyHistory.tsx",
+          "sha256": "6fc0ae6b31bec8e6430c2e92735232c753aa827830f69ad0b6cc2f35bdd87fa0",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalPollingPanel.tsx",
+          "sha256": "9b712f28f4be7155537fe2cdea1939b43fece2819ed049f36912c2c0dff2554f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/SiteNav.tsx",
+          "sha256": "31b57b0ddfdc336fb8141443a6bf78b2e925501310182501ac4f2eb61c94c4fa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/electionHistoryObservations.ts",
+          "sha256": "7a92571bdb2800940afe330a28bcc117046279c85ff8f408a47c1aaba4fdc291",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/electionInstitutions.ts",
+          "sha256": "fe540ac30e168b50d0a968891feef891c4613683d0389c4b12f5be8077fb84dc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/electionInstitutionsData.ts",
+          "sha256": "ff03c62834f5af94bc304dca9993b4852c784b8d7786a217b64faf189e25a662",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/electionMacroLinkage.ts",
+          "sha256": "29708614c74c4a0da18bc63b1e24d6f842c30454285da483eef221f168aaee47",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/politicalExplorer.ts",
+          "sha256": "7ea273ee783b49d89f1b3103203eb4a891b37d1fa8b5fe4f84255c0f3cc5aebb",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }
