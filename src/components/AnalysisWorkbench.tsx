@@ -18,7 +18,10 @@ import type { ModelCard, ModelId, ModelOutput } from "@/types/ModelOutput";
 import { TRADE_SESSION_PARAMS } from "@/lib/tradeNetworkPresentation";
 import {TransparentModelResearchWorkbench} from "@/components/TransparentModelResearchWorkbench";
 import {MODEL_RESEARCH_PARAMS} from "@/lib/transparentModelResearch";
+import { atlasModels, isAtlasModelId } from "@/lib/atlasModels/catalog";
 import { HouseholdPressureWorkbench } from "@/components/HouseholdPressureWorkbench";
+
+const AtlasModelWorkbench = dynamic(() => import("./AtlasModelWorkbench").then(module => module.AtlasModelWorkbench));
 
 const PanelLocalProjectionWorkbench = dynamic(() => import("@/components/PanelLocalProjectionWorkbench").then(module => module.PanelLocalProjectionWorkbench));
 
@@ -62,16 +65,16 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const searchParams = useSearchParams();
   const requestedSkill = searchParams.get("skill");
   const route = resolveAnalysisRoute(requestedSkill, searchParams.get("country"), countries.map((c) => c.slug));
-  const [selectedSkillId, setSelectedSkillId] = useState(route.skill?.skill_id ?? "composite_indicators");
-  const selectedSkill = runtimeAnalysisSkills.find((s) => s.skill_id === selectedSkillId)!;
-  const category = selectedSkill.category;
+  const [selectedSkillId, setSelectedSkillId] = useState(isAtlasModelId(requestedSkill) ? requestedSkill : route.skill?.skill_id ?? "composite_indicators");
+  const selectedSkill = runtimeAnalysisSkills.find((s) => s.skill_id === selectedSkillId);
+  const category = selectedSkill?.category;
   const [modelId, setModelId] = useState<ModelId>(cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure");
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
   const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.name;
   const unavailableSkills = runtimeAnalysisSkills.filter((skill) => skill.state !== "active");
   // The event list and mechanism chains are large and only used by event-analysis methods, so they load when one opens.
-  const needsEventData = category === "event_analysis" && selectedSkill.state === "active";
+  const needsEventData = category === "event_analysis" && selectedSkill?.state === "active";
   const [eventData, setEventData] = useState<EventWindowData | null>(eventDataCache);
   const [eventLoadFailed, setEventLoadFailed] = useState(false);
   const [eventRetry, setEventRetry] = useState(0);
@@ -97,11 +100,32 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
 
+  const picker = (
+    <label className="block max-w-xl font-semibold">{locale === "en" ? "Research method" : "研究方法"}
+      <select className="field-control mt-2" value={selectedSkillId} onChange={e => selectSkill(e.target.value)}>
+        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{model.question[locale]}</option>)}
+        {runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill =>
+          <option key={skill.skill_id} value={skill.skill_id}>
+            {methodName(skill)}{skill.state === "active" ? "" : locale === "en" ? " · Not available for calculation" : " · 当前不提供计算"}
+          </option>)}
+      </select>
+    </label>
+  );
+  if (isAtlasModelId(selectedSkillId)) {
+    const country = searchParams.get("country");
+    return <section className="mt-8">
+      {picker}
+      <AtlasModelWorkbench key={selectedSkillId} id={selectedSkillId} countries={countries}
+        initialCountry={countries.find(row => row.slug === country)?.slug} />
+    </section>;
+  }
+  if (!selectedSkill) return null;
+
   return <LocalizedContent>{(
     <section className="mt-8">
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
       {/* Runnable methods fill the selector; registered methods that cannot run sit on one line below it. A deep link to one still opens its card. */}
-      <label className="block max-w-xl font-semibold">{locale==='en'?'Research method':'研究方法'}<select className="field-control mt-2" value={selectedSkillId} onChange={e=>selectSkill(e.target.value)}>{runtimeAnalysisSkills.filter(skill=>skill.state==='active'||skill.skill_id===selectedSkillId).map(skill=><option key={skill.skill_id} value={skill.skill_id}>{methodName(skill)}{skill.state==='active'?'':locale==='en'?' · Not available for calculation':' · 当前不提供计算'}</option>)}</select></label>
+      {picker}
       {unavailableSkills.length?<p className="mt-2 max-w-3xl text-sm text-[var(--muted)]" data-unavailable-methods>{locale==='en'?'Registered, not open for calculation: ':'已登记、暂不提供计算：'}{unavailableSkills.map((skill,index)=><span key={skill.skill_id}>{index?(locale==='en'?', ':'、'):''}<button type="button" className="underline" onClick={()=>selectSkill(skill.skill_id)}>{methodName(skill)}</button></span>)}</p>:null}
       <AnalysisSkillCard skill={selectedSkill} />
       {category==='composite_indicators'?<section className="mt-4 rounded border border-[var(--line)] p-4"><h3 className="font-semibold">{locale==='en'?cards.find(c=>c.model_id===modelId)?.name:cards.find(c=>c.model_id===modelId)?.name_zh}</h3><p className="mt-2 text-sm">{selectedCard?countryModelPurpose(selectedCard,locale):""}</p><p className="mt-2 text-sm">{locale==='en'?'Inputs':'输入'}: {cards.find(c=>c.model_id===modelId)?.inputs.map(i=>i.label).join(' · ')}</p><p className="mt-2 text-sm">{selectedCard?countryModelMeaning(selectedCard,locale):""}</p></section>:null}

@@ -1,6 +1,6 @@
 # Atlas 计算模型开发版
 
-从仓库根目录运行。Node 24.22.3 已验证。命令行计算只使用 Node 自带模块和仓库快照。可用 `pnpm models:run` 代替 `node scripts/atlas-models/run.mjs`。本开发版的执行入口是命令行，线上工作台使用其原有引擎。
+从仓库根目录运行。Node 24.22.3 已验证。命令行计算只使用 Node 自带模块和仓库快照。可用 `pnpm models:run` 代替 `node scripts/atlas-models/run.mjs`。本开发版提供命令行和中英文分析工作台。
 
 ```bash
 node scripts/atlas-models/run.mjs list
@@ -62,4 +62,6 @@ node --test tests/tooling/atlas-electricity.test.mjs \
 
 `src/lib/atlasModels/index.ts` 导出 `atlasModels` 与 `runAtlasModel(request, sources)`。前者提供两个可运行问题的中英文名称、模型类型、版本、研究阶段和数据路径。后者按所选问题读取一张观测表，返回参数、模型元数据和计算结果。命令行还记录原始数据文件的 SHA-256。每个年度支出结果可追溯到两个半年价，每个回归散点可追溯到 GDP 和两条失业率观测。无效选择或证据不足会产生明确错误，命令行用非零状态退出。
 
-后续网页可直接调用同一 TypeScript 函数。电价页的主结果可用支出前后对照；回归页用系数与区间，标题标明“历史关联”。回归结果的 `points` 是原始年增速和失业率年度变化。若绘制原始散点，应单独标注；展示固定效应后的拟合线须使用去除国家和年份效应后的坐标。来源链接和计算定义按需展开。
+本地启动 `pnpm dev` 后，在分析工作台的选择器中选择问题，或者直接打开 `/models/?tab=run&skill=electricity-cost` 和 `/models/?tab=run&skill=growth-unemployment`。英文入口使用 `/en/models/`。功能页从对应模型的静态数据端点按需加载观测，在浏览器内计算。此分支用于本地验收。
+
+模型许可与数据署名见[仓库来源记录](legal-security/atlas-model-sources.md)。
