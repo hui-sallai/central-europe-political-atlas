@@ -101,7 +101,11 @@ test('no party attribution or pooled cross-country figure exists; export keeps e
 });
 
 test('the panel is enabled for all admitted countries through the existing contract', () => {
-  for (const [slug, route] of [['czechia', 'czechia'], ['poland', 'poland'], ['slovakia', 'slovakia'], ['hungary', 'hungary']]) for (const group of ['(zh)/politics', '(english)/en/politics']) assert.match(fs.readFileSync(path.join(root, 'src/app', group, route, 'page.tsx'), 'utf8'), new RegExp(`politicalContextData\\("${slug}"\\)`));
+  // The pages enable the panel; its inputs are the page country's static route, loaded when the panel opens (2026-12-07).
+  for (const slug of ['czechia', 'poland', 'slovakia', 'hungary']) {
+    for (const group of ['(zh)/politics', '(english)/en/politics']) assert.match(fs.readFileSync(path.join(root, 'src/app', group, slug, 'page.tsx'), 'utf8'), /<PoliticalExplorerAlpha[^>]*\beconomicContext\b/);
+    assert.match(fs.readFileSync(path.join(root, 'src/app/politics-context', `${slug}.json`, 'route.ts'), 'utf8'), new RegExp(`politicalContextData\\("${slug}"\\)`));
+  }
   assert.deepEqual([...new Set(inputs.observations.map((o) => o.country_slug))].sort(), ['czechia', 'germany', 'hungary', 'poland', 'slovakia']);
   assert.ok(inputs.events.every((e) => e.country_slug === 'germany'), 'events stay with the page country');
 });

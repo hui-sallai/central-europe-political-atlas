@@ -2,6 +2,7 @@ import {expect,test} from "@playwright/test";
 
 test("German and Romanian chambers can be compared without combining Romanian seat slots",async({page})=>{
   await page.goto("/en/politics/germany/");
+  await page.locator("[data-politics-cross-country]").scrollIntoViewIfNeeded(); // the shared country views load near the viewport
   const panel=page.locator("[data-comparison-picker]");
   await panel.getByLabel("Compare with country").selectOption("romania");
   const choose=panel.getByRole("combobox",{name:"Election",exact:true});
