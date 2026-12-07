@@ -1,6 +1,6 @@
 # 从研究问题到结果
 
-中文的 `/workspaces/`、`/models/`、`/scenarios/` 和对应的 `/en/` 路径共用问题选择器。选择问题后，可以先看到方法和可改参数，再进入已有工作台。下表区分重新估计、调整假设和查阅历史记录。
+中文的 `/workspaces/`、`/models/`、`/scenarios/` 和对应的 `/en/` 路径共用问题选择器。选中问题后直接打开已有工作台，定位到参数与实际结果。电价、出口和物价假设可直接调整；回归更换样本后点击“估计”重新计算。下表区分重新估计、调整假设和查阅历史记录。
 
 | 研究问题 | 方法 | 可调输入 | 如何理解结果 |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ pnpm exec playwright test --workers=4 --retries=0 research-question-entry scenar
 
 此前 338 项浏览器验收对应的提交、范围和报告校验值见[原验收溯源](model-workbench-acceptance-provenance.md)。
 
-### 2026 年 12 月 8 日本地记录
+### 2026 年 12 月 8 日首次问题入口的本地记录（提交 5633f8bd）
 
 在仓库的静态服务上，最终界面通过以上 10 个规格文件的 120 项检查，桌面与手机各 60 项，含中文和英文。失败、跳过和重试均为 0。原始 Playwright 报告 `accepted-ui.json` 的 SHA-256 为 `cdbc94b33aa7d306fa573b5fc9dcab4836432c0d39cce3220281adf98e247ad1`。
 
@@ -56,3 +56,31 @@ git bundle list-heads ./atlas-model-question-review.bundle
 git fetch ./atlas-model-question-review.bundle 'refs/heads/research/*:refs/remotes/atlas-review/research/*'
 git log --oneline atlas-review/research/codex-model-workbench-acceptance..atlas-review/research/codex-model-question-journeys
 ```
+
+## 七个问题直达结果的验收
+
+本轮基线为 `5633f8bd081ac7240726324369e1a40f2c2c7953`。改动前，在三个入口选择问题，仅显示方法与“打开”链接；电费还要在目标工作台调整或确认。现在从研究、分析和情景任一入口选择问题，会定位到同一份表单。可在本地静态站点访问以下路径，英文版加 `/en` 前缀。
+
+| 操作 | 可复现结果 |
+| --- | --- |
+| 打开 `/workspaces/energy_dependency_transition/?country=germany` 的电费链接；选择 2024 年、非居民、1,000 MWh、上半年占 50%，调价 +35% | 全年支出从 €281,600 增至 €380,160，差 €98,560。去比较页再回选电费，可以恢复计算参数、图表与 JSON。 |
+| 增长回归保留完整十国样本，将 2016–2025 改为 2017–2025 并估计 | 样本由 100 变为 90 个国家年度。系数由 −0.009563 变为 −0.023406，近似 95% 区间分别为 [−0.075413, 0.056287] 和 [−0.102906, 0.056093]。两段历史样本均不足以确定关联方向。单国专题会标明来源国，并单列参与估计的国家。 |
+| 查看塞尔维亚入盟前援助，选 2019 年 | IPA II 计划分配额为 2.294 亿欧元。年份选择、图中选点与官方来源相对应。 |
+| 比较德国 2002 与 2025 年联邦选举，再把比较届次改为 2021 年 | 同时有官方第二票份额的政党序列从 9 个变为 10 个。图、份额差值和已有 CSV 使用同一对届次。 |
+
+电费与回归的命令行复算、数据许可和方法见上节。验收使用 Node 24、锁定的 pnpm 依赖及仓库的静态服务。以下命令使用项目原有的桌面和手机 Chromium 配置。
+
+```sh
+pnpm build:site --webpack
+pnpm exec playwright test --workers=4 --retries=0 research-question-entry scenario-question-answers \
+  question-election-result atlas-model-workbench model-research-answers atlas-scenario-journeys \
+  workspace-model-handoffs political-verified-comparison energy-funding monthly-comparison \
+  exploratory-annual-panel comparison-upgrade
+node --test tests/tooling/atlas-*.test.mjs
+pnpm ui-language:qa
+pnpm var:publication-boundary-validate
+```
+
+最终候选在桌面（1440 像素）与手机（390 像素）各通过 123 项浏览器检查，共 246/246，失败、跳过和重试均为 0。其中特定问题入口的 84 条路径覆盖三种入口、七个问题、两种语言及两种视口，检查了首屏的主要结果、改参后的图表和已有下载。调试时发现比较页延迟写入网址会覆盖后退恢复的电费参数；修正后，比较、回选、刷新与连续后退均纳入回归。最终 Playwright 报告 `final-ui.json` 的 SHA-256 为 `65e79b96ae7f15f4bad4ef65d37545bee1a5ec9018725e4bfaf762ee57e9c1df`。
+
+31 项工具测试、双语文案检查、108 条路由的静态构建和 VAR 发布边界的 41 项检查均通过。法律与隐私检查通过。生产来源闭合检查仍要求单独登记受保护的模型与展示文件；本记录用于本地分支评审。

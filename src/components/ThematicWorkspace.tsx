@@ -90,7 +90,7 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   const panelLink = panelPreset && workspaceToolLink("/models/", locale, {
     tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: panelPreset,
     panel_lags: panelPreset === "energy" ? "energy_dependency:2" : "fats_manuf_emp_pre2021:1,gvc_backward:2",
-    panel_countries: selection.join(","),
+    panel_countries: selection.length === 1 ? undefined : selection.join(","),
   });
   const fundingCase = selectedCase && ["eu-rrf-funding-stages","cz-repowereu-energy-transition"].includes(caseId);
   const caseCountries = countries.filter(c=>selectedCase?.record.countries.includes(c.id));
@@ -109,7 +109,7 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
     {group === "energy" && <Link className="inline-block font-semibold text-[var(--accent)]" data-theme-electricity-model
-      href={workspaceToolLink("/models/", locale, {tab: "run", skill: "electricity-cost", country: selection[0]})}>
+      href={workspaceToolLink("/models/", locale, {tab: "run", skill: "electricity-cost", country: selection[0], question: "electricity", run: "1"}) + "#electricity-question"}>
       {selection.length ? t(`Calculate the change in electricity spending in ${name(selection[0])}`, `计算${name(selection[0])}电费变化`) : t("Calculate the change in electricity spending", "计算电费变化")}
     </Link>}
     {panelLink && <div className="text-sm">
@@ -117,7 +117,10 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
         {panelPreset === "energy" ? t("Compare industrial performance with energy dependency in the same year and two years earlier", "比较工业表现与同期、滞后两年能源依赖的关联") :
           t("Compare export specialisation with same-year and lagged foreign control and value-chain participation", "比较出口专业化与同期、滞后外资控制及价值链参与的关联")}
       </Link>
-      {selection.length > 0 && selection.length < panelGate.minimum_countries && <p className="mt-1">
+      {selection.length === 1 ? <p className="mt-1">
+        {t(`The topic is filtered to ${name(selection[0])}. This regression opens the multi-country sample; countries with usable observations are listed in the result.`,
+          `专题当前选中${name(selection[0])}。回归使用多国样本，页面列出实际有可用观测的国家。`)}
+      </p> : selection.length > 1 && selection.length < panelGate.minimum_countries && <p className="mt-1">
         {t(`You can inspect coverage for your selection. Estimation requires observations from at least ${panelGate.minimum_countries} countries.`,
           `可查看所选国家的样本覆盖。估计需要至少 ${panelGate.minimum_countries} 个国家的可用观测。`)}
       </p>}

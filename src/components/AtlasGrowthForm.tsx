@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, type FormEvent } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { runGrowthEmployment, type GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
 import { niceTicks } from "./ResearchTimeSeriesChart";
 import { MethodResultDownload } from "./MethodResultDownload";
 import { atlasModels } from "@/lib/atlasModels/catalog";
+import { useQuestionAnchor } from "./useQuestionAnchor";
 import { useScenarioParameters } from "./useScenarioParameters";
 import { panelGate } from "@/lib/panelData";
 import type { Country } from "@/types/Country";
@@ -18,6 +19,7 @@ interface Props {
 type Estimate = ReturnType<typeof runGrowthEmployment>;
 
 export function AtlasGrowthForm({ records, countries }: Props) {
+  const anchor = useQuestionAnchor("growth-question");
   const locale = useLocale();
   const en = locale === "en";
   const rawYears = [...new Set(records.map(row => row.year))].sort((a, b) => a - b);
@@ -27,54 +29,65 @@ export function AtlasGrowthForm({ records, countries }: Props) {
   const requestedTo = query.get("growth_to") ?? String(years.at(-1));
   const inPeriod = years.filter(year => year >= Number(requestedFrom) && year <= Number(requestedTo));
   const startYear = inPeriod[0];
-  const endYear = inPeriod.at(-1);
+  const endYear = inPeriod[inPeriod.length - 1];
   const clipped = inPeriod.length > 0 && (startYear !== Number(requestedFrom) || endYear !== Number(requestedTo));
 
-  const available = new Set(records.map(row => row.country));
-  const options = countries.filter(country => available.has(country.slug));
-  const [selection, setSelection] = useState(options.map(country => country.slug));
-  const [submitted, setSubmitted] = useState<{ value: Estimate; from: number; to: number } | null>(null);
-  const estimate = submitted?.from === startYear && submitted?.to === endYear ? submitted?.value : undefined;
-  const [error, setError] = useState("");
+  const options = useMemo(() => {
+    const available = new Set(records.map(row => row.country));
+    return countries.filter(country => available.has(country.slug));
+  }, [countries, records]);
+  const countryParam = query.get("growth_countries");
+  const selection = useMemo(() => countryParam === null ? options.map(c => c.slug)
+    : countryParam.split(",").filter(Boolean), [countryParam, options]);
+  const run = query.get("run");
+  const origin = countries.find(c => c.slug === query.get("country"));
+  useEffect(() => {
+    if (run === null) update({ run: "1" });
+  }, [run, update]);
 
-  function clearResult() {
-    setSubmitted(null);
-    setError("");
+  function edit(fields: Record<string, string>) {
+    update({ ...fields, run: "0" }, run === "1" ? "push" : "replace");
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    clearResult();
+    update({ run: "1", growth_countries: selection.join(","), growth_from: requestedFrom, growth_to: requestedTo });
+  }
+
+  const { estimate, error } = useMemo((): { estimate?: Estimate; error?: string } => {
+    if (new Set(selection).size !== selection.length || selection.some(slug => !options.some(c => c.slug === slug))) {
+      return {error: en ? "The link contains an unknown or repeated country. Choose a valid country sample." : "链接包含无效或重复的国家，请重新选择样本。"};
+    }
+    if (run !== "1") return {};
     if (selection.length < panelGate.minimum_countries) {
-      setError(en ? `Select at least ${panelGate.minimum_countries} countries.` : `请至少选择 ${panelGate.minimum_countries} 个国家。`);
-      return;
+      return {error: en ? `Select at least ${panelGate.minimum_countries} countries.` : `请至少选择 ${panelGate.minimum_countries} 个国家。`};
     }
     if (startYear === undefined || endYear === undefined || endYear - startYear + 1 < panelGate.minimum_years) {
-      setError(en ? `Choose a period of at least ${panelGate.minimum_years} years.` : `请选择至少 ${panelGate.minimum_years} 年的时期。`);
-      return;
+      return {error: en ? `Choose a period of at least ${panelGate.minimum_years} years.` : `请选择至少 ${panelGate.minimum_years} 年的时期。`};
     }
     try {
-      setSubmitted({ value: runGrowthEmployment(records, { countries: selection, startYear, endYear }), from: startYear, to: endYear });
+      return {estimate: runGrowthEmployment(records, { countries: selection, startYear, endYear })};
     } catch {
-      setError(en ? "An estimate is unavailable for this sample. Try more countries or a longer period." : "当前样本无法估计。可增加国家或延长时期后再试。");
+      return {error: en ? "An estimate is unavailable for this sample. Try more countries or a longer period." : "当前样本无法估计。可增加国家或延长时期后再试。"};
     }
-  }
+  }, [records, selection, startYear, endYear, options, run, en]);
 
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3, signDisplay: "exceptZero" });
   const signed = (value: number) => number.format(value).replace("-", "−");
 
   return (
-    <div className="mt-6 max-w-3xl">
+    <section id="growth-question" tabIndex={-1} ref={anchor} className="mt-6 max-w-3xl scroll-mt-4">
       <h2 className="text-xl font-semibold">{en
         ? "In the selected countries and years, how did unemployment rates change when GDP grew faster?"
         : "在所选国家和年份，GDP 增长较快时，失业率的年度变化有何不同？"}</h2>
-      <p className="my-3 text-sm">{en
-        ? "The regression accounts for differences between countries and changes shared across years. Select the countries and years to estimate the relationship for that sample."
-        : "回归控制各国之间的平均差异和各年共同波动。选择国家和年份后，可重新估计这组样本中的关联。"}</p>
+      <p className="my-3 text-sm">{en ? "Country and year fixed-effects regression" : "国家和年份固定效应回归"}
+        {origin && (en ? ` · Topic country: ${origin.name}` : ` · 专题国家：${origin.name_zh}`)}
+        {en ? ` · At least ${panelGate.minimum_countries} countries and ${panelGate.minimum_years} years`
+          : ` · 至少 ${panelGate.minimum_countries} 国、${panelGate.minimum_years} 年`}</p>
       {(clipped || !inPeriod.length) && <p className="mb-3 text-sm" role="status">{en
         ? `Selected period: ${requestedFrom}–${requestedTo}. ${inPeriod.length ? "Matched annual changes cover " + startYear + "–" + endYear + "." : "There are no matched annual changes in that range."}`
         : `所选时期为 ${requestedFrom}–${requestedTo}。${inPeriod.length ? "有配对年度变化的时期为 " + startYear + "–" + endYear + "。" : "此范围没有配对的年度变化。"}`}</p>}
-      <form onSubmit={submit} onChange={clearResult}>
+      <form onSubmit={submit}>
         <details className="mb-4">
           <summary className="w-fit cursor-pointer py-2 font-semibold">
             {en ? `Countries (${selection.length} selected)` : `国家（已选 ${selection.length} 个）`}
@@ -84,8 +97,8 @@ export function AtlasGrowthForm({ records, countries }: Props) {
             {options.map(country => (
               <label key={country.slug} className="flex items-center gap-2 py-2 text-sm">
                 <input type="checkbox" checked={selection.includes(country.slug)}
-                  onChange={event => setSelection(event.target.checked
-                    ? [...selection, country.slug] : selection.filter(slug => slug !== country.slug))} />
+                  onChange={event => edit({ growth_countries: options.filter(c =>
+                    c.slug === country.slug ? event.target.checked : selection.includes(c.slug)).map(c => c.slug).join(",") })} />
                 {en ? country.name : country.name_zh}
               </label>
             ))}
@@ -93,13 +106,13 @@ export function AtlasGrowthForm({ records, countries }: Props) {
         </details>
         <div className="flex flex-wrap items-end gap-4">
           <label>{en ? "Start year" : "起始年份"}
-            <select className="field-control mt-1 block" value={startYear ?? requestedFrom} onChange={event => update({ growth_from: event.target.value })}>
+            <select className="field-control mt-1 block" value={startYear ?? requestedFrom} onChange={event => edit({ growth_from: event.target.value })}>
               {!inPeriod.length && !years.includes(Number(requestedFrom)) && <option value={requestedFrom}>{requestedFrom} —</option>}
               {years.map(year => <option key={year} value={year}>{year}</option>)}
             </select>
           </label>
           <label>{en ? "End year" : "结束年份"}
-            <select className="field-control mt-1 block" value={endYear ?? requestedTo} onChange={event => update({ growth_to: event.target.value })}>
+            <select className="field-control mt-1 block" value={endYear ?? requestedTo} onChange={event => edit({ growth_to: event.target.value })}>
               {!inPeriod.length && !years.includes(Number(requestedTo)) && <option value={requestedTo}>{requestedTo} —</option>}
               {years.map(year => <option key={year} value={year}>{year}</option>)}
             </select>
@@ -128,14 +141,17 @@ export function AtlasGrowthForm({ records, countries }: Props) {
               {en ? `${estimate.diagnostics.countries} countries · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} country-years`
                 : `${estimate.diagnostics.countries} 国 · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} 个国家年度观测`}
             </p>
-            <GrowthInterval estimate={estimate} en={en} />
             <p className="my-3" data-model-answer>{interpretation(estimate, en, signed(estimate.coefficient))}</p>
+            <GrowthInterval estimate={estimate} en={en} />
+            <p className="text-sm" data-sample-countries>{en ? "Estimation sample: " : "估计样本："}{options
+              .filter(country => estimate.points.some(point => point.country === country.slug))
+              .map(country => en ? country.name : country.name_zh).join(en ? ", " : "、")}</p>
             <p className="text-sm">{en ? "With few country clusters, the interval is approximate. Source: World Bank, real GDP growth and unemployment." : "国家聚类数较少，区间为近似估计。来源为世界银行实际 GDP 增长率与失业率。"}</p>
             <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
           </section>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

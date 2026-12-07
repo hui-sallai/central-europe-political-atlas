@@ -21,8 +21,6 @@ for (const prefix of ["", "/en"]) {
     await expect(form.locator("[data-cost-change]")).toContainText("56,320");
     await expect(form.locator("figure")).toContainText("337,920");
     await form.getByLabel(en ? "Price change (%)" : "电价变动（%）").fill("10");
-    await expect(button).toHaveCount(0);
-    await form.locator("button[type=submit]").click();
     await expect(form.locator("figure")).toContainText("309,760");
     const {result: bill} = JSON.parse(await downloaded(page, button));
     expect(bill.annualCostEur.change).toBeCloseTo(28160);
@@ -33,13 +31,16 @@ for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/workspaces/fiscal_macro_conditions/?countries=hungary&from=2017&to=2025");
     await page.locator('a[href*="skill=growth-unemployment"]').click();
     await expect(page.getByLabel(en ? "Start year" : "起始年份")).toHaveValue("2017");
-    await page.getByRole("button", {name:en ? "Estimate association" : "估计关联"}).click();
     const growth = page.locator("[data-atlas-growth-result]");
     const {result} = JSON.parse(await downloaded(page, growth.getByRole("button", {name:/JSON/})));
     expect(result.sample.included).toBe(90);
     expect(result.points).toHaveLength(90);
     expect(result.parameters.startYear).toBe(2017);
     expect(result.sources.length).toBeGreaterThan(0);
+    expect(result.coefficient).toBeCloseTo(-0.023406487030426075, 10);
+    expect(result.confidenceInterval95.lower).toBeCloseTo(-0.10290628099521412, 10);
+    expect(result.confidenceInterval95.upper).toBeCloseTo(0.05609330693436198, 10);
+    await expect(growth).toContainText("[−0.103, +0.056]");
     await expect(growth).toContainText(Math.abs(result.coefficient).toFixed(3));
     await expect(growth.getByRole("img")).toBeVisible();
   });

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { atlasModels, type AtlasModelId } from "@/lib/atlasModels/catalog";
+import { type AtlasModelId } from "@/lib/atlasModels/catalog";
 import type { ElectricityObservation } from "@/lib/atlasModels/electricity";
 import type { GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
 import type { GermanTradeGroup, HicpRows } from "@/lib/atlasModels/scenarioAlternatives";
@@ -53,18 +53,10 @@ export function AtlasModelWorkbench({ id, countries, initialCountry }: {
     </button>
   </p>;
   if (!data || data.id !== id) return <p role="status" className="mt-6 text-sm">{en ? "Loading data…" : "正在加载数据…"}</p>;
-  const form = (() => {
-    switch (data.id) {
-      case "serbia-hicp-index": return <SerbiaHicpForm records={data.records}/>;
-      case "german-export-exposure": return <GermanExportForm records={data.records}/>;
-      case "electricity-cost": return <AtlasElectricityForm countries={countries} records={data.records} initialCountry={initialCountry}/>;
-      case "growth-unemployment": return <AtlasGrowthForm countries={countries} records={data.records}/>;
-    }
-  })();
-  return <>
-    <p className="mt-4 text-sm text-[var(--muted)]">{atlasModels[id].kind === "historical_association"
-      ? en ? "Re-estimates a fixed-effects regression for the selected sample." : "按所选样本重新估计固定效应回归。"
-      : en ? "Calculates a conditional scenario from observed inputs and your assumptions." : "根据已观测输入和所设假设计算条件情景。"}</p>
-    {form}
-  </>;
+  switch (data.id) {
+    case "serbia-hicp-index": return <SerbiaHicpForm records={data.records}/>;
+    case "german-export-exposure": return <GermanExportForm records={data.records}/>;
+    case "electricity-cost": return <AtlasElectricityForm countries={countries} records={data.records} initialCountry={initialCountry}/>;
+    case "growth-unemployment": return <AtlasGrowthForm countries={countries} records={data.records}/>;
+  }
 }

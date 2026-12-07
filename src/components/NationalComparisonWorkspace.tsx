@@ -112,8 +112,11 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
  useEffect(()=>{
   const tab = new URLSearchParams(location.search).get('tab');
   if(!ready || invalid || tab === 'trade' || tab === 'figaro' || tab === 'energy' || tab === 'eu_funding') return;
+  // Back can restore a model URL before React unmounts the comparison form.
+  const modelsPage = /\/models\/?$/.test(location.pathname);
+  if (modelsPage && tab !== 'compare') return;
   const u=currentUrl();
-  if(tab==='compare' && /\/models\/?$/.test(u.pathname)) {
+  if(modelsPage) {
     const question=modelQuestionParams(new URLSearchParams(location.search));
     question.forEach((value,key)=>u.searchParams.set(key,value));
   }

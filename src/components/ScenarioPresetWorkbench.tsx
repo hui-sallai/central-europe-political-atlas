@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useQuestionAnchor } from "./useQuestionAnchor";
 import { useScenarioParameters } from "./useScenarioParameters";
 import { ScenarioGapAction } from "./ScenarioGapAction";
 import { ScenarioResultCsv } from "./ScenarioResultCsv";
@@ -46,7 +47,9 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   const shockText = query.get("shock") ?? query.get("model_shock") ?? String(definition?.default_shock_value ?? "");
   const shock = shockText.trim() ? Number(shockText) : NaN;
   const valid = !!country && !!definition && Number.isFinite(shock) && shock >= definition.shock_min && shock <= definition.shock_max;
-  const ran = query.get("run") === "1" || (!query.has("run") && (query.has("shock") || query.has("model_shock")));
+  const focused = query.get("question") === "industry" && scenarioId === "energy_price_shock";
+  const anchor = useQuestionAnchor("industry-question");
+  const ran = focused || query.get("run") === "1" || (!query.has("run") && (query.has("shock") || query.has("model_shock")));
   function evaluateSelection() {
     if (!valid || !ran || !definition) return null;
     const context = regionalContexts.find(item => item.country_slug === countrySlug && item.scenario_id === scenarioId);
@@ -63,7 +66,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   function update(countryValue: string, scenarioValue: string, shockValue: string, run: boolean) {
     updateParameters({
       preset: null, model_scenario: null, model_shock: null,
-      country: countryValue, scenario: scenarioValue, shock: shockValue, run: run ? "1" : "0",
+      country: countryValue, scenario: scenarioValue, shock: shockValue, run: run || focused ? "1" : "0",
     });
   }
 
@@ -92,6 +95,8 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   }));
 
   return <section id="scenario-controls" className="mt-8 grid gap-6" data-scenario-workbench>
+    <div id="industry-question" ref={anchor} tabIndex={-1} className="scroll-mt-4">
+    {focused && <h2 className="mb-3 text-xl font-semibold">{presetQuestions.energy_price_shock[en ? 1 : 0]}</h2>}
     <form className="grid gap-4 md:grid-cols-4" noValidate onSubmit={event => {
       event.preventDefault();
       if (valid && definition) update(countrySlug, definition.scenario_id, shockText, true);
@@ -100,16 +105,17 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
         {!country && <option value={countrySlug}>{t("选择国家", "Choose a country")}</option>}
         {countries.map(c => <option key={c.slug} value={c.slug}>{en ? c.name : c.name_zh}</option>)}
       </select></label>
-      <label>{t("情景", "Scenario")}<select className="field-control mt-2" value={scenarioId ?? ""} onChange={e => {
+      {!focused && <label>{t("情景", "Scenario")}<select className="field-control mt-2" value={scenarioId ?? ""} onChange={e => {
         const next = definitions.find(item => item.scenario_id === e.target.value);
         if (next) update(countrySlug, next.scenario_id, String(next.default_shock_value), false);
       }}>
         {!definition && <option value={scenarioId ?? ""}>{t("选择情景", "Choose a scenario")}</option>}
         {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{presetQuestions[d.scenario_id][en ? 1 : 0]}</option>)}
-      </select></label>
+      </select></label>}
       <label>{definition ? shockLabels[definition.scenario_id][en ? 1 : 0] : t("假设值", "Assumption")}<input className="field-control mt-2" type="number" required min={definition?.shock_min} max={definition?.shock_max} step="any" value={shockText} onChange={e => update(countrySlug, scenarioId ?? "", e.target.value, false)} /></label>
-      <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>
+      {!focused && <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>}
     </form>
+    </div>
     {definition && card && country && <p className="text-sm text-[var(--muted)]">
       {t("模型", "Model")} · {en ? card.name : card.name_zh} · {t("按登记规则重算得分（0–100）", "Score recalculated under the registered rules (0–100)")}
     </p>}

@@ -6,7 +6,7 @@ import { OFFICIAL_SERIES_SOURCE } from "@/lib/politicalSeries";
 import { NotebookCollect } from "./NotebookCollect";
 import type { EvidenceDraft } from "@/lib/researchNotebook";
 
-export function PoliticalVerifiedComparison({ a, b, locale, onHistory }: { a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale; onHistory: (id: string) => void }) {
+export function PoliticalVerifiedComparison({ a, b, locale, onHistory, focused = false }: { focused?: boolean; a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale; onHistory: (id: string) => void }) {
   const en = locale === "en", rows = compareVerifiedSeries(a,b);
   if (!rows.length) {
     return <p className="my-3 text-sm" data-verified-series-unavailable>{en
@@ -36,15 +36,19 @@ export function PoliticalVerifiedComparison({ a, b, locale, onHistory }: { a: Po
     const url=URL.createObjectURL(new Blob([verifiedComparisonCsv(a,b,OFFICIAL_SERIES_SOURCE.url,OFFICIAL_SERIES_SOURCE.sha256)],{type:"text/csv;charset=utf-8"}));
     const link=document.createElement("a");link.href=url;link.download=`germany-verified-comparison-${a.year}-${b.year}.csv`;link.click();URL.revokeObjectURL(url);
   }
-  return <div className="mt-4 space-y-4" data-verified-comparison>
-    <p className="font-semibold" aria-live="polite" data-verified-share-summary>{summary}</p>
+  const metadata = <>
     <p className="text-sm">{en ? "Verified official series use existing registry links, never similar names. All changes below are B − A; published shares and their differences use one decimal place. A series absent in an election has no comparable value. Single-election records without valid series links remain in the ballot-label view." : "已核实官方序列仅使用现有登记关联，不按相似名称匹配。下方差值均为 B − A；官方得票率及其差值保留一位小数。序列在某届缺失时没有可比值。没有有效序列关联的当届记录仍保留在选票名称视图中。"}</p>
     <div className="grid gap-3 sm:grid-cols-2">{[a,b].map((e,i)=><div key={e.electionId} className="rounded border border-[var(--line)] p-3 text-sm" data-comparison-election={i===0?"a":"b"}>
       <h4 className="font-semibold">{i===0?"A":"B"}: {localeDate(e.date,locale)}</h4><p>{e.notes[locale]}</p>
       <p>{en?"Seat allocation":"席位分配"}: {e.system.allocationMethod} · {en?"Base seats":"基础席位"}: {n(e.system.baseSeats)} · {en?"Total seats":"总席位"}: {n(e.totalSeats)}</p>
       <p>{en?"Result vintage":"结果版本"}: {e.year===2021?(en?"Corrected final after the 2024 Berlin repeat":"2024年柏林部分重选后的更正最终结果"):e.resultVintage}</p>
     </div>)}</div>
+  </>;
+  return <div className="mt-4 space-y-4" data-verified-comparison>
+    <p className="font-semibold" aria-live="polite" data-verified-share-summary>{summary}</p>
+    {focused ? <button type="button" className="underline" onClick={download}>{en?"Export selected comparison CSV":"导出所选比较 CSV"}</button> : metadata}
     <figure className="my-4 space-y-3" data-election-grouped-bars><figcaption className="font-semibold">{en?'Verified vote-share comparison':'已核实得票率比较'} · {a.year} / {b.year}</figcaption><p className="text-xs">{en?'Shared 0–100% scale; only verified series identities. Missing values are not zero.':'共享 0–100% 尺度；仅使用已核实序列身份，缺失不视为零。'}</p>{rows.filter(r=>r.a||r.b).map(r=><div key={r.series.id}><p className="text-sm" lang="de">{r.series.label}</p>{[r.a?.publishedVoteShare??null,r.b?.publishedVoteShare??null].map((value,i)=><div key={i} className="mt-1 flex items-center gap-2 text-xs"><span className="w-10">{i===0?a.year:b.year}</span><div className="h-2 flex-1 bg-[var(--surface-muted)]"><div className="h-2" style={{width:`${value??0}%`,background:i===0?'var(--muted)':'var(--accent)'}}/></div><span className="w-14 text-right">{value===null?'—':`${n(value,1)}%`}</span></div>)}</div>)}</figure>
+    {focused && <details><summary className="cursor-pointer">{en ? "Election records and comparison method" : "选举记录与比较方法"}</summary>{metadata}</details>}
     <div className="overflow-x-auto" role="region" tabIndex={0} aria-label={en?"Verified party comparison (scrollable)":"已核实政党比较（可横向滚动）"}>
       <table className="w-full min-w-[900px] text-left text-sm" data-verified-table>
         <caption className="mb-2 text-left font-semibold">{en?"Published second-vote shares and parliamentary representation":"官方第二票得票率与议会代表席位"} · {a.year} → {b.year}</caption>
@@ -68,6 +72,6 @@ export function PoliticalVerifiedComparison({ a, b, locale, onHistory }: { a: Po
       </li>)}</ul>
       <p className="mt-3 break-words text-xs"><a href={OFFICIAL_SERIES_SOURCE.url} className="underline">{en?"Identity evidence: official longitudinal table":"身份依据：官方历史结果表"}</a> · Die Bundeswahlleiterin, Wiesbaden · {OFFICIAL_SERIES_SOURCE.licence} · SHA-256: {OFFICIAL_SERIES_SOURCE.sha256}</p>
     </details>
-    <div className="flex flex-wrap items-center gap-4"><button type="button" className="underline" onClick={download}>{en?"Export selected comparison CSV":"导出所选比较 CSV"}</button><NotebookCollect create={draft} label={en?"Collect verified comparison":"收藏已核实比较"}/></div>
+    <div className="flex flex-wrap items-center gap-4">{!focused && <button type="button" className="underline" onClick={download}>{en?"Export selected comparison CSV":"导出所选比较 CSV"}</button>}<NotebookCollect create={draft} label={en?"Collect verified comparison":"收藏已核实比较"}/></div>
   </div>;
 }

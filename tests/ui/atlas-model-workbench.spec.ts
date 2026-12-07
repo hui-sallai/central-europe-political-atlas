@@ -7,9 +7,7 @@ for (const en of [false, true]) {
     const method = page.locator('select').filter({ has: page.locator('option[value="electricity-cost"]') });
     await method.selectOption("electricity-cost");
     const form = page.locator("[data-atlas-electricity]");
-    const calculate = form.getByRole("button", { name: en ? "Calculate" : "计算", exact: true });
     await expect(form.locator("h2")).toContainText(en ? "household electricity bill in Serbia" : "塞尔维亚居民用户的全年电费");
-    await calculate.click();
     const answer = form.locator("[data-model-answer]");
     await expect(answer).toContainText("3,000 kWh");
     await expect(answer).toContainText("328.50");
@@ -21,25 +19,20 @@ for (const en of [false, true]) {
     await expect(page.locator("[data-unavailable-methods]")).toHaveCount(0);
 
     await form.getByLabel(en ? "Customer type" : "用户类型").selectOption("non_household");
-    await expect(change).toHaveCount(0);
-    await calculate.click();
     await expect(change).toContainText("34,280.00");
 
     const use = form.getByLabel(en ? /Annual use/ : /年用电量/);
     await use.fill("");
-    await calculate.click();
     await expect(change).toContainText("34.28/MWh");
     await expect(form.locator("h2")).toContainText(en ? "one MWh of non-household electricity" : "非居民用电调价后每 MWh");
     await expect(answer).toContainText("171.40/MWh");
     await expect(answer).toContainText("205.68/MWh");
     await use.fill("1");
-    await calculate.click();
     await expect(form.getByRole("alert")).toBeVisible();
     await expect(change).toHaveCount(0);
 
     await method.selectOption("growth-unemployment");
     const estimate = page.getByRole("button", { name: en ? "Estimate association" : "估计关联" });
-    await estimate.click();
     const result = page.locator("[data-atlas-growth-result]");
     await expect(result).toContainText("−0.010");
     await expect(result).toContainText("−0.075");
@@ -50,6 +43,15 @@ for (const en of [false, true]) {
     await page.getByLabel(en ? "Start year" : "起始年份").selectOption("2017");
     await expect(result).toHaveCount(0);
     await estimate.click();
+    await expect(result).toContainText("90");
+    await expect(result).toContainText("−0.023");
+    await expect(result).toContainText("[−0.103, +0.056]");
+    await page.reload();
+    await expect(result).toContainText("90");
+    await page.goBack();
+    await expect(result).toContainText("100");
+    await expect(page.getByLabel(en ? "Start year" : "起始年份")).toHaveValue("2016");
+    await page.goForward();
     await expect(result).toContainText("90");
     await page.getByLabel(en ? "Start year" : "起始年份").selectOption("2024");
     await estimate.click();

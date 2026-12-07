@@ -57,7 +57,7 @@ for (const en of [false, true]) {
       if (id === "eu_funds_delay") {
         await expect(page).toHaveURL(/geo=RS.*series=ipa2_serbia_indicative/);
         const funds = page.locator("[data-funding-research=explorer]");
-        await expect(funds.getByLabel(en ? "Funding indicator" : "资金指标")).toHaveValue("ipa2_serbia_indicative");
+        await expect(funds.getByRole("heading")).toHaveText(en ? "View pre-accession aid allocations" : "查看入盟前援助分配额");
         await expect(funds.locator("[data-funding-value]")).toContainText(/2020.*236\.9.*(?:million EUR|百万欧元)/);
       } else if (id === "energy_price_shock") {
         const form = page.locator("[data-atlas-electricity]");
@@ -80,8 +80,6 @@ for (const en of [false, true]) {
         await form.locator("a[download]").click();
         expect((await downloadPromise).suggestedFilename()).toContain(hicp ? "2026-09" : "2025-usa");
         await input.fill("0");
-        await expect(result).toHaveCount(0);
-        await form.getByRole("button", {name:en ? "Calculate" : "计算",exact:true}).click();
         await expect(result.locator("dd").nth(2)).toContainText(/^0 /);
         if (hicp) await form.getByRole("combobox").selectOption("2026-08");
         else {
@@ -89,12 +87,11 @@ for (const en of [false, true]) {
           await form.getByLabel(en ? "Export destination" : "出口目的地").selectOption("france");
         }
         await input.fill(hicp ? "1.5" : "-10");
-        await form.getByRole("button", {name:en ? "Calculate" : "计算",exact:true}).click();
         await page.reload();
         await expect(result).toContainText(hicp ? "165.82205" : "12,051,139,072.366");
         await input.fill(hicp ? "6" : "1");
         await expect(result).toHaveCount(0);
-        await expect(form.getByRole("button", {name:en ? "Calculate" : "计算",exact:true})).toBeDisabled();
+        await expect(form.getByRole("status")).toBeVisible();
       }
     });
   }

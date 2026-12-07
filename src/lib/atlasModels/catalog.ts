@@ -51,7 +51,7 @@ export function isAtlasModelId(value: string | null): value is AtlasModelId {
 // question's own inputs when moving between those two views.
 const questionInputs: Record<AtlasModelId, string[]> = {
   "electricity-cost": ["country", "year", "sector", "shock", "annual_use", "first_half_share", "run"],
-  "growth-unemployment": ["growth_from", "growth_to"],
+  "growth-unemployment": ["country", "growth_from", "growth_to", "growth_countries", "run"],
   "serbia-hicp-index": ["country", "period", "shock", "run"],
   "german-export-exposure": ["country", "year", "partner", "shock", "run"],
 };
@@ -61,7 +61,7 @@ export function modelQuestionParams(query: URLSearchParams) {
   const params = new URLSearchParams();
   if (isAtlasModelId(skill)) {
     params.set("skill", skill);
-    for (const key of questionInputs[skill]) {
+    for (const key of ["question", ...questionInputs[skill]]) {
       const value = query.get(key);
       if (value !== null) params.set(key, value);
     }

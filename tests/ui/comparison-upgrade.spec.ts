@@ -42,7 +42,7 @@ test('scenario displays inputs, assumptions and sensitivity without changing cal
   await expect(page.getByRole('heading', { name: '基线输入与情景假设' })).toBeVisible();
   await expect(page.getByRole('img', { name: '固定假设下的情景敏感性' })).toBeVisible();
   await expect(page.getByRole('img', { name: '基线与情景得分，0–100' })).toBeVisible();
-  await expect(page.getByText('仅调整指定输入，其他输入保持不变。', { exact: false })).toBeVisible();
+  await expect(page.getByText('在年度 HICP 通胀率上加指定百分点，失业率固定。', { exact: false })).toBeVisible();
 });
 
 test('scenario shows framework unavailability reasons instead of a generic placeholder', async ({ page }) => {
@@ -50,8 +50,10 @@ test('scenario shows framework unavailability reasons instead of a generic place
   await page.getByRole('combobox', { name: '国家', exact: true }).selectOption('serbia');
   await page.getByRole('combobox', { name: '情景', exact: true }).selectOption('eu_funds_delay');
   await page.getByRole('button', { name: '运行情景分析', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('该国家不在此情景第一版的适用范围内。');
-  await expect(page.getByText('该国家不在此情景第一版的适用范围内。', { exact: true })).toHaveCount(1);
+  const gap = page.locator('[data-scenario-gap]');
+  await expect(gap.getByRole('status')).toContainText('塞尔维亚适用入盟前援助');
+  await expect(gap.getByRole('status')).toContainText('应付日期、实付日期和金额');
+  await expect(gap.getByRole('link', {name:'查看入盟前援助分配额'})).toHaveAttribute('href', /series=ipa2_serbia_indicative/);
   await expect(page.getByRole('img', { name: '基线与情景得分，0–100' })).toHaveCount(0);
 });
 

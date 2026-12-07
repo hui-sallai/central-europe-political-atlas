@@ -143,6 +143,7 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
     return {current: analyzeExploratoryPanel(data.rows, spec, enabled), lagged: null};
   }, [dynamic, data, spec, lags, requested, approved]);
   const { sample } = analyses.current;
+  const includedCountries = sample.byCountry.filter(country => country.years.length > 0);
   const fits = analyses.lagged ? [
     {label:t("Same-year predictors", "同期解释变量"), fit:analyses.current, shifted:false},
     {label:t("Selected predictor years", "设定的解释变量年份"), fit:analyses.lagged, shifted:true},
@@ -179,6 +180,7 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
   const chip = "inline-flex items-center gap-2 rounded border border-[var(--line)] px-2 py-1 text-sm";
   return <section className="editorial-panel mt-6 min-w-0 p-4 sm:p-5" data-exploratory-annual-panel>
     <h2 className="text-2xl font-semibold">{t("Exploratory annual panel","探索性年度面板")}</h2>
+    <p className="mt-2 text-sm" data-panel-sample-countries aria-live="polite">{t("Countries with usable observations", "有可用观测的国家")} ({includedCountries.length}): {includedCountries.map(c => countryName(c.country)).join(en ? ", " : "、") || "—"}</p>
     <p className="mt-2 text-sm leading-6">{t("Compare observed country-year associations using compatible annual series. Estimates are conditional on the selected countries, years and variables.",
       "使用口径可比的年度序列考察国家与年份间的关联。估计取决于所选国家、期间和变量。")}</p>
     <a className="mt-1 inline-block text-sm underline" href={localizedRoute("/models/?tab=run&skill=panel_econometrics", locale)}>{t("Open the validated panel sample","打开已验证的面板样本")}</a>

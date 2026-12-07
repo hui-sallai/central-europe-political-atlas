@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const changeEvent = "atlas-scenario-parameters";
 function subscribe(notify: () => void) {
@@ -12,18 +12,21 @@ function subscribe(notify: () => void) {
   };
 }
 const browserSearch = () => window.location.search;
-const serverSearch = () => "";
+const serverSearch = () => null;
 
 export function useScenarioParameters() {
   const search = useSyncExternalStore(subscribe, browserSearch, serverSearch);
-  function update(fields: Record<string, string | null>) {
+  const update = useCallback((fields: Record<string, string | null>, mode: "push" | "replace" = "replace", hash?: string) => {
     const url = new URL(window.location.href);
     for (const [key, value] of Object.entries(fields)) {
       if (value === null) url.searchParams.delete(key);
       else url.searchParams.set(key, value);
     }
-    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    if (hash !== undefined) url.hash = hash;
+    const href = url.pathname + url.search + url.hash;
+    if (mode === "push") window.history.pushState(null, "", href);
+    else window.history.replaceState(window.history.state, "", href);
     window.dispatchEvent(new Event(changeEvent));
-  }
-  return { query: new URLSearchParams(search), update };
+  }, []);
+  return { query: new URLSearchParams(search ?? ""), ready: search !== null, update };
 }

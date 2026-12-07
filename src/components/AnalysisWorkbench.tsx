@@ -133,7 +133,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   if (isAtlasModelId(selectedSkillId)) {
     const country = searchParams.get("country");
     return <section className="mt-8">
-      {picker}
+      {!searchParams.has("question") && picker}
       <AtlasModelWorkbench key={selectedSkillId} id={selectedSkillId} countries={countries}
         initialCountry={countries.find(row => row.slug === country)?.slug} />
     </section>;

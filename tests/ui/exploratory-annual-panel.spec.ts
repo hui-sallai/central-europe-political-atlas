@@ -68,3 +68,19 @@ for (const [prefix, theme, preset] of [
     await expect(panel.getByRole("checkbox", {name: prefix ? "Hungary" : "匈牙利", exact:true})).toBeChecked();
   });
 }
+
+for (const prefix of ["", "/en"]) {
+  test(`a single-country energy topic identifies the actual multi-country regression sample · ${prefix || "zh"}`, async ({page}) => {
+    await page.goto(prefix + "/workspaces/energy_dependency_transition/?country=germany");
+    await expect(page.getByRole("checkbox", { name:prefix ? "Germany" : "德国", exact:true })).toBeChecked();
+    await page.locator("[data-theme-panel-link]").click();
+    const panel = page.locator("[data-exploratory-annual-panel]");
+    const sample = panel.locator("[data-panel-sample-countries]");
+    await expect(sample).toContainText(prefix ? "Germany" : "德国");
+    await expect(sample).toContainText(prefix ? "Poland" : "波兰");
+    await expect(panel.locator("[data-complete-count]")).not.toHaveText("0");
+    const inspected = panel.getByRole("checkbox", {name:prefix ? "Germany" : "德国", exact:true});
+    await inspected.uncheck();
+    await expect(sample).not.toContainText(prefix ? "Germany" : "德国");
+  });
+}

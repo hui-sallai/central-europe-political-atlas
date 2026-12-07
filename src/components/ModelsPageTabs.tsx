@@ -3,6 +3,7 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 
 import type { ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { useScenarioParameters } from "./useScenarioParameters";
 
 const tabs = [
   { id: "run", label: "运行分析" },
@@ -13,11 +14,10 @@ type TabId = (typeof tabs)[number]["id"];
 
 export function ModelsPageTabs({ runAnalysis, compareCountries }: { runAnalysis: ReactNode; compareCountries: ReactNode }) {
   const searchParams = useSearchParams();
+  const { update } = useScenarioParameters();
   const tab: TabId = searchParams.get("tab") === "compare" ? "compare" : "run";
   function selectTab(next: TabId) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("tab", next);
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    if (next !== tab) update({tab: next}, "push", "");
   }
 
   return <LocalizedContent>{(
