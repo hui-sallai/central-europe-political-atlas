@@ -6,9 +6,11 @@ import { chamberSeats, chamberSeatShare, type PoliticalElectionView, type Politi
 import { germanOfficialSeries, OFFICIAL_SERIES_SOURCE, type OfficialSeries } from "@/lib/politicalSeries";
 import { sourceVerifiedPartySeries, type PoliticalIdentityLink } from "@/lib/politicalIdentity";
 import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
-import { electionInstitutionalContext } from "@/lib/institutionalRegistry";
+import { institutionalLink, type ElectionInstitutions } from "@/lib/electionInstitutionsData";
 import { NotebookCollect } from "./NotebookCollect";
-import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
+import dynamic from "next/dynamic";
+// The chart (and the reviewed-translation tables it uses) loads when a party series is selected; none is selected by default.
+const ResearchTimeSeriesChart = dynamic(() => import("./ResearchTimeSeriesChart").then((m) => m.ResearchTimeSeriesChart), { ssr: false, loading: () => <div className="min-h-[320px]" role="status" aria-busy="true" data-history-chart-loading /> });
 
 // Party history across Bundestag elections. Only series that the Federal Returning Officer's longitudinal table
 // presents as one party (linked by exact official second-vote counts, never by name) are offered. Values come from the
@@ -27,7 +29,7 @@ export function partyHistoryRows(series: Pick<OfficialSeries, "links">, election
 
 const csvCell = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 
-export function PoliticalPartyHistory({ elections: allElections, locale, identityLinks=[] }: { elections: PoliticalElectionView[]; locale: Locale;identityLinks?:PoliticalIdentityLink[] }) {
+export function PoliticalPartyHistory({ elections: allElections, locale, identityLinks=[], institutions }: { elections: PoliticalElectionView[]; locale: Locale;identityLinks?:PoliticalIdentityLink[]; institutions: ElectionInstitutions }) {
   const en = locale === "en";
   const country=allElections[0]?.country??"germany",german=country==="germany";
   // The authority's series record covers the elections it links (2002–2025). Elections outside it (Bundestag 1990–1998,
@@ -150,7 +152,7 @@ export function PoliticalPartyHistory({ elections: allElections, locale, identit
         const url=new URL(localizedRoute("/politics/"+country+"/",locale),PLATFORM_BASE_URL);
         url.searchParams.set("series",series.id);url.searchParams.set("series_measure",measure);url.hash="politics-history-title";
         const sources=[...new Map([...identitySources,...stood.flatMap(r=>r.sources)].map(s=>[s.id,s])).values()];
-        const chambers=[...new Set(stood.flatMap(r=>electionInstitutionalContext(r.election.electionId)?.chamber_id??[]))];
+        const chambers=[...new Set(stood.flatMap(r=>institutionalLink(institutions,r.election.electionId)?.chamber_id??[]))];
         return {type:"series_view",title:series.label+" · "+labels[measure].label,url:url.href,canonical_ids:[series.id,...stood.flatMap(r=>[r.election.electionId,r.link!.contestantId])],
           countries:[country],periods:rows.map(r=>r.election.date),layer:"verified_electoral_party_history",unit:labels[measure].unit,
           sources:sources.map(s=>({institution:s.institution??s.title,dataset:s.title,url:s.url,code:s.id,layer:"electoral_record",...(s.retrievedAt?{retrieved_at:s.retrievedAt}:{})})),

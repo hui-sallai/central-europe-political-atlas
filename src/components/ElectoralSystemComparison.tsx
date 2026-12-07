@@ -1,20 +1,20 @@
 import Link from "next/link";
 import {localeNumber, localizedRoute, type Locale} from "@/i18n/config";
 import {nationalHistoryObservation} from "@/lib/electionHistoryObservations";
-import {electionInstitutionalContext, institutionalPeriods} from "@/lib/institutionalRegistry";
+import {institutionalLink, institutionalPeriod, type ElectionInstitutions} from "@/lib/electionInstitutionsData";
 import {roundElectorateLabel} from "@/lib/politicalNational";
 import {nationalComparisonView} from "@/lib/politicalComparisonBallots";
 import {type PoliticalElectionView} from "@/lib/politicalExplorer";
 import {ScopedDistribution} from "./PoliticalComparisonPicker";
 
-function SystemRules({election,locale}: {election:PoliticalElectionView; locale:Locale}) {
+function SystemRules({election,locale,institutions}: {election:PoliticalElectionView; locale:Locale; institutions:ElectionInstitutions}) {
   const national=election.national;
   if (!national) return null;
   const l=(english:string,chinese:string)=>locale==="en"?english:chinese;
   const historical=national.historicalAllocation;
-  const observation=nationalHistoryObservation(election,locale);
-  const institutional=electionInstitutionalContext(election.electionId);
-  const period=institutional ? institutionalPeriods(institutional.country).find(p=>p.period_id===institutional.institutional_period_id) : undefined;
+  const observation=nationalHistoryObservation(election,locale,institutionalLink(institutions,election.electionId)?.chamber_id ?? null);
+  const institutional=institutionalLink(institutions,election.electionId);
+  const period=institutionalPeriod(institutions,institutional);
   return <details data-comparison-rules={election.electionId}><summary>{election.year} · {l("Allocation, thresholds and legal sources","席位分配、门槛与法律来源")}</summary>
       <p className="text-sm">{national.rules.totalSeatsDefinition?.[locale]}</p>
       <p className="text-sm">{historical?l("The national compensation allocation uses fragment votes under the D’Hondt method. These votes do not form a separate popular ballot.","全国补偿席位以未用于取得席位的选票按顿特法分配，没有独立的全国补偿投票。"):l("District seats use plurality. National-list seats use highest averages over qualifying list votes and surplus votes.","选区按相对多数分席，全国名单席位按合格名单票和剩余票以最高平均数法分配。")}</p>
@@ -27,11 +27,11 @@ function SystemRules({election,locale}: {election:PoliticalElectionView; locale:
     </details>;
 }
 
-function SystemPanel({election,locale}: {election:PoliticalElectionView; locale:Locale}) {
+function SystemPanel({election,locale,institutions}: {election:PoliticalElectionView; locale:Locale; institutions:ElectionInstitutions}) {
   const national=election.national;
   if (!national) return null;
   const en=locale==="en", l=(english:string,chinese:string)=>en?english:chinese;
-  const observation=nationalHistoryObservation(election,locale);
+  const observation=nationalHistoryObservation(election,locale,institutionalLink(institutions,election.electionId)?.chamber_id ?? null);
   const localView=nationalComparisonView(election);
   const selected=localView.ballots.find(b=>b.id===national.activeVote.id);
   const historical=national.historicalAllocation;
@@ -58,12 +58,12 @@ function SystemPanel({election,locale}: {election:PoliticalElectionView; locale:
     <details data-comparison-chamber><summary>{l("Final parliamentary composition","最终议会席位构成")}</summary>
       {observation.attribution?<ul className="my-2 text-sm">{observation.attribution.map((part,i)=><li key={part.contestantId??i} className="break-words">{part.label} · {amount(part.seats)} / {amount(election.totalSeats)} {l("seats","席")}</li>)}</ul>:<p>{l("The recorded seats do not provide a complete allocation by contestant.","按参选方分列的席位记录尚不完整。")}</p>}
     </details>
-    <SystemRules election={election} locale={locale}/>
+    <SystemRules election={election} locale={locale} institutions={institutions}/>
     <ScopedDistribution country={election.country!} election={localView} ballot={selected} locale={locale} compactRules/>
   </section>;
 }
 
-export function HistoricalAllocationComparison({a,b,locale}: {a:PoliticalElectionView; b:PoliticalElectionView; locale:Locale}) {
+export function HistoricalAllocationComparison({a,b,locale,institutions}: {a:PoliticalElectionView; b:PoliticalElectionView; locale:Locale; institutions:ElectionInstitutions}) {
   const first=a.national?.historicalAllocation, second=b.national?.historicalAllocation;
   if (!first || !second) return null;
   const l=(english:string,chinese:string)=>locale==="en"?english:chinese;
@@ -91,16 +91,16 @@ export function HistoricalAllocationComparison({a,b,locale}: {a:PoliticalElectio
       const url=e.national?.historicalAllocation?.compositionUrl;
       return url && <a key={e.electionId} className="underline" href={url}>{l("Official seat allocation","官方席位分配")} · {e.year}</a>;
     })}</div>
-    {[a,b].map(e=><SystemRules election={e} locale={locale} key={e.electionId}/>)}
+    {[a,b].map(e=><SystemRules election={e} locale={locale} institutions={institutions} key={e.electionId}/>)}
   </section>;
 }
 
-export function ElectoralSystemComparison({a,b,locale}:{a:PoliticalElectionView;b:PoliticalElectionView;locale:Locale}) {
+export function ElectoralSystemComparison({a,b,locale,institutions}:{a:PoliticalElectionView;b:PoliticalElectionView;locale:Locale;institutions:ElectionInstitutions}) {
   const en=locale==="en";
   return <div className="my-3 space-y-3" data-system-break-comparison>
     <h4 className="font-semibold">{en?"Comparison across electoral systems":"跨选制的两届比较"}</h4>
     <p className="text-sm">{en?"The chamber size, ballot definitions and electoral rules changed. Read each vote distribution within its own ballot and each seat count against that election’s full chamber. The earlier figures use separate rolls for each round. The later figure counts participation across all registers. The register provides no verified party or alliance continuity across these elections.":"两届的议院规模、选票定义和分配规则不同。得票率以各自选票为分母，席位数以当届全院席次为参照。前一届两轮投票各有相应选民名册，后一届投票率按全部登记选民计算。目前登记表尚无这两届之间经核实的政党或联盟身份关联。"}</p>
     <Link className="underline" href={localizedRoute("/countries/hungary/",locale)+"#hungary-electoral-system-transition"}>{en?"Electoral reform, legal dates and sources":"选制改革、法律日期与来源"}</Link>
-    <div className="grid min-w-0 gap-5 lg:grid-cols-2" data-paired-system-elections>{[a,b].map(e=><SystemPanel election={e} locale={locale} key={e.electionId}/>)}</div>
+    <div className="grid min-w-0 gap-5 lg:grid-cols-2" data-paired-system-elections>{[a,b].map(e=><SystemPanel election={e} locale={locale} institutions={institutions} key={e.electionId}/>)}</div>
   </div>;
 }

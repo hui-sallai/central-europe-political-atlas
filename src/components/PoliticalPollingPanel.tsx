@@ -2,7 +2,9 @@
 import {useState} from "react";
 import {localeNumber,type Locale} from "@/i18n/config";
 import {pollingTrend,type AdmittedPolling} from "@/lib/politicalPolling";
-import {ResearchTimeSeriesChart} from "./ResearchTimeSeriesChart";
+import dynamic from "next/dynamic";
+// The chart loads only when admitted polling data is shown; no election page currently passes polling data.
+const ResearchTimeSeriesChart = dynamic(() => import("./ResearchTimeSeriesChart").then((m) => m.ResearchTimeSeriesChart), { ssr: false });
 
 /** Only admitted records may enter this separate measurement surface; production currently passes none. */
 export function PoliticalPollingPanel({data=null,country,locale}:{data?:AdmittedPolling|null;country:string;locale:Locale}){

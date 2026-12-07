@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { electionInstitutionalContext } from "./institutionalRegistry";
+import type { ElectionInstitutionalLink } from "./institutionalRegistry";
 import type { BallotElection, ElectionBallot } from "./politicalBallots";
 import {czechAllocationLabel} from "./czechElectionRules";
 import {roundElectorateLabel, selectNationalBallot, turnoutFraction, type ElectionRound} from "./politicalNational";
@@ -22,7 +22,8 @@ export type HistoryObservation = {
   turnoutSources: PoliticalSource[]; seats: number | null; segments: Segment[]; attribution?: Attribution[]; sources: PoliticalSource[];
 };
 
-export function nationalHistoryObservation(election: PoliticalElectionView, locale: Locale): HistoryObservation {
+// Callers pass the institutional record (chamber id) so this module does not bundle the institutional registry.
+export function nationalHistoryObservation(election: PoliticalElectionView, locale: Locale, chamberId: string | null = null): HistoryObservation {
   // Keep the historical election summary on its composite ballot even when a caller is inspecting one round.
   const composite = election.national?.ballots.find(b => b.definition.roundScope === "valid_round_composite");
   const e = composite && composite.definition.id !== election.system.voteType
@@ -69,7 +70,7 @@ export function nationalHistoryObservation(election: PoliticalElectionView, loca
   }
   const ids = basis?.sourceIds ?? [];
   return {
-    id: e.electionId, country: e.country ?? "germany", chamber: e.chamber ?? "—", chamberId: electionInstitutionalContext(e.electionId)?.chamber_id ?? null, date: e.date,
+    id: e.electionId, country: e.country ?? "germany", chamber: e.chamber ?? "—", chamberId, date: e.date,
     systemId:e.national?.systemId,compositionUrl:allocation?.compositionUrl,legislatureId:e.national?.legislatureId,
     ...(e.country === "czechia" && basis ? {
       allocationMethod:czechAllocationLabel(e.system.allocationMethod,locale) ?? undefined,
@@ -91,9 +92,8 @@ export function nationalHistoryObservation(election: PoliticalElectionView, loca
   };
 }
 
-export function ballotHistoryObservation(e: BallotElection, selected: ElectionBallot | null, locale: Locale): HistoryObservation {
+export function ballotHistoryObservation(e: BallotElection, selected: ElectionBallot | null, locale: Locale, institution?: ElectionInstitutionalLink): HistoryObservation {
   const b = selected ? e.ballots.find(b => b.geography === selected.geography && b.voteType === selected.voteType) : undefined;
-  const institution = electionInstitutionalContext(e.id);
   const chamberId = e.country === "croatia" && institution?.chamber_official_name !== e.chamber ? null : institution?.chamber_id ?? null;
   const territorial = !selected ? e.territorialTurnout : null;
   const turnoutSources = b?.turnoutSourceIds ?? territorial?.sourceIds ?? [];

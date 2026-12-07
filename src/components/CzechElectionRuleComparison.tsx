@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { localizedRoute, type Locale } from "@/i18n/config";
 import { czechAllocationLabel } from "@/lib/czechElectionRules";
-import { electionInstitutionalContext, institutionalPeriods, institutionalTimeline } from "@/lib/institutionalRegistry";
+import { institutionalChange, institutionalLink, institutionalPeriod, type ElectionInstitutions } from "@/lib/electionInstitutionsData";
 import type { PoliticalElectionView } from "@/lib/politicalExplorer";
 
 const thresholdNames: Record<string, [string, string]> = {
@@ -12,16 +12,15 @@ const thresholdNames: Record<string, [string, string]> = {
   "coalition of three or more parties or movements": ["Coalition of three or more", "三个及以上成员的联盟"],
 };
 
-export function CzechElectionRuleComparison({ a, b, locale }: { a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale }) {
+export function CzechElectionRuleComparison({ a, b, locale, institutions }: { a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale; institutions: ElectionInstitutions }) {
   const en = locale === "en";
-  const reform = institutionalTimeline("czechia").find(change => change.change_id === "cz-2021-chamber-electoral-rules");
-  const periods = institutionalPeriods("czechia");
+  const reform = institutionalChange(institutions, "cz-2021-chamber-electoral-rules");
   return <section className="my-4 space-y-3" data-czech-rule-comparison>
     <h4 className="font-semibold">{en ? "How list votes became seats" : "名单票如何换算为席位"}</h4>
     <p className="text-sm">{en ? "The thresholds are percentages of valid votes nationwide. A coalition enters the allocation as one list." : "门槛以全国有效票为分母。选举联盟以一份名单参加席位分配。"}</p>
     <div className="grid min-w-0 gap-4 sm:grid-cols-2">{[a,b].map(election => {
-      const link = electionInstitutionalContext(election.electionId);
-      const period = periods.find(item => item.period_id === link?.institutional_period_id);
+      const link = institutionalLink(institutions, election.electionId);
+      const period = institutionalPeriod(institutions, link);
       const rules = election.national?.rules;
       const sources = election.sources.filter(source => rules?.sourceIds.includes(source.id));
       return <div key={election.electionId} className="min-w-0 space-y-2 border-t border-[var(--line)] pt-2 text-sm" data-rule-election={election.electionId}>

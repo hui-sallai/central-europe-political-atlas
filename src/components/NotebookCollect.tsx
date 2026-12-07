@@ -1,15 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizedRoute } from "@/i18n/config";
 import { notebookMessages } from "@/content/notebookMessages";
 import { evidenceIdentity, type EvidenceDraft } from "@/lib/researchNotebook";
 import { useResearchNotebook } from "./ResearchNotebookProvider";
 import { notebookProjectMessages } from "@/lib/notebookProjectMessages";
+import { IntentLink } from "./SiteNav";
 export function NotebookEntry() {
   const locale = useLocale(), m = notebookMessages[locale], pm = notebookProjectMessages[locale]; const { notebook, busy } = useResearchNotebook();
-  return <Link aria-busy={busy} title={`${pm.active}: ${notebook?.title || pm.unnamed}`} href={localizedRoute("/notebook/", locale)} className="whitespace-nowrap px-1 py-1 text-[13px] text-[var(--muted)] hover:text-[var(--foreground)]">{m.entry}{notebook?.items.length ? ` · ${notebook.items.length}` : ""}</Link>;
+  return <IntentLink aria-busy={busy} title={`${pm.active}: ${notebook?.title || pm.unnamed}`} href={localizedRoute("/notebook/", locale)} className="whitespace-nowrap px-1 py-1 text-[13px] text-[var(--muted)] hover:text-[var(--foreground)]">{m.entry}{notebook?.items.length ? ` · ${notebook.items.length}` : ""}</IntentLink>;
 }
 export function NotebookCollect({ create, disabled = false, label }: { create: () => EvidenceDraft | Promise<EvidenceDraft>; disabled?: boolean; label?: string }) {
   const locale = useLocale(), m = notebookMessages[locale], pm = notebookProjectMessages[locale]; const { notebook, projects, add, state, error, switching } = useResearchNotebook();

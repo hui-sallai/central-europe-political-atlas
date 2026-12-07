@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { localeNumber, localizedRoute, type Locale } from "@/i18n/config";
-import { countrySources, institutionalTimeline } from "@/lib/institutionalRegistry";
+import { institutionalChange, institutionalSources, type ElectionInstitutions } from "@/lib/electionInstitutionsData";
 import type { PoliticalElectionView } from "@/lib/politicalExplorer";
 
-export function GermanElectionRuleComparison({ a, b, locale }: {
-  a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale;
+export function GermanElectionRuleComparison({ a, b, locale, institutions }: {
+  a: PoliticalElectionView; b: PoliticalElectionView; locale: Locale; institutions: ElectionInstitutions;
 }) {
   const pair = [a, b];
   const earlier = pair.find(e => e.national?.systemId === "es-de-bt-1998");
@@ -14,7 +14,7 @@ export function GermanElectionRuleComparison({ a, b, locale }: {
   const en = locale === "en";
   const language = en ? "en" : "zh";
   const format = (v: number | null | undefined) => localeNumber(v, locale);
-  const reform = institutionalTimeline("germany").find(c => c.change_id === "de-1996-bwg-thirteenth-amendment");
+  const reform = institutionalChange(institutions, "de-1996-bwg-thirteenth-amendment");
   const laterOverhang = later.totalSeats !== null && later.system.baseSeats !== null
     ? later.totalSeats - later.system.baseSeats : null;
   const rows = [
@@ -51,7 +51,7 @@ export function GermanElectionRuleComparison({ a, b, locale }: {
         {reform.effective_note && <p>{reform.effective_note[language]}</p>}
         <Link className="underline" href={localizedRoute("/countries/germany/", locale) + "#" + reform.change_id}>
           {en ? "Institutional change record" : "制度变更记录"}</Link>
-        {countrySources("germany", reform.source_ids).map(s => <a key={s.source_id} className="block break-words underline" href={s.url}>{s.title}</a>)}
+        {institutionalSources(institutions, reform.source_ids).map(s => <a key={s.source_id} className="block break-words underline" href={s.url}>{s.title}</a>)}
       </div>}
       {laterOverhang !== null && <p>{en
         ? `For ${later.year}, the overhang count is the final chamber minus the statutory base: ${format(later.totalSeats)} − ${format(later.system.baseSeats)} = ${format(laterOverhang)}.`

@@ -1,7 +1,8 @@
 "use client";
 
-import { ElectionInstitutionalPeriod } from "./InstitutionalHistory";
-import { hungarianElectionTransition } from "@/lib/institutionalRegistry";
+import { ElectionInstitutionalPeriod } from "./ElectionInstitutionalPeriod";
+import type { ElectionInstitutions } from "@/lib/electionInstitutionsData";
+import dynamic from "next/dynamic";
 import { GermanHistoricalAllocation } from "./GermanHistoricalAllocation";
 import { GermanElectionRuleComparison } from "./GermanElectionRuleComparison";
 import { CzechElectionRuleComparison } from "./CzechElectionRuleComparison";
@@ -24,9 +25,8 @@ import { germanOfficialSeries } from "@/lib/politicalSeries";
 import { PoliticalPartyHistory } from "./PoliticalPartyHistory";
 import { PartySystemIndices } from "./PartySystemIndices";
 import { PoliticalLinkedComparison } from "./PoliticalLinkedComparison";
-import { electionCountryRoute } from "@/lib/electionMacroLinkage";
+import { electionCountryRoute } from "@/lib/politicalExplorer";
 import { PoliticalVerifiedComparison } from "./PoliticalVerifiedComparison";
-import { PoliticalEconomicContext } from "./PoliticalEconomicContext";
 import { useComparisonCountries, useContextInputs } from "./politicalOnDemand";
 import { NotebookCollect } from "./NotebookCollect";
 import type { EvidenceDraft } from "@/lib/researchNotebook";
@@ -38,6 +38,10 @@ import type { AdmittedPolling } from "@/lib/politicalPolling";
 import { sourceVerifiedPartySeries, type PoliticalIdentityLink } from "@/lib/politicalIdentity";
 
 /** Germany-only descriptive results; no unresolved cross-election identity lines. */
+// The economic context and its research workflows (released-figure registry, event titles, indicator and research-status
+// registries) load as a separate chunk when the context section opens, including its deep links.
+const PoliticalEconomicContext = dynamic(() => import("./PoliticalEconomicContext").then((m) => m.PoliticalEconomicContext), { ssr: false });
+
 /** Inline status for data loaded on demand: loading, or a failure that is not presented as missing evidence. */
 function OnDemandStatus({ failed, retry, en, loading, failure }: { failed: boolean; retry: () => void; en: boolean; loading: string; failure: string }) {
   return failed ? <p className="mt-3 text-sm" role="alert">{failure} {en ? "This does not mean there is no data." : "这不表示没有数据。"} <button type="button" className="underline" data-retry-on-demand onClick={retry}>{en ? "Try again" : "重试"}</button></p>
@@ -47,7 +51,7 @@ function OnDemandStatus({ failed, retry, en, loading, failure }: { failed: boole
 /** National election explorer. The page's own elections are in the HTML; other countries' complete election views and the
  * economic-context inputs are static JSON loaded on demand (cross-country section near the viewport, comparison deep links,
  * or the context section opening), and nothing that needs them is computed until they have loaded completely. */
-export default function PoliticalExplorerAlpha({ elections, economicContext = false, pollingData=null,identityLinks=[] }: { elections: PoliticalElectionView[]; economicContext?: boolean; pollingData?:AdmittedPolling|null;identityLinks?:PoliticalIdentityLink[] }) {
+export default function PoliticalExplorerAlpha({ elections, institutions, economicContext = false, pollingData=null,identityLinks=[] }: { elections: PoliticalElectionView[]; institutions: ElectionInstitutions; economicContext?: boolean; pollingData?:AdmittedPolling|null;identityLinks?:PoliticalIdentityLink[] }) {
   const locale = useLocale();
   const en = locale === "en";
   const [electionId, setElectionId] = useState<string | null>(null);
@@ -141,7 +145,7 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
   const other = peerElection && peerBallotId !== undefined
     ? selectNationalBallot(peerElection, peerBallotId)
     : election?.system.voteType === baseElection?.system.voteType ? peerElection : null;
-  const transition=countrySlug==="hungary"?hungarianElectionTransition():null;
+  const transition=countrySlug==="hungary"?institutions.transition:null;
   const transitionPeer=transition && (election?.electionId===transition.before.election_id ? transition.after :
     election?.electionId===transition.after.election_id ? transition.before : null);
   const crossesReform=Boolean(election && peerElection && countrySlug==="hungary" &&
@@ -153,7 +157,7 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
     window.history.pushState(null,"",url);
   }
   const currentIndex = elections.findIndex(e => e.electionId === electionId);
-  const history = elections.map(e => nationalHistoryObservation(e,locale));
+  const history = elections.map(e => nationalHistoryObservation(e,locale,institutions.links.find(l=>l.election_id===e.electionId)?.chamber_id ?? null));
   const number = (value: number | null, digits = 0) => localeNumber(value, locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
   const verifiedSeries = countrySlug === "germany" ? germanOfficialSeries : sourceVerifiedPartySeries(elections, identityLinks);
   const seriesContestants = new Set(verifiedSeries.flatMap((series) => series.links.map((link) => `${link.electionId}:${link.contestantId}`)));
@@ -243,7 +247,7 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
     {!election ? <div role="status"><p>{electionId === null ? (en ? "Loading the selected election…" : "正在读取所选选举…") : !baseElection ? (en ? "This election is outside the published archive. Choose an available election above." : "档案中没有该届选举，请从上方选择已收录的年份。") : voteType !== null?(en?"The requested vote type is unavailable for this election; no other vote type has been silently substituted.":"该届选举没有所请求的选票类型；未默默替换为另一种选票。"):en ? "No approved election data available." : "暂无通过准入的数据。"}</p>{baseElection && voteType !== null?<button type="button" className="underline" onClick={()=>{setVoteType(null);const u=new URL(window.location.href);u.searchParams.delete("vote_type");window.history.replaceState(null,"",u);}}>{en?"Return to the registered primary vote":"返回登记的主要选票"}</button>:null}</div> : <>
       <div aria-live="polite" id="politics-system" className="card p-5">
         <a className="text-sm underline" href={`${en?"/en":""}/politics/?institution_countries=${countrySlug}#institutions`}>{en?'Compare this country’s institutions':'比较该国的政治制度'}</a>
-        <ElectionInstitutionalPeriod id={election.electionId} en={en}/>
+        <ElectionInstitutionalPeriod id={election.electionId} en={en} data={institutions}/>
         <h3 className="font-semibold">{en ? "Electoral system and result vintage" : "选制与结果版本"}</h3>
         <p>{en ? "Result vintage" : "结果版本"}: {countrySlug==="germany" && election.year === 2021 ? (en ? "Corrected final after the 2024 Berlin repeat" : "2024年柏林部分重选后的更正最终结果") : election.resultVintage==="final"?(en ? "Final" : "最终结果"):election.resultVintage}</p>
         {composite ? <p data-composite-scope>{en
@@ -342,9 +346,9 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
         {peerElection && !other ? <p role="alert">{compareVoteType !== null
           ? (en ? "The linked ballot is unavailable in this election. Choose a recorded ballot to compare." : "这届选举未收录链接指定的选票，请选择已有选票进行比较。")
           : (en ? "No corresponding ballot is recorded for the selected round and vote type. Choose a comparison ballot." : "对照选举未登记与所选轮次和选票类型相对应的选票。请手动选择对照选票。")}</p> :
-          other && crossesReform ? <ElectoralSystemComparison a={election} b={other} locale={locale}/> : other ? <>
+          other && crossesReform ? <ElectoralSystemComparison a={election} b={other} locale={locale} institutions={institutions}/> : other ? <>
           <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label={en ? "Comparison mode" : "比较模式"}>{["verified","labels"].map(mode=><button key={mode} type="button" className="rounded border border-[var(--line)] px-3 py-2 text-sm" aria-pressed={comparisonMode===mode} onClick={()=>{setComparisonMode(mode);const url=new URL(window.location.href);url.searchParams.set("comparison_mode",mode);window.history.replaceState(null,"",url);}}>{mode==="verified"?(en?"Verified party-series comparison":"已核实政党序列比较"):(en?"Election-specific ballot labels":"当届选票名称比较")}</button>)}</div>
-          {election.national?.historicalAllocation && other.national?.historicalAllocation && <HistoricalAllocationComparison a={election} b={other} locale={locale}/>}
+          {election.national?.historicalAllocation && other.national?.historicalAllocation && <HistoricalAllocationComparison a={election} b={other} locale={locale} institutions={institutions}/>}
           <div className="mt-4 overflow-x-auto" role="region" tabIndex={0} aria-label={en ? "Election-level comparison (scrollable)" : "选举层面的比较（可横向滚动）"}>
             <table className="w-full min-w-[520px] text-left text-sm" data-compare-aggregates>
               <caption className="mb-2 text-left font-semibold">{en ? "Election-level figures" : "选举层面的数字"}</caption>
@@ -369,8 +373,8 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
               })}</tbody>
             </table>
           </div>
-          {countrySlug === "germany" && <GermanElectionRuleComparison a={election} b={other} locale={locale}/>}
-          {countrySlug === "czechia" && <CzechElectionRuleComparison a={election} b={other} locale={locale}/>}
+          {countrySlug === "germany" && <GermanElectionRuleComparison a={election} b={other} locale={locale} institutions={institutions}/>}
+          {countrySlug === "czechia" && <CzechElectionRuleComparison a={election} b={other} locale={locale} institutions={institutions}/>}
           <details className="mt-3" data-paired-elections><summary className="font-semibold">{en?"Compare both ballots, seat distributions and rules":"并列查看两届选票、席位分布与规则"}</summary>
             <div className="mt-3 grid min-w-0 gap-5 lg:grid-cols-2">{[election,other].map(item=>{
               const view=nationalComparisonView(item);
@@ -386,7 +390,7 @@ export default function PoliticalExplorerAlpha({ elections, economicContext = fa
           {comparisonMode === "verified" ? countrySlug !== "germany" ? <PoliticalLinkedComparison elections={elections} links={identityLinks} a={election} b={other} locale={locale}/> : <PoliticalVerifiedComparison a={election} b={other} locale={locale} onHistory={id=>{const url=new URL(window.location.href);url.searchParams.set("series",id);url.hash="politics-history-title";window.history.replaceState(null,"",url);setHistoryKey(k=>k+1);window.setTimeout(()=>document.getElementById("politics-history-title")?.scrollIntoView(),0);}}/> : <ElectionBallotLabelComparison a={election} b={other} locale={locale}/>}
         </> : <p className="mt-3 text-sm text-[var(--muted)]">{en ? "Choose a second election to see election-level differences and the two sets of lists side by side." : "选择另一届选举，即可查看选举层面的差值，并并排查看两届的名单。"}</p>}
       </section>
-      <PoliticalPartyHistory key={historyKey} elections={elections} locale={locale} identityLinks={identityLinks}/>
+      <PoliticalPartyHistory key={historyKey} elections={elections} locale={locale} identityLinks={identityLinks} institutions={institutions}/>
       <PartySystemIndices elections={elections} selected={election.electionId} locale={locale}/>
       <PoliticalNationalDetails election={election} comparison={other} locale={locale}/>
       <PoliticalPollingPanel data={pollingData} country={election.country??"germany"} locale={locale}/>

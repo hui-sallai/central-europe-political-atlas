@@ -59,7 +59,7 @@ export function publishedBeforeElection(election: Pick<PoliticalElectionView, "e
 export function electionSourceCitations(elections: PoliticalElectionView[]) {
   return elections.flatMap((e) => e.sources.map((s) => ({ institution: s.institution ?? "Institution not recorded", dataset: s.title, url: s.url, code: s.id, layer: "tier1_official", retrieved_at: s.retrievedAt })));
 }
-export const electionCountryRoute = (country: string) => (country === "germany" ? "/politics/" : `/politics/${country}/`);
+export { electionCountryRoute } from "./politicalExplorer";
 
 function cell(points: ContextPoint[], country: string, indicator: string, period: string, view: MacroView): MacroCell {
   const point = points.find((p) => p.country === country && p.indicator === indicator && p.frequency === "annual" && p.period === period);
