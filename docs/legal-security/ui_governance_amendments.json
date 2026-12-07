@@ -7443,6 +7443,31 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "election-context-titles-2026-12-07",
+      "baseline": "e74dbef3da2389ec5f8f825fb0afa07b0536d9d5",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "status": "owner_approved",
+      "created_at": "2026-12-07",
+      "approved_by": "Repository owner approved these 2 exact file hashes in chat on 2026-12-07 (\"批准 2 个哈希并重录基线\"); manifest sha256 d7089349d466cd8813393d90e2d9ef8c3e5244c0bbdbf0967a73a23a78240aa5.",
+      "purpose": "Election-page economic history context and its timeline use the same reviewed-title logic as the event library (approved English titles where they exist, otherwise the original with its language label), and the title's lang attribute follows the language actually displayed. The analysis workbench header keeps one sentence in both languages; the VAR publication limit stays on the VAR method card and the cross-country comparison entry keeps only the operating sentence. Data, models and release are unchanged.",
+      "files": [
+        {
+          "path": "src/components/PoliticalEconomicContext.tsx",
+          "sha256": "8e307e63446ff1c357b26dfe75ce8a514820ff1ab39762d91f12232a3599c11f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "a74dfa2b113ca481101d76dedd77de764c3994e291ac89f15997474b9b0eac07",
+          "classification": "DATA_PRESENTATION"
+        }
+      ]
     }
   ]
 }

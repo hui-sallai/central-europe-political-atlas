@@ -71,7 +71,7 @@ test('debt decomposition is an identity and never differences across layers', ()
 });
 
 test('English fallback text loses Chinese punctuation once fully translated', () => {
-  assert.equal(englishText('选择指标、2–10 个国家与时期。同口径比较只使用共同观测；定义不一致时可改为描述性并列。'),'Choose an indicator, 2–10 countries and a period. Like-for-like comparisons use common observations only; differing definitions can be shown side by side.');
+  assert.equal(englishText('选择指标、2–10 个国家与时期。'),'Choose an indicator, 2–10 countries and a period.');
   assert.doesNotMatch(englishText('规格：正式 baseline v1'),/[：（），；]/);
 });
 
