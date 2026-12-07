@@ -63,6 +63,8 @@ The production build is served from the custom-domain root. `NEXT_PUBLIC_BASE_PA
 
 The site intentionally contains no client-side API credentials, advertising trackers or first-party analytics. Secrets belong in local or repository environment settings and must never be committed.
 
+Explore the two local research models with `node scripts/atlas-models/run.mjs list`. The [model guide](docs/atlas-model-core.md) includes examples, data downloads and an independent numerical reference.
+
 ## Development and release checks
 
 Follow [AGENTS.md](AGENTS.md). Install with `pnpm install --frozen-lockfile`. For UI changes, use `pnpm build:site` and run the relevant Playwright specs against that build. For example, `pnpm test:ui final-research-journeys.spec.ts` checks bilingual navigation and CSV downloads. Use `pnpm research-export:check` for a read-only comparison of committed research data with regenerated exports.
