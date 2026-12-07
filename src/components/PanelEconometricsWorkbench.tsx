@@ -90,7 +90,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
 
   return <LocalizedContent>{(
     <div className="mt-6 grid gap-6">
-      <section className="editorial-panel p-5">
+      <section className="editorial-panel p-5" onChange={() => { setResult(null); setError(null); }}>
         <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="editorial-kicker">年度面板 2015–2025</p><h2 className="mt-2 text-2xl font-semibold">面板计量 Panel Econometrics</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--muted)]">仅使用 A 级、official / verified 且口径可比的观测。CPI 不冒充 HICP，部分可比的财政与能源代理不会进入估计。</p></div><span className="rounded border border-[var(--positive)] px-3 py-1 text-xs font-semibold text-[var(--positive)]">{panelGate.qualified_key_variables} 个关键变量通过准入</span></div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <label className="text-xs font-semibold text-[var(--muted)]">结果变量<select className="field-control mt-2" value={outcome} onChange={(event) => { const next = event.target.value; setOutcome(next); setVariables((current) => current.filter((item) => item !== next)); }}>{panelRunnableIndicators.map((indicator) => <option key={indicator} value={indicator}>{panelIndicatorLabels[indicator] ?? indicator}</option>)}</select></label>

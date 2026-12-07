@@ -1,7 +1,8 @@
+import { calculateLiveScenario } from "./liveScenario";
 import countriesData from "@/data/countries/countries.json";
 import observationsData from "@/data/observations/observations.json";
 import { calculateModelOutputForYear, eligibleModelYears, modelCards } from "./modelFramework";
-import { calculateScenario, scenarioDefinitions } from "./scenarioFramework";
+import { scenarioDefinitions } from "./scenarioFramework";
 import { annualPoints, annualDifference, annualCsv } from "./annualComparison";
 import type { Country } from "@/types/Country";
 import type { Observation } from "@/types/Observation";
@@ -41,7 +42,7 @@ export function householdObservation(country:string,indicator:string,year:number
 }
 export function householdScenarioResult(s:HouseholdSession) {
   const baseline=householdOutput(s.country,s.year);
-  return calculateScenario({definition:householdScenario,countrySlug:s.country,shockValue:s.shock,cards:[householdCard],outputs:baseline?[baseline]:[]});
+  return calculateLiveScenario({definition:householdScenario,countrySlug:s.country,shockValue:s.shock,cards:[householdCard],outputs:baseline?[baseline]:[]});
 }
 export function householdComparable(country:string,baseline:string,year:number) {
   const a=householdOutput(baseline,year),b=householdOutput(country,year);

@@ -28,9 +28,18 @@ const outcomeNames: Record<string, string> = {
 const responseValue = (row: HorizonRow, component: ShockComponent) => component === "mp" ? row.mp_response_25bp : row.cbi_response_normalized_025;
 const intervalValue = (row: HorizonRow, component: ShockComponent, confidence: Confidence, uncertainty: Uncertainty = "pointwise") => uncertainty === "simultaneous" ? component === "mp" ? row.simultaneous_ci95_mp : row.simultaneous_ci95_cbi : component === "mp" ? confidence === "95" ? row.ci95_mp : row.ci90_mp : confidence === "95" ? row.ci95_cbi : row.ci90_cbi;
 
-function downloadCsv(rows: HorizonRow[], component: ShockComponent, modelId: string, responseUnit: string) {
-  const lines = ["model_id,horizon,component,estimate,standard_error,lower_90,upper_90,lower_95,upper_95,effective_n,shock_normalization,response_unit"];
-  for (const row of rows) { const ci90 = intervalValue(row, component, "90"); const ci95 = intervalValue(row, component, "95"); const standardError = component === "mp" ? row.standard_error_mp : row.standard_error_cbi; lines.push([modelId, row.horizon, component, responseValue(row, component), standardError, ci90[0], ci90[1], ci95[0], ci95[1], row.effective_n, 0.25, responseUnit].join(",")); }
+function downloadCsv(rows: HorizonRow[], component: ShockComponent, modelId: string, responseUnit: string, confidence: Confidence, uncertainty: Uncertainty) {
+  // Keep the existing pointwise columns available to saved analyses and name the displayed band explicitly.
+  const lines = ["model_id,horizon,component,estimate,standard_error,lower_90,upper_90,lower_95,upper_95,effective_n,shock_normalization,response_unit,uncertainty_type,confidence_level,displayed_lower,displayed_upper"];
+  for (const row of rows) {
+    const ci90 = intervalValue(row, component, "90");
+    const ci95 = intervalValue(row, component, "95");
+    const displayed = intervalValue(row, component, confidence, uncertainty);
+    const standardError = component === "mp" ? row.standard_error_mp : row.standard_error_cbi;
+    lines.push([modelId, row.horizon, component, responseValue(row, component), standardError,
+      ci90[0], ci90[1], ci95[0], ci95[1], row.effective_n, 0.25, responseUnit,
+      uncertainty, confidence, displayed[0], displayed[1]].join(","));
+  }
   const url = URL.createObjectURL(new Blob([`${lines.join("\n")}\n`], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${modelId.replaceAll(":", "-")}-${component}.csv`; anchor.click(); URL.revokeObjectURL(url);
 }
@@ -83,7 +92,7 @@ export function LocalProjectionWorkbench({ initialCountry }: { initialCountry?: 
           yLabel={responseUnitLabel} zeroLine includeZero height={320}
         />
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)]"><p>{model.country_shock_interpretation} · selected base p={model.selected_base_lag_order}, actual LP lag blocks={model.lp_lag_count}, augmentation relative to non-augmented LP=+1 · N={model.horizons[0].effective_n}</p><button type="button" className="rounded-lg border border-[var(--line)] px-3 py-2 font-semibold text-[var(--foreground)]" onClick={() => downloadCsv(rows, component, model.model_id, model.response_unit)}>下载当前响应表 CSV</button></div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted)]"><p>{model.country_shock_interpretation} · selected base p={model.selected_base_lag_order}, actual LP lag blocks={model.lp_lag_count}, augmentation relative to non-augmented LP=+1 · N={model.horizons[0].effective_n}</p><button type="button" className="rounded-lg border border-[var(--line)] px-3 py-2 font-semibold text-[var(--foreground)]" onClick={() => downloadCsv(rows, component, model.model_id, model.response_unit, confidence, uncertainty)}>下载当前响应表 CSV</button></div>
       <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4"><div className="metric-card"><p className="text-xs text-[var(--muted)]">Formal baseline</p><p className="mt-1 font-semibold">AIC p={model.selected_base_lag_order}</p></div><div className="metric-card"><p className="text-xs text-[var(--muted)]">Lag sensitivity</p><p className="mt-1 font-semibold">p=2 / p=6 · N={lagRobustness.comparison_common_sample.effective_n}</p></div><div className="metric-card"><p className="text-xs text-[var(--muted)]">Control sensitivity</p><p className="mt-1 font-semibold">predetermined lags · N={controlRobustness.comparison_common_sample.effective_n}</p></div><div className="metric-card"><p className="text-xs text-[var(--muted)]">Shock support</p><p className="mt-1 font-semibold">MP {support.nonzero_mp_months} / CBI {support.nonzero_cbi_months} nonzero months</p></div></div>
       <p className="mt-4 text-xs leading-6 text-[var(--muted)]">规格敏感性仅用于比较，不替换正式 baseline，也不生成自动稳健性评分。跨国并排差异仅为描述性比较，不是正式异质性检验。</p>
       <details className="advanced-disclosure mt-5"><summary>估计边界、规格敏感性与影响诊断</summary><p className="mt-3 text-sm leading-7 text-[var(--muted)]">Pointwise CI 用于单个预先指定 horizon；simultaneous band 用于整条显示路径的联合覆盖。某一 horizon 的点态区间不含 0，不等于整条路径显著。Significance band 仍未激活。MP 与 CBI 同时进入回归；CBI 的 0.25 只是数值归一化。影响观测是诊断信号，不是无效观测，不会触发自动删除。</p><p className="mt-2 text-xs text-[var(--muted)]">最大 |MP| 月：{influence.leave_one_largest_mp_month.dropped_period}；最大 |CBI| 月：{influence.leave_one_largest_cbi_month.dropped_period}。历史事件标签仅作背景。</p><p className="mt-2 font-mono text-xs text-[var(--muted)]">{model.model_id} · sample {model.sample_start}…{model.sample_end} ({model.effective_n} months) · max h={model.maximum_horizon} · engine {model.engine_version} · sup-t draws {model.simultaneous_inference.draw_count}</p></details>

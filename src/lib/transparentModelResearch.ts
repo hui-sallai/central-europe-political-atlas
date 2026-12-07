@@ -1,7 +1,8 @@
+import { calculateLiveScenario } from "./liveScenario";
 import countriesJson from "@/data/countries/countries.json";
 import observationsJson from "@/data/observations/observations.json";
 import {modelCards, calculateModelOutputForYear, eligibleModelYears, normalizeModelInput} from "./modelFramework";
-import {calculateScenario, scenarioDefinitions, getSensitivityShockValues} from "./scenarioFramework";
+import {scenarioDefinitions, getSensitivityShockValues} from "./scenarioFramework";
 import {transmissionObservations} from "./transmissionData";
 import {crossCountryExtendedCanonicalObservations} from "./crossCountryParityData";
 import {annualPoints, annualDifference} from "./annualComparison";
@@ -53,7 +54,7 @@ export function modelResearchCommonYear(s:ModelResearchSelection){
  if(suggested!==null&&support(suggested)>0)return suggested;
  return modelResearchYears(s.model).map(year=>({year,count:support(year)})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||b.year-a.year)[0]?.year??null;
 }
-export function modelResearchScenario(s:ModelResearchSelection,shock=s.shock){const definition=modelResearchScenarios(s.model).find(d=>d.scenario_id===s.scenario);if(!definition||s.issues.length)return null;const out=modelResearchOutput(s.model,s.country,s.year);return calculateScenario({definition,countrySlug:s.country,shockValue:shock,cards:[researchCard(s.model)],outputs:out?[out]:[]});}
+export function modelResearchScenario(s:ModelResearchSelection,shock=s.shock){const definition=modelResearchScenarios(s.model).find(d=>d.scenario_id===s.scenario);if(!definition||s.issues.length)return null;const out=modelResearchOutput(s.model,s.country,s.year);return calculateLiveScenario({definition,countrySlug:s.country,shockValue:shock,cards:[researchCard(s.model)],outputs:out?[out]:[]});}
 export function modelResearchSensitivity(s:ModelResearchSelection){const d=modelResearchScenarios(s.model).find(d=>d.scenario_id===s.scenario);return d?[...new Set([0,s.shock,...getSensitivityShockValues(d)])].filter(v=>v>=d.shock_min&&v<=d.shock_max).sort((a,b)=>a-b).map(shock=>({shock,result:modelResearchScenario(s,shock)})):[];}
 // Engine contributions are rounded before aggregation; partial outputs divide their sum by available weight.
 export function modelCalculationTrace(card:ModelCard,out:ModelOutput){const availableWeight=out.inputs.reduce((n,i)=>n+i.weight,0);return {availableWeight,roundedContributionSum:out.inputs.reduce((n,i)=>n+i.weighted_contribution,0),components:card.inputs.map(d=>{const i=out.inputs.find(i=>i.indicator_id===d.indicator_id);const normalized=i?normalizeModelInput(i.raw_value,d):null;return {definition:d,input:i??null,normalizedBeforeRounding:normalized,weightedBeforeRounding:normalized===null?null:normalized*d.weight,effectiveContribution:out.score===null||!i?null:i.weighted_contribution/availableWeight};})};}

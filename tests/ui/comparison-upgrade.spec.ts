@@ -47,11 +47,11 @@ test('scenario displays inputs, assumptions and sensitivity without changing cal
 
 test('scenario shows framework unavailability reasons instead of a generic placeholder', async ({ page }) => {
   await page.goto('/scenarios/');
-  await page.getByRole('combobox', { name: 'Country', exact: true }).selectOption('serbia');
-  await page.getByRole('combobox', { name: 'Scenario', exact: true }).selectOption('eu_funds_delay');
+  await page.getByRole('combobox', { name: '国家', exact: true }).selectOption('serbia');
+  await page.getByRole('combobox', { name: '情景', exact: true }).selectOption('eu_funds_delay');
   await page.getByRole('button', { name: '运行情景分析', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('该国家不在此情景第一版的适用范围内。');
-  await expect(page.getByText('该国家不在此情景第一版的适用范围内。', { exact: true })).toHaveCount(4);
+  await expect(page.getByText('该国家不在此情景第一版的适用范围内。', { exact: true })).toHaveCount(1);
   await expect(page.getByRole('img', { name: '基线与情景得分，0–100' })).toHaveCount(0);
 });
 

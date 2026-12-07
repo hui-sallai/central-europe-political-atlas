@@ -72,7 +72,6 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
   const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.name;
-  const unavailableSkills = runtimeAnalysisSkills.filter((skill) => skill.state !== "active");
   // The event list and mechanism chains are large and only used by event-analysis methods, so they load when one opens.
   const needsEventData = category === "event_analysis" && selectedSkill?.state === "active";
   const [eventData, setEventData] = useState<EventWindowData | null>(eventDataCache);
@@ -124,9 +123,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   return <LocalizedContent>{(
     <section className="mt-8">
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
-      {/* Runnable methods fill the selector; registered methods that cannot run sit on one line below it. A deep link to one still opens its card. */}
       {picker}
-      {unavailableSkills.length?<p className="mt-2 max-w-3xl text-sm text-[var(--muted)]" data-unavailable-methods>{locale==='en'?'Registered, not open for calculation: ':'已登记、暂不提供计算：'}{unavailableSkills.map((skill,index)=><span key={skill.skill_id}>{index?(locale==='en'?', ':'、'):''}<button type="button" className="underline" onClick={()=>selectSkill(skill.skill_id)}>{methodName(skill)}</button></span>)}</p>:null}
       <AnalysisSkillCard skill={selectedSkill} />
       {category==='composite_indicators'?<section className="mt-4 rounded border border-[var(--line)] p-4"><h3 className="font-semibold">{locale==='en'?cards.find(c=>c.model_id===modelId)?.name:cards.find(c=>c.model_id===modelId)?.name_zh}</h3><p className="mt-2 text-sm">{selectedCard?countryModelPurpose(selectedCard,locale):""}</p><p className="mt-2 text-sm">{locale==='en'?'Inputs':'输入'}: {cards.find(c=>c.model_id===modelId)?.inputs.map(i=>i.label).join(' · ')}</p><p className="mt-2 text-sm">{selectedCard?countryModelMeaning(selectedCard,locale):""}</p></section>:null}
       {selectedSkill.state !== "active" ? null : category === "composite_indicators" ? (

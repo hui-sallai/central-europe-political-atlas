@@ -108,6 +108,10 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
       <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · {t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
+    {group === "energy" && <Link className="inline-block font-semibold text-[var(--accent)]" data-theme-electricity-model
+      href={workspaceToolLink("/models/", locale, {tab: "run", skill: "electricity-cost", country: selection[0]})}>
+      {selection.length ? t(`Calculate the change in electricity spending in ${name(selection[0])}`, `计算${name(selection[0])}电费变化`) : t("Calculate the change in electricity spending", "计算电费变化")}
+    </Link>}
     {panelLink && <div className="text-sm">
       <Link className="font-semibold underline" href={panelLink} data-theme-panel-link>
         {panelPreset === "energy" ? t("Compare industrial performance with energy dependency in the same year and two years earlier", "比较工业表现与同期、滞后两年能源依赖的关联") :
