@@ -1,6 +1,8 @@
 "use client";
 import type { EventMechanismRecord } from "@/lib/eventMechanismResearch";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
+import { germanExportQuestion } from "@/lib/germanExportPresentation";
+import { useScenarioParameters } from "./useScenarioParameters";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { analysisNames } from "@/i18n/presentation";
 
@@ -75,6 +77,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const locale = useLocale();
   const searchParams = useSearchParams();
   const requestedSkill = searchParams.get("skill");
+  const { query: liveParams } = useScenarioParameters();
   const route = resolveAnalysisRoute(requestedSkill, searchParams.get("country"), countries.map((c) => c.slug));
   const [selectedSkillId, setSelectedSkillId] = useState(isAtlasModelId(requestedSkill) ? requestedSkill : route.skill?.skill_id ?? "composite_indicators");
   const selectedSkill = runtimeAnalysisSkills.find((s) => s.skill_id === selectedSkillId);
@@ -101,6 +104,8 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   function selectSkill(id:string){
     setSelectedSkillId(id);const u=new URL(location.href);const kept=new URLSearchParams();
     for(const key of ["tab","country"]){const value=u.searchParams.get(key);if(value)kept.set(key,value);}
+    if (id === "german-export-exposure") kept.set("country", "germany");
+    if (id === "serbia-hicp-index") kept.set("country", "serbia");
     kept.set("skill",id);u.search=kept.toString();
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
@@ -117,7 +122,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const picker = (
     <label className="block max-w-xl font-semibold">{locale === "en" ? "Research method" : "研究方法"}
       <select className="field-control mt-2" value={selectedSkillId} onChange={e => selectSkill(e.target.value)}>
-        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{model.question[locale]}</option>)}
+        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{id === "german-export-exposure" ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale) : model.question[locale]}</option>)}
         {runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill =>
           <option key={skill.skill_id} value={skill.skill_id}>
             {methodName(skill)}{skill.state === "active" ? "" : locale === "en" ? " · Not available for calculation" : " · 当前不提供计算"}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AnalysisWorkbench } from "@/components/AnalysisWorkbench";
 import { CountryComparisonMatrix, type ComparisonMatrixData, type MatrixCell, type MatrixColumnMeta } from "@/components/CountryComparisonMatrix";
 import { ModelComparisonBoard } from "@/components/ModelComparisonBoard";
+import { ResearchQuestionEntry } from "./ResearchQuestionEntry";
 import { ModelsPageTabs } from "@/components/ModelsPageTabs";
 import { buildIndicatorComparisonColumn } from "@/lib/indicatorComparison";
 import { buildModelComparison, type ModelComparisonResult } from "@/lib/modelComparisonGate";
@@ -71,10 +72,11 @@ export function ModelsPageContent() {
         <h1 className="text-3xl sm:text-4xl font-semibold">分析工作台</h1>
         <p className="mt-5 text-base leading-8 text-[var(--muted)]">选择分析方法，或比较各国经济观测。</p>
         <div className="mt-5 flex flex-wrap gap-3"><Link href="/scenarios" className="rounded-lg cta-dark px-4 py-2 text-sm font-semibold">运行情景分析</Link><Link href="/methodology#models" className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">查看方法说明</Link></div>
+        <ResearchQuestionEntry surface="analysis" />
       </header>
       <Suspense fallback={<p className="mt-8 min-h-[75vh] border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载分析工作台…</p>}>
         <ModelsPageTabs
-          runAnalysis={<AnalysisWorkbench countries={researchCountries} cards={modelCards} outputs={modelOutputs} />}
+          runAnalysis={<div id="analysis-controls"><AnalysisWorkbench countries={researchCountries} cards={modelCards} outputs={modelOutputs} /></div>}
           compareCountries={
           <section aria-labelledby="cross-country-comparison-title">
             <header className="max-w-4xl pb-6">

@@ -34,3 +34,5 @@
 | 研究和比较 | 已查中英文八个研究主题，到达区域收敛、财政分解、能源价格、宏观与其他专题的实际操作；比较中缺项排在有效数值之后。见 `tests/ui/workspace-model-handoffs.spec.ts`。 | 新任务优先从具体问题直接到达结果。在政治侧区分选举比较、事件窗口的描述结果与需要额外识别的影响估计。 |
 
 本交付是 Git 研究分支。生产部署中的 `pnpm political-source-closure:validate --checkpoint` 对网站、模型目录及文件版本有冻结约束，本分支新增模型和变动页面尚不在该检查认可的范围。合并部署前按项目现有流程审查变更范围及相应准入；保留冻结快照、检查脚本和已有研究记录。来源、许可与独立复算的说明分别在 `docs/legal-security/atlas-model-sources.md` 和 `docs/atlas-model-core.md`。
+
+研究、分析和情景共用的七类问题入口及复算命令，见[从研究问题到结果](model-question-journeys.md)。

@@ -4,8 +4,8 @@ export const atlasModels = {
     version: 1,
     stage: "research_prototype",
     question: {
-      "zh-CN": "用电量相同时，电价调整会让一年电费变化多少？",
-      en: "How would a retail price change affect annual spending at the same electricity use?",
+      "zh-CN": "电价调整后，单位电价或固定用量的全年电费会变化多少？",
+      en: "How would a price change affect the unit price or annual bill at fixed electricity use?",
     },
     sourceFile: "src/data/observations/observations.json",
   },
@@ -45,4 +45,26 @@ export type AtlasModelId = keyof typeof atlasModels;
 
 export function isAtlasModelId(value: string | null): value is AtlasModelId {
   return value !== null && Object.hasOwn(atlasModels, value);
+}
+
+// Comparison and analysis share the Models route. Keep only the active
+// question's own inputs when moving between those two views.
+const questionInputs: Record<AtlasModelId, string[]> = {
+  "electricity-cost": ["country", "year", "sector", "shock", "annual_use", "first_half_share", "run"],
+  "growth-unemployment": ["growth_from", "growth_to"],
+  "serbia-hicp-index": ["country", "period", "shock", "run"],
+  "german-export-exposure": ["country", "year", "partner", "shock", "run"],
+};
+
+export function modelQuestionParams(query: URLSearchParams) {
+  const skill = query.get("skill");
+  const params = new URLSearchParams();
+  if (isAtlasModelId(skill)) {
+    params.set("skill", skill);
+    for (const key of questionInputs[skill]) {
+      const value = query.get(key);
+      if (value !== null) params.set(key, value);
+    }
+  }
+  return params;
 }

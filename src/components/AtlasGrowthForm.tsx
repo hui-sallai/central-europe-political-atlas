@@ -65,6 +65,12 @@ export function AtlasGrowthForm({ records, countries }: Props) {
 
   return (
     <div className="mt-6 max-w-3xl">
+      <h2 className="text-xl font-semibold">{en
+        ? "In the selected countries and years, how did unemployment rates change when GDP grew faster?"
+        : "在所选国家和年份，GDP 增长较快时，失业率的年度变化有何不同？"}</h2>
+      <p className="my-3 text-sm">{en
+        ? "The regression accounts for differences between countries and changes shared across years. Select the countries and years to estimate the relationship for that sample."
+        : "回归控制各国之间的平均差异和各年共同波动。选择国家和年份后，可重新估计这组样本中的关联。"}</p>
       {(clipped || !inPeriod.length) && <p className="mb-3 text-sm" role="status">{en
         ? `Selected period: ${requestedFrom}–${requestedTo}. ${inPeriod.length ? "Matched annual changes cover " + startYear + "–" + endYear + "." : "There are no matched annual changes in that range."}`
         : `所选时期为 ${requestedFrom}–${requestedTo}。${inPeriod.length ? "有配对年度变化的时期为 " + startYear + "–" + endYear + "。" : "此范围没有配对的年度变化。"}`}</p>}
@@ -123,7 +129,7 @@ export function AtlasGrowthForm({ records, countries }: Props) {
                 : `${estimate.diagnostics.countries} 国 · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} 个国家年度观测`}
             </p>
             <GrowthInterval estimate={estimate} en={en} />
-            <p className="my-3">{interpretation(estimate, en)}</p>
+            <p className="my-3" data-model-answer>{interpretation(estimate, en, signed(estimate.coefficient))}</p>
             <p className="text-sm">{en ? "With few country clusters, the interval is approximate. Source: World Bank, real GDP growth and unemployment." : "国家聚类数较少，区间为近似估计。来源为世界银行实际 GDP 增长率与失业率。"}</p>
             <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
           </section>
@@ -149,13 +155,13 @@ function GrowthInterval({ estimate, en }: { estimate: Estimate; en: boolean }) {
   </figure>;
 }
 
-function interpretation(estimate: Estimate, en: boolean) {
+function interpretation(estimate: Estimate, en: boolean, slope: string) {
   const { lower, upper } = estimate.confidenceInterval95;
-  if (lower <= 0 && upper >= 0) {
-    return en ? "After accounting for differences between countries and common changes across years, the direction of the relationship is unclear in this sample."
-      : "扣除国家间的平均差异和各年共同波动后，这组样本对关系的方向给不出清晰判断。";
+  const includesZero = lower <= 0 && upper >= 0;
+  if (en) {
+    const uncertainty = includesZero ? ", and the interval leaves the direction uncertain" : "";
+    return `In this sample, GDP growth that was 1 percentage point faster was associated with a ${slope} percentage-point difference in the annual change in the unemployment rate${uncertainty}.`;
   }
-  const direction = upper < 0;
-  return en ? `After accounting for country and year differences, faster growth was associated with a ${direction ? "lower" : "higher"} annual change in unemployment in this sample.`
-    : `扣除国家间的平均差异和各年共同波动后，在这组样本中，经济增长较快的年份对应的失业率年度变化较${direction ? "低" : "高"}。`;
+  const uncertainty = includesZero ? "，区间包含零，关联方向尚不确定" : "";
+  return `在这组样本中，GDP 增速每高 1 个百分点，失业率年度变化平均相差 ${slope} 个百分点${uncertainty}。`;
 }

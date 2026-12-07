@@ -30,7 +30,9 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
   const shock = query.get("shock") ?? "20";
   const volume = query.get("annual_use") ?? (household ? "3000" : "1000");
   const halfShare = query.get("first_half_share") ?? "50";
-  const validCountry = countries.some(row => row.slug === country);
+  const selectedCountry = countries.find(row => row.slug === country);
+  const countryName = en ? selectedCountry?.name : selectedCountry?.name_zh;
+  const validCountry = selectedCountry !== undefined;
   const validSector = ["household", "non_household"].includes(sectorParam);
   const validYear = years.includes(year) && /^\d{4}$/.test(yearParam);
   function edit(fields: Record<string, string | null>) { update({ ...fields, run: null }); }
@@ -71,8 +73,17 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
     return annual ? currency : `${currency}/${unit}`;
   }
 
+  const customer = household ? (en ? "household" : "居民") : (en ? "non-household" : "非居民");
+  const question = volume.trim() === ""
+    ? en ? `What would one ${unit} of ${customer} electricity cost in ${countryName}?` : `${countryName}${customer}用电调价后每 ${unit} 多少钱？`
+    : en ? `How would a price change affect an annual ${customer} electricity bill in ${countryName}?` : `电价调整后，${countryName}${customer}用户的全年电费会怎样变化？`;
+
   return (
     <section className="my-6 max-w-4xl" data-atlas-electricity>
+      <h2 className="text-xl font-semibold">{validCountry && validSector ? question : atlasModels["electricity-cost"].question[locale]}</h2>
+      <p className="my-3 text-sm">{en
+        ? "The electricity cost model weights the two half-year tariffs by consumption. Enter annual use for a bill, or leave it blank for the price per unit."
+        : "电费模型按两半年的用电比例加权计算电价。填入年用电量可计算全年电费，留空可计算每单位电价。"}</p>
       <form onSubmit={calculate}>
         <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           <label>{en ? "Country" : "国家"}
@@ -117,9 +128,13 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
             ? en ? "Change in annual spending, including tax" : "全年含税电费变化"
             : en ? "Change in price, including tax" : "含税单价变化"}</h3>
           <p className="mt-1 break-words text-3xl font-semibold tabular-nums" data-cost-change>{formatAmount(amounts.change, true)}</p>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            {en ? "Before" : "调整前"} {formatAmount(amounts.baseline)} · {en ? "After" : "调整后"} {formatAmount(amounts.scenario)}
-          </p>
+          <p className="mt-2" data-model-answer>{annual
+            ? en
+              ? `For a ${customer} customer in ${countryName} using ${Number(volume).toLocaleString(locale)} ${unit} per year, the assumed ${result.shockPercent}% change to ${result.year} prices would take the annual bill from ${formatAmount(amounts.baseline)} to ${formatAmount(amounts.scenario)}.`
+              : `按${countryName} ${result.year} 年${customer}电价计算，若调价幅度为 ${result.shockPercent}%，年用电 ${Number(volume).toLocaleString(locale)} ${unit} 的用户全年电费将从 ${formatAmount(amounts.baseline)} 变为 ${formatAmount(amounts.scenario)}。`
+            : en
+              ? `At ${countryName}’s ${result.year} ${customer} tariff, the assumed ${result.shockPercent}% price change would take the unit price from ${formatAmount(amounts.baseline)} to ${formatAmount(amounts.scenario)}.`
+              : `按${countryName} ${result.year} 年${customer}电价计算，若调价幅度为 ${result.shockPercent}%，单价将从 ${formatAmount(amounts.baseline)} 变为 ${formatAmount(amounts.scenario)}。`}</p>
           <figure className="my-4 space-y-2" aria-label={en ? "Spending or price at fixed consumption" : "用量固定时的支出或单价"}>
             {(["baseline", "scenario"] as const).map(key => {
               const label = key === "baseline" ? (en ? "Before" : "调整前") : (en ? "After" : "调整后");

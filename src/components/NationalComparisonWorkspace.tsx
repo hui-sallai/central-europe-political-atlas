@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {useLocale} from '@/i18n/LocaleProvider';
+import {modelQuestionParams} from '@/lib/atlasModels/catalog';
 import {englishText} from '@/i18n/reviewedText';
 import {AnnualReferenceDetails} from './AnnualReferenceDetails';
 import {compactPeriods} from '@/lib/historicalCoverage';
@@ -111,7 +112,12 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
  useEffect(()=>{
   const tab = new URLSearchParams(location.search).get('tab');
   if(!ready || invalid || tab === 'trade' || tab === 'figaro' || tab === 'energy' || tab === 'eu_funding') return;
-  const u=currentUrl();window.history.replaceState(null,'',u.pathname+u.search+u.hash);
+  const u=currentUrl();
+  if(tab==='compare' && /\/models\/?$/.test(u.pathname)) {
+    const question=modelQuestionParams(new URLSearchParams(location.search));
+    question.forEach((value,key)=>u.searchParams.set(key,value));
+  }
+  window.history.replaceState(null,'',u.pathname+u.search+u.hash);
  },[ready,invalid,currentUrl]); // URL state uses the existing native history contract.
  const snapshotRows=(comparisonMode==='harmonized'?usable:rows).filter(r=>view!=='bar'||r.period===reference).toSorted((a,b)=>a.period.localeCompare(b.period)||selected.indexOf(a.country)-selected.indexOf(b.country));
  const snapshot=():SnapshotInput=>({title:`${title} · ${selected.map(name).join(' / ')}`,view_type:comparisonMode==='harmonized'?'country_comparison':metric?.source==='sors'?'serbia_sors':metric?.source==='macro'?'macro_drivers':frequency==='annual'?'annual':'high_frequency',page_path:location.pathname,shareable_view_url:new URL(currentUrl().pathname+currentUrl().search,PLATFORM_BASE_URL).href,countries:selected,indicators:metric?[metric.id]:[],filters:{countries:selected,indicator:metricKey,frequency,from,to,mode,period:reference,view},limitations:[...(loadFailures.length?['Some source files could not be loaded. This package contains only loaded observations, not proof of official absence.']:[]),...(coverageError?['Coverage evidence could not be loaded. Historical comparison eligibility is withheld.']:[])],comparison:{mode:comparisonMode,reference_period:reference,actual_common_periods:common,ranking:false},comparability_status:comparisonMode==='harmonized'?'actual_common_eligible_observations':'side_by_side_no_harmonization',rows:snapshotRows.map(r=>({id:r.id,country:r.country,indicator:metric?.id??'',period:r.period,value:r.value,unit:r.unit,layer:r.layer,status:r.status,cross_country_comparable:r.eligible,definition:r.definition,comparison_frame:r.frame,warning:r.warning??'',vintage:r.vintage??'',source:{institution:sourceInstitution(r.source,r.url),dataset:r.dataset??metric?.id??'',source_url:r.url,unit:r.unit,original_unit:r.unit,definition:r.definition,source_layer:r.layer,...(r.updatedAt?{updated_at:r.updatedAt}:{})}}))});

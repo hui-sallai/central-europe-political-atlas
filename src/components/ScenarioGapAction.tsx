@@ -26,7 +26,7 @@ export function ScenarioGapAction({ country, scenario, shock, locale }: {
     return action(
       t("塞尔维亚适用入盟前援助。现有 IPA II 指示性分配只列计划金额。计算到账延迟还需要同一笔援助的应付日期、实付日期和金额；计算财政影响还需要预算如何弥补缺口。",
         "Serbia receives pre-accession assistance. Its IPA II indicative allocations record planned amounts. Measuring a delay requires scheduled and actual payment dates and amounts for the same instalment. A fiscal effect also depends on how the budget covers the shortfall."),
-      t("查看塞尔维亚 IPA II 年度指示性分配", "View Serbia’s annual indicative IPA II allocations"), "/data/?tab=eu_funding&geo=RS&series=ipa2_serbia_indicative");
+      t("查看入盟前援助分配额", "View pre-accession aid allocations"), "/data/?tab=eu_funding&geo=RS&series=ipa2_serbia_indicative");
   }
   if (country === "germany" && scenario === "energy_price_shock") {
     params.set("skill", "electricity-cost");
@@ -44,9 +44,9 @@ export function ScenarioGapAction({ country, scenario, shock, locale }: {
     params.set("year", "2025");
     params.set("partner", "usa");
     return action(
-      t("原情景用一国对德国的货物出口额除以该国对全球的货物出口额。德国无法对本国计算这一比重。另一个可检验的问题是，若某个境外伙伴按相同比例减少购买德国货物，德国对全球的出口额会怎样变化？",
-        "The original scenario divides exports to Germany by the reporting country’s worldwide goods exports. Germany cannot export to itself. A separate question asks how German worldwide exports would change if a foreign partner bought fewer German goods by the selected percentage."),
-      t("按本次降幅计算德国对境外伙伴的出口暴露", "Calculate Germany’s exposure to a foreign buyer with this decline"), "/models/?" + params);
+      t("原情景用一国对德国的货物出口额除以该国对全球的货物出口额。德国无法对本国计算这一比重。另一个可检验的问题是，若美国按相同比例减少购买德国货物，德国对全球的出口额会怎样变化？可在计算页更换目的地。",
+        "The original scenario divides exports to Germany by the reporting country’s worldwide goods exports. Germany cannot export to itself. A separate question asks how German worldwide exports would change if US purchases fell by the selected percentage. You can change the destination in the calculation."),
+      t("按本次降幅计算美国减少购买时的德国货物出口总额", "Calculate German goods exports if US purchases decline"), "/models/?" + params);
   }
   return <p role="status">{t("当前国家缺少该情景所需的合格年度基线输入。", "This country lacks the eligible annual baseline inputs required for this scenario.")}</p>;
 }

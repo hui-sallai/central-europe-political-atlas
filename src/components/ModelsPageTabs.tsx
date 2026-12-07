@@ -1,7 +1,7 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 
 const tabs = [
@@ -13,9 +13,12 @@ type TabId = (typeof tabs)[number]["id"];
 
 export function ModelsPageTabs({ runAnalysis, compareCountries }: { runAnalysis: ReactNode; compareCountries: ReactNode }) {
   const searchParams = useSearchParams();
-  const [tab, setTab] = useState<TabId>(searchParams.get("tab") === "compare" ? "compare" : "run");
-  useEffect(()=>{const read=()=>setTab(new URLSearchParams(window.location.search).get("tab")==="compare"?"compare":"run");window.addEventListener("popstate",read);return()=>window.removeEventListener("popstate",read);},[]);
-  function selectTab(next:TabId){setTab(next);const url=new URL(window.location.href);url.searchParams.set("tab",next);window.history.replaceState(null,"",url.pathname+url.search+url.hash);}
+  const tab: TabId = searchParams.get("tab") === "compare" ? "compare" : "run";
+  function selectTab(next: TabId) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", next);
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
 
   return <LocalizedContent>{(
     <section className="mt-8">

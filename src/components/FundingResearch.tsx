@@ -134,7 +134,9 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
     </div>;
   }
   const totalCost = ["cohesion_selection_cost", "cohesion_declared_cost", "cohesion_total_allocation"].includes(series);
+  const ipaAnnual = explorer && serbia && series === "ipa2_serbia_indicative";
   return <div className="space-y-4 text-sm" data-funding-research={view}>
+    {ipaAnnual && <h2 className="text-xl font-semibold">{t("查看入盟前援助分配额", "View pre-accession aid allocations")}</h2>}
     {serbia ? <p>{t("塞尔维亚不适用凝聚政策基金与 RRF。IPA II 为指示性分配。Interreg VI-A 按年度列出与伙伴成员国共享的项目分配额，无法从中确定塞尔维亚的份额或实际到账。",
       "Cohesion / RRF: not applicable to Serbia. IPA II allocations are indicative. Interreg VI-A shows each annual programme allocation shared with the partner Member State. Serbia’s own share and receipts cannot be determined.")}</p>
       : <p>{t("欧盟预算分配、项目入选、支出申报、支付和 RRF 到账分别记录，各阶段不得相加。Eurostat 根据 ESA 2010 记录一般政府实际收到的 RRF 资金，无法据此判断某一项欧委会付款决定或项目成效。",
@@ -170,6 +172,10 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
             <span key={item} className="rounded border border-current/20 px-2 py-1">{item}</span>)}
         </div>
         <p className="text-lg" data-funding-value>{date(period)} · <strong>{point.value === null ? missing : format(point.value)} {unit}</strong></p>
+        {ipaAnnual && point.value !== null && <p data-answer-sentence>{t(
+          `${period} 年，IPA II 计划向塞尔维亚分配 ${format(point.value)} ${unit}，实际到账时间需查逐笔付款记录。`,
+          `In ${period}, IPA II earmarked ${format(point.value)} ${unit} for Serbia, with payment records needed to establish when the money arrived.`
+        )}</p>}
         {point.plan && <p>{t("同一报告期的欧盟金额与计划分母","EU amount and plan denominator in the same reporting period")} · {format(point.amount.value)} / {format(point.plan.value)} EUR
           {point.value === null && " · " + t("基金覆盖不匹配或分母不可用。","Fund coverage differs or the denominator is unavailable.")}</p>}
         {line.rows.length > 1 && <p>{t("本期涵盖","Funds reported this period")} · {point.amount.funds.join(", ")}. {t("基金覆盖可能随报告期变化。","Coverage may vary by reporting period.")}</p>}

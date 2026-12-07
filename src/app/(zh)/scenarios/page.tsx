@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { ResearchQuestionEntry } from "@/components/ResearchQuestionEntry";
 import { ScenarioPresetWorkbench } from "@/components/ScenarioPresetWorkbench";
 import { modelCards, modelOutputs } from "@/lib/modelFramework";
 import { researchCountries } from "@/lib/researchData";
@@ -11,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: "情景预设", descript
 export default function ScenariosPage() {
   return (
     <main className="page-shell">
-      <header className="max-w-4xl pb-6"><h1 className="text-3xl sm:text-4xl font-semibold">条件式情景预设</h1><p className="mt-5 text-base leading-8 text-[var(--muted)]">分析方法的参数预设；结果不是预测。</p></header>
+      <header className="max-w-4xl pb-6"><h1 className="text-3xl sm:text-4xl font-semibold">条件式情景预设</h1><p className="mt-5 text-base leading-8 text-[var(--muted)]">分析方法的参数预设；结果不是预测。</p><ResearchQuestionEntry surface="scenarios" /></header>
       <ScenarioPresetWorkbench
         countries={researchCountries}
         definitions={scenarioDefinitions}

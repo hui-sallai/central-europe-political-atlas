@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localeNumber } from "@/i18n/config";
 import { germanExportPartners, germanExportYears, runGermanExportExposure, runSerbiaHicp, serbiaHicpPeriods, type GermanTradeGroup, type HicpRows } from "@/lib/atlasModels/scenarioAlternatives";
+import { germanExportMarketName, germanExportQuestion } from "@/lib/germanExportPresentation";
 import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 import { ScenarioResultCsv } from "./ScenarioResultCsv";
 import { useScenarioParameters } from "./useScenarioParameters";
@@ -11,12 +12,6 @@ import { useScenarioParameters } from "./useScenarioParameters";
 const fieldClass = "field-control mt-1";
 const buttonClass = "cta-dark self-end rounded px-4 py-2 font-semibold disabled:opacity-50";
 const gridClass = "mt-4 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4";
-const partnerRegion: Record<string, string> = {
-  usa: "US", france: "FR", "united-kingdom": "GB", netherlands: "NL", china: "CN", italy: "IT",
-  austria: "AT", poland: "PL", switzerland: "CH", belgium: "BE", spain: "ES", czechia: "CZ",
-  sweden: "SE", "t-rkiye": "TR", "russian-federation": "RU", hungary: "HU",
-};
-
 function AlternativeResult({baseline, scenario, change, unit, changeUnit, xLabel, yLabel, range, shock, endpoints, scale = 1}: {
   baseline: number; scenario: number; change: number; unit: string; changeUnit: string; xLabel: string; yLabel: string;
   range: [number, number]; shock: number; endpoints: [number, number]; scale?: number;
@@ -70,9 +65,9 @@ export function SerbiaHicpForm({ records }: { records: HicpRows }) {
     {result && <>
       <AlternativeResult {...result} unit={t("（2015 = 100）", "(2015 = 100)")} changeUnit={t("指数点", "index points")}
         range={[0,5]} shock={shock} xLabel={xLabel} yLabel={yLabel} endpoints={[result.baseline,runSerbiaHicp(records, period, 5).scenario]}/>
-      <p className="mt-4">{t("上年同月指数", "Prior-year index")} ({result.priorPeriod}): {result.priorIndex}.
-        {" "}{t("由两期指数算出的同比通胀率", "Year-on-year inflation calculated from the two index levels")}: {localeNumber(result.baselineYoyPercent,locale)}% → {localeNumber(result.scenarioYoyPercent,locale)}%.
-        {" "}{t("指数变化 = 上年同月指数 × 增加的百分点 ÷ 100。", "Index change = prior-year index × percentage-point increase ÷ 100.")}</p>
+      <p className="mt-4" data-answer-sentence>{t(
+        `以上年同月（${result.priorPeriod}）的价格为参照，若同比通胀率为 ${localeNumber(result.scenarioYoyPercent, locale)}%，${period} 的价格指数将为 ${localeNumber(result.scenario, locale, {maximumFractionDigits: 5})}（2015 = 100）。`,
+        `Relative to prices in ${result.priorPeriod}, a year-on-year inflation rate of ${localeNumber(result.scenarioYoyPercent, locale)}% would put the ${period} price index at ${localeNumber(result.scenario, locale, {maximumFractionDigits: 5})} (2015 = 100).`)}</p>
       <div className="mt-4 flex flex-wrap items-center gap-5">
         <a className="underline" href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table">{t("来源：Eurostat 月度 HICP", "Source: Eurostat monthly HICP")}</a>
         <ScenarioResultCsv name={"serbia-hicp-index-"+period} rows={[{country,period,prior_period:result.priorPeriod,assumption_percentage_points:shock,prior_year_index:result.priorIndex,baseline:result.baseline,scenario:result.scenario,change:result.change,unit:result.unit,change_unit:result.changeUnit,baseline_yoy_percent:result.baselineYoyPercent,scenario_yoy_percent:result.scenarioYoyPercent,source:"Eurostat prc_hicp_minr",observation_ids:result.observationIds.join(" | ")}]}/>
@@ -93,15 +88,15 @@ export function GermanExportForm({ records }: { records: GermanTradeGroup[] }) {
   const partner = query.get("partner") ?? "usa";
   const assumption = query.get("shock") ?? "-5";
   const shock = assumption.trim() ? Number(assumption) : NaN;
-  const regions = new Intl.DisplayNames(locale, {type:"region"});
+  const market = germanExportMarketName(partner, locale, true);
   const valid = country === "germany" && years.includes(year) && partners.some(row=>row.partner===partner) && Number.isFinite(shock) && shock >= -20 && shock <= 0;
   const result = valid && query.get("run") === "1" ? runGermanExportExposure(records, year, partner, shock) : null;
-  const xLabel = t("伙伴购买额变化（%）", "Change in partner purchases (%)");
+  const xLabel = t(`${market}购买德国货物的金额变化（%）`, `Change in purchases by ${market} (%)`);
   const unit = t("当年美元", "current USD");
   function change(patch: Record<string, string>) { update({country, year:yearText, partner, shock:assumption, run:"0", ...patch}); }
   return <section className="mt-6 min-w-0" data-atlas-german-exports>
-    <h2 className="text-xl font-semibold">{t("德国对境外买方的货物出口暴露", "German goods exports exposed to a foreign buyer")}</h2>
-    <p className="mt-2">{t("选定一个出口目的地，假定该伙伴减少购买德国货物，价格和其他目的地的购买额固定。", "Select an export destination and assume that partner buys fewer German goods. Prices and sales to other destinations stay fixed.")}</p>
+    <h2 className="text-xl font-semibold">{germanExportQuestion(partner, locale)}</h2>
+    <p className="mt-2">{t("选择年份、出口目的地和销售额变化率。计算时保持价格和其他市场的销售额固定。", "Choose the year, export destination and change in purchases. Prices and sales to every other market stay fixed.")}</p>
     {country !== "germany" && <p role="alert">{t("这项计算只适用于德国出口。", "This calculation covers German exports only.")} <button className="underline" onClick={()=>change({country:"germany"})}>{t("选择德国", "Select Germany")}</button></p>}
     <form className={gridClass} onSubmit={e=>{e.preventDefault(); if(valid) change({run:"1"});}}>
       <label>{t("出口年份","Export year")}<select className={fieldClass} value={yearText} onChange={e=>change({year:e.target.value})}>
@@ -110,7 +105,7 @@ export function GermanExportForm({ records }: { records: GermanTradeGroup[] }) {
       </select></label>
       <label>{t("出口目的地", "Export destination")}<select className={fieldClass} value={partner} onChange={e=>change({partner:e.target.value})}>
         {!partners.some(row=>row.partner===partner) && <option value={partner}>{partner || "—"}</option>}
-        {partners.map(p=><option key={p.partner} value={p.partner}>{partnerRegion[p.partner] ? regions.of(partnerRegion[p.partner]) : p.partner} ({p.iso3})</option>)}
+        {partners.map(p=><option key={p.partner} value={p.partner}>{germanExportMarketName(p.partner, locale)} ({p.iso3})</option>)}
       </select></label>
       <label>{xLabel}<input className={fieldClass} type="number" min={-20} max={0} step="any" value={assumption} onChange={e=>change({shock:e.target.value})}/></label>
       <button disabled={!valid} className={buttonClass}>{t("计算", "Calculate")}</button>
@@ -120,9 +115,13 @@ export function GermanExportForm({ records }: { records: GermanTradeGroup[] }) {
       <h3 className="mt-6 font-semibold">{t("德国对全球的货物出口额", "Germany’s worldwide goods exports")}</h3>
       <AlternativeResult {...result} unit={unit} changeUnit={unit} range={[-20,0]} shock={shock}
         xLabel={xLabel} yLabel={t("全球货物出口额（十亿当年美元）", "Worldwide goods exports (billion current USD)")} scale={1e9} endpoints={[runGermanExportExposure(records,year,partner,-20).scenario,result.baseline]}/>
-      <p className="mt-4">{t("对该伙伴的出口额", "Exports to the selected destination")}: {localeNumber(result.partnerExportsUsd,locale)} {unit}.
-        {" "}{t("占德国全球货物出口额", "Share of German worldwide goods exports")}: {localeNumber(result.exposurePercent,locale)}%.
-        {" "}{t("全球出口额变化 = 对该伙伴的出口额 × 伙伴购买额变化率。", "Change in worldwide exports = exports to the destination × the proportional change in its purchases.")}</p>
+      <p className="mt-4" data-answer-sentence>{shock === 0 ? t(
+        `如果对${market}的销售额保持不变，德国货物出口总额也将保持在 ${year} 年的水平。`,
+        `With sales to ${market} unchanged, Germany’s total goods exports would stay at their ${year} level.`
+      ) : t(
+        `按 ${year} 年贸易额，对${market}的销售额若下降 ${localeNumber(Math.abs(shock), locale)}%，德国货物出口总额将比当年记录少 ${localeNumber(Math.abs(result.worldChangePercent), locale, {maximumFractionDigits: 5})}%。`,
+        `Using ${year} trade values, a ${localeNumber(Math.abs(shock), locale)}% decline in sales to ${market} would reduce Germany’s total goods exports by ${localeNumber(Math.abs(result.worldChangePercent), locale, {maximumFractionDigits: 5})}%.`)}</p>
+      <p className="text-sm">{t(`对${market}的出口额`, `Exports to ${market}`)}: {localeNumber(result.partnerExportsUsd,locale)} {unit} · {localeNumber(result.exposurePercent,locale)}% {t("占德国全球货物出口额", "of Germany’s worldwide goods exports")}</p>
       <div className="mt-4 flex flex-wrap items-center gap-5">
         <a href="https://comtradeplus.un.org/" className="underline">{t("来源：联合国统计司 UN Comtrade", "Source: UN Comtrade (United Nations Statistics Division)")}</a>
         <ScenarioResultCsv name={"german-export-exposure-"+year+"-"+partner} rows={[{country,year,partner,assumed_purchase_change_percent:shock,world_exports_baseline_index:100,world_exports_scenario_index:100+result.worldChangePercent,index_basis:"reported world goods exports = 100",change:result.change,change_unit:result.unit,world_change_percent:result.worldChangePercent,partner_share_of_world_percent:result.exposurePercent,source:"Source: UN Comtrade (United Nations Statistics Division)",source_url:"https://comtradeplus.un.org/",calculation:"Atlas conditional arithmetic"}]}/>

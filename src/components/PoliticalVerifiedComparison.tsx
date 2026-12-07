@@ -16,6 +16,16 @@ export function PoliticalVerifiedComparison({ a, b, locale, onHistory }: { a: Po
   const n = (v: number | null | undefined, digits = 0) => localeNumber(v ?? null,locale,{minimumFractionDigits:digits,maximumFractionDigits:digits});
   const delta = (v: number | null, digits = 0) => v === null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${n(Math.abs(v),digits)}`;
   const warning = en ? "Statistical attribution in the authority's series, not proof of legal continuity. Gaps are not zero. Seat changes reflect electoral rules as well as election results, not automatically voter support." : "这是官方序列的统计归属，不是法律主体连续性的证明。缺失不等于零。席位变化同时涉及选举规则与结果，不能直接视为选民支持变化。";
+  const comparable = rows.flatMap(row => row.shareChange === null ? [] : [row.shareChange]);
+  const higher = comparable.filter(change => change > 0).length;
+  const lower = comparable.filter(change => change < 0).length;
+  const equal = comparable.length - higher - lower;
+  const summary = comparable.length
+    ? en
+      ? `Among ${comparable.length} official party series with published second-vote shares in both elections, ${higher} had a higher share in ${b.year} than in ${a.year}, ${lower} had a lower share and ${equal} had the same published share.`
+      : `按官方公布的第二票得票率，两届均有记录的 ${comparable.length} 个政党序列中，${b.year} 年比 ${a.year} 年高的有 ${higher} 个，低的有 ${lower} 个，持平的有 ${equal} 个。`
+    : en ? "No official party series has a published second-vote share for both elections."
+      : "这两届选举没有两届均公布第二票得票率的官方政党序列。";
   function draft(): EvidenceDraft {
     const url = new URL(localizedRoute("/politics/",locale),"https://hy-central-europe-analysis.org");
     url.searchParams.set("election",a.electionId); url.searchParams.set("compare",b.electionId); url.searchParams.set("comparison_mode","verified");
@@ -27,6 +37,7 @@ export function PoliticalVerifiedComparison({ a, b, locale, onHistory }: { a: Po
     const link=document.createElement("a");link.href=url;link.download=`germany-verified-comparison-${a.year}-${b.year}.csv`;link.click();URL.revokeObjectURL(url);
   }
   return <div className="mt-4 space-y-4" data-verified-comparison>
+    <p className="font-semibold" aria-live="polite" data-verified-share-summary>{summary}</p>
     <p className="text-sm">{en ? "Verified official series use existing registry links, never similar names. All changes below are B − A; published shares and their differences use one decimal place. A series absent in an election has no comparable value. Single-election records without valid series links remain in the ballot-label view." : "已核实官方序列仅使用现有登记关联，不按相似名称匹配。下方差值均为 B − A；官方得票率及其差值保留一位小数。序列在某届缺失时没有可比值。没有有效序列关联的当届记录仍保留在选票名称视图中。"}</p>
     <div className="grid gap-3 sm:grid-cols-2">{[a,b].map((e,i)=><div key={e.electionId} className="rounded border border-[var(--line)] p-3 text-sm" data-comparison-election={i===0?"a":"b"}>
       <h4 className="font-semibold">{i===0?"A":"B"}: {localeDate(e.date,locale)}</h4><p>{e.notes[locale]}</p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { ResearchQuestionEntry } from "@/components/ResearchQuestionEntry";
 import { ScenarioPresetWorkbench } from "@/components/ScenarioPresetWorkbench";
 import { modelCards, modelOutputs } from "@/lib/modelFramework";
 import { researchCountries } from "@/lib/researchData";
@@ -14,7 +15,7 @@ export default function ScenariosPage() {
       <h1 className="text-3xl sm:text-4xl font-semibold">Conditional scenario presets</h1>
       <p className="mt-5 text-base leading-8 text-[var(--muted)]">Parameter presets for analysis methods. Results are not forecasts.</p>
 
-    </header>
+    <ResearchQuestionEntry surface="scenarios" /></header>
     <ScenarioPresetWorkbench countries={researchCountries} definitions={scenarioDefinitions} cards={modelCards} outputs={modelOutputs} regionalContexts={scenarioRegionalContexts} evidence={scenarioEvidenceLinks} />
   </main>;
 }

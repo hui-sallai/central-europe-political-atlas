@@ -8,7 +8,12 @@ for (const en of [false, true]) {
     await method.selectOption("electricity-cost");
     const form = page.locator("[data-atlas-electricity]");
     const calculate = form.getByRole("button", { name: en ? "Calculate" : "计算", exact: true });
+    await expect(form.locator("h2")).toContainText(en ? "household electricity bill in Serbia" : "塞尔维亚居民用户的全年电费");
     await calculate.click();
+    const answer = form.locator("[data-model-answer]");
+    await expect(answer).toContainText("3,000 kWh");
+    await expect(answer).toContainText("328.50");
+    await expect(answer).toContainText("394.20");
     const change = form.locator("[data-cost-change]");
     await expect(change).toContainText("65.70");
     await expect(form).toContainText("328.50");
@@ -24,6 +29,9 @@ for (const en of [false, true]) {
     await use.fill("");
     await calculate.click();
     await expect(change).toContainText("34.28/MWh");
+    await expect(form.locator("h2")).toContainText(en ? "one MWh of non-household electricity" : "非居民用电调价后每 MWh");
+    await expect(answer).toContainText("171.40/MWh");
+    await expect(answer).toContainText("205.68/MWh");
     await use.fill("1");
     await calculate.click();
     await expect(form.getByRole("alert")).toBeVisible();
@@ -37,6 +45,8 @@ for (const en of [false, true]) {
     await expect(result).toContainText("−0.075");
     await expect(result).toContainText("+0.056");
     await expect(result).toContainText("100");
+    await expect(result.locator("[data-model-answer]")).toContainText("−0.010");
+    await expect(result.locator("[data-model-answer]")).toContainText(en ? "direction uncertain" : "关联方向尚不确定");
     await page.getByLabel(en ? "Start year" : "起始年份").selectOption("2017");
     await expect(result).toHaveCount(0);
     await estimate.click();
