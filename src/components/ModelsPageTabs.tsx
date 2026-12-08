@@ -3,16 +3,17 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 
 import type { ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { actionLabels } from "@/lib/uiLabels";
+import { researchMethodName } from "@/content/researchMethods";
 import { useScenarioParameters } from "./useScenarioParameters";
 
-const tabs = [
-  { id: "run", label: "运行分析" },
-  { id: "compare", label: "指标与综合指数比较" },
-] as const;
+const tabs = ["run", "compare"] as const;
 
-type TabId = (typeof tabs)[number]["id"];
+type TabId = (typeof tabs)[number];
 
 export function ModelsPageTabs({ runAnalysis, compareCountries }: { runAnalysis: ReactNode; compareCountries: ReactNode }) {
+  const locale = useLocale();
   const searchParams = useSearchParams();
   const { update } = useScenarioParameters();
   const tab: TabId = searchParams.get("tab") === "compare" ? "compare" : "run";
@@ -23,16 +24,16 @@ export function ModelsPageTabs({ runAnalysis, compareCountries }: { runAnalysis:
   return <LocalizedContent>{(
     <section className="mt-4">
       <div className="research-tabs analysis-mode-tabs" role="tablist" aria-label="分析工作台导航">
-        {tabs.map((item) => (
+        {tabs.map((id) => (
           <button
-            key={item.id}
+            key={id}
             type="button"
             role="tab"
             className="research-tab"
-            aria-selected={tab === item.id}
-            onClick={() => selectTab(item.id)}
+            aria-selected={tab === id}
+            onClick={() => selectTab(id)}
           >
-            {item.label}
+            {id === "run" ? actionLabels.runAnalysis : researchMethodName("/models/?tab=compare", locale)}
           </button>
         ))}
       </div>

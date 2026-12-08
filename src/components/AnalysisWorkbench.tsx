@@ -4,6 +4,7 @@ import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { germanExportQuestion } from "@/lib/germanExportPresentation";
 import { useScenarioParameters } from "./useScenarioParameters";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { researchMethodName } from "@/content/researchMethods";
 import { analysisNames } from "@/i18n/presentation";
 
 import { useEffect, useState } from "react";
@@ -85,7 +86,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const [modelId, setModelId] = useState<ModelId>(cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure");
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
-  const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.skill_id==="network_dependency"?"贸易网络分析":skill.name;
+  const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => researchMethodName(skill.skill_id, locale) ?? (locale === "en" ? analysisNames[skill.skill_id] : skill.name);
   // The event list and mechanism chains are large and only used by event-analysis methods, so they load when one opens.
   const needsEventData = category === "event_analysis" && selectedSkill?.state === "active";
   const [eventData, setEventData] = useState<EventWindowData | null>(eventDataCache);
@@ -122,7 +123,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const picker = (
     <label className="block max-w-xl font-semibold">{locale === "en" ? "Research method" : "研究方法"}
       <select className="field-control mt-2" value={selectedSkillId} onChange={e => selectSkill(e.target.value)}>
-        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{id === "german-export-exposure" ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale) : model.question[locale]}</option>)}
+        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{id === "german-export-exposure" ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale) : researchMethodName(id, locale) ?? model.question[locale]}</option>)}
         {runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill =>
           <option key={skill.skill_id} value={skill.skill_id}>
             {methodName(skill)}{skill.state === "active" ? "" : locale === "en" ? " · Not available for calculation" : " · 当前不提供计算"}

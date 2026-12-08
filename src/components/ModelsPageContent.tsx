@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import { researchMethodName } from "@/content/researchMethods";
+import { ResearchSectionNav } from "./ResearchSectionNav";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { Suspense } from "react";
 import { AnalysisWorkbench } from "@/components/AnalysisWorkbench";
@@ -62,19 +65,20 @@ function buildMatrixData(comparisons: ModelComparisonResult[]): ComparisonMatrix
   return { columns, rows };
 }
 
-export function ModelsPageContent() {
+export function ModelsPageContent({ locale }: { locale: Locale }) {
   const comparisons = modelCards.map((card) => buildModelComparison(card, researchCountries));
   const matrixData = buildMatrixData(comparisons);
 
   return <LocalizedContent labels={{"选择分析方法，或比较各国经济观测。":"Choose an analysis method or compare national economic observations.","选择指标、2–10 个国家与时期。":"Choose an indicator, 2–10 countries and a period."}}>{(
     <main className="page-shell">
+      <ResearchSectionNav active="analysis" locale={locale} />
       <header className="grid items-start gap-x-8 gap-y-3 md:grid-cols-2">
         <div>
           <h1 className="text-3xl sm:text-4xl font-semibold">分析工作台</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">选择分析方法，或比较各国经济观测。</p>
         </div>
         <div className="min-w-0 md:row-span-2"><ResearchQuestionEntry surface="analysis" /></div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link href="/scenarios" className="underline">运行情景分析</Link><Link href="/methodology#models" className="underline">查看方法说明</Link></div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link href="/methodology#models" className="underline">查看方法说明</Link></div>
       </header>
       <Suspense fallback={<p className="mt-8 min-h-[75vh] border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载分析工作台…</p>}>
         <ModelsPageTabs
@@ -82,7 +86,7 @@ export function ModelsPageContent() {
           compareCountries={
           <section aria-labelledby="cross-country-comparison-title">
             <header className="max-w-4xl pb-6">
-              <h2 id="cross-country-comparison-title" className="text-2xl font-semibold">指标与综合指数比较</h2>
+              <h2 id="cross-country-comparison-title" className="text-2xl font-semibold">{researchMethodName("/models/?tab=compare", locale)}</h2>
               <p className="mt-4 text-base leading-8 text-[var(--muted)]">选择指标、2–10 个国家与时期。</p>
             </header>
             <NationalComparisonWorkspace countries={researchCountries} indicators={researchIndicators} observations={researchObservations}/>

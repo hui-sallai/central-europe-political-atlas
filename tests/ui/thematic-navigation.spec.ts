@@ -6,7 +6,7 @@ const battery = "hu-battery-strategic-investment";
 
 test("the workspace index offers four thematic routes and country hubs retain their selection", async ({ page }) => {
   await page.goto("/en/workspaces/");
-  const themes = page.getByRole("navigation", { name: "Browse research topics", exact: true });
+  const themes = page.getByRole("navigation", { name: "Topics", exact: true });
   for (const id of [industrial, "fdi_production_networks", "energy_dependency_transition", "eu_funding_development"]) {
     await expect(themes.locator(`a[href="/en/workspaces/${id}/"]`)).toHaveCount(1);
   }

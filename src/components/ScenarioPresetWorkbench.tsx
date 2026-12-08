@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { researchMethodName } from "@/content/researchMethods";
 import { useQuestionAnchor } from "./useQuestionAnchor";
 import { useScenarioParameters } from "./useScenarioParameters";
 import { ScenarioGapAction } from "./ScenarioGapAction";
@@ -18,7 +19,6 @@ import type { ScenarioDefinition, ScenarioEvidenceLink, ScenarioRegionalContext 
 const presetLabels = {
   inflation_resurgence: ["通胀与居民压力评分", "Inflation and household pressure score"],
   eu_funds_delay: ["预算余额与财政压力评分", "Budget balance and fiscal pressure score"],
-  energy_price_shock: ["工业电价与产业依赖评分", "Power prices and industrial dependency"],
   germany_demand_slowdown: ["对德出口与产业依赖评分", "Exports to Germany and industrial dependency"],
 } as const;
 
@@ -118,7 +118,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
         if (next) update(countrySlug, next.scenario_id, String(next.default_shock_value), false);
       }}>
         {!definition && <option value={scenarioId ?? ""}>{t("选择情景", "Choose a scenario")}</option>}
-        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{presetLabels[d.scenario_id][en ? 1 : 0]}</option>)}
+        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{d.scenario_id === "energy_price_shock" ? researchMethodName("/scenarios/?scenario=energy_price_shock", locale) : presetLabels[d.scenario_id][en ? 1 : 0]}</option>)}
       </select></label>}
       <label className="min-w-0">{definition ? shockLabels[definition.scenario_id][en ? 1 : 0] : t("假设值", "Assumption")}<input className="field-control mt-2 min-w-0 max-w-full" type="number" required min={definition?.shock_min} max={definition?.shock_max} step="any" value={shockText} onChange={e => update(countrySlug, scenarioId ?? "", e.target.value, false)} /></label>
       {!focused && <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>}

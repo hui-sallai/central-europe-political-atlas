@@ -113,7 +113,11 @@ export function ResearchWorkspace({ payload, locale }: { payload: WorkspacePaylo
                 <summary className="cursor-pointer">{t("覆盖与来源", "Coverage and sources")}</summary>
                 <p className="mt-1">{m.coverage}: {periodLabel(row.periods)} · {m.latest}: {row.periods.at(-1) ?? "—"}</p>
                 {periods.length > 0 && <p>{t("所选范围内有记录的时期", "Observed periods in this selection")}: {periods.join(", ")}</p>}
-                {sources.map(source => <a key={source.url} className="mr-3 underline" href={source.url}>{source.name}</a>)}
+                {sources.map(source => <a key={source.url} className="mr-3 underline" href={source.url}>
+                  {en && source.layer === "verified_project_location" && source.name === "china_projects 人工整理地区字段 + regions 区域元数据"
+                    ? "Manually compiled project locations matched to Atlas regional metadata"
+                    : source.name}
+                </a>)}
               </details>
             </div>;
           })}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { ResearchSectionNav } from "@/components/ResearchSectionNav";
 import { ResearchQuestionEntry } from "@/components/ResearchQuestionEntry";
 import { ScenarioPresetWorkbench } from "@/components/ScenarioPresetWorkbench";
 import { modelCards, modelOutputs } from "@/lib/modelFramework";
@@ -13,6 +14,7 @@ export default function ScenariosPage() {
   return <main className="page-shell">
     <header className="border-b border-[var(--line)] pb-4">
       <h1 className="text-3xl font-semibold sm:text-4xl">Scenario analysis</h1>
+      <ResearchSectionNav locale="en" active="scenarios" />
       <ResearchQuestionEntry surface="scenarios" />
     </header>
     <ScenarioPresetWorkbench countries={researchCountries} definitions={scenarioDefinitions} cards={modelCards} outputs={modelOutputs} regionalContexts={scenarioRegionalContexts} evidence={scenarioEvidenceLinks} />

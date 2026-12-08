@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { researchMethodName } from "@/content/researchMethods";
 import { useState } from "react";
 import { localizedRoute, type Locale } from "@/i18n/config";
 import { getCountry } from "@/lib/data";
@@ -96,7 +97,7 @@ function Selection({group, locale, countries, view, prices, search}: Props) {
 export function EnergyFundingExplorer({countries,group,locale,search}: Pick<Props,"group"|"locale"|"search"> & {countries:Country[]}) {
   const en = locale === "en";
   const title = group === "energy" ? (en ? "Energy (Eurostat)" : "能源（欧盟统计局）") :
-    (en ? "EU funding (Commission / Eurostat)" : "欧盟资金（欧盟委员会 / 欧盟统计局）");
+    researchMethodName("/data/?tab=eu_funding", locale);
   return <section className="mt-6 space-y-4" aria-label={title}>
     <h2 className="text-2xl font-semibold">{title}</h2>
     <Selection group={group} locale={locale} view="explorer" search={search}

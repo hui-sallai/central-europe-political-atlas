@@ -1,5 +1,6 @@
 "use client";
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import {researchMethodName} from "@/content/researchMethods";
 import {useLocale} from '@/i18n/LocaleProvider';
 import {modelQuestionParams} from '@/lib/atlasModels/catalog';
 import {englishText} from '@/i18n/reviewedText';
@@ -22,7 +23,7 @@ const EMPTY_MONTHLY:MonthlyPayload={schema:'',sources:[],rows:[]};
 const colors=['#a6453c','#246a87','#64803c','#8753a1','#b06d20','#287e71','#b34579','#555f9a','#756047','#53656b'];
 type Props={countries:{slug:string;name:string;name_zh:string}[];indicators:{id:string;name:string;name_zh:string;frequency?:string}[];observations:Observation[];payload?:MonthlyPayload;discovery?:boolean};
 export function NationalComparisonWorkspace({countries,indicators,observations,payload,discovery=false}:Props){
- const en=useLocale()==='en',t=(zh:string,enText:string)=>en?enText:zh;
+ const locale=useLocale(),en=locale==='en',t=(zh:string,enText:string)=>en?enText:zh;
  const {inventory,error:coverageError}=useHistoricalCoverage();
  const [fetchedMonthly,setFetchedMonthly]=useState<MonthlyPayload|null>(null);
  const [loaded,setLoaded]=useState<Pick<NationalData,'annual'|'macro'|'macroDefinitions'|'sors'|'history'>>({annual:null,macro:[],macroDefinitions:[],sors:[],history:null});
@@ -135,9 +136,12 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
  const hasFilter=search.trim().length>0||topic!=='all';
  const hasPeriodFilter=Boolean(from.trim()||to.trim()||period.trim()||yearTransfer);
  const clearPeriodFilters=()=>{setFrom('');setTo('');setPeriod('');setPage(0);setYearTransfer(false);};
+ const comparisonTitle = resolvedMetricKey === "monthly:hicp_monthly_index"
+   ? researchMethodName("/models/?tab=compare&compare_frequency=monthly&monthly_indicator=hicp_monthly_index", locale)
+   : t("自选国家比较", "Choose countries to compare");
  const referenceInScope=Boolean(period&&(comparisonMode==='harmonized'?common:periods).includes(period));
  return <section className="editorial-panel mt-6 min-w-0 p-4 sm:p-6" data-national-comparison data-macro-load-status={macroStatus} aria-label={t('国家经济数据与比较','National economic data and comparison')}>
-  <h2 className="text-2xl font-semibold">{discovery?t('按研究问题查找数据','Explore data by research topic'):t('自选国家比较','Choose countries to compare')}</h2>
+  <h2 className="text-2xl font-semibold">{discovery?t('按研究问题查找数据','Explore data by research topic'):comparisonTitle}</h2>
   {originElection && <ElectionDataOrigin key={originElection} id={originElection} locale={en ? "en" : "zh-CN"}/>}
   <div className="mt-4 grid gap-3 sm:grid-cols-2"><label>{t('搜索所有指标和频率','Search all indicators and frequencies')}<input className="field-control mt-2" type="search" placeholder={t('按指标名称、主题、代码或来源搜索（如 GDP、CPI、SORS）','Search by indicator, topic, code or source (e.g. GDP, CPI, SORS)')} value={search} onChange={e=>setSearch(e.target.value)}/></label><label>{t('观测频率','Frequency')}<select disabled={!ready} aria-label={t('观测频率','Frequency')} className="field-control mt-2" value={frequency} onChange={e=>{const f=e.target.value as Frequency;setFrequency(f);setFrom('');setTo('');setPeriod('');setMetricKey('');setSearch('');setTopic('all');}}>{['annual','monthly','quarterly'].map(f=><option key={f} value={f}>{frequencyLabel(f)}</option>)}</select></label></div>
   <nav className="my-4 flex flex-wrap gap-2" aria-label={t('指标主题','Indicator topics')}><button type="button" className="research-tab" aria-pressed={topic==='all'} onClick={()=>setTopic('all')}>{t('全部','All')}</button>{indicatorTopics.map(item=><button key={item.id} type="button" className="research-tab" aria-pressed={topic===item.id} onClick={()=>setTopic(item.id)}>{en?item.en:item.zh}</button>)}</nav>

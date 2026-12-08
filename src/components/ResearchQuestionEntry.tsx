@@ -84,7 +84,7 @@ export function ResearchQuestionEntry({ surface }: { surface: Surface }) {
   const question = query.get("question");
   const selected = query.get("tab") !== "compare" && question && Object.hasOwn(choices, question) ? question : "";
   return <label data-question-entry className="mt-4 block min-w-0 max-w-3xl text-sm font-semibold">
-    {en ? "Research question" : "研究问题"}
+    {en ? "Open a research question" : "按具体问题进入"}
     <select className="field-control mt-1 block min-w-0 max-w-full text-base font-normal" value={selected} disabled={!ready} onChange={event => {
       const id = event.currentTarget.value;
       if (Object.hasOwn(choices, id)) {
