@@ -36,6 +36,8 @@ for (const prefix of ["", "/en"]) {
     await page.goto(prefix + "/workspaces/regional_development/");
     await page.getByRole("link", { name: en ? "Compare regional disparities" : "比较区域发展差异", exact: true }).click();
     await expect(page).toHaveURL(/#convergence-title$/);
+    await expect(page.locator('[data-regional-result="hungary"]')).toContainText(/2018: 0.512.*2020: 0.525/);
+    await page.locator("[data-convergence-all-countries] > summary").click();
     await expect(page.locator("[data-workspace-convergence] table").first().locator("tbody tr").first()).toBeVisible();
 
     await page.goto(prefix + "/workspaces/fiscal_macro_conditions/?countries=hungary&from=2016&to=2025");

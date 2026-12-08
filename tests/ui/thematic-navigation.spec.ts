@@ -6,8 +6,10 @@ const battery = "hu-battery-strategic-investment";
 
 test("the workspace index offers four thematic routes and country hubs retain their selection", async ({ page }) => {
   await page.goto("/en/workspaces/");
-  const themes = page.getByRole("region", { name: "Thematic research", exact: true });
-  await expect(themes.getByRole("link")).toHaveCount(4);
+  const themes = page.getByRole("navigation", { name: "Browse research topics", exact: true });
+  for (const id of [industrial, "fdi_production_networks", "energy_dependency_transition", "eu_funding_development"]) {
+    await expect(themes.locator(`a[href="/en/workspaces/${id}/"]`)).toHaveCount(1);
+  }
   await themes.getByRole("link", { name: "Energy dependency and energy transition" }).click();
   await expect(page.locator("[data-thematic-workspace]")).toHaveAttribute("data-thematic-workspace", "energy_dependency_transition");
 

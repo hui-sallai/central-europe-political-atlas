@@ -15,11 +15,11 @@ import type { Country } from "@/types/Country";
 import type { ModelCard, ModelOutput } from "@/types/ModelOutput";
 import type { ScenarioDefinition, ScenarioEvidenceLink, ScenarioRegionalContext } from "@/types/Scenario";
 
-const presetQuestions = {
-  inflation_resurgence: ["通胀上升时，居民压力评分怎样变化？", "How does higher inflation change the household pressure score?"],
-  eu_funds_delay: ["财政余额恶化时，财政压力评分怎样变化？", "How does a weaker budget balance change the fiscal pressure score?"],
-  energy_price_shock: ["工业电价上涨时，产业依赖评分怎样变化？", "How do higher industrial electricity prices change the industrial dependency score?"],
-  germany_demand_slowdown: ["对德出口承压时，产业依赖评分怎样变化？", "How does pressure on exports to Germany change the industrial dependency score?"],
+const presetLabels = {
+  inflation_resurgence: ["通胀与居民压力评分", "Inflation and household pressure score"],
+  eu_funds_delay: ["预算余额与财政压力评分", "Budget balance and fiscal pressure score"],
+  energy_price_shock: ["工业电价与产业依赖评分", "Power prices and industrial dependency"],
+  germany_demand_slowdown: ["对德出口与产业依赖评分", "Exports to Germany and industrial dependency"],
 } as const;
 
 const shockLabels = {
@@ -94,64 +94,67 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     source_url: baseline?.inputs.find(row => row.observation_id === input.observation_id)?.source_url,
   }));
 
-  return <section id="scenario-controls" className="mt-8 grid gap-6" data-scenario-workbench>
-    <div id="industry-question" ref={anchor} tabIndex={-1} className="scroll-mt-4">
-    {focused && <h2 className="mb-3 text-xl font-semibold">{presetQuestions.energy_price_shock[en ? 1 : 0]}</h2>}
-    <form className="grid gap-4 md:grid-cols-4" noValidate onSubmit={event => {
+  const size = number(Math.abs(shock));
+  const assumption = definition && ({
+    inflation_resurgence: t(`假设年度通胀率提高 ${size} 个百分点`, `With annual inflation ${size} percentage points higher`),
+    eu_funds_delay: t(`假设财政余额占 GDP 的比重下降 ${size} 个百分点`, `With the budget balance ${size} percentage points of GDP lower`),
+    energy_price_shock: t(`假设工业电价上涨 ${size}%`, `With industrial electricity prices ${size}% higher`),
+    germany_demand_slowdown: t(`假设德国购买额下降 ${size}%`, `With a ${size}% decline in German purchases assumed`),
+  })[definition.scenario_id];
+
+  return <section id="scenario-controls" className="mt-4 grid min-w-0 grid-cols-1 gap-4" data-scenario-workbench>
+    <div id="industry-question" ref={anchor} tabIndex={-1} className="min-w-0 scroll-mt-4">
+    {focused && <h2 className="mb-3 text-xl font-semibold">{t("工业电价上涨时，产业依赖评分怎样变化？", "How do higher industrial electricity prices change the industrial dependency score?")}</h2>}
+    <form className={`grid min-w-0 grid-cols-1 items-end gap-3 sm:grid-cols-2 ${focused ? "max-w-xl" : "lg:grid-cols-[minmax(7rem,.8fr)_minmax(15rem,2fr)_minmax(9rem,1fr)_auto]"}`} noValidate onSubmit={event => {
       event.preventDefault();
       if (valid && definition) update(countrySlug, definition.scenario_id, shockText, true);
     }}>
-      <label>{t("国家", "Country")}<select className="field-control mt-2" value={countrySlug} onChange={e => update(e.target.value, scenarioId ?? "", shockText, false)}>
+      <label className="min-w-0">{t("国家", "Country")}<select className="field-control mt-2 min-w-0 max-w-full" value={countrySlug} onChange={e => update(e.target.value, scenarioId ?? "", shockText, false)}>
         {!country && <option value={countrySlug}>{t("选择国家", "Choose a country")}</option>}
         {countries.map(c => <option key={c.slug} value={c.slug}>{en ? c.name : c.name_zh}</option>)}
       </select></label>
-      {!focused && <label>{t("情景", "Scenario")}<select className="field-control mt-2" value={scenarioId ?? ""} onChange={e => {
+      {!focused && <label className="min-w-0">{t("情景", "Scenario")}<select className="field-control mt-2 min-w-0 max-w-full" value={scenarioId ?? ""} onChange={e => {
         const next = definitions.find(item => item.scenario_id === e.target.value);
         if (next) update(countrySlug, next.scenario_id, String(next.default_shock_value), false);
       }}>
         {!definition && <option value={scenarioId ?? ""}>{t("选择情景", "Choose a scenario")}</option>}
-        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{presetQuestions[d.scenario_id][en ? 1 : 0]}</option>)}
+        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{presetLabels[d.scenario_id][en ? 1 : 0]}</option>)}
       </select></label>}
-      <label>{definition ? shockLabels[definition.scenario_id][en ? 1 : 0] : t("假设值", "Assumption")}<input className="field-control mt-2" type="number" required min={definition?.shock_min} max={definition?.shock_max} step="any" value={shockText} onChange={e => update(countrySlug, scenarioId ?? "", e.target.value, false)} /></label>
+      <label className="min-w-0">{definition ? shockLabels[definition.scenario_id][en ? 1 : 0] : t("假设值", "Assumption")}<input className="field-control mt-2 min-w-0 max-w-full" type="number" required min={definition?.shock_min} max={definition?.shock_max} step="any" value={shockText} onChange={e => update(countrySlug, scenarioId ?? "", e.target.value, false)} /></label>
       {!focused && <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>}
     </form>
     </div>
-    {definition && card && country && <p className="text-sm text-[var(--muted)]">
-      {t("模型", "Model")} · {en ? card.name : card.name_zh} · {t("按登记规则重算得分（0–100）", "Score recalculated under the registered rules (0–100)")}
-    </p>}
     {!valid && <p role="status">{!country || !definition ? t("请选择有效的国家和情景。", "Select a valid country and scenario.") : t(`请输入 ${definition.shock_min} 至 ${definition.shock_max} 之间的数值。`, `Enter a value between ${definition.shock_min} and ${definition.shock_max}.`)}</p>}
     {result?.status === "unavailable" && definition && <ScenarioGapAction country={countrySlug} scenario={definition.scenario_id} shock={shock} locale={locale}/>}
     {result?.status === "available" && definition && card && <>
-      <article aria-live="polite" data-scenario-result className="border-y border-[var(--line)] py-5">
-        <h2 className="text-xl font-semibold">{en ? card.name : card.name_zh}</h2>
-        <p className="metric-number mt-2 text-2xl">{number(result.baseline_score)} → {number(result.scenario_score)} / 100</p>
-        {result.score_change != null && country && <p className="mt-2" data-answer-sentence>{t(
-          `在所设条件下，${country.name_zh}的${card.name_zh}得分${result.score_change === 0 ? "与" + result.baseline_date + " 年基线相同" : "比" + result.baseline_date + " 年基线" + (result.score_change > 0 ? "高" : "低") + " " + number(Math.abs(result.score_change)) + " 个指数点"}。`,
-          `Under this assumption, the score for ${country.name} ${result.score_change === 0 ? "matches the " + result.baseline_date + " baseline" : "is " + number(Math.abs(result.score_change)) + " index points " + (result.score_change > 0 ? "above" : "below") + " the " + result.baseline_date + " baseline"}.`
-        )}</p>}
+      <article aria-live="polite" data-scenario-result className="border-l-2 border-[var(--accent)] py-1 pl-4">
+        {country && result.score_change != null && <p className="max-w-3xl text-lg leading-relaxed" data-answer-sentence>
+          {t(`${assumption}，${country.name_zh}的${card.name_zh}`, `${assumption}, ${country.name}’s ${card.name} `)}
+          {result.score_change === 0
+            ? t(`与${result.baseline_date} 年基线相同`, `matches the ${result.baseline_date} baseline`)
+            : t(`比 ${result.baseline_date} 年基线${result.score_change > 0 ? "高" : "低"} ${number(Math.abs(result.score_change))} 个指数点`,
+                `would be ${number(Math.abs(result.score_change))} index points ${result.score_change > 0 ? "above" : "below"} its ${result.baseline_date} baseline`)}
+          {t("（", " (")}<strong className="metric-number whitespace-nowrap">{number(result.baseline_score)} → {number(result.scenario_score)} / 100</strong>{t("）。", ").")}
+        </p>}
         {adjusted && result.saturation_status === "normalization_boundary_reached" && normalization && <p className="mt-2 text-sm" data-normalization-bound>
           {t("该输入的标准化范围", "Normalization range for the adjusted input")} {normalization.lower}–{normalization.upper} {en ? englishUnit(adjusted.unit) : adjusted.unit}.
           {" "}{t("调整后标准化分数已达边界", "The adjusted normalized score reaches the boundary at")} {number(adjusted.normalized_adjusted)} / 100.
         </p>}
-        {result.score_change === 0 && <p className="mt-2 text-sm">{shock === 0
-          ? t("零变动复现原始输入和基线分数。", "A zero change reproduces the original inputs and baseline score.")
-          : result.saturation_status !== "normalization_boundary_reached" ? t("按已登记的精度调整输入并将模型得分保留一位小数后，得分与基线相同。", "After the registered input rounding and rounding the final score to one decimal, the score equals the baseline.") : null}</p>}
-        <svg viewBox="0 0 500 77" className="mt-4 w-full max-w-xl" role="img" aria-label={t("基线与情景得分，0–100", "Baseline and scenario scores, 0–100")}>
-          {[{name:t("基线","Baseline"),score:result.baseline_score,color:"#64748b"}, {name:t("情景","Scenario"),score:result.scenario_score,color:"#1f4d8a"}].map((item, index) => <g key={item.name}>
-            <text x="0" y={18 + index * 30} fontSize="13" fill="var(--foreground)">{item.name}</text>
-            <rect x="75" y={5 + index * 30} width="370" height="15" fill="var(--line)"/>
-            <rect x="75" y={5 + index * 30} width={item.score === null ? undefined : item.score * 3.7} height="15" fill={item.color}/>
-            <text x="452" y={18 + index * 30} fontSize="13" fill="var(--foreground)">{number(item.score)}</text>
-          </g>)}
-        </svg>
+        {result.score_change === 0 && shock !== 0 && result.saturation_status !== "normalization_boundary_reached" && <p className="mt-2 text-sm">
+          {t("按模型精度四舍五入后，两项得分相同。", "At the model’s published precision, the two scores are equal.")}
+        </p>}
       </article>
-      <ResearchTimeSeriesChart title={t("固定假设下的情景敏感性", "Scenario sensitivity under fixed assumptions")} description={t("沿横轴改变假设值，其余输入固定。", "Only the assumption on the horizontal axis varies.")} xKind="number" xLabel={shockLabels[definition.scenario_id][en ? 1 : 0]} yLabel={t("模型得分（0–100）", "Model score (0–100)")} series={[
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <ScenarioResultCsv rows={scoreRows} name={`atlas-${countrySlug}-${scenarioId}-${result.baseline_date}`}/>
+        <Link className="text-sm font-semibold text-[var(--accent)] underline" href={`${en ? "/en" : ""}/models/?${params}`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
+      </div>
+      <ResearchTimeSeriesChart className="max-w-4xl max-sm:[&_svg[data-chart]]:min-w-0 max-sm:[&_svg[data-chart]_text]:text-[22px]" title={t("不同假设下的得分", "Scores across assumptions")} xKind="number" xLabel={shockLabels[definition.scenario_id][en ? 1 : 0]} yLabel={t("模型得分（0–100）", "Model score (0–100)")} series={[
         {id:"scenario",label:t("情景得分","Scenario score"),color:"#1f4d8a",points:sensitivity},
         {id:"selected",label:t("当前假设","Selected assumption"),color:"#a6453c",width:0,markers:true,points:[{x:shock,y:result.scenario_score}]},
         {id:"baseline",label:t("基线","Baseline"),color:"#64748b",dash:"5 4",points:sensitivity.map(p=>({x:p.x,y:result.baseline_score}))},
       ]}/>
-      <section>
-        <h2 className="text-xl font-semibold">{t("基线输入与情景假设", "Inputs and assumptions")}</h2>
+      <details className="min-w-0 border-y border-[var(--line)] py-3" data-scenario-calculation>
+        <summary className="cursor-pointer font-semibold">{t("查看计算记录", "View calculation record")}</summary>
         <p className="mt-2 text-sm">{{
           inflation_resurgence: t("在年度 HICP 通胀率上加指定百分点，失业率固定。", "Add the specified percentage points to the annual HICP inflation rate. Hold unemployment fixed."),
           eu_funds_delay: t("按指定的 GDP 百分点下调预算余额，债务率固定。资金延迟与余额变化之间的关系由用户假设。", "Reduce the budget balance by the assumed percentage points of GDP and hold the debt ratio fixed. The user supplies the assumed fiscal deterioration."),
@@ -164,11 +167,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
             return <tr key={input.observation_id}><th scope="row" className="p-2 text-left">{input.indicator_id === "hicp_inflation" ? t("HICP 年度通胀率", "Annual HICP inflation rate") : input.indicator_id === "fiscal_balance_gdp" ? t("财政余额占 GDP 比重", "Budget balance as a share of GDP") : indicator?.[en?"name":"name_zh"] ?? input.indicator_id}</th><td>{input.year}</td><td>{number(input.value)}</td><td>{number(result.adjusted_input?.indicator_id===input.indicator_id ? result.adjusted_input.adjusted_value : input.value)}</td><td>{en ? englishUnit(input.unit) : input.unit}</td></tr>;
           })}
         </tbody></table></div>
-        <div className="mt-4 flex flex-wrap items-center gap-5">
-        <ScenarioResultCsv rows={scoreRows} name={`atlas-${countrySlug}-${scenarioId}-${result.baseline_date}`}/>
-        <Link className="inline-block text-sm font-semibold text-[var(--accent)]" href={`${en ? "/en" : ""}/models/?${params}`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
-        </div>
-      </section>
+      </details>
     </>}
   </section>;
 }

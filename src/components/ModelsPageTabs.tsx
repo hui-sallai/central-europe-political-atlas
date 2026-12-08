@@ -21,8 +21,8 @@ export function ModelsPageTabs({ runAnalysis, compareCountries }: { runAnalysis:
   }
 
   return <LocalizedContent>{(
-    <section className="mt-8">
-      <div className="research-tabs" role="tablist" aria-label="分析工作台导航">
+    <section className="mt-4">
+      <div className="research-tabs analysis-mode-tabs" role="tablist" aria-label="分析工作台导航">
         {tabs.map((item) => (
           <button
             key={item.id}

@@ -7,12 +7,15 @@ import { researchCountries } from "@/lib/researchData";
 import { scenarioDefinitions } from "@/lib/scenarioFramework";
 import { scenarioEvidenceLinks, scenarioRegionalContexts } from "@/lib/scenarioResearch";
 
-export const metadata: Metadata = pageMetadata({ title: "情景预设", description: "在透明分析方法上运行条件式冲击预设，并比较基线、结果、传导与证据。", path: "/scenarios/" });
+export const metadata: Metadata = pageMetadata({ title: "情景分析", description: "调整通胀、财政余额、工业电价或出口需求假设，比较各国基线与情景得分。", path: "/scenarios/" });
 
 export default function ScenariosPage() {
   return (
     <main className="page-shell">
-      <header className="max-w-4xl pb-6"><h1 className="text-3xl sm:text-4xl font-semibold">条件式情景预设</h1><p className="mt-5 text-base leading-8 text-[var(--muted)]">分析方法的参数预设；结果不是预测。</p><ResearchQuestionEntry surface="scenarios" /></header>
+      <header className="border-b border-[var(--line)] pb-4">
+        <h1 className="text-3xl font-semibold sm:text-4xl">情景分析</h1>
+        <ResearchQuestionEntry surface="scenarios" />
+      </header>
       <ScenarioPresetWorkbench
         countries={researchCountries}
         definitions={scenarioDefinitions}

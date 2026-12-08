@@ -85,7 +85,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const [modelId, setModelId] = useState<ModelId>(cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure");
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
-  const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.name;
+  const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => locale==='en'?analysisNames[skill.skill_id]:skill.skill_id==="network_dependency"?"贸易网络分析":skill.name;
   // The event list and mechanism chains are large and only used by event-analysis methods, so they load when one opens.
   const needsEventData = category === "event_analysis" && selectedSkill?.state === "active";
   const [eventData, setEventData] = useState<EventWindowData | null>(eventDataCache);
@@ -141,17 +141,20 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   if (!selectedSkill) return null;
 
   return <LocalizedContent>{(
-    <section className="mt-8">
+    <section className="mt-4">
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
       {picker}
-      <AnalysisSkillCard skill={selectedSkill} />
+      {category !== "network_analysis" && <AnalysisSkillCard skill={selectedSkill} />}
       {category==='composite_indicators'?<section className="mt-4 rounded border border-[var(--line)] p-4"><h3 className="font-semibold">{locale==='en'?cards.find(c=>c.model_id===modelId)?.name:cards.find(c=>c.model_id===modelId)?.name_zh}</h3><p className="mt-2 text-sm">{selectedCard?countryModelPurpose(selectedCard,locale):""}</p><p className="mt-2 text-sm">{locale==='en'?'Inputs':'输入'}: {cards.find(c=>c.model_id===modelId)?.inputs.map(i=>i.label).join(' · ')}</p><p className="mt-2 text-sm">{selectedCard?countryModelMeaning(selectedCard,locale):""}</p></section>:null}
       {selectedSkill.state !== "active" ? null : category === "composite_indicators" ? (
         <div className="mt-6"><label>{locale === "en" ? "Analysis model" : "分析模型"}<select className="field-control mt-2" value={modelId} onChange={e=>selectModel(e.target.value as ModelId)}>{cards.map(c=><option key={c.model_id} value={c.model_id}>{locale === "en" ? c.name : c.name_zh}</option>)}</select></label>{modelId === "household_economic_pressure" ? <HouseholdPressureWorkbench countries={countries}/> : <TransparentModelResearchWorkbench key={modelId} model={modelId} countries={countries}/>}</div>
       ) : category === "panel_econometrics" ? (
         selectedSkillId === "panel_local_projections" ? <PanelLocalProjectionWorkbench /> : <PanelEconometricsWorkbench countries={countries} />
       ) : category === "network_analysis" ? (
-        <TradeNetworkWorkbench countries={countries} initialCountry={route.countrySlug} />
+        <>
+          <TradeNetworkWorkbench countries={countries} initialCountry={route.countrySlug} />
+          <AnalysisSkillCard skill={selectedSkill} />
+        </>
       ) : category === "event_analysis" ? (
         eventData ? <EventWindowWorkbench
           countries={countries}

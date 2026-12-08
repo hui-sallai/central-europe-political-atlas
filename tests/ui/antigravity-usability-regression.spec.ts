@@ -70,8 +70,8 @@ test.describe("Antigravity usability, responsive and accessibility regressions",
 
   test("workspaces index does not duplicate main page title or intro", async ({ page }) => {
     for (const [route, h1Text, h2Text] of [
-      ["/en/workspaces/", "Research Workspaces", "Question-first workspaces"],
-      ["/workspaces/", "研究问题工作区", "问题导向工作区"],
+      ["/en/workspaces/", "Research Workspaces", "Browse research topics"],
+      ["/workspaces/", "研究问题工作区", "按专题浏览"],
     ] as const) {
       await page.goto(route, { waitUntil: "networkidle" });
       await expect(page.locator("h1")).toHaveText(h1Text);

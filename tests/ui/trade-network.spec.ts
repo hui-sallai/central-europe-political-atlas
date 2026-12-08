@@ -5,6 +5,30 @@ import {tradeCsv,tradeMetrics} from '../../src/lib/tradeNetworkPresentation';
 const pack=JSON.parse(fs.readFileSync('public/research-data/network_ui_pack.json','utf8'));
 for(const prefix of ['', '/en']){
  const en=!!prefix,route=`${prefix}/models/?tab=run&skill=network_dependency&country=hungary`;
+ test(`Trade question and answer follow the indicator, flow and reference year ${prefix||'zh'}`,async({page})=>{
+  await page.goto(route+'&trade_year=2022&trade_flow=exports',{waitUntil:'networkidle'});
+  const panel=page.locator('[data-trade-workbench]'),answer=panel.locator('[data-trade-answer]');
+  const question=answer.getByRole('heading'), metric=panel.getByRole('combobox',{name:en?'Trade indicator':'贸易指标',exact:true});
+  await expect(question).toContainText(en?'across destinations':'出口是否集中');
+  await expect(answer).toContainText('2022');
+  await expect(answer.locator('dd')).toContainText('0.0874');
+  await expect(answer.locator('dd')).toContainText('25.22%');
+  await expect(answer.getByRole('link',{name:'UN Comtrade'})).toHaveAttribute('href','https://comtradeplus.un.org/');
+  await metric.selectOption('china_share');
+  await expect(question).toContainText(en?'goes to China':'出口到中国');
+  await expect(answer.locator('dd')).toHaveText('1.53 %');
+  await panel.getByRole('combobox',{name:en?'Trade flow':'贸易流向',exact:true}).selectOption('imports');
+  await panel.getByRole('combobox',{name:en?'Reference year':'参照年份',exact:true}).selectOption('2022');
+  await expect(question).toContainText(en?'comes from China':'从中国进口');
+  await expect(answer.locator('dd')).toHaveText('6.78 %');
+  await expect(answer).toContainText(en?'eligible partners':'全部有效伙伴');
+  await metric.selectOption('weighted_trade_volume');
+  await expect(question).toContainText(en?'from eligible partners':'有效伙伴的货物进口额');
+  await expect(answer.locator('dd')).toContainText(en?'USD billion (current)':'十亿美元（当年美元）');
+  await metric.selectOption('germany_share');
+  await panel.getByRole('combobox',{name:en?'Country A':'国家 A',exact:true}).selectOption('germany');
+  await expect(answer.locator('dd')).toContainText(en?'not applicable':'不适用');
+ });
  test(`Trade latest year, historical comparison, partner selection and CSV ${prefix||'zh'}`,async({page})=>{
   await page.goto(route,{waitUntil:'networkidle'});const panel=page.locator('[data-trade-workbench]');
   await expect(panel.getByRole("combobox",{name:en?'Reference year':'参照年份',exact:true})).toHaveValue('2025');
@@ -15,8 +39,8 @@ for(const prefix of ['', '/en']){
   await expect(panel.locator('[data-trade-metric="partner_hhi"] td').nth(1)).toHaveText(a.metrics.partner_hhi.toLocaleString(en?'en':'zh-CN',{maximumFractionDigits:4}));
   await expect(panel.locator('[data-trade-metric="partner_hhi"] td').nth(2)).toHaveText(b.metrics.partner_hhi.toLocaleString(en?'en':'zh-CN',{maximumFractionDigits:4}));
   await expect(panel.locator('[data-chart="research-time-series"] circle[role="button"]')).toHaveCount(22);
-  for(const metric of tradeMetrics){await panel.getByRole("combobox",{name:en?'Historical metric':'历史指标',exact:true}).selectOption(metric);await expect(panel.locator('[data-axis-title="y"]')).toContainText(metric==='weighted_trade_volume'?(en?'USD billion':'十亿美元'):metric==='partner_count'?(en?'partners':'个伙伴'):metric.endsWith('share')?'%':'0–1');}
-  await panel.getByRole("combobox",{name:en?'Historical metric':'历史指标',exact:true}).selectOption('china_share');
+  for(const metric of tradeMetrics){await panel.getByRole("combobox",{name:en?'Trade indicator':'贸易指标',exact:true}).selectOption(metric);await expect(panel.locator('[data-axis-title="y"]')).toContainText(metric==='weighted_trade_volume'?(en?'USD billion':'十亿美元'):metric==='partner_count'?(en?'partners':'个伙伴'):metric.endsWith('share')?'%':'0–1');}
+  await panel.getByRole("combobox",{name:en?'Trade indicator':'贸易指标',exact:true}).selectOption('china_share');
   const point=panel.locator('[data-chart="research-time-series"] circle[role="button"]').first();await point.focus();await page.keyboard.press('Enter');
   await expect(panel.locator('.research-chart [aria-live="polite"]')).toContainText('2015');
   const node=panel.getByRole('group',{name:en?'Interactive trade-partner network':'可交互贸易伙伴网络',exact:true}).getByRole('button').first();await node.focus();await page.keyboard.press('Enter');

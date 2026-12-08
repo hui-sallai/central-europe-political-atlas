@@ -83,9 +83,9 @@ export function ResearchQuestionEntry({ surface }: { surface: Surface }) {
   };
   const question = query.get("question");
   const selected = query.get("tab") !== "compare" && question && Object.hasOwn(choices, question) ? question : "";
-  return <label data-question-entry className="mt-4 block max-w-3xl font-semibold">
-    {en ? "Choose a research question" : "按研究问题选择"}
-    <select className="field-control mt-1 block w-full" value={selected} disabled={!ready} onChange={event => {
+  return <label data-question-entry className="mt-4 block min-w-0 max-w-3xl text-sm font-semibold">
+    {en ? "Research question" : "研究问题"}
+    <select className="field-control mt-1 block min-w-0 max-w-full text-base font-normal" value={selected} disabled={!ready} onChange={event => {
       const id = event.currentTarget.value;
       if (Object.hasOwn(choices, id)) {
         // These static workbenches restore their controls from the URL on mount.
@@ -94,7 +94,7 @@ export function ResearchQuestionEntry({ surface }: { surface: Surface }) {
         window.location.assign((process.env.NEXT_PUBLIC_BASE_PATH ?? "") + localizedRoute(href, locale));
       }
     }}>
-      <option value="" disabled>{en ? "Select a question to open its results" : "选择问题，直接查看结果"}</option>
+      <option value="" disabled>{en ? "Select a question…" : "选择一个问题…"}</option>
       {Object.entries(choices).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
     </select>
   </label>;

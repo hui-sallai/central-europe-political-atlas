@@ -74,6 +74,29 @@ for (const prefix of ["", "/en"]) {
     await expect(form.locator("[data-alternative-result]")).toContainText("12,051,139,072.366");
   });
 
+  test(`scenario result, chart and source rows agree at the selected electricity increase · ${prefix || "zh"}`, async ({page}) => {
+    await page.goto(prefix + "/scenarios/?country=poland&scenario=energy_price_shock&shock=30&run=1");
+    const panel = page.locator("[data-scenario-workbench]");
+    const answer = panel.locator("[data-answer-sentence]");
+    await expect(answer).toContainText(en ? "industrial electricity prices 30% higher" : "工业电价上涨 30%");
+    await expect(answer).toContainText(en ? "3.8 index points above its 2024 baseline" : "比 2024 年基线高 3.8 个指数点");
+    await expect(answer).toContainText("41.5 → 45.3 / 100");
+    await expect(panel.locator('svg[data-chart] circle[aria-label*=" · 30:"]')).toHaveAttribute("aria-label", /45\.3/);
+    const details = panel.locator("[data-scenario-calculation]");
+    await expect(details.locator("table")).toBeHidden();
+    await expect(panel.locator("a[download]")).toBeVisible();
+    await expect(panel.getByRole("link", {name:en ? "Open this model in the analysis workbench" : "在分析工作台打开此模型"})).toBeVisible();
+    const toggle = details.locator("summary");
+    await toggle.focus();
+    await toggle.press("Enter");
+    const price = details.getByRole("row",{name:en ? /Industrial electricity price/i : /工业电价/});
+    await expect(price).toContainText("0.2573");
+    await expect(price).toContainText("0.334");
+    await expect(price).toContainText("kWh");
+    await toggle.press("Enter");
+    await expect(details.locator("table")).toBeHidden();
+  });
+
   test(`the budget scenario identifies the pressure score before calculation · ${prefix || "zh"}`, async ({ page }) => {
     await page.goto(prefix + "/scenarios/?country=poland&scenario=eu_funds_delay");
     const scenario = page.locator("[data-scenario-workbench]");

@@ -67,6 +67,7 @@ test("workspace deep links select existing Data, Models and Map state", async ({
   await expect(page).toHaveURL(/skill=network_dependency/);
   await expect(page.locator("#network_dependency")).toBeVisible();
   await page.goto("/en/workspaces/regional_development/?countries=hungary&from=2021&to=2024", { waitUntil: "networkidle" });
+  await page.locator('[data-evidence-group="map"] > summary').click();
   await page.locator('[data-workspace-evidence="regional_population:regional"]').getByRole("link", { name: "Open in Map · Hungary", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Layer", exact: true })).toHaveValue("regional_population");
   await expect(page).toHaveURL(/country=hungary/);
@@ -89,6 +90,7 @@ test("invalid setup, inactive-method fixture and deterministic setup-only archiv
 });
 test("Serbia regional evidence retains source-native NSTJ archive identity", async ({ page }) => {
   await page.goto("/en/workspaces/regional_development/?countries=serbia&from=2014&to=2025", { waitUntil: "networkidle" });
+  await page.locator('[data-evidence-group="map"] > summary').click();
   const cards = page.locator('[data-workspace-evidence^="nstj:"]');
   expect(await cards.count()).toBeGreaterThan(0);
   await expect(cards.first()).toContainText("NSTJ");
@@ -101,3 +103,29 @@ test("Serbia regional evidence retains source-native NSTJ archive identity", asy
   expect(files["sources-summary.csv"]).toContain("NSTJ"); expect(files["sources-summary.csv"]).toContain("SORS");
   expect(Object.keys(files)).not.toContain("data.csv");
 });
+
+
+for (const prefix of ["", "/en"]) {
+  const en = prefix === "/en";
+  test(`regional disparities follow the selected countries and years · ${en ? "English" : "中文"}`, async ({page}) => {
+    await page.goto(prefix + "/workspaces/regional_development/?countries=hungary&from=2018&to=2020");
+    const convergence = page.locator("[data-workspace-convergence]");
+    const chart = convergence.locator("figure").first();
+    await expect(convergence.locator('[data-regional-result="hungary"]')).toContainText(/2018: 0.512.*2020: 0.525/);
+    await expect(chart.locator("circle title").first()).toContainText("2018：0.512");
+    await expect(chart.locator('[data-tick="x"] text')).toHaveText(["2018", "2019", "2020"]);
+    const svg = chart.locator('svg[data-chart="research-time-series"]');
+    expect(await svg.evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    const to = page.getByRole("combobox", {name:en ? "To year" : "结束年份", exact:true});
+    await to.selectOption("2018");
+    await expect(chart.locator("circle title")).toHaveCount(1);
+    await expect(chart.locator('[data-tick="x"] text')).toHaveText(["2018"]);
+    await expect(convergence.locator('[data-regional-result="hungary"]')).toContainText(/2018: 0.512.*20/);
+    await page.getByRole("combobox", {name:en ? "Countries" : "国家", exact:true}).selectOption("poland");
+    await expect(convergence.locator('[data-regional-result="poland"]')).toContainText(en ? "No comparable regional series" : "无可比的区域差距数据");
+    await expect(convergence.locator("figure:visible")).toHaveCount(0);
+    await page.getByRole("combobox", {name:en ? "Compare with (optional)" : "对比国家（可选）", exact:true}).selectOption("austria");
+    await expect(convergence.locator('[data-regional-result="austria"]')).toContainText(/2018: 0.140.*9/);
+    await expect(convergence.locator("figure:visible")).toHaveCount(1);
+  });
+}

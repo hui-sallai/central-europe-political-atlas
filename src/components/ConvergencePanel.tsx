@@ -4,13 +4,14 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localeNumber } from "@/i18n/config";
 import { balancedCountries, betaConvergence, sigmaSeries } from "@/lib/convergence";
+import type { WorkspaceSelection } from "./workspaceLinks";
 import type { ConvergenceInputs } from "@/components/workspaceAnalyses";
 import { ResearchTimeSeriesChart, type ChartSeries } from "./ResearchTimeSeriesChart";
 
 const lineColors = ["var(--accent)", "var(--chart-accent)", "var(--chart-sors)", "var(--chart-muted)", "var(--chart-faint)"];
 const lineDashes = [undefined, "6 3", "2 3", "8 3 2 3", "1 2"];
 
-export function ConvergencePanel({ inputs, countries, locale }: { inputs: ConvergenceInputs; countries: { id: string; name: string }[]; locale: Locale }) {
+export function ConvergencePanel({ inputs, countries, selection, locale }: { inputs: ConvergenceInputs; selection: WorkspaceSelection; countries: { id: string; name: string }[]; locale: Locale }) {
   const en = locale === "en";
   const name = (slug: string) => countries.find((item) => item.id === slug)?.name ?? slug;
   const end = Math.max(...inputs.pps.map((row) => row.year));
@@ -35,14 +36,50 @@ export function ConvergencePanel({ inputs, countries, locale }: { inputs: Conver
 
   const regionalSeries: ChartSeries[] = inputs.regional.map((entry, index) => ({
     id: entry.country, label: `${name(entry.country)} (${entry.regions})`, color: lineColors[index % lineColors.length], dash: lineDashes[index % lineDashes.length],
-    points: entry.points.map((point) => ({ x: point.year, y: point.index })),
+    points: entry.points.map((point, i) => ({ x: point.year, y: point.index, breakBefore: i > 0 && point.year !== entry.points[i - 1].year + 1 })),
   }));
+
+  const selected = selection.countries.map(country => {
+    const entry = inputs.regional.find(series => series.country === country);
+    const points = entry?.points.filter(point => point.year >= selection.from && point.year <= selection.to) ?? [];
+    return {country, regions:entry?.regions, points};
+  });
+  const selectedSeries: ChartSeries[] = selected.filter(row => row.points.length > 0).map((row, i) => ({
+    id: row.country, label: name(row.country), color: lineColors[i], dash: lineDashes[i], markers: true,
+    points: row.points.map((point, index) => ({
+      x:point.year, y:point.index,
+      breakBefore: index > 0 && point.year !== row.points[index - 1].year + 1,
+    })),
+  }));
+
+  const availableYears = [...new Set(selectedSeries.flatMap(series => series.points.map(point => Number(point.x))))].sort((a, b) => a - b);
+  const tickStride = Math.max(1, Math.ceil((availableYears.length - 1) / 4));
+  const yearTicks = availableYears.filter((_, i) => i % tickStride === 0 || i === availableYears.length - 1);
 
   return (
     <section className="editorial-section mt-8" aria-labelledby="convergence-title" data-workspace-convergence>
-      <h2 id="convergence-title" className="text-2xl font-semibold">{en ? "Convergence" : "趋同分析"}</h2>
-
-      <div className="mt-6">
+      <h2 id="convergence-title" className="text-xl font-semibold">{en ? "Regional differences in GDP per capita" : "区域人均 GDP 差距"}</h2>
+      <div className="mt-3 space-y-2" aria-live="polite">
+        {selected.map(row => {
+          const first = row.points[0], last = row.points.at(-1);
+          return <p key={row.country} data-regional-result={row.country}>
+            <strong>{name(row.country)}</strong>{" · "}
+            {first && last ? <>
+              {first.year !== last.year && <>{first.year}: {fixed(first.index, 3)} → </>}
+              {last.year}: <strong className="metric-number">{fixed(last.index, 3)}</strong>
+              {" · "}{en ? `${row.regions} regions` : `${row.regions} 个区域`}
+            </> : (en ? `No comparable regional series for ${selection.from}–${selection.to}.` : `${selection.from}–${selection.to} 年无可比的区域差距数据。`)}
+          </p>;
+        })}
+      </div>
+      {selectedSeries.length > 0 && <>
+        <p className="mt-2 text-sm text-[var(--muted)]">{en ? "A higher Williamson index means wider differences in regional GDP per capita, weighted by population." : "Williamson 指数越高，表示按人口加权的区域人均 GDP 差距越大。"}</p>
+        <ResearchTimeSeriesChart className="mt-4 max-w-4xl max-sm:[&_svg[data-chart]]:min-w-0 max-sm:[&_svg[data-chart]_text]:text-[20px]" xTickValues={yearTicks} title={en ? "Regional GDP per capita dispersion" : "区域人均 GDP 差距变化"}
+          xKind="number" xLabel={en ? "Year" : "年份"} yLabel={en ? "Williamson index" : "Williamson 指数"} includeZero series={selectedSeries} formatY={value => fixed(value, 3)}/>
+      </>}
+      <details className="mt-5 border-t border-[var(--line)] pt-3" data-convergence-all-countries>
+        <summary className="cursor-pointer font-semibold">{en ? "Compare all countries with comparable data" : "查看所有有可比数据的国家"}</summary>
+      <div className="mt-4">
         <h3 className="text-lg font-semibold">{en ? "Across countries · GDP per capita (PPS)" : "国家之间 · 人均 GDP（购买力标准）"}</h3>
         <label className="mt-3 block max-w-xs text-sm font-semibold">{en ? "From" : "起始年份"}
           <select className="field-control mt-2" value={chosen?.year ?? ""} onChange={(event) => setStart(Number(event.target.value))} data-convergence-start>
@@ -74,7 +111,9 @@ export function ConvergencePanel({ inputs, countries, locale }: { inputs: Conver
         {inputs.regionalUnavailable.length ? <p className="mt-3 text-sm text-[var(--muted)]">{en ? `Not shown (fewer than two years in which every region is comparable): ${inputs.regionalUnavailable.map(name).join(", ")}.` : `未显示（所有区域均可比的年份不足两年）：${inputs.regionalUnavailable.map(name).join("、")}。`}</p> : null}
       </div>
 
-      <details className="mt-6 text-sm">
+      </details>
+
+      <details className="mt-4 text-sm">
         <summary className="cursor-pointer font-semibold">{en ? "How these are calculated" : "计算方法"}</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--muted)]">
           <li>{en ? "Countries enter only with a value in every year of the window, so the set never changes inside it." : "只有窗口内每年都有数值的国家才纳入，窗口内比较的国家集合不变。"}</li>
