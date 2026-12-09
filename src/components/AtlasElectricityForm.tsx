@@ -1,5 +1,6 @@
 "use client";
 
+import { atlasCalculation, electricityCredit, eurostatTerms } from "@/lib/atlasModels/attribution";
 import { useEffect, type FormEvent } from "react";
 import { useQuestionAnchor } from "./useQuestionAnchor";
 import { useScenarioParameters } from "./useScenarioParameters";
@@ -150,9 +151,9 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
               return <div key={key}><span className="text-sm">{label} · {formatAmount(amounts[key])}</span>
                 <BarMeter value={amounts[key]} max={Math.max(amounts.baseline, amounts.scenario) || 1} label={label} /></div>;
             })}
-            <figcaption className="text-sm">{result.year} · Eurostat {result.trace.dataset} · {result.trace.band}</figcaption>
+            <figcaption className="text-sm">{result.year} · <a href={eurostatTerms} className="underline">Eurostat {result.trace.dataset}</a> · {result.trace.band} · {atlasCalculation[en ? "en" : "zh-CN"]}</figcaption>
           </figure>
-          <MethodResultDownload filename="electricity-cost.json" result={{ model: "electricity-cost", version: atlasModels["electricity-cost"].version, result }} />
+          <MethodResultDownload filename="electricity-cost.json" result={{ model: "electricity-cost", version: atlasModels["electricity-cost"].version, attribution: electricityCredit([result.trace.dataset]), result }} />
       </div>}
     </section>
   );

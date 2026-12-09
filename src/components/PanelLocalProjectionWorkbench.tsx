@@ -1,15 +1,16 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { MethodResultDownload } from "./MethodResultDownload";
 import { usePublishedResultFilters } from "./usePublishedResultFilters";
-import data from "@/data/panel-local-projections/panel_lp_results.json";
+import type publishedResults from "@/data/panel-local-projections/panel_lp_results.json";
 import readiness from "@/data/panel-local-projections/panel_lp_readiness_registry.json";
 import { PanelCompositionDiagnostics } from "./PanelCompositionDiagnostics";
 import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 import composition from "@/data/panel-local-projections/panel_lp_composition_robustness_summary.json";
 import specification from "@/data/panel-local-projections/panel_lp_time_fe_sensitivity_summary.json";
-import modelComparison from "@/data/panel-local-projections/panel_lp_model_comparison.json";
+import type publishedComparison from "@/data/panel-local-projections/panel_lp_model_comparison.json";
 import definitionRegistry from "@/data/high-frequency/high_frequency_definition_registry.json";
 
 const names = { euro: "固定四国欧元组", non_euro: "固定四国非欧元组", difference: "欧元组 − 非欧元组" };
@@ -17,7 +18,36 @@ const colors = { euro: "#2563eb", non_euro: "#c2410c", difference: "#7c3aed" };
 // Line style distinguishes the groups without relying on colour alone.
 const dashes = { euro: undefined, non_euro: "8 4", difference: undefined };
 const outcomes: Record<string,string> = { hicp_price_level: "HICP 价格水平", industrial_production: "工业生产", unemployment: "失业率", long_term_yield: "长期国债收益率" };
+type PublishedPanel = { data: typeof publishedResults; modelComparison: typeof publishedComparison };
+
+// Parse the already published JSON directly. Bundling numeric literals can round
+// the last digit of a frozen estimate before the chart and download receive it.
 export function PanelLocalProjectionWorkbench() {
+  const en = useLocale() === "en";
+  const [published, setPublished] = useState<PublishedPanel | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function read(file: string) {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/research-data/panel-local-projections/${file}.json`, { signal: controller.signal });
+      if (!response.ok) throw new Error(file);
+      return response.json();
+    }
+    Promise.all([read("panel_lp_results"), read("panel_lp_model_comparison")])
+      .then(([data, modelComparison]) => {
+        if (!controller.signal.aborted) setPublished({data, modelComparison});
+      })
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [attempt]);
+  if (failed) return <p role="alert">{en ? "Published panel results could not be loaded." : "已发布的面板结果加载失败。"}{" "}
+    <button className="underline" onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>{en ? "Retry" : "重试"}</button></p>;
+  if (!published) return <p role="status">{en ? "Loading published panel results…" : "正在加载已发布的面板结果…"}</p>;
+  return <PanelLocalProjectionResults {...published} />;
+}
+
+export function PanelLocalProjectionResults({data, modelComparison}: PublishedPanel) {
   const {params, update} = usePublishedResultFilters();
   const selected = params.get("outcome") ?? "hicp_price_level";
   const shock = params.get("component") === "CBI" ? "CBI" : "MP";

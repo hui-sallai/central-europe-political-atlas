@@ -1,0 +1,87 @@
+{
+  "status": "owner_approved",
+  "scope": "unified_workspace_models_v1",
+  "baseline": "e663b8beb0c65877ab06b3b59b9649fe1b608c35",
+  "permitted_use": [
+    "Electricity expenditure at fixed use and stated semester weights. Ten countries, 2023–2024, published household and non-household bands. No extrapolation beyond validated inputs.",
+    "Contemporaneous real GDP growth and annual change in unemployment. Existing two-way fixed effects and country-clustered CR1 inference. At least eight countries and eight years. Matched annual observations only, no causal or forecast claim.",
+    "Serbian all-items HICP index under an assumed increase in the index-implied year-on-year rate, using the same month one year earlier. German destination demand sensitivity at fixed prices using the reported world total. No substitution for missing pressure scores.",
+    "Existing composite scenarios preserve the frozen score at zero shock. Registered VAR profiles use their own observed vintages for coefficient replication. No additional response or inference permission.",
+    "Read-only static input projections and attributed downloads as listed. The source-rights registry, statistical eligibility, frozen records and sample rules remain in force."
+  ],
+  "projections": [
+    {
+      "path": "/atlas-model-data/electricity-cost.json",
+      "source": "Eurostat nrg_pc_204 and nrg_pc_205",
+      "coverage": "40 records, 80 semester prices"
+    },
+    {
+      "path": "/atlas-model-data/growth-unemployment.json",
+      "source": "World Bank WDI NY.GDP.MKTP.KD.ZG and SL.UEM.TOTL.ZS",
+      "coverage": "220 country-indicator-years, 2015–2025. The 2015 unemployment observation supplies the first difference."
+    },
+    {
+      "path": "/var-registered-inputs.json",
+      "source": "Eurostat monthly series embedded in existing registered fits",
+      "coverage": "10 profiles, 3,029 distinct input observation IDs"
+    }
+  ],
+  "source_store_change_allowed": false,
+  "formal_input_change_allowed": false,
+  "var_response_publication_allowed": false,
+  "release_authorized": false,
+  "implementation_files": [
+    {
+      "path": "src/app/atlas-model-data/electricity-cost.json/route.ts",
+      "sha256": "0c2a8c22a8840a907d60dea036e7b1e1655d0102a5b0e8d087065c1a4fa4192d"
+    },
+    {
+      "path": "src/app/atlas-model-data/growth-unemployment.json/route.ts",
+      "sha256": "3bdd423537d62274737299a7156aaafb3ed7274f42461300d1847b294eadf44a"
+    },
+    {
+      "path": "src/app/var-registered-inputs.json/route.ts",
+      "sha256": "338b69bab9910ecd448d2588c5a0eec06a6b1caa7c9984436799efdc87e34da0"
+    },
+    {
+      "path": "src/components/VarWorkbench.tsx",
+      "sha256": "48455d01acf3eb8f69b14ea4ea1a9995889fe374d67103756db16ebbafd7c923"
+    },
+    {
+      "path": "src/lib/atlasModels/attribution.ts",
+      "sha256": "0ee30b47247f2d0d27c5ea530efc02a4ea726e7ce27d6a282b294598ea342203"
+    },
+    {
+      "path": "src/lib/atlasModels/catalog.ts",
+      "sha256": "ef50ff0499abb6c1a2d2bfd322fa42ee18c0279c215547ccc7ca566cb7db516c"
+    },
+    {
+      "path": "src/lib/atlasModels/electricity.ts",
+      "sha256": "277e882d3288d9eff8281f3747370df3fbd4253f99c8d3ad18d73fb585bdad15"
+    },
+    {
+      "path": "src/lib/atlasModels/growthEmployment.ts",
+      "sha256": "b926d107791077ba8e4799193f72e68c50819c8292fdb7b5582667662abecde3"
+    },
+    {
+      "path": "src/lib/atlasModels/index.ts",
+      "sha256": "9f71a7b5a9e1c86c4762ea1212955367b4bbac26e4e988957d852eb529b2bfae"
+    },
+    {
+      "path": "src/lib/atlasModels/scenarioAlternatives.ts",
+      "sha256": "ce35b2088c9b75e8a3e5ce0a2ad2be6f480ad96cb5874ce6419ce5389fbb8dcd"
+    },
+    {
+      "path": "src/lib/householdResearchPresentation.ts",
+      "sha256": "70b6483b065e1fb36e3a3aa2caed179121ce9ff9830b26be77dcd820d324186c"
+    },
+    {
+      "path": "src/lib/liveScenario.ts",
+      "sha256": "65a542de870cb6dae64b8c262510fd797badecb324b6c571204576f54c62cc3c"
+    },
+    {
+      "path": "src/lib/transparentModelResearch.ts",
+      "sha256": "dec3debab321316106850a9dcc9349a8584b08bcfe20aaa6e39303710ff5b7e9"
+    }
+  ]
+}

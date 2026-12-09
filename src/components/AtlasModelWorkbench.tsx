@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { type AtlasModelId } from "@/lib/atlasModels/catalog";
+import { WORKSPACE_MODELS_APPROVED, type AtlasModelId } from "@/lib/atlasModels/catalog";
 import type { ElectricityObservation } from "@/lib/atlasModels/electricity";
 import type { GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
 import type { GermanTradeGroup, HicpRows } from "@/lib/atlasModels/scenarioAlternatives";
@@ -31,6 +31,7 @@ export function AtlasModelWorkbench({ id, countries, initialCountry }: {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (!WORKSPACE_MODELS_APPROVED) return;
     const request = new AbortController();
     async function load() {
       const source = id === "serbia-hicp-index" || id === "german-export-exposure" ? sourceFiles[id] : null;
@@ -46,6 +47,7 @@ export function AtlasModelWorkbench({ id, countries, initialCountry }: {
     return () => request.abort();
   }, [id, attempt]);
 
+  if (!WORKSPACE_MODELS_APPROVED) return <p role="status">{en ? "This research specification is awaiting approval." : "此研究规格正在等待准入批准。"}</p>;
   if (failed) return <p className="mt-6 text-sm" role="alert">
     {en ? "Could not load the data. " : "数据未能加载。"}
     <button type="button" className="underline" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { atlasCalculation, eurostatTerms } from "@/lib/atlasModels/attribution";
 import { useMemo } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localeNumber } from "@/i18n/config";
@@ -72,8 +73,10 @@ export function SerbiaHicpForm({ records }: { records: HicpRows }) {
       <AlternativeResult {...result} unit={t("（2015 = 100）", "(2015 = 100)")} changeUnit={t("指数点", "index points")}
         range={[0,5]} shock={shock} xLabel={xLabel} yLabel={yLabel} endpoints={[result.baseline,runSerbiaHicp(records, period, 5).scenario]}/>
       <div className="mt-4 flex flex-wrap items-center gap-5">
-        <a className="underline" href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table">{t("来源：Eurostat 月度 HICP", "Source: Eurostat monthly HICP")}</a>
-        <ScenarioResultCsv name={"serbia-hicp-index-"+period} rows={[{country,period,prior_period:result.priorPeriod,assumption_percentage_points:shock,prior_year_index:result.priorIndex,baseline:result.baseline,scenario:result.scenario,change:result.change,unit:result.unit,change_unit:result.changeUnit,baseline_yoy_percent:result.baselineYoyPercent,scenario_yoy_percent:result.scenarioYoyPercent,source:"Eurostat prc_hicp_minr",observation_ids:result.observationIds.join(" | ")}]}/>
+        <a className="underline" href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table">{t("来源：Eurostat 月度 HICP", "Source: Eurostat monthly HICP")}</a> {t(atlasCalculation["zh-CN"], atlasCalculation.en)}
+        <ScenarioResultCsv name={"serbia-hicp-index-"+period} rows={[{country,period,prior_period:result.priorPeriod,assumption_percentage_points:shock,prior_year_index:result.priorIndex,baseline:result.baseline,scenario:result.scenario,change:result.change,unit:result.unit,change_unit:result.changeUnit,baseline_yoy_percent:result.baselineYoyPercent,scenario_yoy_percent:result.scenarioYoyPercent,source:"Eurostat prc_hicp_minr",observation_ids:result.observationIds.join(" | "),
+          source_url:"https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
+          terms_url:eurostatTerms,calculation:t(atlasCalculation["zh-CN"],atlasCalculation.en)}]}/>
       </div>
     </>}
   </section>;

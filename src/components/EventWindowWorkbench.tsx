@@ -2,6 +2,7 @@
 import type { EventMechanismRecord } from "@/lib/eventMechanismResearch";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { MethodResultDownload } from "./MethodResultDownload";
+import { eventWindowCredit } from "@/lib/atlasModels/attribution";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { englishText } from "@/i18n/reviewedText";
 import { eventPresentation } from "@/lib/eventPresentation";
@@ -28,6 +29,7 @@ function monthsAfter(eventMonth: string, latest: string) {
 }
 
 type RuntimeRow = [string, string, string, string, number | null, string, string, HighFrequencyPoint["value_semantics"], string, string, string, string];
+type WindowObservation = HighFrequencyPoint & { source: string; source_url?: string };
 
 const outcomeLabels: Record<string, string> = {
   hicp_monthly_index: "HICP 月度指数",
@@ -93,7 +95,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
   const locale = useLocale();
   const en = locale === "en";
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [series, setSeries] = useState<HighFrequencyPoint[]>([]);
+  const [series, setSeries] = useState<WindowObservation[]>([]);
   const [sources, setSources] = useState<Record<string, string>>({});
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [country, setCountry] = useState(initialCountry ?? "hungary");
@@ -101,7 +103,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
   // An outcome is preselected only when it has an explained link to the event; a category never selects one.
   const [outcome, setOutcome] = useState(() => { const linked = initialEvent ? linkedWindowOutcomes(initialEvent) : []; return initialOutcome && linked.includes(initialOutcome) ? initialOutcome : linked[0] ?? ""; });
   const [windowMonths, setWindowMonths] = useState(12);
-  const [result, setResult] = useState<EventWindowResult | null>(null);
+  const [result, setResult] = useState<(EventWindowResult & { attribution: ReturnType<typeof eventWindowCredit> }) | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -121,6 +123,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
           value_semantics: row[7] ?? undefined,
           seasonal_adjustment: row[8],
           definition_version: row[9],
+          source: row[10],
           data_status: row[11],
         }));
         const supported = new Set(Object.keys(outcomeLabels).filter((id) => id.includes(":")));
@@ -130,6 +133,8 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
           const targetCountries = row[2] ? [row[2]] : (row[20]?.length ? row[20] : countries.map((countryItem) => countryItem.slug));
           return targetCountries.map((countrySlug) => ({
             observation_id: `${row[0]}:${countrySlug}`,
+            source: row[9],
+            source_url: row[10],
             country: countrySlug,
             period: row[4],
             indicator,
@@ -141,7 +146,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
             definition_version: row[12],
             derivation_status: row[15], availability_reason: row[16], temporal_alignment_status: row[17],
             series_instance_id: row[18], applicability_scope: row[19], shared_series: row[21], policy_regime_id: row[23],
-          } satisfies HighFrequencyPoint));
+          } satisfies WindowObservation));
         });
         setSeries([...domestic, ...macro]);
         setSources(Object.fromEntries(payload.records.filter((row) => row[10]).map((row) => [row[3], row[10]])));
@@ -186,7 +191,7 @@ export function EventWindowWorkbench({ countries, events, initialCountry, initia
     if (!selectedEvent || loadState !== "ready" || !selectedOutcome) return;
     const outcomeSeries = series.filter((item) => item.indicator === selectedOutcome);
     const computed = computeEventWindow(selectedEvent, outcomeSeries, { preMonths: months, postMonths: months });
-    setResult(attachOverlappingEvents(computed, events));
+    setResult({ ...attachOverlappingEvents(computed, events), attribution: eventWindowCredit(computed.data_trace, outcomeSeries) });
   }
   function selectEvent(nextCountry: string, nextEvent: string) {
     setCountry(nextCountry); setEventId(nextEvent); setOutcome(linkedWindowOutcomes(nextEvent)[0] ?? ""); setResult(null);

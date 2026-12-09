@@ -1,0 +1,836 @@
+{
+  "baseline": "e663b8beb0c65877ab06b3b59b9649fe1b608c35",
+  "reviewed_head": "fe1961a416f32a55eb216815d19737aa3bc2ce8e",
+  "owner_decision_requested": "Admit only the listed research specifications, projections, attributed exports, exact presentation and checkpoint files, and the bounded screenshot changes. Update PR 44 and run the existing non-deploying manual Linux workflow. No merge or deployment.",
+  "decision_file": "docs/research-unified-workspace/approval.json",
+  "pending_decision_sha256": "efae3d278bc0826db81f8ec392e35db1e795bbcf24d2e0fe69aecf24c8368b5b",
+  "approved_decision_sha256": "af168f837fbcb7754c6cf6855092b90ed5cea1d5c99661856ded2d6bf9397038",
+  "analytical_files": [
+    {
+      "path": "src/app/atlas-model-data/electricity-cost.json/route.ts",
+      "sha256": "0c2a8c22a8840a907d60dea036e7b1e1655d0102a5b0e8d087065c1a4fa4192d"
+    },
+    {
+      "path": "src/app/atlas-model-data/growth-unemployment.json/route.ts",
+      "sha256": "3bdd423537d62274737299a7156aaafb3ed7274f42461300d1847b294eadf44a"
+    },
+    {
+      "path": "src/app/var-registered-inputs.json/route.ts",
+      "sha256": "338b69bab9910ecd448d2588c5a0eec06a6b1caa7c9984436799efdc87e34da0"
+    },
+    {
+      "path": "src/components/VarWorkbench.tsx",
+      "sha256": "48455d01acf3eb8f69b14ea4ea1a9995889fe374d67103756db16ebbafd7c923"
+    },
+    {
+      "path": "src/lib/atlasModels/attribution.ts",
+      "sha256": "0ee30b47247f2d0d27c5ea530efc02a4ea726e7ce27d6a282b294598ea342203"
+    },
+    {
+      "path": "src/lib/atlasModels/catalog.ts",
+      "sha256": "ef50ff0499abb6c1a2d2bfd322fa42ee18c0279c215547ccc7ca566cb7db516c"
+    },
+    {
+      "path": "src/lib/atlasModels/electricity.ts",
+      "sha256": "277e882d3288d9eff8281f3747370df3fbd4253f99c8d3ad18d73fb585bdad15"
+    },
+    {
+      "path": "src/lib/atlasModels/growthEmployment.ts",
+      "sha256": "b926d107791077ba8e4799193f72e68c50819c8292fdb7b5582667662abecde3"
+    },
+    {
+      "path": "src/lib/atlasModels/index.ts",
+      "sha256": "9f71a7b5a9e1c86c4762ea1212955367b4bbac26e4e988957d852eb529b2bfae"
+    },
+    {
+      "path": "src/lib/atlasModels/scenarioAlternatives.ts",
+      "sha256": "ce35b2088c9b75e8a3e5ce0a2ad2be6f480ad96cb5874ce6419ce5389fbb8dcd"
+    },
+    {
+      "path": "src/lib/householdResearchPresentation.ts",
+      "sha256": "70b6483b065e1fb36e3a3aa2caed179121ce9ff9830b26be77dcd820d324186c"
+    },
+    {
+      "path": "src/lib/liveScenario.ts",
+      "sha256": "65a542de870cb6dae64b8c262510fd797badecb324b6c571204576f54c62cc3c"
+    },
+    {
+      "path": "src/lib/transparentModelResearch.ts",
+      "sha256": "dec3debab321316106850a9dcc9349a8584b08bcfe20aaa6e39303710ff5b7e9"
+    }
+  ],
+  "rights_review": {
+    "path": "docs/legal-security/atlas-model-sources.md",
+    "sha256": "45a8ccad768f8521dd06e8f46501ca4aec18bcb2c88f591a1a0a736a56fd1dd4"
+  },
+  "presentation": {
+    "amendment_id": "unified-research-workspace-v1-presentation",
+    "baseline": "e663b8beb0c65877ab06b3b59b9649fe1b608c35",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/(english)/en/models/page.tsx",
+        "sha256": "b7b733ddbbccb88d3704e195472a8ea1073048afae8b5d2ccae0f7dfebcb7830",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(english)/en/politics/page.tsx",
+        "sha256": "3dfdcdb3984f0febd56725fa0ad645cc8072462fa830749fe7088243f69fe8af",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(english)/en/scenarios/page.tsx",
+        "sha256": "28b7b27db60ec2d1486eb4d65ab8fe84f1c856ba744e677a402a9a263c6d20bd",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(english)/en/workspaces/page.tsx",
+        "sha256": "fa11e012f8588e664d8f2c54b73b27240189cae4220c3e59a054c9e1a79d8f8e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/models/page.tsx",
+        "sha256": "c74396eab7c5233812ad67de4edd7862d88e23a6287ef31303e5177b3a461393",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/politics/page.tsx",
+        "sha256": "dc2e22c97978bf965a784745325e8e196f85f8aa60868a3314f51e8109eada95",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/scenarios/page.tsx",
+        "sha256": "28a5b4d47d071582b252b4cfc2999becd81991bae6c84451798ea0d09e6b830c",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/workspaces/page.tsx",
+        "sha256": "b3f5a57ebb3e66345f93f7a7c6bad953e51f69204b0e042eb9a3588c7a659380",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/globals.css",
+        "sha256": "3d29a13cf253c722852a022aa76bd93134960c4a6ceeb3e268c1fceff5a35b64",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisSkillCard.tsx",
+        "sha256": "f545ec760d36d0e6929ad46babe91aabf81a3030aa111d1910b8e699318139b8",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "173a52c270d879c368f7c5633e321e1f27de5480327727c8fe44fe69dad0a0e9",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AtlasElectricityForm.tsx",
+        "sha256": "a582be7d577829db606f69edd3c3c5e07a7e6d91ce8b36ea45ad7436b6b98c05",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/AtlasGrowthForm.tsx",
+        "sha256": "8893869bb8112e92d563f96c2dd26d20189e5e873b71dbd1033f8f75a055972b",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/AtlasModelWorkbench.tsx",
+        "sha256": "02f1a9cad512109167a3bb9312a00409c226bdd8fc3e6aa0269d90f2cb188d1e",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/ConvergencePanel.tsx",
+        "sha256": "f6ccc2991b85bedfaf9780424908fa102d960f4c825ade3c41ec46b5a9a5062e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/CountryComparisonMatrix.tsx",
+        "sha256": "9402f85686c01e9ce791b22aa8fb9169adcad0025380a21fd9f5308d4e3db1aa",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ElectionComparisonEntry.tsx",
+        "sha256": "df74746865db928ec24434496c6edf8f1b0f1eb9068722decd6b76bdca777a01",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EnergyFundingContext.tsx",
+        "sha256": "764a326b7ed1862f3eb4b472ffe2396bdeb59b4581e8c28c550461f0d1490d6a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EventWindowWorkbench.tsx",
+        "sha256": "da12a30a05d8fe17e21f12b85be08d6d16c8bf0b9a0923907c334103d0036d2f",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/ExploratoryAnnualPanel.tsx",
+        "sha256": "6de705590030c1a4d89cfbee1eb9df1907ee244e10ad1b8433235197f771bed1",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/FundingResearch.tsx",
+        "sha256": "bad319e0074bed439599461da97dcd35a414d85ee415507c7af431a4ef371f12",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchDiscovery.tsx",
+        "sha256": "3cc0d5c82d7ea8a0fa9ba7a32cb1d18bc30bbd894a85da76fd0d3ccefbaf2e78",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HouseholdPressureWorkbench.tsx",
+        "sha256": "6c3d0b0d806134566f186cbb75ef45a772dffce84158c0921a6a7f73359e46ee",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/LocalProjectionWorkbench.tsx",
+        "sha256": "df4d647f0c4fcf7307d39c0029f7b8e3a3191846df788df7115460fe84fbe546",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/MacroDriverWorkbench.tsx",
+        "sha256": "0e22113eb808ae6b867d4dc2734adde57b841d5f9c92dba4e2b22cc9bcd6532e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/MethodResultDownload.tsx",
+        "sha256": "17098fc154e1057c033ab9958858d030a3bddce882b1389402a2fa638f5e1d25",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelComparisonBoard.tsx",
+        "sha256": "2536a77f9aabc38e7d48b5d8724aaa027782a84960864be28dfc058fd8970a68",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelsPageContent.tsx",
+        "sha256": "0f31bad66d15fb185bce8ee9e570f505fa70858419ef8680f2184ce79f89216b",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelsPageTabs.tsx",
+        "sha256": "2713a0a7a9f0459897d0f1ef6279db85ff74d5ceb7e47fccdc12fba457897c63",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "c9713f08b92ac0fb63ef5aec9e11b05ea79b0092ae1a3e1819b144a18093e5a2",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelEconometricsWorkbench.tsx",
+        "sha256": "48974e21567718e26c62b931b20808c48297686577ad07f95fd251796dadd513",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelLocalProjectionWorkbench.tsx",
+        "sha256": "b94522105913d5987c966f38e2c85cc3e71bd603db3e4fe887ba864ef1956e18",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalComparisonPicker.tsx",
+        "sha256": "89e2b2ccb163fa96da0bad571c83b528f22bfa8c78f7a17825f2ed3e786bd6c5",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalExplorerAlpha.tsx",
+        "sha256": "5fbc5b2656ad4154a007cfbe1a33d204362e16dcb3a39105c89569ec24eb0eb5",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalLanding.tsx",
+        "sha256": "467bdea8486edfb9edc29cdd043b78076a4dd6afac26824138bab4d04cf89c25",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalVerifiedComparison.tsx",
+        "sha256": "43fa7477eda171a7803c328de6cc6d5421f58a1e1db9207d298df4842fe2a2fa",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/PublishedMonetaryShocks.tsx",
+        "sha256": "630fff69584e3981cbc47fee5580d6cb26d1d290d689da7ce4c9613cb9480f8d",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchDirectory.module.css",
+        "sha256": "9e4b9abef36d8ae52b551536fa6ad53e3b7be7b533ef2650c02a2edd4bb004a9",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchDirectory.tsx",
+        "sha256": "40a803cc0a31ace6a74fd7671870a540988358ff8320291d5fa2fe9940127c2a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchHeadlines.tsx",
+        "sha256": "0cf8663ecddbf7b3d0d9502296a0296e0cb72e239eeeeea2b2191c01c5058040",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchQuestionEntry.tsx",
+        "sha256": "2e96f383a1741f0b7475f273f1c6defd1d9f005322707c0011b958aea03f4128",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchSectionNav.module.css",
+        "sha256": "1b56ce2de9b9aeb630e03c3c7a5ee3c0360b2fe02519c0f00daa113ce3bf509a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchSectionNav.tsx",
+        "sha256": "069dc8db0e68e27ef094b908cc70ea0e318427cc06153a30df6ba4e9d74c3ad1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchTimeSeriesChart.tsx",
+        "sha256": "64d3605e68644c9840e4bf1d1e17a9bb35fcc61db780ea9c0d0267a4644a6737",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchWorkspace.tsx",
+        "sha256": "806b5488ca300275b232d5edf0299e7373d127b74eb8651b40ac99fdb586fe6b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ScenarioAlternativeForms.tsx",
+        "sha256": "ad12c03c16c6e7b1b72b267c37c25b757c2cf1066c19c6848b287501b27ee0a7",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/ScenarioGapAction.tsx",
+        "sha256": "58e1cd1de2ed8df5e0c33d95af73e5708a68877b82dc72df991fe67c47a6cd9b",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/ScenarioPresetWorkbench.tsx",
+        "sha256": "959185525f088f8f1209e9c162726f15253797f97984d21caa984aa029b0c604",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/ScenarioResultCsv.tsx",
+        "sha256": "f5dd482ba3859c09c7bd6305e93ea54c221b6af24df5d929ad0e744562ed2855",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/SiteNav.tsx",
+        "sha256": "0720b9c01332b8fcfff5d956c6b5d5d6078037d1f4f66350fd901209f8f050eb",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "ad5993ceffbcae7af9903aa12c197a4436c72a0e09bc79ffd568e39d833c9a44",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/TradeNetworkWorkbench.tsx",
+        "sha256": "9d0dbc940731986d4a0687460f93cac998c94d9c173fb9345502d413244008f6",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/TransparentModelResearchWorkbench.tsx",
+        "sha256": "4fb620c5b908a0046d079441a413ee9301540b72db77c6c6d9c89d5019143940",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/WorkspaceIndex.tsx",
+        "sha256": "23d82e2fa6eddfff4ece42b2f53b40292fb8350111aec5a952d083c0c54e7aa6",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/usePublishedResultFilters.ts",
+        "sha256": "bd6e9a4d9003811a361e07485254efd4bb24976c5b1637d0b884330bb2fa9d46",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/useQuestionAnchor.ts",
+        "sha256": "375de0d2fe67ccb8902b4acb1f5811c138ca69c80eb76f7b45149a7c62f6f347",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/useScenarioParameters.ts",
+        "sha256": "b2c7795337dab92728f5689195a5730e5746cd4b0d3f6a91b4cb39f1becaaa5d",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/lib/germanExportPresentation.ts",
+        "sha256": "6bd7e0e39c56a7ede3f6c5d1d9c32ba8ca2801895e8b2a823f3934975d0aca4b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/politicalSeriesComparison.ts",
+        "sha256": "48ec2a47a6ae28c4745cd902e682c84abf236eef5fbfcec5989cb17ce08cdcda",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/lib/researchHeadlineRotation.ts",
+        "sha256": "50dc94217b6d8f6a76dc8623ea85b7a2967026c1daaa2a7302a46f5b0d38d4cb",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/scenarioPresets.ts",
+        "sha256": "7c2bb6f9b7157b626e10adeb688df17b36ff82a7c1b48cd884e9bff73a868988",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/siteStructure.ts",
+        "sha256": "76eb1460c21cb27a6ce0f86bbc0d5e5db9f6529f9ad6c87bba844377314992d6",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "outside_checkpoint_copy": [
+    {
+      "path": "src/content/researchHeadlines.ts",
+      "sha256": "02f5ef2399e4a6111206f64d36513624d13820b45dee2e7e252533cbfe3044bc"
+    },
+    {
+      "path": "src/content/researchMethods.ts",
+      "sha256": "e5b7cb991f468a7e8fc6423d038069c877f65f5e2d85fe21ece855c694e09f0d"
+    },
+    {
+      "path": "src/content/workspaceMessages.ts",
+      "sha256": "2aff5ca18e646712050060c7ae936ee0d905310e3c5de9fca702fed2c2edd166"
+    },
+    {
+      "path": "src/i18n/reviewedText.ts",
+      "sha256": "5b6f1d9a98baa3e19924c217a0e5afd1dc14022f25b65fb7ccff5ed161135739"
+    },
+    {
+      "path": "src/i18n/varText.ts",
+      "sha256": "96631f77123c5fdf1ee89453223f26a9183752e54a91b3d95c058728368df1b5"
+    }
+  ],
+  "checkpoint_logic": {
+    "docs/political-data/source-closure/ui-amendments.mjs": "4228d9cef53ff3a07809c06c701342a96b35e8fb9de8fb8852d55fd11c5d4636",
+    "docs/political-data/source-closure/validate.mjs": "2a2f9a2575f5ed76fb79b8cd1594add2958acbe48f1831af8d6e9e9ff7c72f25"
+  },
+  "count_guard": {
+    "path": "tests/tooling/ui-amendment.test.mjs",
+    "previous": 345,
+    "proposed": 368,
+    "candidate_sha256": "aff382cfd192f96c05be8b6c278bbca2d78d724a0ab24937f5b5e5a76738faeb",
+    "approved_sha256": "1f56060175070bf31a32477364d9e2afab26b220d2c9e4b2b91c2c1ade244fae"
+  },
+  "verification_changes": [
+    {
+      "path": "scripts/panel-local-projections/validate-ui.mjs",
+      "sha256": "61e6e079780965b5f7c97f7772a666bc024fa3ef5a12616e99c76a2badfc7aad"
+    },
+    {
+      "path": "tests/tooling/atlas-model-attribution.test.mjs",
+      "sha256": "1c6e2b947b28af35495340e6cb0072e9ce29e93af07ac450cc0463f962eda9f3"
+    },
+    {
+      "path": "tests/ui/initial-load.spec.ts",
+      "sha256": "75147275b4f76f5247d6063f40164ec32a398d2ec00d12d8cf03443f6a0e32d8"
+    },
+    {
+      "path": "tests/ui/v20-finalization.spec.ts",
+      "sha256": "713c41cf46a51c5594c9afb4f809f25fb854fad1364bd49da001109c5668c28a"
+    },
+    {
+      "path": "tests/ui/workspaces-visual.spec.ts",
+      "sha256": "6009e453ec28b76bc251b3fb75c1751e5a7a69a601ac408a90686e79b59770f7"
+    }
+  ],
+  "screenshots": {
+    "reason": "Only the approved research index, regional workspace and model landing page differ. The visual test fixes the rotating question pair without changing production rotation. Same Mac and Turbopack control on main passed all 72 originals. Candidate passed 50 originals and all 72 after isolated replacements.",
+    "macos": {
+      "existing_max_diff_pixel_ratio": 0.01,
+      "files": [
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-dark.png",
+          "before_sha256": "615ade8c87fcbb1c648bd98562a774dcfe7159dc2fd5dded7d360687bf1c10a0",
+          "proposed_sha256": "f491c2c4f7e7f2bd62d7b79952e2cfdc48d3d96f272b7d18bdb85760562112be",
+          "diff_sha256": "fcf24746c07811f1b49c384f21080b467d79e52b079ee427813c07dd3d869f03",
+          "different_pixels": 34319
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-light.png",
+          "before_sha256": "369954b82c6f48c33a4d676459508bf80d20c09caaf8270fa2a44d8c98299635",
+          "proposed_sha256": "19e1cee11f10ab35531794207220ee66b6fb57668c46bf100b66ba351ab8cfaf",
+          "diff_sha256": "bdd698a3d0dd9c8b8e004588e21c220addbaa673c4a568ad11d230d7efbbe031",
+          "different_pixels": 35112
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/models.png",
+          "before_sha256": "1fe817dc53fe1d7709069dd27cb64ea6eacbf6a5784f6eab272d66835c532631",
+          "proposed_sha256": "8a5125ed2f0b953b2143477dfe2a0788f8c8088b65feb51db682d1c947b664e2",
+          "diff_sha256": "100f65f7dbd81edf4c8c1435b455304b5342f98484f7b392aa34e375abbcfd7c",
+          "different_pixels": 32503
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-index-dark.png",
+          "before_sha256": "55d2fbfba0fecbb28d2b48a91e8e5244b1cf7693db23dcee0cc4fd493dc7331c",
+          "proposed_sha256": "a714a2eed641f493afd4cadb16f2c847c05eda80612b4a66016d19855f7092be",
+          "diff_sha256": "34dfcd0cf3a15232e434874c09db4401a6fd03acc407b528e300b04f940d34a6",
+          "before_size": [
+            1440,
+            1578
+          ],
+          "proposed_size": [
+            1440,
+            1432
+          ],
+          "different_pixels": 288122
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-index-light.png",
+          "before_sha256": "426a3253a8231de94d8398037dae25acd49079d784afa6aa5595cac29e78d9ff",
+          "proposed_sha256": "1dfac911ed0fc3cf34794d6644958c1b2fd82cb3f6f562a0b054abbb5823a5db",
+          "diff_sha256": "f206d534ac7e3d1333cbd0c7e3a10465f95b48ffaa8f0e6c89bbc5ee00993ca8",
+          "before_size": [
+            1440,
+            1578
+          ],
+          "proposed_size": [
+            1440,
+            1432
+          ],
+          "different_pixels": 85822
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-regional-development-dark.png",
+          "before_sha256": "6a791e85d4dfd2b2ba0f9890d86de00ce8b0d43486f2d38c6d5615b311eb38e0",
+          "proposed_sha256": "1fc16deee756bdbf487417e2c1df1da5c61f144eed147754fe45118945fa78c2",
+          "diff_sha256": "ae0fca44d7e8adcd5f4a44c02df6fc28aa10c83948ef199e2ee0e48ac7b8bac2",
+          "before_size": [
+            1440,
+            7747
+          ],
+          "proposed_size": [
+            1440,
+            1750
+          ],
+          "different_pixels": 8466545
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-regional-development-light.png",
+          "before_sha256": "c5b8a0ee1ed70d3a86c74cbc489438a0cb720a860bf04ec5f9cabb17fc9581ef",
+          "proposed_sha256": "7023c6961a01a6a7fd0dabe4aa53b060c66c92c5c9e376b055e32e0c6e709e50",
+          "diff_sha256": "4aa44c736c0af1ba9640362240630d92404762e690dafc3528b5ba86d2b9ac11",
+          "before_size": [
+            1440,
+            7747
+          ],
+          "proposed_size": [
+            1440,
+            1750
+          ],
+          "different_pixels": 189616
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-index-dark.png",
+          "before_sha256": "4f69087b7944fcaf5b3ac570f655c10b033e4ae8f44f24ea8c99fad0bc6a6755",
+          "proposed_sha256": "3167c89f32b1a8fff687745860b60c870f84a1c5347fcfd149df7ade10f450ef",
+          "diff_sha256": "c00caf1a3b34b117b5fbf4cea5160b336522b053c393822d176338bd685e9e8c",
+          "before_size": [
+            1440,
+            1354
+          ],
+          "proposed_size": [
+            1440,
+            1262
+          ],
+          "different_pixels": 202711
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-index-light.png",
+          "before_sha256": "adab1de41cc75bb49b43d625be05615d2b97cd83088c58714e898d8c00fdd956",
+          "proposed_sha256": "d2ef726ad960cf2e662e78f918d9f5f07b7f2dea97a3e92e92422e72dc740081",
+          "diff_sha256": "f0871ef1387159eae44aa49485964d9b4c82c449602d77b8c9cc30a88e53f496",
+          "before_size": [
+            1440,
+            1354
+          ],
+          "proposed_size": [
+            1440,
+            1262
+          ],
+          "different_pixels": 76862
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-regional-development-dark.png",
+          "before_sha256": "8527179c157e33573fff4e59974600bf3ee50199cb1a9a5665744f820f1d17fe",
+          "proposed_sha256": "6be34697a2301fba3bab14ad0b52678b2beb9b34ae2953cd45974f7a1dc381a5",
+          "diff_sha256": "80712d40eee99828f40cade9478915539f63c3edff59de62fe56537faa5296e2",
+          "before_size": [
+            1440,
+            7527
+          ],
+          "proposed_size": [
+            1440,
+            1750
+          ],
+          "different_pixels": 8186324
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-regional-development-light.png",
+          "before_sha256": "beae73291b2b8049fa3a64a5ab10bbf46d70b6ba5275193b4291556d5626ecd3",
+          "proposed_sha256": "4e97539c3ee8b68cd2872f6829bfc6b9042cdcc28be65d49141cdfa5c2e96735",
+          "diff_sha256": "247676127ea0a380e5b6a37242cae2acf3be3e68be2fed40003992a9a37d985f",
+          "before_size": [
+            1440,
+            7527
+          ],
+          "proposed_size": [
+            1440,
+            1750
+          ],
+          "different_pixels": 202883
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-dark.png",
+          "before_sha256": "8da9e49149d1d24663413c8ed13fd1648e6a8380eaa18f39f432d2c91905f88f",
+          "proposed_sha256": "f6689e2df98be8c2453cc03c4d6b4d5fc3e026f3d431c7e27dbb1ea18b18e439",
+          "diff_sha256": "d2a9267c8db771e94827e03aecc4e5ddb41b7081bfade721cc82464173ffce48",
+          "different_pixels": 19370
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-light.png",
+          "before_sha256": "41bc75829de97fd9136f5bf763fbda3a1dc68a92e68f5a36e354c1546f3207d2",
+          "proposed_sha256": "5325ccfbe21a814a5b4b7d565403550d7691dcd763d4dac5133241f4604e06c8",
+          "diff_sha256": "e269a14c31207455997fba1cf2356ff9b69e1caf4471e58a6f1375dc8283bc78",
+          "different_pixels": 19711
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/models.png",
+          "before_sha256": "b2e84494e2543767796407f69fb03d7d34a0f112e949befe7e22faf357a16c27",
+          "proposed_sha256": "9605b80c1cbd6ccd12460d58929ba60020250e554ef483968cf338f183135ab2",
+          "diff_sha256": "b43ee7d6e41be82455556a65c18b444de97b061fc20de5636d1742ce0262fca3",
+          "different_pixels": 19175
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-dark.png",
+          "before_sha256": "5deb606e21130b406c8e105801555679f23fc39cbd19878d885be56c97f79619",
+          "proposed_sha256": "eaa52ceaa041dd475e330524ad7a9b83788398fcedb1cef01fa3c6d13e42c74a",
+          "diff_sha256": "6ccea9397770c645f575273749e14b02aa667274000f6a3656b8c38b124be2d9",
+          "before_size": [
+            390,
+            2970
+          ],
+          "proposed_size": [
+            390,
+            2315
+          ],
+          "different_pixels": 310575
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-light.png",
+          "before_sha256": "87c3df07d9f4b3d4fd58ae53f10383a2e1c86496f8774c684c68b92f254769f7",
+          "proposed_sha256": "72b273ede8c1d884b8117069dde85c62bb77829753333d89864dca7da84ebd35",
+          "diff_sha256": "a6a86a3dde109dc0fc04d623e3edc2736a1ef88be5269bbff339e56d19bf0f10",
+          "before_size": [
+            390,
+            2970
+          ],
+          "proposed_size": [
+            390,
+            2315
+          ],
+          "different_pixels": 74091
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-regional-development-dark.png",
+          "before_sha256": "050fac38bb12e47dce8a7c1c8a4e206b11ca7e1fcdde4038f5d3f26765683a67",
+          "proposed_sha256": "784820787d3e4577e877ecaea3f6e75a3b5c23abf47bbedef10d931398cd9798",
+          "diff_sha256": "7b161308680901f8b123c327eed404f9530f7af110543f6c8b70e8d91496585a",
+          "before_size": [
+            390,
+            12299
+          ],
+          "proposed_size": [
+            390,
+            1910
+          ],
+          "different_pixels": 3837177
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-regional-development-light.png",
+          "before_sha256": "673c4ad51a6dbf5d3141a5239b295e5a550143140b6e6e224a59b6b136727eff",
+          "proposed_sha256": "de8e43f13728464c8cb8888585fceb3a65d6f24a14a1128aa645b88ba0364e92",
+          "diff_sha256": "181f32ebe53e3b27ff8cd311dec5fa0932a60c5e3001c2e1c7c71d2a90039271",
+          "before_size": [
+            390,
+            12299
+          ],
+          "proposed_size": [
+            390,
+            1910
+          ],
+          "different_pixels": 172098
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-dark.png",
+          "before_sha256": "5163bcc0650128ba7aa9837019af856445cf202989ab3cac111ede467f305f3f",
+          "proposed_sha256": "0c2e798382336a53972a1e6409964608c1ec94055251bca69258607fe2f8e5c6",
+          "diff_sha256": "1e3df15d82b9dc43097744bfb411c361224732072b5f4f5ae25c096dcdaab279",
+          "before_size": [
+            390,
+            2461
+          ],
+          "proposed_size": [
+            390,
+            1842
+          ],
+          "different_pixels": 292902
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-light.png",
+          "before_sha256": "88e41bb82a3aec3109188cc7de9c3ee148fb93c34375ad76158af7e3afbb1be5",
+          "proposed_sha256": "b0741b5b935c5dfd2868e7001d1cbd0728b042f21c1578feb6586bc85d9bbfae",
+          "diff_sha256": "bc1b326e4d64b86886dedca4d35bf8869cce8b7ba20d052339a20962d0e5aaf2",
+          "before_size": [
+            390,
+            2461
+          ],
+          "proposed_size": [
+            390,
+            1842
+          ],
+          "different_pixels": 70376
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-regional-development-dark.png",
+          "before_sha256": "dea0d7b22b1519435bc54365ad330d75b407883ccb7e66fabc4b6ce1af9745c4",
+          "proposed_sha256": "56d908cbe02d22499f0091aaa7a3eb5ffcae21192e9921ed842c830f5ce9ee24",
+          "diff_sha256": "19dff3416f67b3390243e32358693bd5e4b40ef30a8ad31d633d3276652767d7",
+          "before_size": [
+            390,
+            10938
+          ],
+          "proposed_size": [
+            390,
+            1788
+          ],
+          "different_pixels": 3388404
+        },
+        {
+          "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-regional-development-light.png",
+          "before_sha256": "6a2a66df2e4e6f1724275e11271bfc70e664aa4ea98e9b7818db9b32c3b87936",
+          "proposed_sha256": "b9af0a575574e6f7dce3b1ed4892bf525b3f58ad52e72ffdf4a68424ce843989",
+          "diff_sha256": "d90eecf38f583f588fca2ddf98c44cc475f3df17fc76267e47ea82a60f247de0",
+          "before_size": [
+            390,
+            10938
+          ],
+          "proposed_size": [
+            390,
+            1788
+          ],
+          "different_pixels": 187675
+        }
+      ]
+    },
+    "linux": {
+      "status": "pending_independent_linux_recording",
+      "permitted_change": "Only the corresponding listed paths, contingent on an actual Linux difference above the unchanged 1% threshold or a size change. Review the rendered content, retain unaffected files, and record exact new hashes from the candidate artifact before final verification. No other baseline edits.",
+      "eligible_originals": [
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/en-models-dark.png",
+          "sha256": "3c9e287475465ff8d9566116ebb6e263c958f030a7bc837b0587df4d0d7318bb"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/en-models-light.png",
+          "sha256": "716afde19b8ee06c2b6b79a6b953b43a4817d971bfee3dc7eed82fd8a1b1182f"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/models.png",
+          "sha256": "c3218447f780a2dd928e8e10bc13624e172f08037c4ab4f7e851d022f4d59694"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-index-dark.png",
+          "sha256": "b715a19fe05551ac213dbd35ac96b546221d43871c124706359252ab5be55171"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-index-light.png",
+          "sha256": "35c088eabf75ba0e0dd1ba3d023189715d852cd59dc5afb7b705c17f6ba498cd"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-regional-development-dark.png",
+          "sha256": "976c0639af12dcdda5b41caed85b9642b14fa4995c58fe2bdd0281f89c9df3a4"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-regional-development-light.png",
+          "sha256": "fb52deefc7c73a29c5fe3aee7fe894c579f94018067c79643d9bf25734af9f85"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-index-dark.png",
+          "sha256": "839f829f9352e5f0a160fa785729599d453b69b2c6b86ee6400498acc2c540a7"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-index-light.png",
+          "sha256": "fe03f1b8e21471ee4a28cef6559ea2c7ab9b9b2927a606cf1284236955dc056b"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-regional-development-dark.png",
+          "sha256": "818ea89487e2da07fcbbd5edac71fc6c4c753d15ed09af5ed42d4f2c2c6eaa56"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-regional-development-light.png",
+          "sha256": "2f678cdcec3b032ff55302a74bd0a397ed25e33dea69e79997b9f1479d783a64"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/en-models-dark.png",
+          "sha256": "38c693d423b627bb30ff844b929c87b346afa9366d4b14fe1847f10aedebc5e7"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/en-models-light.png",
+          "sha256": "08bfacf001baa28502da9441303bdfcb1291fdb565bc3c843656d2f034bcef95"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/models.png",
+          "sha256": "7041e1fc84fc0a1bb158cc0e6281c43ba47d0eb80c1d3f51ee5f982527026a1c"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-index-dark.png",
+          "sha256": "5835b222c2f4dc5f19382576e5b53a51600881012d12cff2f2772ee7c11b0708"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-index-light.png",
+          "sha256": "d1ecddcb1baa0a881c20d1dc6f5deb888338bb67274fc22235561890c2f913d5"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-regional-development-dark.png",
+          "sha256": "bd76b6876d62619675845cc6d3bfe15ac4c3bc63d07a9013a0d4a1b1e781ea87"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-regional-development-light.png",
+          "sha256": "05ce69018c4c777b11202d261819e2720b7d1960221d70430f83f61064084877"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-index-dark.png",
+          "sha256": "29fb445c4932cad1619b2e6408e1805312576fe76801e90111489f20536241cd"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-index-light.png",
+          "sha256": "dd15c7c5a461e13657b2dc8a7749855f91cde0916ac1498cfc83c0fb78675931"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-regional-development-dark.png",
+          "sha256": "5411e81588fd50807fa95a8081b6209958bec5f0f0b97c7ba570c270df8f8469"
+        },
+        {
+          "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-regional-development-light.png",
+          "sha256": "9e4187e2e51b861ab6fae64ab1119e3f320e54548e36360ea3c6d58363b4e051"
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "file": ".github/workflows/deploy-pages.yml",
+    "ref": "research/unified-workspace-v1",
+    "manual_modes": [
+      "record",
+      "verify"
+    ],
+    "merge": false,
+    "deployment": false
+  }
+}

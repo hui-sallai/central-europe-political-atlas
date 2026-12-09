@@ -7748,6 +7748,331 @@
           "classification": "DATA_PRESENTATION"
         }
       ]
+    },
+    {
+      "amendment_id": "unified-research-workspace-v1-presentation",
+      "baseline": "e663b8beb0c65877ab06b3b59b9649fe1b608c35",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/app/(english)/en/models/page.tsx",
+          "sha256": "b7b733ddbbccb88d3704e195472a8ea1073048afae8b5d2ccae0f7dfebcb7830",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/politics/page.tsx",
+          "sha256": "3dfdcdb3984f0febd56725fa0ad645cc8072462fa830749fe7088243f69fe8af",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/scenarios/page.tsx",
+          "sha256": "28b7b27db60ec2d1486eb4d65ab8fe84f1c856ba744e677a402a9a263c6d20bd",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(english)/en/workspaces/page.tsx",
+          "sha256": "fa11e012f8588e664d8f2c54b73b27240189cae4220c3e59a054c9e1a79d8f8e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/models/page.tsx",
+          "sha256": "c74396eab7c5233812ad67de4edd7862d88e23a6287ef31303e5177b3a461393",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/politics/page.tsx",
+          "sha256": "dc2e22c97978bf965a784745325e8e196f85f8aa60868a3314f51e8109eada95",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/scenarios/page.tsx",
+          "sha256": "28a5b4d47d071582b252b4cfc2999becd81991bae6c84451798ea0d09e6b830c",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/workspaces/page.tsx",
+          "sha256": "b3f5a57ebb3e66345f93f7a7c6bad953e51f69204b0e042eb9a3588c7a659380",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/globals.css",
+          "sha256": "3d29a13cf253c722852a022aa76bd93134960c4a6ceeb3e268c1fceff5a35b64",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisSkillCard.tsx",
+          "sha256": "f545ec760d36d0e6929ad46babe91aabf81a3030aa111d1910b8e699318139b8",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "173a52c270d879c368f7c5633e321e1f27de5480327727c8fe44fe69dad0a0e9",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AtlasElectricityForm.tsx",
+          "sha256": "a582be7d577829db606f69edd3c3c5e07a7e6d91ce8b36ea45ad7436b6b98c05",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/AtlasGrowthForm.tsx",
+          "sha256": "8893869bb8112e92d563f96c2dd26d20189e5e873b71dbd1033f8f75a055972b",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/AtlasModelWorkbench.tsx",
+          "sha256": "02f1a9cad512109167a3bb9312a00409c226bdd8fc3e6aa0269d90f2cb188d1e",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ConvergencePanel.tsx",
+          "sha256": "f6ccc2991b85bedfaf9780424908fa102d960f4c825ade3c41ec46b5a9a5062e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/CountryComparisonMatrix.tsx",
+          "sha256": "9402f85686c01e9ce791b22aa8fb9169adcad0025380a21fd9f5308d4e3db1aa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ElectionComparisonEntry.tsx",
+          "sha256": "df74746865db928ec24434496c6edf8f1b0f1eb9068722decd6b76bdca777a01",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EnergyFundingContext.tsx",
+          "sha256": "764a326b7ed1862f3eb4b472ffe2396bdeb59b4581e8c28c550461f0d1490d6a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventWindowWorkbench.tsx",
+          "sha256": "da12a30a05d8fe17e21f12b85be08d6d16c8bf0b9a0923907c334103d0036d2f",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ExploratoryAnnualPanel.tsx",
+          "sha256": "6de705590030c1a4d89cfbee1eb9df1907ee244e10ad1b8433235197f771bed1",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/FundingResearch.tsx",
+          "sha256": "bad319e0074bed439599461da97dcd35a414d85ee415507c7af431a4ef371f12",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HomeResearchDiscovery.tsx",
+          "sha256": "3cc0d5c82d7ea8a0fa9ba7a32cb1d18bc30bbd894a85da76fd0d3ccefbaf2e78",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HouseholdPressureWorkbench.tsx",
+          "sha256": "6c3d0b0d806134566f186cbb75ef45a772dffce84158c0921a6a7f73359e46ee",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/LocalProjectionWorkbench.tsx",
+          "sha256": "df4d647f0c4fcf7307d39c0029f7b8e3a3191846df788df7115460fe84fbe546",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/MacroDriverWorkbench.tsx",
+          "sha256": "0e22113eb808ae6b867d4dc2734adde57b841d5f9c92dba4e2b22cc9bcd6532e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/MethodResultDownload.tsx",
+          "sha256": "17098fc154e1057c033ab9958858d030a3bddce882b1389402a2fa638f5e1d25",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelComparisonBoard.tsx",
+          "sha256": "2536a77f9aabc38e7d48b5d8724aaa027782a84960864be28dfc058fd8970a68",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "0f31bad66d15fb185bce8ee9e570f505fa70858419ef8680f2184ce79f89216b",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageTabs.tsx",
+          "sha256": "2713a0a7a9f0459897d0f1ef6279db85ff74d5ceb7e47fccdc12fba457897c63",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "c9713f08b92ac0fb63ef5aec9e11b05ea79b0092ae1a3e1819b144a18093e5a2",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEconometricsWorkbench.tsx",
+          "sha256": "48974e21567718e26c62b931b20808c48297686577ad07f95fd251796dadd513",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelLocalProjectionWorkbench.tsx",
+          "sha256": "b94522105913d5987c966f38e2c85cc3e71bd603db3e4fe887ba864ef1956e18",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalComparisonPicker.tsx",
+          "sha256": "89e2b2ccb163fa96da0bad571c83b528f22bfa8c78f7a17825f2ed3e786bd6c5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "5fbc5b2656ad4154a007cfbe1a33d204362e16dcb3a39105c89569ec24eb0eb5",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalLanding.tsx",
+          "sha256": "467bdea8486edfb9edc29cdd043b78076a4dd6afac26824138bab4d04cf89c25",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalVerifiedComparison.tsx",
+          "sha256": "43fa7477eda171a7803c328de6cc6d5421f58a1e1db9207d298df4842fe2a2fa",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/PublishedMonetaryShocks.tsx",
+          "sha256": "630fff69584e3981cbc47fee5580d6cb26d1d290d689da7ce4c9613cb9480f8d",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchDirectory.module.css",
+          "sha256": "9e4b9abef36d8ae52b551536fa6ad53e3b7be7b533ef2650c02a2edd4bb004a9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchDirectory.tsx",
+          "sha256": "40a803cc0a31ace6a74fd7671870a540988358ff8320291d5fa2fe9940127c2a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchHeadlines.tsx",
+          "sha256": "0cf8663ecddbf7b3d0d9502296a0296e0cb72e239eeeeea2b2191c01c5058040",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchQuestionEntry.tsx",
+          "sha256": "2e96f383a1741f0b7475f273f1c6defd1d9f005322707c0011b958aea03f4128",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchSectionNav.module.css",
+          "sha256": "1b56ce2de9b9aeb630e03c3c7a5ee3c0360b2fe02519c0f00daa113ce3bf509a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchSectionNav.tsx",
+          "sha256": "069dc8db0e68e27ef094b908cc70ea0e318427cc06153a30df6ba4e9d74c3ad1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchTimeSeriesChart.tsx",
+          "sha256": "64d3605e68644c9840e4bf1d1e17a9bb35fcc61db780ea9c0d0267a4644a6737",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchWorkspace.tsx",
+          "sha256": "806b5488ca300275b232d5edf0299e7373d127b74eb8651b40ac99fdb586fe6b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ScenarioAlternativeForms.tsx",
+          "sha256": "ad12c03c16c6e7b1b72b267c37c25b757c2cf1066c19c6848b287501b27ee0a7",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ScenarioGapAction.tsx",
+          "sha256": "58e1cd1de2ed8df5e0c33d95af73e5708a68877b82dc72df991fe67c47a6cd9b",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ScenarioPresetWorkbench.tsx",
+          "sha256": "959185525f088f8f1209e9c162726f15253797f97984d21caa984aa029b0c604",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ScenarioResultCsv.tsx",
+          "sha256": "f5dd482ba3859c09c7bd6305e93ea54c221b6af24df5d929ad0e744562ed2855",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/SiteNav.tsx",
+          "sha256": "0720b9c01332b8fcfff5d956c6b5d5d6078037d1f4f66350fd901209f8f050eb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "ad5993ceffbcae7af9903aa12c197a4436c72a0e09bc79ffd568e39d833c9a44",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TradeNetworkWorkbench.tsx",
+          "sha256": "9d0dbc940731986d4a0687460f93cac998c94d9c173fb9345502d413244008f6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TransparentModelResearchWorkbench.tsx",
+          "sha256": "4fb620c5b908a0046d079441a413ee9301540b72db77c6c6d9c89d5019143940",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/WorkspaceIndex.tsx",
+          "sha256": "23d82e2fa6eddfff4ece42b2f53b40292fb8350111aec5a952d083c0c54e7aa6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/usePublishedResultFilters.ts",
+          "sha256": "bd6e9a4d9003811a361e07485254efd4bb24976c5b1637d0b884330bb2fa9d46",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/useQuestionAnchor.ts",
+          "sha256": "375de0d2fe67ccb8902b4acb1f5811c138ca69c80eb76f7b45149a7c62f6f347",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/useScenarioParameters.ts",
+          "sha256": "b2c7795337dab92728f5689195a5730e5746cd4b0d3f6a91b4cb39f1becaaa5d",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/lib/germanExportPresentation.ts",
+          "sha256": "6bd7e0e39c56a7ede3f6c5d1d9c32ba8ca2801895e8b2a823f3934975d0aca4b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/politicalSeriesComparison.ts",
+          "sha256": "48ec2a47a6ae28c4745cd902e682c84abf236eef5fbfcec5989cb17ce08cdcda",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/lib/researchHeadlineRotation.ts",
+          "sha256": "50dc94217b6d8f6a76dc8623ea85b7a2967026c1daaa2a7302a46f5b0d38d4cb",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/scenarioPresets.ts",
+          "sha256": "7c2bb6f9b7157b626e10adeb688df17b36ff82a7c1b48cd884e9bff73a868988",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/lib/siteStructure.ts",
+          "sha256": "76eb1460c21cb27a6ce0f86bbc0d5e5db9f6529f9ad6c87bba844377314992d6",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-10",
+      "approved_by": "Owner, 2026-12-10: “批准统一提案，推送并验证” (PR #44, proposal SHA-256 6b503129cc1f6a487371043bde595c53bbbd78cfffd35841b94d5bf4fc800666).",
+      "purpose": "Bilingual research navigation, question selection, presentation and attributed downloads. Independent research specifications and input routes require docs/research-unified-workspace/approval.json. No release authorization."
     }
   ]
 }

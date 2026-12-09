@@ -1,5 +1,6 @@
 "use client";
 
+import { growthCredit, worldBankTerms } from "@/lib/atlasModels/attribution";
 import { useEffect, useMemo, type FormEvent } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { runGrowthEmployment, type GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
@@ -146,8 +147,9 @@ export function AtlasGrowthForm({ records, countries }: Props) {
             <p className="text-sm" data-sample-countries>{en ? "Estimation sample: " : "估计样本："}{options
               .filter(country => estimate.points.some(point => point.country === country.slug))
               .map(country => en ? country.name : country.name_zh).join(en ? ", " : "、")}</p>
-            <p className="text-sm">{en ? "With few country clusters, the interval is approximate. Source: World Bank, real GDP growth and unemployment." : "国家聚类数较少，区间为近似估计。来源为世界银行实际 GDP 增长率与失业率。"}</p>
-            <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
+            <p className="text-sm">{en ? "With few country clusters, the interval is approximate." : "国家聚类数较少，区间为近似估计。"}{" "}
+              <a href={worldBankTerms} className="underline">{en ? "Source: World Bank WDI, including ILO estimates" : "来源为世界银行 WDI，含国际劳工组织估计"}</a> · <a href={growthCredit.licence_url} className="underline">{growthCredit.licence}</a></p>
+            <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, attribution: growthCredit, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
           </section>
         )}
       </div>

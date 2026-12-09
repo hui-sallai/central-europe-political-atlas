@@ -1,3 +1,4 @@
+import { electricityCredit } from "@/lib/atlasModels/attribution";
 import electricity from "@/data/observations/observations.json";
 import type { ElectricityObservation } from "@/lib/atlasModels/electricity";
 
@@ -34,5 +35,5 @@ export function GET() {
     (row.indicator === "household_electricity_price" && row.source_dataset === "Eurostat nrg_pc_204")
     || (row.indicator === "industrial_electricity_price" && row.source_dataset === "Eurostat nrg_pc_205")
   )).map(modelFields);
-  return Response.json({ records });
+  return Response.json({ records, attribution: electricityCredit(["nrg_pc_204", "nrg_pc_205"]) });
 }

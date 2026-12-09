@@ -5,6 +5,7 @@ import { researchMethodName } from "@/content/researchMethods";
 import { useQuestionAnchor } from "./useQuestionAnchor";
 import { useScenarioParameters } from "./useScenarioParameters";
 import { ScenarioGapAction } from "./ScenarioGapAction";
+import { atlasCalculation, eurostatTerms } from "@/lib/atlasModels/attribution";
 import { ScenarioResultCsv } from "./ScenarioResultCsv";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localeNumber } from "@/i18n/config";
@@ -84,15 +85,22 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   const adjusted = result?.adjusted_input;
   const normalization = card?.inputs.find(input => input.indicator_id === adjusted?.indicator_id)?.normalization;
   const baseline = outputs.find(item => item.country_slug === countrySlug && item.model_id === card?.model_id);
-  const scoreRows = (result?.baseline_input_values ?? []).map(input => ({
-    country: countrySlug, scenario: scenarioId, model: card?.model_id, model_version: result?.model_version,
-    formula_version: result?.formula_version, weight_version: result?.weight_version,
-    year: input.year, assumption: shock, assumption_unit: definition?.shock_unit,
-    indicator: input.indicator_id, observation: input.observation_id, input_unit: input.unit, weight: input.weight,
-    baseline_input: input.value, adjusted_input: input.indicator_id === adjusted?.indicator_id ? adjusted.adjusted_value : input.value,
-    baseline_score: result?.baseline_score, scenario_score: result?.scenario_score, change_index_points: result?.score_change,
-    source_url: baseline?.inputs.find(row => row.observation_id === input.observation_id)?.source_url,
-  }));
+  const scoreRows = (result?.baseline_input_values ?? []).map(input => {
+    const trace = baseline?.inputs.find(row => row.observation_id === input.observation_id);
+    const fromEurostat = trace?.source_name.includes("Eurostat");
+    return {
+      country: countrySlug, scenario: scenarioId, model: card?.model_id, model_version: result?.model_version,
+      formula_version: result?.formula_version, weight_version: result?.weight_version,
+      year: input.year, assumption: shock, assumption_unit: definition?.shock_unit,
+      indicator: input.indicator_id, observation: input.observation_id, input_unit: input.unit, weight: input.weight,
+      baseline_input: input.value, adjusted_input: input.indicator_id === adjusted?.indicator_id ? adjusted.adjusted_value : input.value,
+      baseline_score: result?.baseline_score, scenario_score: result?.scenario_score, change_index_points: result?.score_change,
+      source_url: trace?.source_url,
+      source: trace?.source_name === "UN Comtrade" ? "Source: UN Comtrade (United Nations Statistics Division)" : trace?.source_name,
+      terms_url: fromEurostat ? eurostatTerms : undefined,
+      calculation: fromEurostat ? atlasCalculation[locale] : t("Atlas 情景计算", "Atlas scenario calculation"),
+    };
+  });
 
   const size = number(Math.abs(shock));
   const assumption = definition && ({

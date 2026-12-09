@@ -1,3 +1,4 @@
+import { WORKSPACE_MODELS_APPROVED } from "./catalog";
 import { analyzeExploratoryPanel, type ExploratoryPanelRow } from "../exploratoryPanel";
 
 export interface GrowthEmploymentInput {
@@ -91,7 +92,7 @@ export function runGrowthEmployment(records: readonly GrowthEmploymentObservatio
   const analysis = analyzeExploratoryPanel(rows, {
     outcome: CHANGE, explanatory_variables: [GROWTH], countries: orderedCountries,
     start_year: startYear, end_year: endYear, fixed_effects: "country_year", standard_errors: "cluster_country",
-  }, true);
+  }, WORKSPACE_MODELS_APPROVED);
   if (!analysis.result) throw new Error(`Growth and unemployment regression unavailable: ${analysis.reason}`);
   const term = analysis.result.coefficients[0];
   if (term.standard_error <= 0) throw new Error("No variation for country-clustered inference.");

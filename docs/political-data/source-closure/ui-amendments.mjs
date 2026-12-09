@@ -12,7 +12,7 @@ const AMENDABLE = /^src\/(app|components|lib)\//;
 // Owner usability brief 2026-11-14: register the dedicated German page in existing locale navigation.
 // Exact file only, still subject to the same SHA-256 record and all five false flags.
 const LOCALE_ROUTE_FILE = 'src/i18n/config.ts';
-const NEVER_AMENDABLE = [/^src\/data\//, /^public\/research-data\//, /^package\.json$/, /^pnpm-lock\.yaml$/, /(^|\/)release\.json$/, /^src\/lib\/[^/]*Engine\.ts$/, /^src\/lib\/timeSeriesTransforms\.ts$/];
+const NEVER_AMENDABLE = [/^src\/lib\/atlasModels\//, /^src\/app\/atlas-model-data\//, /^src\/app\/var-registered-inputs\.json\//, /^src\/data\//, /^public\/research-data\//, /^package\.json$/, /^pnpm-lock\.yaml$/, /(^|\/)release\.json$/, /^src\/lib\/[^/]*Engine\.ts$/, /^src\/lib\/timeSeriesTransforms\.ts$/];
 const WILDCARD = /[*?[\]{}]/;
 // Next route names are literal repository paths, not glob patterns. Exact two-file scope only.
 const COUNTRY_PROFILE_ROUTES = new Set(['src/app/(zh)/countries/[slug]/page.tsx', 'src/app/(english)/en/countries/[slug]/page.tsx']);
@@ -186,9 +186,39 @@ const annualPanelFiles = new Set([
   'src/lib/exploratoryAnnualSample.server.ts', 'src/lib/exploratoryStructure.server.ts',
 ]);
 const calendarLagFile = 'src/lib/exploratoryPanelLags.ts';
+// Model implementations, static input projections and the adapters that select the
+// vintage or apply the zero-shock rule need a decision independent of UI approvals.
+export const workspaceModelFiles = [
+  'src/app/atlas-model-data/electricity-cost.json/route.ts',
+  'src/app/atlas-model-data/growth-unemployment.json/route.ts',
+  'src/app/var-registered-inputs.json/route.ts',
+  'src/components/VarWorkbench.tsx',
+  'src/lib/atlasModels/attribution.ts',
+  'src/lib/atlasModels/catalog.ts',
+  'src/lib/atlasModels/electricity.ts',
+  'src/lib/atlasModels/growthEmployment.ts',
+  'src/lib/atlasModels/index.ts',
+  'src/lib/atlasModels/scenarioAlternatives.ts',
+  'src/lib/householdResearchPresentation.ts',
+  'src/lib/liveScenario.ts',
+  'src/lib/transparentModelResearch.ts',
+];
+const workspaceModelPaths = new Set(workspaceModelFiles);
+function matchesWorkspaceDecision(decision, current, hashOf) {
+  const files = decision?.implementation_files;
+  if (decision?.status !== 'owner_approved' || decision.scope !== 'unified_workspace_models_v1' ||
+      decision.baseline !== 'e663b8beb0c65877ab06b3b59b9649fe1b608c35' ||
+      decision.formal_input_change_allowed !== false || decision.source_store_change_allowed !== false ||
+      decision.var_response_publication_allowed !== false || decision.release_authorized !== false ||
+      !Array.isArray(files) || files.length !== workspaceModelPaths.size) return false;
+  const pins = new Map(files.map(file => [file?.path, file?.sha256]));
+  return workspaceModelFiles.every(file => current.has(file) &&
+    /^[a-f0-9]{64}$/.test(pins.get(file) ?? '') && pins.get(file) === hashOf(file));
+}
+
 // baselineFiles: {path -> sha256}; currentFiles: [path]; hashOf(path) -> sha256; lockfileApproved(): boolean;
 // isUntrackedIgnored(path): boolean (git state of an excluded build artifact).
-export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [], annualPanelApproval = null, calendarLagApproval = null }) {
+export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendments, lockfileApproved = () => false, isUntrackedIgnored = () => false, mirrorSyncs = [], newsRefreshes = [], dataRefreshes = [], politicalAdmissions = [], germanyExtensions = [], annualPanelApproval = null, calendarLagApproval = null, workspaceModelApproval = null }) {
   const { approved, problems } = approvedUiFiles(amendments);
   const mirrors = approvedMirrorFiles(mirrorSyncs);
   const news = approvedNewsFiles(newsRefreshes);
@@ -220,9 +250,14 @@ export function checkFrozenFiles({ baselineFiles, currentFiles, hashOf, amendmen
       failures.push('Calendar-year panel lags require their own approved scope and exact implementation hash');
     }
   }
+  if (workspaceModelApproval || currentFiles.some(file => workspaceModelPaths.has(file))) {
+    if (!matchesWorkspaceDecision(workspaceModelApproval, current, hashOf)) {
+      failures.push('Unified workspace models and data routes require a bounded owner decision and exact implementation hashes');
+    }
+  }
   for (const name of Object.keys(baselineFiles)) if (!current.has(name)) failures.push(`Frozen file removed: ${name}`);
   for (const name of currentFiles) {
-    if (annualPanelFiles.has(name) || name === calendarLagFile) continue; // Independently checked against the bounded decision above.
+    if (annualPanelFiles.has(name) || name === calendarLagFile || workspaceModelPaths.has(name)) continue; // Independently checked against the bounded decision above.
     const baseHash = baselineFiles[name];
     if (name === fatsFirstMirror.mirror) {
       const source = fatsFirstMirror.source;

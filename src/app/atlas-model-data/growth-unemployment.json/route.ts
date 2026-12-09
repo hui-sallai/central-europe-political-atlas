@@ -1,3 +1,4 @@
+import { growthCredit } from "@/lib/atlasModels/attribution";
 import panel from "@/data/panel/panel_observations.json";
 import type { GrowthEmploymentObservation } from "@/lib/atlasModels/growthEmployment";
 
@@ -26,5 +27,5 @@ export function GET() {
     (row.indicator === "real_gdp_growth" && row.source_indicator === "NY.GDP.MKTP.KD.ZG")
     || (row.indicator === "unemployment_rate" && row.source_indicator === "SL.UEM.TOTL.ZS")
   )).map(modelFields);
-  return Response.json({ records });
+  return Response.json({ records, attribution: growthCredit });
 }

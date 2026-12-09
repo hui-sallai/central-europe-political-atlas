@@ -1,3 +1,4 @@
+import { varCredit } from "@/lib/atlasModels/attribution";
 import registry from "@/data/macro/var_model_registry.json";
 
 export const dynamic = "force-static";
@@ -16,7 +17,7 @@ export function GET() {
       }
     }
     const windowEnd = [result.sample.end_period, ...result.sample.dropped_periods].sort().at(-1);
-    return {country: result.country, id: result.profile_id, windowEnd, rows: Array.from(rows.values())};
+    return {country: result.country, id: result.profile_id, windowEnd, rows: Array.from(rows.values()), attribution: varCredit(result.input_series)};
   });
   return Response.json(profiles);
 }

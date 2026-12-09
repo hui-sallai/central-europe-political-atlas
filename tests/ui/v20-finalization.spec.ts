@@ -158,7 +158,7 @@ test("v2.0 bilingual homepage language switch, workspaces and essential navigati
       await page.locator(`a[href="${prefix}/workspaces/${workspace.id}/"]`).click();
       await expect(page.locator("main h1")).toHaveText(workspace.title[en ? "en" : "zh-CN"]);
     }
-    for (const path of ["/politics/", "/countries/", "/map/", "/models/", "/methodology/"]) {
+    for (const path of ["/politics/", "/countries/", "/map/", "/workspaces/", "/methodology/"]) {
       await page.goto(`${prefix}/`, { waitUntil: "networkidle" });
       const nav = page.locator(".site-header");
       const menu = nav.locator('button[aria-controls="mobile-nav"]');
@@ -166,6 +166,15 @@ test("v2.0 bilingual homepage language switch, workspaces and essential navigati
       await nav.locator(`a[href="${prefix}${path}"]:visible`).click();
       await expect(page).toHaveURL(url => url.pathname === `${prefix}${path}`);
       await expect(page.locator("main h1")).toBeVisible();
+      if (path === "/workspaces/") {
+        const sections = page.locator("[data-research-sections]");
+        await sections.locator(`a[href="${prefix}/models/?tab=run"]`).click();
+        await expect(page).toHaveURL(url => url.pathname === prefix + "/models/" && url.searchParams.get("tab") === "run");
+        await expect(page.locator("main h1")).toBeVisible();
+        await sections.locator(`a[href="${prefix}/scenarios/"]`).click();
+        await expect(page).toHaveURL(url => url.pathname === prefix + "/scenarios/");
+        await expect(page.locator("[data-scenario-workbench]")).toBeVisible();
+      }
     }
     await page.goto(`${prefix}/`, { waitUntil: "networkidle" });
     await page.getByRole("link", { name: en ? "中文" : "English", exact: true }).click();

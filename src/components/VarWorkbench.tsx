@@ -1,4 +1,5 @@
 "use client";
+import { atlasCalculation, eurostatTerms, varCredit } from "@/lib/atlasModels/attribution";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { readableVarReason, varValue } from "@/i18n/varText";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -347,9 +348,9 @@ export function VarWorkbench({ countries, initialCountry }: { countries: Country
               <p className="editorial-kicker">{countries.find((item) => item.slug === result.country)?.name_zh ?? result.country} · {result.sample.start_period} — {result.sample.end_period}</p>
               <h3 className="mt-2 text-xl font-semibold">{varLabels.workbenchTitle} · {result.variables.length} 变量 · 滞后 {result.selected_lag}</h3>
               <p className="mt-1 text-sm text-[var(--muted)]">变量顺序：{result.variable_order.map((id) => indicatorLabels[id] ?? id).join(" → ")}</p>
-              <p className="mt-1 text-xs text-[var(--muted)]">规格：{profileNames[result.profile_id ?? ""] ?? "自定义规格"}</p>
+              <p className="mt-1 text-xs text-[var(--muted)]">规格：{profileNames[result.profile_id ?? ""] ?? "自定义规格"} · <a href={eurostatTerms} className="underline">Eurostat</a> · {atlasCalculation[locale]}</p>
             </div>
-            <button type="button" onClick={() => downloadJson(result, `var-${result.country}-lag${result.selected_lag}.json`)} className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">{varLabels.coefficientDownload}</button>
+            <button type="button" onClick={() => downloadJson({ ...result, attribution: varCredit(result.input_series) }, `var-${result.country}-lag${result.selected_lag}.json`)} className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-semibold">{varLabels.coefficientDownload}</button>
           </div>
 
           <div className="research-tabs mt-5" role="tablist">{(Object.keys(varLabels.resultTabs) as ResultTab[]).map((item) => <button key={item} type="button" role="tab" className="research-tab" aria-selected={tab === item} onClick={() => setTab(item)}>{varLabels.resultTabs[item]}</button>)}</div>

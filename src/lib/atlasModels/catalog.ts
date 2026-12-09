@@ -1,3 +1,9 @@
+import decision from "../../../docs/research-unified-workspace/approval.json";
+
+// The production checkpoint also checks the exact implementation hashes.
+export const WORKSPACE_MODELS_APPROVED = decision.status === "owner_approved"
+  && decision.scope === "unified_workspace_models_v1";
+
 export const atlasModels = {
   "electricity-cost": {
     kind: "conditional_scenario",

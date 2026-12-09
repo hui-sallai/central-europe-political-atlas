@@ -33,7 +33,10 @@ export function PoliticalVerifiedComparison({ a, b, locale, onHistory, focused =
     return { type:"series_view",title:`Germany ${a.year}–${b.year} verified comparison`,labels:{en:`Germany ${a.year}–${b.year} verified comparison`,"zh-CN":`德国 ${a.year}—${b.year} 已核实序列比较`},url:url.href,canonical_ids:[a.electionId,b.electionId,...rows.map(r=>r.series.id)],countries:["germany"],periods:[a.date,b.date],layer:"national_election_second_votes",sources:[...sources.map(s=>({institution:"Die Bundeswahlleiterin, Wiesbaden",dataset:s.title,url:s.url,code:s.id,layer:"tier1_official"})),{institution:"Die Bundeswahlleiterin, Wiesbaden",dataset:"Official longitudinal results",url:OFFICIAL_SERIES_SOURCE.url,code:OFFICIAL_SERIES_SOURCE.source_id,layer:"tier1_official"}],warnings:[warning],warning_labels:{[locale]:[warning]},comparability:"verified_official_series_not_legal_continuity",metadata:{filters:{election:a.electionId,compare:b.electionId,comparison_mode:"verified"},row_count:rows.length,reference:`B − A; ${a.resultVintage}; ${b.resultVintage}; ${OFFICIAL_SERIES_SOURCE.sha256}`} };
   }
   function download() {
-    const url=URL.createObjectURL(new Blob([verifiedComparisonCsv(a,b,OFFICIAL_SERIES_SOURCE.url,OFFICIAL_SERIES_SOURCE.sha256)],{type:"text/csv;charset=utf-8"}));
+    const credit = focused ? (en
+      ? "Source: Die Bundeswahlleiterin, Wiesbaden. Atlas selected the national second votes and computed changes and seat shares."
+      : "来源为 Die Bundeswahlleiterin, Wiesbaden。Atlas 提取全国第二票结果并计算差值和席位占比。") : undefined;
+    const url=URL.createObjectURL(new Blob([verifiedComparisonCsv(a,b,OFFICIAL_SERIES_SOURCE.url,OFFICIAL_SERIES_SOURCE.sha256,credit)],{type:"text/csv;charset=utf-8"}));
     const link=document.createElement("a");link.href=url;link.download=`germany-verified-comparison-${a.year}-${b.year}.csv`;link.click();URL.revokeObjectURL(url);
   }
   const metadata = <>
