@@ -155,7 +155,9 @@ test.describe("Antigravity Batch 5 spatial and thematic research integration", (
       ] as const) {
         await page.goto(`${prefix}/workspaces/${themeId}/`, { waitUntil: "networkidle" });
         const root = page.locator(`[data-thematic-workspace="${themeId}"]`);
-        const caseCount = await root.locator("section button.card").count();
+        const cases = root.locator("section").filter({has: page.getByRole("heading", {name: en ? "Research cases" : "研究案例", exact: true})});
+        await expect(cases).toBeVisible();
+        const caseCount = await cases.locator("button[aria-pressed]").count();
         const scopeText = await root.locator("[data-thematic-scope-summary]").innerText();
         if (en) {
           expect(scopeText).toContain(`${caseCount} ${caseCount === 1 ? "published case" : "published cases"}`);

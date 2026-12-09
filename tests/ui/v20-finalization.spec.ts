@@ -54,7 +54,9 @@ for (const journey of journeys) test(`v2.0 homepage journey and language / refre
   test.setTimeout(120000);
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
   await page.goto("/en/", { waitUntil: "networkidle" });
-  await page.getByRole("link", { name: "Research", exact: true }).click();
+  await page.getByRole("navigation", {name: "Primary research navigation", exact: true})
+    .getByRole("link", { name: "Research", exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === "/en/workspaces/");
   await page.locator(`[data-home-case="${journey.id}"] h3 a`).click();
   await expect(page).toHaveURL(new RegExp(journey.id === "d4" ? "research_study=d4" : `event=${journey.id}`));
   let digest: string | undefined;

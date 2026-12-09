@@ -37,7 +37,7 @@ test("Romanian year and chamber restore without pooling seats or filling unavail
 });
 
 test("Slovenian national community ballots keep votes and historical ranking points separate", async ({page})=>{
-  await page.goto("/en/politics/slovenia/?election=el-si-dz-2026-03-22");
+  await page.goto("/en/politics/slovenia/?election=el-si-dz-2026-03-22", {waitUntil:"networkidle"});
   const panel=page.locator("[data-political-ballot-explorer]");
   const seats=panel.locator("[data-ballot-composition]");
   await expect(seats).toContainText("90 allocated seats");

@@ -1,0 +1,322 @@
+{
+  "proposal_sha256": "6b503129cc1f6a487371043bde595c53bbbd78cfffd35841b94d5bf4fc800666",
+  "recorded_commit": "3b8a0523a8c2eac61c18f153b88e299f5c50806b",
+  "recording_url": "https://github.com/hui-sallai/central-europe-political-atlas/actions/runs/48422005327",
+  "platform": "linux",
+  "max_diff_pixel_ratio": 0.01,
+  "artifact": "ui-test-diffs / test-results / *-actual.png",
+  "recording_status": "22 screenshot changes recorded. Other browser assertions failed in this run. Final read-only verification required.",
+  "recorded_candidates_checked": 22,
+  "files": [
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/en-models-dark.png",
+      "before_sha256": "3c9e287475465ff8d9566116ebb6e263c958f030a7bc837b0587df4d0d7318bb",
+      "after_sha256": "d502245cc10d8f4dd748805a75250014d905503772387978b23943040d9a0e77",
+      "before_size": [
+        1440,
+        900
+      ],
+      "after_size": [
+        1440,
+        900
+      ],
+      "difference": "46204 pixels (ratio 0.04 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/en-models-light.png",
+      "before_sha256": "716afde19b8ee06c2b6b79a6b953b43a4817d971bfee3dc7eed82fd8a1b1182f",
+      "after_sha256": "220132965af443f27a7b900e68ed7b664c8d727bc71b51864f93a5b82c8f542b",
+      "before_size": [
+        1440,
+        900
+      ],
+      "after_size": [
+        1440,
+        900
+      ],
+      "difference": "43009 pixels (ratio 0.04 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/models.png",
+      "before_sha256": "c3218447f780a2dd928e8e10bc13624e172f08037c4ab4f7e851d022f4d59694",
+      "after_sha256": "2a74b139840caefee2c18058cb90360bc33941d8142cee99a51d191fc05f282d",
+      "before_size": [
+        1440,
+        900
+      ],
+      "after_size": [
+        1440,
+        900
+      ],
+      "difference": "39512 pixels (ratio 0.04 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-index-dark.png",
+      "before_sha256": "b715a19fe05551ac213dbd35ac96b546221d43871c124706359252ab5be55171",
+      "after_sha256": "37b162a94164bdc48ca9d3ee331bff8dd73553a36c89fec0aea3e460d22ea424",
+      "before_size": [
+        1440,
+        1550
+      ],
+      "after_size": [
+        1440,
+        1388
+      ],
+      "difference": "Expected an image 1440px by 1550px, received 1440px by 1388px. 345638 pixels (ratio 0.16 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-index-light.png",
+      "before_sha256": "35c088eabf75ba0e0dd1ba3d023189715d852cd59dc5afb7b705c17f6ba498cd",
+      "after_sha256": "69a1c3d38d6594679025be534f280c46c89af75f700bb6880a0e4a8256ec103a",
+      "before_size": [
+        1440,
+        1550
+      ],
+      "after_size": [
+        1440,
+        1388
+      ],
+      "difference": "Expected an image 1440px by 1550px, received 1440px by 1388px. 114878 pixels (ratio 0.06 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-regional-development-dark.png",
+      "before_sha256": "976c0639af12dcdda5b41caed85b9642b14fa4995c58fe2bdd0281f89c9df3a4",
+      "after_sha256": "e347b676ae646766817af093844a861f8f659e89191d051117a80a26ac4144af",
+      "before_size": [
+        1440,
+        7747
+      ],
+      "after_size": [
+        1440,
+        1750
+      ],
+      "difference": "Expected an image 1440px by 7747px, received 1440px by 1750px. 8506788 pixels (ratio 0.77 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-en-regional-development-light.png",
+      "before_sha256": "fb52deefc7c73a29c5fe3aee7fe894c579f94018067c79643d9bf25734af9f85",
+      "after_sha256": "72e84a561adb79ca1c33d21bef6b41af9eb24c4c87e0b0b4527f5bb387f02d88",
+      "before_size": [
+        1440,
+        7747
+      ],
+      "after_size": [
+        1440,
+        1750
+      ],
+      "difference": "Expected an image 1440px by 7747px, received 1440px by 1750px. 250020 pixels (ratio 0.03 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-index-dark.png",
+      "before_sha256": "839f829f9352e5f0a160fa785729599d453b69b2c6b86ee6400498acc2c540a7",
+      "after_sha256": "5f347601c8adb4627f420145d85bd8ee171851d28a4a6b36148cb2ab3d3330b5",
+      "before_size": [
+        1440,
+        1354
+      ],
+      "after_size": [
+        1440,
+        1262
+      ],
+      "difference": "Expected an image 1440px by 1354px, received 1440px by 1262px. 219376 pixels (ratio 0.12 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-index-light.png",
+      "before_sha256": "fe03f1b8e21471ee4a28cef6559ea2c7ab9b9b2927a606cf1284236955dc056b",
+      "after_sha256": "b79fe6105a338017e9bf8df1a9c6d92f464b2f2664318d765204e9b911bd5c9e",
+      "before_size": [
+        1440,
+        1354
+      ],
+      "after_size": [
+        1440,
+        1262
+      ],
+      "difference": "Expected an image 1440px by 1354px, received 1440px by 1262px. 90187 pixels (ratio 0.05 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-regional-development-dark.png",
+      "before_sha256": "818ea89487e2da07fcbbd5edac71fc6c4c753d15ed09af5ed42d4f2c2c6eaa56",
+      "after_sha256": "bddd2ec2aeb7438cfcf65c8d6832edfbbcf1eb6d63758e6fc5bc249a86c93bba",
+      "before_size": [
+        1440,
+        7527
+      ],
+      "after_size": [
+        1440,
+        1750
+      ],
+      "difference": "Expected an image 1440px by 7527px, received 1440px by 1750px. 8216145 pixels (ratio 0.76 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/desktop-1440/workspace-zh-CN-regional-development-light.png",
+      "before_sha256": "2f678cdcec3b032ff55302a74bd0a397ed25e33dea69e79997b9f1479d783a64",
+      "after_sha256": "358c75ce6c38b8134b550c083e1bc8151e98966b8327c2aa94f1957d3fb7d496",
+      "before_size": [
+        1440,
+        7527
+      ],
+      "after_size": [
+        1440,
+        1750
+      ],
+      "difference": "Expected an image 1440px by 7527px, received 1440px by 1750px. 261294 pixels (ratio 0.03 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-models-dark.png",
+      "before_sha256": "38c693d423b627bb30ff844b929c87b346afa9366d4b14fe1847f10aedebc5e7",
+      "after_sha256": "e53b6c376003c4489dfa40809ae3c48cf725a48c80a51059f53e0f40072c49f9",
+      "before_size": [
+        390,
+        844
+      ],
+      "after_size": [
+        390,
+        844
+      ],
+      "difference": "22318 pixels (ratio 0.07 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/en-models-light.png",
+      "before_sha256": "08bfacf001baa28502da9441303bdfcb1291fdb565bc3c843656d2f034bcef95",
+      "after_sha256": "cb66f81d499c0b6a32edfb9dc64309053f43c8f9e741c0df030e9ccb01c4295c",
+      "before_size": [
+        390,
+        844
+      ],
+      "after_size": [
+        390,
+        844
+      ],
+      "difference": "22091 pixels (ratio 0.07 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/models.png",
+      "before_sha256": "7041e1fc84fc0a1bb158cc0e6281c43ba47d0eb80c1d3f51ee5f982527026a1c",
+      "after_sha256": "3cbefc81fd232754b6927cdaa68c62707b3218881b809f5d1cebc9a6b898bce3",
+      "before_size": [
+        390,
+        844
+      ],
+      "after_size": [
+        390,
+        844
+      ],
+      "difference": "23544 pixels (ratio 0.08 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-index-dark.png",
+      "before_sha256": "5835b222c2f4dc5f19382576e5b53a51600881012d12cff2f2772ee7c11b0708",
+      "after_sha256": "d33e4eb711d181d594a18314ac10b324e7260da6f95896826e8e0a4c87eecf7e",
+      "before_size": [
+        390,
+        2970
+      ],
+      "after_size": [
+        390,
+        2315
+      ],
+      "difference": "Expected an image 390px by 2970px, received 390px by 2315px. 343757 pixels (ratio 0.30 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-index-light.png",
+      "before_sha256": "d1ecddcb1baa0a881c20d1dc6f5deb888338bb67274fc22235561890c2f913d5",
+      "after_sha256": "6611c38b1ede7d798f6317c5142ceecc8e75a9bd3ce4aa69083e33d33596e7d6",
+      "before_size": [
+        390,
+        2970
+      ],
+      "after_size": [
+        390,
+        2315
+      ],
+      "difference": "Expected an image 390px by 2970px, received 390px by 2315px. 104032 pixels (ratio 0.09 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-regional-development-dark.png",
+      "before_sha256": "bd76b6876d62619675845cc6d3bfe15ac4c3bc63d07a9013a0d4a1b1e781ea87",
+      "after_sha256": "8b1de5be3759289405f411a40734fff1bee53f533a4526e29d1fa5761a39eda4",
+      "before_size": [
+        390,
+        12299
+      ],
+      "after_size": [
+        390,
+        1935
+      ],
+      "difference": "Expected an image 390px by 12299px, received 390px by 1935px. 3837903 pixels (ratio 0.81 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-en-regional-development-light.png",
+      "before_sha256": "05ce69018c4c777b11202d261819e2720b7d1960221d70430f83f61064084877",
+      "after_sha256": "d10b1746e84e15b782f2c91380731a11cc9531e913a4ae8407bb9a4f765cc2b1",
+      "before_size": [
+        390,
+        12299
+      ],
+      "after_size": [
+        390,
+        1935
+      ],
+      "difference": "Expected an image 390px by 12299px, received 390px by 1935px. 180605 pixels (ratio 0.04 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-index-dark.png",
+      "before_sha256": "29fb445c4932cad1619b2e6408e1805312576fe76801e90111489f20536241cd",
+      "after_sha256": "eacbd0617fbad600fc5e0a35f38cfc482de608e1c813c6349f20dd6fd6f560ec",
+      "before_size": [
+        390,
+        2461
+      ],
+      "after_size": [
+        390,
+        1842
+      ],
+      "difference": "Expected an image 390px by 2461px, received 390px by 1842px. 310572 pixels (ratio 0.33 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-index-light.png",
+      "before_sha256": "dd15c7c5a461e13657b2dc8a7749855f91cde0916ac1498cfc83c0fb78675931",
+      "after_sha256": "9a34dbf0a6f90302eff7b9f85d45b57a583abe49e9fecbd9e1027ffb53b3181f",
+      "before_size": [
+        390,
+        2461
+      ],
+      "after_size": [
+        390,
+        1842
+      ],
+      "difference": "Expected an image 390px by 2461px, received 390px by 1842px. 85724 pixels (ratio 0.09 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-regional-development-dark.png",
+      "before_sha256": "5411e81588fd50807fa95a8081b6209958bec5f0f0b97c7ba570c270df8f8469",
+      "after_sha256": "405aa0a88ec8b4e7f364665a89ec2ad3503e4195dc5ff85d76e6c1d42d2b9d03",
+      "before_size": [
+        390,
+        10938
+      ],
+      "after_size": [
+        390,
+        1788
+      ],
+      "difference": "Expected an image 390px by 10938px, received 390px by 1788px. 3404800 pixels (ratio 0.80 of all image pixels) are different."
+    },
+    {
+      "path": "tests/ui/__screenshots__/linux/mobile-390/workspace-zh-CN-regional-development-light.png",
+      "before_sha256": "9e4187e2e51b861ab6fae64ab1119e3f320e54548e36360ea3c6d58363b4e051",
+      "after_sha256": "caeb2560a4bb4915879ce985ae133db0ff563031b04eece67a3520bfb953c3ea",
+      "before_size": [
+        390,
+        10938
+      ],
+      "after_size": [
+        390,
+        1788
+      ],
+      "difference": "Expected an image 390px by 10938px, received 390px by 1788px. 193592 pixels (ratio 0.05 of all image pixels) are different."
+    }
+  ],
+  "review": "Matched all 22 re-recorded images to the workflow log and the approved Linux list. Reviewed both viewports for the model picker, the same rotating question pair, the regional chart and the workspace navigation. No changes to comparison thresholds.",
+  "follow_up": "The recording completed the visual cases but failed nonvisual assertions. The follow-up adjusts only test selectors, interactions and readiness conditions. No production source changed after the recorded commit."
+}

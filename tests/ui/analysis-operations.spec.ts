@@ -29,6 +29,7 @@ for (const en of [false, true]) {
     await page.goto(base);
     const method = picker(page);
     const enabled = registry.records.filter(r => r.state === "active").map(r => r.skill_id);
+    await expect(method.locator("option")).toHaveCount(enabled.length + Object.keys(atlasModels).length);
     expect((await method.locator("option").evaluateAll(opts => opts.map(o => (o as HTMLOptionElement).value))).sort())
       .toEqual([...Object.keys(atlasModels), ...enabled].sort());
     await method.selectOption("monetary_policy_identification");
