@@ -39,20 +39,32 @@ test('failed history request preserves published snapshot observations without c
 test('scenario displays inputs, assumptions and sensitivity without changing calculations', async ({ page }) => {
   await page.goto('/scenarios/');
   await page.getByRole('button', { name: '运行情景分析', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '基线输入与情景假设' })).toBeVisible();
-  await expect(page.getByRole('img', { name: '固定假设下的情景敏感性' })).toBeVisible();
-  await expect(page.getByRole('img', { name: '基线与情景得分，0–100' })).toBeVisible();
-  await expect(page.getByText('仅调整指定输入，其他输入保持不变。', { exact: false })).toBeVisible();
+  const answer = page.locator('[data-scenario-result] [data-answer-sentence]');
+  await expect(answer).toContainText('假设年度通胀率提高 2 个百分点');
+  await expect(answer).toContainText('22 → 32 / 100');
+  const chart = page.getByRole('img', { name: /不同假设下的得分/ });
+  await expect(chart).toBeVisible();
+  await expect(chart.locator('[data-axis-title="y"]')).toHaveText('模型得分（0–100）');
+  const record = page.locator('[data-scenario-calculation]');
+  await expect(record.locator('table')).toBeHidden();
+  await record.locator('summary').click();
+  await expect(record.getByRole('region', {name: '情景输入对照'})).toBeVisible();
+  await expect(record.locator('tbody tr').filter({hasText: 'HICP'}).locator('td')).toHaveText(['2025','3.3','5.3','%']);
+  await expect(record.locator('tbody tr').filter({hasText: '失业率'}).locator('td')).toHaveText(['2025','3.1','3.1','%']);
+  await expect(page.getByText('在年度 HICP 通胀率上加指定百分点，失业率固定。', { exact: false })).toBeVisible();
 });
 
 test('scenario shows framework unavailability reasons instead of a generic placeholder', async ({ page }) => {
   await page.goto('/scenarios/');
-  await page.getByRole('combobox', { name: 'Country', exact: true }).selectOption('serbia');
-  await page.getByRole('combobox', { name: 'Scenario', exact: true }).selectOption('eu_funds_delay');
+  await page.getByRole('combobox', { name: '国家', exact: true }).selectOption('serbia');
+  await page.getByRole('combobox', { name: '情景', exact: true }).selectOption('eu_funds_delay');
   await page.getByRole('button', { name: '运行情景分析', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('该国家不在此情景第一版的适用范围内。');
-  await expect(page.getByText('该国家不在此情景第一版的适用范围内。', { exact: true })).toHaveCount(4);
-  await expect(page.getByRole('img', { name: '基线与情景得分，0–100' })).toHaveCount(0);
+  const gap = page.locator('[data-scenario-gap]');
+  await expect(gap.getByRole('status')).toContainText('塞尔维亚适用入盟前援助');
+  await expect(gap.getByRole('status')).toContainText('应付日期、实付日期和金额');
+  await expect(gap.getByRole('link', {name:'查看入盟前援助分配额'})).toHaveAttribute('href', /series=ipa2_serbia_indicative/);
+  await expect(page.locator('[data-scenario-result]')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /不同假设下的得分/ })).toHaveCount(0);
 });
 
 test('panel result charts show existing intervals on explicitly separate axes', async ({ page }) => {

@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
-import {useEffect, type ReactNode} from "react";
+import {useEffect, useSyncExternalStore, type ReactNode} from "react";
 import type {Locale} from "@/i18n/config";
 import {useLocale} from "@/i18n/LocaleProvider";
 import type {ElectionDirectoryCountry} from "@/lib/politicalElectionDirectory.server";
+import {ElectionComparisonEntry} from "./ElectionComparisonEntry";
 import PoliticalHistoryComparison from "./PoliticalHistoryComparison";
 import {InstitutionComparison} from "./InstitutionComparison";
 import {ElectionDirectoryDetails, electionHref, LatestChamber} from "./ElectionDirectoryDetails";
@@ -32,12 +33,26 @@ function ElectionYearLinks({country, locale}: {country:ElectionDirectoryCountry;
   </div>;
 }
 
+function subscribeToSelection(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener("electionmethodselection", onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener("electionmethodselection", onChange);
+  };
+}
+const readSearch = () => location.search;
+const serverSearch = () => "";
+
 export function PoliticalLanding({countries, children}: {countries:ElectionDirectoryCountry[]; children?: ReactNode}) {
   const locale = useLocale(), en = locale === "en";
+  const search = useSyncExternalStore(subscribeToSelection, readSearch, serverSearch);
+  const params = new URLSearchParams(search);
   const electionCount = countries.reduce((sum, country) => sum + country.history.length, 0);
   useEffect(() => {
     const url = new URL(location.href);
     const params = url.searchParams;
+    if (params.get("view") === "election-comparison") return;
     const country = params.get("country"), election = params.get("election");
     const owner = election ? countries.find(c => c.history.some(e => e.id === election)) : undefined;
     if (country && !countries.some(c => c.slug === country)) return;
@@ -50,7 +65,9 @@ export function PoliticalLanding({countries, children}: {countries:ElectionDirec
     }
   }, [countries, locale]);
 
+  if (params.get("view") === "election-comparison") return <ElectionComparisonEntry countries={countries} locale={locale} params={params}/>;
   return <>
+    <h1 className="text-3xl sm:text-4xl mb-6 font-semibold">{en ? "Politics and Elections" : "政治制度与选举"}</h1>
     <section className="mt-6" aria-label={en ? "Choose a political research country" : "选择政治研究国家"} data-political-landing>
       <p className="text-sm text-[var(--muted)]">{en
         ? `Parliamentary election records for ${countries.length} countries (${electionCount} chamber elections). Linked years have published results.`

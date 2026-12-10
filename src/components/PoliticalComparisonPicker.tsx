@@ -107,7 +107,7 @@ export function PoliticalComparisonPicker(props:Props) {
     && original.turnoutDefinition && original.turnoutDefinition === peerBallot.turnoutDefinition;
   const turnoutDifference = sameDefinition && original.turnout !== null && peerBallot.turnout !== null
     ? peerBallot.turnout - original.turnout : null;
-  return <div className="my-4" data-comparison-picker>
+  return <div id="election-ballot-comparison" className="my-4 scroll-mt-20" data-comparison-picker>
     {props.ballotElection&&<h2 className="mb-2 text-xl font-semibold">{en?"Compare parliamentary elections":"比较各国议会选举"}</h2>}
     <div className="flex flex-wrap items-end gap-3">
       <label className="text-sm">{en?"Compare with country":"比较的国家"}<select className="field-control block" value={other} onChange={e=>choose(e.target.value)}>

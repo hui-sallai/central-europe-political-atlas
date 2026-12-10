@@ -6,6 +6,7 @@ import {
   fundingExtract, fundingHistory, fundingLabels, fundingLines, loadFunding,
   type FundingChoice, type FundingLine, type FundingSeries, type FundingStore,
 } from "@/lib/fundingResearch";
+import { useQuestionAnchor } from "./useQuestionAnchor";
 import { ResearchTimeSeriesChart } from "./ResearchTimeSeriesChart";
 
 type Props = { geo: string; locale: Locale; view: "explorer" | "country" | "workspace" | "case" };
@@ -55,6 +56,7 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
     if (store.labels.interreg[key]) return en ? store.labels.interreg[key] : "Interreg VI-A · " + partners[key] + "与塞尔维亚";
     return labels[key]?.[en ? 1 : 0] ?? key;
   };
+  const anchor = useQuestionAnchor("aid-question");
   const explorer = view === "explorer";
   const serbia = geo === "RS";
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
@@ -134,11 +136,14 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
     </div>;
   }
   const totalCost = ["cohesion_selection_cost", "cohesion_declared_cost", "cohesion_total_allocation"].includes(series);
-  return <div className="space-y-4 text-sm" data-funding-research={view}>
-    {serbia ? <p>{t("塞尔维亚不适用凝聚政策基金与 RRF。IPA II 为指示性分配。Interreg VI-A 按年度列出与伙伴成员国共享的项目分配额，无法从中确定塞尔维亚的份额或实际到账。",
+  const ipaAnnual = explorer && serbia && series === "ipa2_serbia_indicative";
+  const focused = ipaAnnual && params.get("question") === "aid";
+  return <div ref={anchor} id={ipaAnnual ? "aid-question" : undefined} tabIndex={ipaAnnual ? -1 : undefined} className="space-y-4 text-sm scroll-mt-4" data-funding-research={view}>
+    {ipaAnnual && <h2 className="text-xl font-semibold">{t("查看入盟前援助分配额", "View pre-accession aid allocations")}</h2>}
+    {!focused && (serbia ? <p>{t("塞尔维亚不适用凝聚政策基金与 RRF。IPA II 为指示性分配。Interreg VI-A 按年度列出与伙伴成员国共享的项目分配额，无法从中确定塞尔维亚的份额或实际到账。",
       "Cohesion / RRF: not applicable to Serbia. IPA II allocations are indicative. Interreg VI-A shows each annual programme allocation shared with the partner Member State. Serbia’s own share and receipts cannot be determined.")}</p>
       : <p>{t("欧盟预算分配、项目入选、支出申报、支付和 RRF 到账分别记录，各阶段不得相加。Eurostat 根据 ESA 2010 记录一般政府实际收到的 RRF 资金，无法据此判断某一项欧委会付款决定或项目成效。",
-        "Allocation, project selection, declared expenditure, payment and RRF receipt are distinct stages and must never be added. Eurostat measures RRF receipts by general government under ESA 2010. These cannot establish individual Commission payment decisions or project outcomes.")}</p>}
+        "Allocation, project selection, declared expenditure, payment and RRF receipt are distinct stages and must never be added. Eurostat measures RRF receipts by general government under ESA 2010. These cannot establish individual Commission payment decisions or project outcomes.")}</p>)}
     {!explorer && <dl className="grid gap-2 sm:grid-cols-2">
       {serbia ? <>
         {latest("ipa2_serbia_total","IPA II","2014-2020","TOTAL")}
@@ -156,20 +161,24 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
       "Atlas cohesion rates match reported funds within one source, programme and reporting period. The 2014–2020 basket covers ERDF, CF, ESF and YEI. YEI includes its matching and specific allocations and is counted once. The 2021–2027 basket covers ERDF, CF, ESF+ and JTF.")}</p>}
     {view !== "case" && <>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {field("series",t("资金指标","Funding indicator"),series,Object.keys(fundingLabels).filter(k => metrics.has(k as FundingSeries)))}
-        {programmes.length > 0 && field("programme",t("规划期","Programme period"),programme,programmes)}
-        {funds.length > 0 && field("fund",t("基金或工具","Fund or instrument"),fund,funds)}
-        {(categories.some(Boolean) || category) && field("category",t("类别或跨境项目","Category or cross-border programme"),category,categories)}
+        {!focused && field("series",t("资金指标","Funding indicator"),series,Object.keys(fundingLabels).filter(k => metrics.has(k as FundingSeries)))}
+        {!focused && programmes.length > 0 && field("programme",t("规划期","Programme period"),programme,programmes)}
+        {!focused && funds.length > 0 && field("fund",t("基金或工具","Fund or instrument"),fund,funds)}
+        {!focused && (categories.some(Boolean) || category) && field("category",t("类别或跨境项目","Category or cross-border programme"),category,categories)}
         {line && field("period",t("报告期","Reporting period"),period,points.map(p => p.period))}
       </div>
       {(!point || !line || !raw || !extract) ? <p role="alert">{t("所选组合无记录，请更改指标或报告范围。", "No record matches this selection. Change the indicator or reporting scope.")}</p> : <>
-        <div className="flex flex-wrap gap-2">
+        {!focused && <div className="flex flex-wrap gap-2">
           {[label(raw.stage), label(raw.basis), totalCost ? t("欧盟与国内资金合计","EU and national contributions")
             : serbia || series.startsWith("rrf") ? label(fund) : t("欧盟份额","EU share"),
           line.denominator ? t("Atlas 比率","Atlas ratio") : line.rows.length > 1 ? t("有记录的基金之和","Sum of reported funds") : t("来源公布值","Published value")].map(item =>
             <span key={item} className="rounded border border-current/20 px-2 py-1">{item}</span>)}
-        </div>
+        </div>}
         <p className="text-lg" data-funding-value>{date(period)} · <strong>{point.value === null ? missing : format(point.value)} {unit}</strong></p>
+        {ipaAnnual && point.value !== null && <p data-answer-sentence>{t(
+          `${period} 年，IPA II 计划向塞尔维亚分配 ${format(point.value)} ${unit}，实际到账时间需查逐笔付款记录。`,
+          `In ${period}, IPA II earmarked ${format(point.value)} ${unit} for Serbia, with payment records needed to establish when the money arrived.`
+        )}</p>}
         {point.plan && <p>{t("同一报告期的欧盟金额与计划分母","EU amount and plan denominator in the same reporting period")} · {format(point.amount.value)} / {format(point.plan.value)} EUR
           {point.value === null && " · " + t("基金覆盖不匹配或分母不可用。","Fund coverage differs or the denominator is unavailable.")}</p>}
         {line.rows.length > 1 && <p>{t("本期涵盖","Funds reported this period")} · {point.amount.funds.join(", ")}. {t("基金覆盖可能随报告期变化。","Coverage may vary by reporting period.")}</p>}
@@ -180,6 +189,10 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
         {series === "cohesion_selection_rate" && <p>{t("入选金额超过计划时，比率可高于 100%。", "Selection can exceed 100% when selected amounts exceed the plan.")}</p>}
         {points.length > 1 && <ResearchTimeSeriesChart key={[geo,series,programme,fund,category].join("|")}
           title={label(series) + " · " + programme + " · " + label(category || fund)} interactive
+          pointSelection={focused ? {id: series + ":" + period, select: id => {
+            const next = id.slice(series.length + 1);
+            if (next !== period && new URLSearchParams(location.search).get("period") !== next) change("period", next);
+          }} : undefined}
           yLabel={unit} xKind={period.includes("-") ? "month" : "number"} xLabel={t("报告期","Reporting period")}
           series={[{ id: series, label: label(fund), color: "#0284c7", points: points.map((p,i) => ({
             x: p.period.includes("-") ? p.period : Number(p.period), y: p.value, unit,
@@ -187,8 +200,11 @@ function FundingView({ store, geo, locale, view }: Props & { store: FundingStore
             detail: p.amount.funds.join(", "), source: raw.source, sourceUrl: extract.url,
             status: p.period.startsWith("2026") ? asOf : undefined,
           })) }]} />}
-        <p className="break-words"><a href={extract.url} className="underline">{raw.source}</a> · {raw.measure}
-          {line.denominator && " / " + line.denominator[0].measure} · {t("采集日","Acquired")} {(extract.retrieved_at ?? extract.read_at)?.slice(0,10)}</p>
+        {focused ? <p className="text-sm"><a className="underline" href={extract.url}>{t(
+          "欧盟委员会《塞尔维亚指示性战略文件（2014–2020）修订版》，C(2018) 5064",
+          "European Commission, Revised Indicative Strategy Paper for Serbia 2014–2020, C(2018) 5064"
+        )}</a></p> : <p className="break-words"><a href={extract.url} className="underline">{raw.source}</a> · {raw.measure}
+          {line.denominator && " / " + line.denominator[0].measure} · {t("采集日","Acquired")} {(extract.retrieved_at ?? extract.read_at)?.slice(0,10)}</p>}
         {!explorer && <a className="underline" href={href(line,period)}>{t("在数据浏览器查看此序列","Open this series in Data Explorer")}</a>}
       </>}
     </>}

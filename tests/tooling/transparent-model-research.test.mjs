@@ -43,12 +43,21 @@ test('cross-country comparisons use one year, exact versions and matching active
  assert.equal(r.modelResearchComparable('industrial_dependency','poland','hungary',2024),true);
  assert.equal(r.modelResearchComparable('fiscal_pressure','poland','unknown',2025),false);
 });
-test('supported scenarios and sensitivity reproduce the existing engine at selected years; baseline remains byte-identical',()=>{
+test('supported scenarios have exact zero identity and reproduce registered nonzero results at selected years; baseline remains byte-identical',()=>{
  assert.deepEqual(r.modelResearchScenarios('external_vulnerability'),[]);assert.equal(r.modelResearchScenario(session('external_vulnerability')),null);
  for(const id of ['fiscal_pressure','industrial_dependency'])for(const d of r.modelResearchScenarios(id)){
   const s={...session(id),year:2024,scenario:d.scenario_id,shock:d.default_shock_value},base=r.modelResearchOutput(id,s.country,s.year),frozen=JSON.stringify(base);
   for(const point of r.modelResearchSensitivity(s)){
-   const expected=scenario.calculateScenario({definition:d,countrySlug:s.country,shockValue:point.shock,cards:[r.researchCard(id)],outputs:[base]});assert.deepEqual(point.result,expected);assert.equal(point.result.baseline_score,base.score);assert.equal(point.result.score_change,Number((point.result.scenario_score-base.score).toFixed(1)));
+   const expected=scenario.calculateScenario({definition:d,countrySlug:s.country,shockValue:point.shock,cards:[r.researchCard(id)],outputs:[base]});
+   if(point.shock === 0 && expected.status === 'available') {
+    assert.equal(point.result.scenario_score, base.score);
+    assert.equal(point.result.score_change, 0);
+    assert.equal(point.result.adjusted_input.adjusted_value, expected.adjusted_input.baseline_value);
+    assert.equal(point.result.adjusted_input.normalized_adjusted, expected.adjusted_input.normalized_baseline);
+   } else {
+    assert.deepEqual(point.result, expected);
+   }
+   assert.equal(point.result.baseline_score,base.score);assert.equal(point.result.score_change,Number((point.result.scenario_score-base.score).toFixed(1)));
    if(d.scenario_id==='eu_funds_delay')assert.equal(expected.adjusted_input.adjusted_value,Number((expected.adjusted_input.baseline_value-point.shock).toFixed(3)));
    if(d.scenario_id==='energy_price_shock')assert.equal(expected.adjusted_input.adjusted_value,Number((expected.adjusted_input.baseline_value*(1+point.shock/100)).toFixed(3)));
    if(d.scenario_id==='germany_demand_slowdown')assert.equal(expected.adjusted_input.adjusted_value,Number((expected.adjusted_input.baseline_value*(1+Math.abs(point.shock)/100)).toFixed(3)));

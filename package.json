@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "models:run": "node scripts/atlas-models/run.mjs",
     "workspaces:validate": "node scripts/validation/validate-workspaces.mjs",
     "notebook:validate": "node scripts/validation/validate-notebook.mjs",
     "i18n:validate": "node scripts/validation/validate-i18n.mjs",

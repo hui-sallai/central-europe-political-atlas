@@ -59,6 +59,7 @@ function periodChange(rows: MacroDriverRuntimeRow[], lag: number) {
 export function MacroDriverWorkbench({ countries, compact = false, initialCountry }: { countries: Country[]; compact?: boolean; initialCountry?: string }) {
   const locale = useLocale();
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [records, setRecords] = useState<MacroDriverRuntimeRow[]>([]);
   const [dictionary, setDictionary] = useState<MacroDriverDefinition[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
@@ -96,7 +97,7 @@ export function MacroDriverWorkbench({ countries, compact = false, initialCountr
       if (!(error instanceof DOMException && error.name === "AbortError")) setLoadState("error");
     });
     return () => controller.abort();
-  }, [basePath]);
+  }, [basePath, loadAttempt]);
 
   const definition = dictionary.find((item) => item.driver_id === driverId) ?? null;
   const areas = useMemo(() => {
@@ -149,6 +150,7 @@ export function MacroDriverWorkbench({ countries, compact = false, initialCountr
         <label className="text-xs font-semibold text-[var(--muted)]">转换<select className="field-control mt-2" value={selectedTransformation} onChange={(event) => setTransformation(event.target.value)}>{transformations.map((item) => <option key={item} value={item}>{transformationLabels[item] ?? item}</option>)}</select></label>
       </div>
       {loadState === "loading" ? <p className="py-10 text-center text-sm text-[var(--muted)]">正在加载宏观驱动数据…</p> : null}
+      {loadState === "error" && <button type="button" className="my-2 underline" onClick={() => { setLoadState("loading"); setLoadAttempt(n => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button>}
       {loadState === "error" ? <p className="mt-5 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">宏观驱动数据暂时无法加载。</p> : null}
       {loadState === "ready" ? <div className="mt-4"><ResearchSnapshotExport disabled={includeHistory && monthlyHistory.state === "loading"} chart create={() => ({
         title: `${definition?.name_zh ?? driverId} · ${selectedArea}`, view_type: "macro_drivers", page_path: window.location.pathname, shareable_view_url: currentSnapshotUrl(window.location.pathname,{tab:compact?"macro_drivers":"run",...(compact?{}:{skill:"macro_driver_explorer"}),driver:driverId,area:selectedArea,transformation:selectedTransformation,history:includeHistory?"1":"0"}), countries: [selectedArea], indicators: [driverId],

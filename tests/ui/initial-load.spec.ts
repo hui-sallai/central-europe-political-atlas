@@ -6,7 +6,7 @@ const routePrefetches = (page: Page) => {
   page.on("request", (r) => { const u = new URL(r.url()); if (u.searchParams.has("_rsc") || u.pathname.includes("/__next.")) seen.push(u.pathname); });
   return seen;
 };
-const isData = (path: string) => /^(\/en)?\/data\//.test(path);
+const sections = ["/", "/countries/", "/data/", "/politics/", "/workspaces/", "/news/", "/map/", "/methodology/"];
 
 for (const prefix of ["", "/en"]) {
   test(`header prefetch waits for intent and keeps the locale ${prefix || "zh"}`, async ({ page }, info) => {
@@ -14,30 +14,42 @@ for (const prefix of ["", "/en"]) {
     const seen = routePrefetches(page);
     await page.goto(`${prefix}/politics/poland/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(1000);
-    expect(seen.filter(isData)).toEqual([]);
-    const data = page.locator(`header a[href="${prefix}/data/"]`).first();
+    const header = page.locator("header.site-header");
+    const data = header.getByRole("link", { name: prefix ? "Data" : "数据", exact: true });
+    const research = header.getByRole("link", { name: prefix ? "Research" : "研究", exact: true });
+    await expect(research).toHaveAttribute("href", prefix + "/workspaces/");
+    expect(seen.filter(path => /^(\/en)?\/(data|workspaces)\//.test(path))).toEqual([]);
     await data.hover();
-    await expect.poll(() => seen.filter(isData).length).toBeGreaterThan(0);
-    const models = page.locator(`header a[href="${prefix}/models/"]`).first();
-    await models.focus();
-    await expect.poll(() => seen.filter((p) => /^(\/en)?\/models\//.test(p)).length).toBeGreaterThan(0);
+    await expect.poll(() => seen.some(path => path.startsWith(prefix + "/data/"))).toBe(true);
+    expect(seen.some(path => path.startsWith(prefix + "/workspaces/"))).toBe(false);
+    await research.focus();
+    await expect(research).toBeFocused();
+    await expect.poll(() => seen.some(path => path.startsWith(prefix + "/workspaces/"))).toBe(true);
     await data.click();
-    await expect(page).toHaveURL(new RegExp(`${prefix}/data/$`));
+    await expect(page).toHaveURL(url => url.pathname === prefix + "/data/");
     await expect(page.locator("main h1")).toBeVisible();
   });
-}
 
-test("mobile menu still opens, lists every section and navigates in the current locale", async ({ page }, info) => {
-  test.skip(!info.project.name.includes("mobile"), "mobile menu");
-  await page.goto("/en/politics/poland/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Menu" }).click();
-  const menu = page.locator("#mobile-nav");
-  await expect(menu).toBeVisible();
-  await expect(menu.locator("a")).toHaveCount(10);
-  await menu.locator('a[href="/en/data/"]').click();
-  await expect(page).toHaveURL(/\/en\/data\/$/);
-  await expect(menu).toBeHidden();
-});
+  test(`mobile menu exposes eight sections and closes on Escape or navigation ${prefix || "zh"}`, async ({ page }, info) => {
+    test.skip(!info.project.name.includes("mobile"), "mobile menu");
+    await page.goto(`${prefix}/politics/poland/`, { waitUntil: "networkidle" });
+    const toggle = page.locator('header.site-header button[aria-controls="mobile-nav"]');
+    const menu = page.locator("#mobile-nav");
+    await toggle.tap();
+    await expect(menu).toBeVisible();
+    const links = menu.getByRole("link");
+    await expect(links).toHaveCount(8);
+    expect(await links.evaluateAll(items => items.map(item => item.getAttribute("href")))).toEqual(sections.map(path => prefix + path));
+    await expect(menu.getByRole("link", { name: prefix ? "Research" : "研究", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeHidden();
+    await toggle.tap();
+    await menu.locator(`a[href="${prefix}/data/"]`).tap();
+    await expect(page).toHaveURL(url => url.pathname === prefix + "/data/");
+    await expect(menu).toBeHidden();
+  });
+}
 
 test("election page: institutional period from build-time records, context and chart still load on demand", async ({ page }) => {
   await page.goto("/en/politics/hungary/?election=el-hu-ogy-2014-04-06", { waitUntil: "networkidle" });

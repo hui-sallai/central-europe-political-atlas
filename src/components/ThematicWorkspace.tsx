@@ -90,30 +90,36 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   const panelLink = panelPreset && workspaceToolLink("/models/", locale, {
     tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: panelPreset,
     panel_lags: panelPreset === "energy" ? "energy_dependency:2" : "fats_manuf_emp_pre2021:1,gvc_backward:2",
-    panel_countries: selection.join(","),
+    panel_countries: selection.length === 1 ? undefined : selection.join(","),
   });
   const fundingCase = selectedCase && ["eu-rrf-funding-stages","cz-repowereu-energy-transition"].includes(caseId);
   const caseCountries = countries.filter(c=>selectedCase?.record.countries.includes(c.id));
   const activeCaseCountries = caseCountries.filter(c=>active.includes(c.id));
   const filteredFunding=funding.filter(f=>active.includes(f.country));
   const filteredProjects=investments.filter(i=>active.includes(i.country));
-  return <main className="page-shell space-y-6" data-thematic-workspace={theme.theme_id}>
+  return <main className="page-shell space-y-5" data-thematic-workspace={theme.theme_id}>
     <header className="max-w-4xl"><Link className="text-sm underline" href={localizedRoute("/workspaces/",locale)}>{t("Research Workspaces","研究工作区")}</Link>
     <h1 className="text-3xl sm:text-4xl my-4 font-semibold">{theme.title[lang]}</h1><p>{theme.description[lang]}</p>
     <details className="mt-3"><summary>{t("Research questions and limitations","研究问题与限制")}</summary><ul className="list-disc pl-5">{[...theme.research_questions,...theme.limitations,...theme.not_held].map(v=><li key={v.en}>{v[lang]}</li>)}</ul></details></header>
-    <nav aria-label={t("Research themes","研究主题")} className="flex flex-wrap gap-3">{themeNav.filter(n=>n.id!==theme.theme_id).map(n=><Link className="text-sm underline" key={n.id} href={localizedRoute('/workspaces/'+n.id+'/',locale)+(selection.length?'?'+new URLSearchParams({countries:selection.join(',')}):'')}>{n.title}</Link>)}</nav>
-    <fieldset className="editorial-panel p-4"><legend className="font-semibold">{t("Filter by country","按国家筛选")}</legend>
+    <fieldset className="min-w-0 border-y border-[var(--line)] py-3"><legend className="font-semibold">{t("Filter by country","按国家筛选")}</legend>
     <div className="flex flex-wrap gap-x-4 gap-y-2">{countries.map(c=><label key={c.id}><input type="checkbox" checked={selection.includes(c.id)} onChange={()=>change(selection.includes(c.id)?selection.filter(id=>id!==c.id):[...selection,c.id],"")}/> {c.name}</label>)}</div>
     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
       <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · {t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
+    {group === "energy" && <Link className="inline-block font-semibold text-[var(--accent)]" data-theme-electricity-model
+      href={workspaceToolLink("/models/", locale, {tab: "run", skill: "electricity-cost", country: selection[0], question: "electricity", run: "1"}) + "#electricity-question"}>
+      {selection.length ? t(`Calculate the change in electricity spending in ${name(selection[0])}`, `计算${name(selection[0])}电费变化`) : t("Calculate the change in electricity spending", "计算电费变化")}
+    </Link>}
     {panelLink && <div className="text-sm">
       <Link className="font-semibold underline" href={panelLink} data-theme-panel-link>
         {panelPreset === "energy" ? t("Compare industrial performance with energy dependency in the same year and two years earlier", "比较工业表现与同期、滞后两年能源依赖的关联") :
           t("Compare export specialisation with same-year and lagged foreign control and value-chain participation", "比较出口专业化与同期、滞后外资控制及价值链参与的关联")}
       </Link>
-      {selection.length > 0 && selection.length < panelGate.minimum_countries && <p className="mt-1">
+      {selection.length === 1 ? <p className="mt-1">
+        {t(`The topic is filtered to ${name(selection[0])}. This regression opens the multi-country sample; countries with usable observations are listed in the result.`,
+          `专题当前选中${name(selection[0])}。回归使用多国样本，页面列出实际有可用观测的国家。`)}
+      </p> : selection.length > 1 && selection.length < panelGate.minimum_countries && <p className="mt-1">
         {t(`You can inspect coverage for your selection. Estimation requires observations from at least ${panelGate.minimum_countries} countries.`,
           `可查看所选国家的样本覆盖。估计需要至少 ${panelGate.minimum_countries} 个国家的可用观测。`)}
       </p>}
@@ -130,13 +136,13 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
       countries={countries.filter(c=>active.includes(c.id))}/>}
     {warning&&<p role="alert">{t("Unrecognised country selection. Showing all countries.","无法识别国家选择，现显示全部国家。")}</p>}
     <section><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
-    <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="card p-4 text-left" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>
-    <strong>{c.record.title[lang]}</strong><span className="mt-2 block text-sm">{c.record.research_question[lang]}</span></button>)}</div>
+    <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="min-w-0 border-b border-[var(--line)] py-3 text-left hover:underline aria-pressed:font-semibold aria-pressed:text-[var(--accent)]" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>
+    <strong>{c.record.title[lang]}</strong><span className="mt-1 block text-sm text-[var(--muted)]">{c.record.research_question[lang]}</span></button>)}</div>
     {!visibleCases.length&&<p>{t("No published case for this selection.","所选范围暂无已发布案例。")}</p>}
     {fundingCase && <EnergyFundingContext key={caseId} group="eu_funding" view="case" locale={locale}
       countries={activeCaseCountries.length ? activeCaseCountries : caseCountries}/>}
     {selectedCase?<ThematicCase key={selectedCase.record.case_id} data={selectedCase} locale={locale}/>:caseId?<p role="status">{t("This case is unavailable for the selected theme and countries.","所选主题与国家下无此案例。")}</p>:null}</section>
-    <details className="editorial-panel p-4"><summary className="font-semibold">{t("Compare evidence coverage by country","比较各国证据覆盖")}</summary>
+    <details className="border-t border-[var(--line)] pt-3"><summary className="font-semibold">{t("Compare evidence coverage by country","比较各国证据覆盖")}</summary>
     {group && <p className="mt-2 text-sm">{t("Each covered indicator family has at least one numeric observation. Coverage varies by period and category.","每类已覆盖指标至少有一项数值观测。具体覆盖随时期和分类而异。")}</p>}
     <ul className="mt-3 grid gap-3 sm:grid-cols-2">{coverage.filter(c=>active.includes(c.country)).map(c=><li key={c.country}><Link className="underline" href={localizedRoute('/countries/'+c.country+'/',locale)}>{name(c.country)}</Link> · {c.theme_applicable?
       t(`${c.data_admitted.admitted}/${c.data_admitted.defined} indicators with observations · ${c.investment_records} investment records · ${c.funding_records} financing records`,`${c.data_admitted.admitted}/${c.data_admitted.defined} 项指标有观测 · ${c.investment_records} 条投资记录 · ${c.funding_records} 条融资记录`):null} {c.note?.[lang]}</li>)}</ul></details>
@@ -153,5 +159,6 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     <details className="text-sm"><summary>{t("Download the verified research tables (CSV)","下载已核实的研究表格（CSV）")}</summary>
     <p>{t("Complete tables for all themes and countries, from the recorded research revisions.","表格含所有主题和国家，链接指向对应的研究版本。")}</p>
     <ul>{[["coverage_matrix",t("Country and theme coverage","国家与主题覆盖")],["event_indicator_mappings",t("Reviewed event relationships","已审阅的事件关联")],["eu_funding_records",t("Financing stages","资金阶段")],["evidence_windows",t("Descriptive observation windows","描述性观测窗口")]].map(([file,title])=><li key={file}><a className="underline" href={"https://raw.githubusercontent.com/hui-sallai/central-europe-political-atlas/"+(file==="coverage_matrix"?"03a4d719c3ed29fa3497dd173ac590950559cfb1":"e3d5da237deaa691c8542843be90a69e1a5e8cf8")+"/docs/research-themes/"+file+".csv"}>{title}</a></li>)}</ul></details>
+    <nav aria-label={t("Research themes","研究主题")} className="flex flex-wrap gap-3">{themeNav.filter(n=>n.id!==theme.theme_id).map(n=><Link className="text-sm underline" key={n.id} href={localizedRoute('/workspaces/'+n.id+'/',locale)+(selection.length?'?'+new URLSearchParams({countries:selection.join(',')}):'')}>{n.title}</Link>)}</nav>
   </main>;
 }

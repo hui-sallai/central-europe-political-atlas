@@ -35,6 +35,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
   const format = (value: number) => Number.isFinite(value) ? localeNumber(value, locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : "—";
   const label = (id: string) => locale === "en" ? englishText(panelIndicatorLabels[id] ?? id) : panelIndicatorLabels[id] ?? id;
   const panelCountries = countries.map((country) => country.slug);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [panelObservations, setPanelObservations] = useState<PanelRuntimeObservation[]>([]);
   const [dataLoadState, setDataLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [outcome, setOutcome] = useState("real_gdp_growth");
@@ -58,7 +59,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
       })
       .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setDataLoadState("error"); });
     return () => controller.abort();
-  }, []);
+  }, [loadAttempt]);
 
   function toggleVariable(indicator: string) {
     setVariables((current) => current.includes(indicator) ? current.filter((item) => item !== indicator) : [...current, indicator]);
@@ -90,7 +91,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
 
   return <LocalizedContent>{(
     <div className="mt-6 grid gap-6">
-      <section className="editorial-panel p-5">
+      <section className="editorial-panel p-5" onChange={() => { setResult(null); setError(null); }}>
         <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="editorial-kicker">年度面板 2015–2025</p><h2 className="mt-2 text-2xl font-semibold">面板计量 Panel Econometrics</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--muted)]">仅使用 A 级、official / verified 且口径可比的观测。CPI 不冒充 HICP，部分可比的财政与能源代理不会进入估计。</p></div><span className="rounded border border-[var(--positive)] px-3 py-1 text-xs font-semibold text-[var(--positive)]">{panelGate.qualified_key_variables} 个关键变量通过准入</span></div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <label className="text-xs font-semibold text-[var(--muted)]">结果变量<select className="field-control mt-2" value={outcome} onChange={(event) => { const next = event.target.value; setOutcome(next); setVariables((current) => current.filter((item) => item !== next)); }}>{panelRunnableIndicators.map((indicator) => <option key={indicator} value={indicator}>{panelIndicatorLabels[indicator] ?? indicator}</option>)}</select></label>
@@ -100,6 +101,7 @@ function ValidatedPanel({ countries }: { countries: Country[] }) {
         </div>
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">解释变量</legend><div className="mt-2 flex flex-wrap gap-2">{panelRunnableIndicators.filter((indicator) => indicator !== outcome).map((indicator) => <label key={indicator} className="rounded border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={variables.includes(indicator)} onChange={() => toggleVariable(indicator)} />{panelIndicatorLabels[indicator] ?? indicator}</label>)}</div></fieldset>
         <fieldset className="mt-5"><legend className="text-xs font-semibold text-[var(--muted)]">纳入国家（按国家聚类标准误至少需要 8 个国家）</legend><div className="mt-2 flex flex-wrap gap-2">{panelCountries.map((slug) => <label key={slug} className="rounded border border-[var(--line)] bg-white px-3 py-2 text-xs"><input type="checkbox" className="mr-2" checked={selectedCountries.includes(slug)} onChange={() => toggleCountry(slug)} />{countries.find((country) => country.slug === slug)?.name_zh ?? slug}</label>)}</div></fieldset>
+      {dataLoadState === "error" && <button type="button" className="my-2 underline" onClick={() => { setDataLoadState("loading"); setLoadAttempt(n => n + 1); }}>{locale === "en" ? "Retry" : "重试"}</button>}
         <button type="button" onClick={run} disabled={dataLoadState !== "ready"} className="mt-5 rounded-lg cta-dark px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50">{dataLoadState === "loading" ? "正在加载面板数据…" : dataLoadState === "error" ? "面板数据不可用" : "运行面板模型"}</button>
         <p className="mt-4 text-sm"><a className="underline" href="?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=production">{locale === "en" ? "Explore annual production and energy panels" : "探索生产结构与能源的年度面板"}</a></p>
         {error ? <p className="mt-4 border-l-4 border-[var(--warning)] bg-amber-50 px-4 py-3 text-sm">未运行：{error}</p> : null}

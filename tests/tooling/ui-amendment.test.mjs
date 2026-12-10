@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkFrozenFiles, approvedUiFiles, approvedMirrorFiles } from '../../docs/political-data/source-closure/ui-amendments.mjs';
+import { checkFrozenFiles, approvedUiFiles, approvedMirrorFiles, workspaceModelFiles } from '../../docs/political-data/source-closure/ui-amendments.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const record = JSON.parse(fs.readFileSync(path.join(root, 'docs/legal-security/ui_governance_amendments.json'), 'utf8'));
@@ -49,7 +49,7 @@ test('wildcard paths, missing sha256, OTHER classification and data_change_allow
 test('the committed amendment lists exact hashes for presentation files only', () => {
   const { problems, approved } = approvedUiFiles(record.amendments);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 345); // Exact paths in the committed presentation amendments.
+  assert.equal(approved.size, 368); // Exact paths in the committed presentation amendments.
   assert.equal(approved.has('src/components/HomeResearchDiscovery.tsx'), true);
   for (const [p] of approved) assert.ok(p === "src/i18n/config.ts" || /^src\/(app|components|lib)\//.test(p));
 });
@@ -185,4 +185,30 @@ test('calendar-lag model decision is confined to its approved adapter bytes', ()
   assert.equal(check(decision, []), false);
   assert.equal(check(decision, [lagFile], () => H('b')), false);
   assert.equal(check(decision, [lagFile, 'src/lib/panelEngine.ts']), false);
+});
+
+test('workspace calculations and input routes require a separate, complete decision', () => {
+  // Synthetic hashes only. No owner decision is loaded or written by this test.
+  const pins = workspaceModelFiles.map(path => ({ path, sha256: H('a') }));
+  const decision = {
+    scope: 'unified_workspace_models_v1', status: 'owner_approved',
+    baseline: 'e663b8beb0c65877ab06b3b59b9649fe1b608c35',
+    source_store_change_allowed: false, formal_input_change_allowed: false,
+    var_response_publication_allowed: false, release_authorized: false, implementation_files: pins,
+  };
+  const check = (workspaceModelApproval, currentFiles = workspaceModelFiles, hashOf = () => H('a'), amendments = []) =>
+    checkFrozenFiles({baselineFiles: {}, currentFiles, hashOf, amendments, workspaceModelApproval}).ok;
+  assert.equal(check(decision), true);
+  assert.equal(check(null), false);
+  assert.equal(check({...decision, status: 'pending_owner_approval'}), false);
+  for (const flag of ['formal_input_change_allowed', 'source_store_change_allowed', 'var_response_publication_allowed', 'release_authorized']) {
+    assert.equal(check({...decision, [flag]: true}), false);
+  }
+  assert.equal(check({...decision, implementation_files: [...pins, pins[0]]}), false);
+  assert.equal(check(decision, workspaceModelFiles.slice(1)), false);
+  assert.equal(check(decision, [...workspaceModelFiles, 'src/lib/varEngine.ts']), false);
+  for (const path of workspaceModelFiles) {
+    const override = [{...amendment, files: [{path, classification: 'DATA_PRESENTATION', sha256: H('b')}]}];
+    assert.equal(check(decision, workspaceModelFiles, name => name === path ? H('b') : H('a'), override), false, path);
+  }
 });

@@ -21,6 +21,9 @@ for (const en of [true, false]) {
     expect(await coverage.evaluate(el => el.getBoundingClientRect().right <= document.documentElement.clientWidth + 1)).toBe(true);
     await coverage.locator("[data-fdi-theme-explorer]").click();
     await expect(page.locator("[data-fdi-explorer]")).toBeVisible();
+    const values = page.getByRole("list", {name: en ? "Comparison values" : "对照数值", exact: true});
+    await expect(values).toContainText("207,218.3");
+    await expect(values).toContainText("203,527");
     await page.goto(`${prefix}/workspaces/${theme}/?country=serbia&event=${review}`);
     const event = page.locator(`[data-theme-event="${review}"]`);
     await expect(event).toHaveAttribute("open", "");

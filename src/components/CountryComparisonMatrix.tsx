@@ -1,6 +1,7 @@
 "use client";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 
+import { useLocale } from "@/i18n/LocaleProvider";
 import { useMemo, useState } from "react";
 
 export type MatrixColumnMeta = {
@@ -57,6 +58,7 @@ function unitSuffix(unit: string) {
 }
 
 export function CountryComparisonMatrix({ data }: { data: ComparisonMatrixData }) {
+  const locale = useLocale();
   const [sort, setSort] = useState<SortState>(null);
   const { columns, rows } = data;
 
@@ -66,14 +68,18 @@ export function CountryComparisonMatrix({ data }: { data: ComparisonMatrixData }
     list.sort((a, b) => {
       let diff: number;
       if (sort.key === "country") {
-        diff = a.name_zh.localeCompare(b.name_zh, "zh-CN");
+        diff = locale === "en" ? a.name.localeCompare(b.name, locale) : a.name_zh.localeCompare(b.name_zh, locale);
       } else {
-        diff = (a.cells[sort.key]?.value ?? Number.POSITIVE_INFINITY) - (b.cells[sort.key]?.value ?? Number.POSITIVE_INFINITY);
+        const left = a.cells[sort.key]?.value;
+        const right = b.cells[sort.key]?.value;
+        if (left == null) return right == null ? 0 : 1;
+        if (right == null) return -1;
+        diff = left - right;
       }
       return sort.dir === "asc" ? diff : -diff;
     });
     return list;
-  }, [rows, sort]);
+  }, [rows, sort, locale]);
 
   function toggleSort(key: string) {
     setSort((current) => {
@@ -174,8 +180,8 @@ export function CountryComparisonMatrix({ data }: { data: ComparisonMatrixData }
             {sortedRows.map((row) => (
               <tr key={row.slug}>
                 <td className="px-3 py-3 font-semibold">
-                  {row.name_zh}
-                  <span className="block text-xs font-normal text-[var(--muted)]">{row.name}</span>
+                  {locale === "en" ? row.name : row.name_zh}
+                  {locale === "zh-CN" && <span className="block text-xs font-normal text-[var(--muted)]">{row.name}</span>}
                 </td>
                 {columns.map((column) => {
                   const cell = row.cells[column.id];

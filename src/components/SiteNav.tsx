@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { primaryNavItems } from "@/lib/siteStructure";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizedRoute, unlocalizedPath } from "@/i18n/config";
-const englishLabels: Record<string, string> = { "/": "Home", "/countries": "Countries", "/data": "Data", "/politics": "Politics", "/workspaces": "Workspaces", "/models": "Models", "/scenarios": "Scenarios", "/news": "Events", "/map": "Map", "/methodology": "Methodology" };
+const englishLabels: Record<string, string> = { "/": "Home", "/countries": "Countries", "/data": "Data", "/politics": "Politics", "/workspaces": "Research", "/news": "Events", "/map": "Map", "/methodology": "Methodology" };
 
 /** Header link that Next prefetches on hover, keyboard focus or touch rather than whenever it is in the viewport, so a
  * page visit does not download every navigation target. Uses Next's own router prefetch and cache. */
@@ -18,13 +18,19 @@ export function IntentLink({ href, onMouseEnter, onFocus, onTouchStart, ...props
     onTouchStart={(event) => { router.prefetch(href); onTouchStart?.(event); }} />;
 }
 
-// Primary navigation: inline links from `sm` up; below that a "菜单" button that expands a vertical list.
+// Primary navigation uses inline links at xl widths and an expandable menu below that.
 // The list closes on navigation and on Escape. Links are rendered in both states, so crawlers see them.
 export function SiteNav({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const locale = useLocale();
   const pathname = unlocalizedPath(usePathname() ?? "/");
-  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
+  const path = pathname.replace(/\/$/, "") || "/";
+  const section = path.split("/")[1] || "";
+  const currentSection = ["models", "scenarios"].includes(section) ? "workspaces" : section;
+  function currentState(href: string) {
+    if ((href.replace(/\/$/, "") || "/") === path) return "page";
+    return href.split("/")[1] === currentSection ? "location" : undefined;
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -33,12 +39,13 @@ export function SiteNav({ children }: { children?: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const links = (className: string) => primaryNavItems.map((item) => (
-    <IntentLink key={item.href} href={localizedRoute(item.href, locale)} onClick={() => setOpen(false)} aria-current={isCurrent(item.href) ? "page" : undefined}
-      className={`${className} ${isCurrent(item.href) ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]" : "hover:text-[var(--foreground)]"}`}>
+  const links = (className: string) => primaryNavItems.map((item) => {
+    const current = currentState(item.href);
+    return <IntentLink key={item.href} href={localizedRoute(item.href, locale)} onClick={() => setOpen(false)} aria-current={current}
+      className={`${className} ${current ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]" : "hover:text-[var(--foreground)]"}`}>
       {locale === "en" ? englishLabels[item.href.replace(/\/$/, "") || "/"] : item.label}
-    </IntentLink>
-  ));
+    </IntentLink>;
+  });
 
   return (
     <>

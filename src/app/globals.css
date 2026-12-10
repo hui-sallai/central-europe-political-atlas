@@ -217,6 +217,14 @@
   color: var(--ink);
 }
 
+@media (max-width: 40rem) {
+  .analysis-mode-tabs .research-tab {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
+
 .field-control {
   width: 100%;
   border: 1px solid var(--line);

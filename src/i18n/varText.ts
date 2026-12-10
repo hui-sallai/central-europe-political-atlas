@@ -37,7 +37,7 @@ export const varText: Record<string, string> = {
 // Readable VAR blocking reasons. The frozen engine and readiness files keep their machine IDs; only the display changes.
 const VAR_INDICATORS: Record<string, { en: string; zh: string }> = {
   hicp_monthly_index: { en: "Monthly HICP index", zh: "HICP 月度指数" },
-  hicp_annual_rate: { en: "HICP annual inflation rate", zh: "HICP 年通胀率" },
+  hicp_annual_rate: { en: "Monthly HICP year-on-year inflation", zh: "HICP 月度同比通胀率" },
   unemployment_rate_monthly: { en: "Monthly unemployment (seasonally adjusted)", zh: "月度失业率（季调）" },
   industrial_production_index: { en: "Industrial production (seasonally and calendar adjusted)", zh: "工业生产指数（季调日历调整）" },
 };

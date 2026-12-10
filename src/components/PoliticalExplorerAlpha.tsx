@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuestionAnchor } from "./useQuestionAnchor";
 import { ElectionInstitutionalPeriod } from "./ElectionInstitutionalPeriod";
 import type { ElectionInstitutions } from "@/lib/electionInstitutionsData";
 import dynamic from "next/dynamic";
@@ -59,6 +60,8 @@ export default function PoliticalExplorerAlpha({ elections, institutions, econom
   const [compareId, setCompareId] = useState("");
   const [compareVoteType,setCompareVoteType]=useState<string | null>(null);
   const [comparisonMode, setComparisonMode] = useState("verified");
+  const [electionQuestion, setElectionQuestion] = useState(false);
+  const questionAnchor = useQuestionAnchor("elections-question");
   const [historyKey, setHistoryKey] = useState(0);
   const [contextOpen, setContextOpen] = useState(false);
   const [countryViewsWanted, setCountryViewsWanted] = useState(false);
@@ -90,6 +93,7 @@ export default function PoliticalExplorerAlpha({ elections, institutions, econom
   useEffect(() => {
     const restore = () => {
       const params = new URLSearchParams(window.location.search);
+      setElectionQuestion(params.get("question") === "elections");
       const id = params.get("election"), metric = params.get("measure");
       setVoteType(params.get("vote_type"));
       setElectionId(id ?? elections.at(-1)?.electionId ?? "");
@@ -212,6 +216,29 @@ export default function PoliticalExplorerAlpha({ elections, institutions, econom
       ...(countrySlug === "germany" && ballot ? {seat_scope: ballot.definition.seatScope, vote_denominator_basis: ballot.definition.denominator} : {}),
       ...(allocation?{seat_scope:election.national!.activeVote.seatScope,allocation_tiers:["single_member","territorial_list","national_compensation"],allocation_date:election.national!.dateEnd??election.date}:{}),
       ...(denominator===null?{}:{vote_denominator:denominator}), ...(election.national&&election.national.ballots.length>1?{vote_type:election.system.voteType}:{}), ...(sourceId ? { source: sourceId } : {}) }, row_count: sourceId ? 1 : election.results.length, reference: `${election.chamber}; ${election.resultVintage}` } };
+  }
+
+  if (electionQuestion && countrySlug === "germany") {
+    const full = new URLSearchParams({ ...(electionId ? {election: electionId} : {}), ...(compareId ? {compare: compareId} : {}), comparison_mode:"verified" });
+    return <section id="elections-question" ref={questionAnchor} tabIndex={-1} data-politics-compare className="card scroll-mt-4 space-y-4 p-5">
+      <h2 className="text-xl font-semibold">{en ? "How did parties’ second-vote shares change between two German federal elections?" : "两届德国联邦选举之间，各党的第二票得票率怎样变化？"}</h2>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label>{en ? "Reference election" : "基准届次"}<select className="field-control mt-1 block" value={baseElection?.electionId ?? ""} onChange={event => select(event.target.value, measure)}>
+          {!baseElection && <option value="">{en ? "Choose an election" : "选择届次"}</option>}
+          {elections.map(item => <option key={item.electionId} value={item.electionId}>{item.year}</option>)}
+        </select></label>
+        <label>{en ? "Comparison election" : "比较届次"}<select className="field-control mt-1 block" value={peerElection?.electionId ?? ""} onChange={event => compareWith(event.target.value)}>
+          <option value="">{en ? "Choose another election" : "选择另一届选举"}</option>
+          {elections.filter(item => item.electionId !== electionId).map(item => <option key={item.electionId} value={item.electionId}>{item.year}</option>)}
+        </select></label>
+      </div>
+      {election && other ? <PoliticalVerifiedComparison a={election} b={other} locale={locale} focused onHistory={id=>{
+        const url = new URL(window.location.href);
+        url.searchParams.delete("question"); url.searchParams.set("series", id); url.hash = "politics-history-title";
+        window.location.assign(url.href);
+      }}/> : <p role="status">{en ? "Select two different admitted elections with published second-vote shares." : "请选择已收录且有官方第二票得票率的两个不同届次。"}</p>}
+      <a className="text-sm underline" href={"?" + full + "#politics-compare-title"}>{en ? "Open the full election comparison" : "打开完整选举对照"}</a>
+    </section>;
   }
 
   return <section aria-labelledby="political-explorer-title" className="space-y-6" data-politics-explorer>

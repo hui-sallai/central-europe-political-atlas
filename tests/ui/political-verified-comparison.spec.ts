@@ -1,8 +1,12 @@
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { activeNotebookRaw } from "./notebook-storage";
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {germanOfficialSeries} from '../../src/lib/politicalSeries';
 import {parseNotebook} from '../../src/lib/researchNotebook';
+const parseCsv: (text: string, separator: string) => string[][] =
+  createRequire(process.cwd() + "/package.json")("./scripts/political-data/germany/csv.mjs").parseCsv;
 for(const prefix of ['', '/en']) test(`Verified comparison, export and historical navigation ${prefix||'zh'}`,async({page})=>{
   const en=!!prefix,series=germanOfficialSeries.find(s=>s.label==='Die Linke')!;
   await page.goto(`${prefix}/politics/?election=el-de-bt-2002-09-22&compare=el-de-bt-2025-02-23&measure=seats&series_measure=votes`);
@@ -10,7 +14,14 @@ for(const prefix of ['', '/en']) test(`Verified comparison, export and historica
   const row=comparison.locator(`[data-verified-series="${series.id}"]`);
   await expect(row).toContainText('PDS');await expect(row).toContainText('Die Linke');await expect(row.locator('[data-share-change]')).toHaveText('+4.8');
   await expect(comparison.locator('[data-comparison-election="a"]')).toContainText('Hare/Niemeyer');await expect(comparison.locator('[data-comparison-election="b"]')).toContainText('630');
-  const download=page.waitForEvent('download');await comparison.getByRole('button',{name:en?'Export selected comparison CSV':'导出所选比较 CSV',exact:true}).click();expect((await download).suggestedFilename()).toBe('germany-verified-comparison-2002-2025.csv');
+  const download=page.waitForEvent('download');await comparison.getByRole('button',{name:en?'Export selected comparison CSV':'导出所选比较 CSV',exact:true}).click();const file = await download;
+  expect(file.suggestedFilename()).toBe('germany-verified-comparison-2002-2025.csv');
+  const [headers, ...rows] = parseCsv(await readFile((await file.path())!, "utf8"), ",");
+  const pair = rows.find(fields => fields[headers.indexOf("series_id")] === series.id)!;
+  expect(Number(pair[headers.indexOf("share_change_pp_b_minus_a")])).toBe(4.8);
+  expect(pair[headers.indexOf("date_a")]).toBe("2002-09-22");
+  expect(pair[headers.indexOf("date_b")]).toBe("2025-02-23");
+  expect(pair[headers.indexOf("result_source_a")]).toMatch(/^https:/);
   await comparison.getByRole('button',{name:en?'Collect verified comparison':'收藏已核实比较',exact:true}).click();
   const notebook=parseNotebook(await activeNotebookRaw(page));expect(notebook.items.at(-1)?.metadata.filters?.comparison_mode).toBe('verified');
   await row.getByRole('button',{name:en?'Open history':'打开历史序列',exact:true}).click();await expect(page.locator('[data-politics-history]')).toHaveAttribute('data-politics-history',series.id);

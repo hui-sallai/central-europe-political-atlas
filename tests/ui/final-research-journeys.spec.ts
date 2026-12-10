@@ -68,7 +68,9 @@ for (const en of [true, false]) {
 
   test(language + " comparative election case opens historical rules for the case countries", async ({page}) => {
     await page.goto(prefix + "/workspaces/#featured-research-title");
-    await page.locator('[data-home-case="d4"] a[href*="institution_countries"]').click();
+    const related = page.locator("[data-related-case-links]");
+    await related.locator("summary").click();
+    await related.locator('a[href*="institution_countries"]').click();
     const grid = page.locator("#institution-history-comparison");
     await expect(grid.getByRole("combobox")).toBeVisible();
     await grid.getByRole("combobox").selectOption("2012-06-30");

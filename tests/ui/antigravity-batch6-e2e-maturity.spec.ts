@@ -313,9 +313,12 @@ for (const prefix of ["/en", ""]) {
 
       const themeRoot = page.locator('[data-thematic-workspace="industrial_policy_strategic_investment"]');
       await themeRoot.getByRole("checkbox", { name: en ? "Hungary" : "匈牙利", exact: true }).check();
-      await themeRoot.locator("section button.card").first().click();
+      const cases = themeRoot.locator("section").filter({has: page.getByRole("heading", {name: en ? "Research cases" : "研究案例", exact: true})});
+      const choice = cases.locator("button[aria-pressed]").first();
+      await choice.click();
+      await expect(choice).toHaveAttribute("aria-pressed", "true");
       await expect(themeRoot.locator("[data-clear-thematic-case]")).toBeVisible();
-      await expect(themeRoot.locator("article a").first()).toBeVisible();
+      await expect(cases.locator("[data-thematic-case] a").first()).toBeVisible();
     });
 
     test(`Journey E (${lang}): Quantitative Research — Supported model run + prohibited VAR/IRF restriction check`, async ({ page }, info) => {

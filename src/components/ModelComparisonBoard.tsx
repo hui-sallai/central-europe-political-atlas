@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { BarMeter } from "@/components/ResearchCharts";
 import type { ModelComparisonResult } from "@/lib/modelComparisonGate";
 import type { ModelId, ModelOutput } from "@/types/ModelOutput";
+import { countryModelPurpose, countryModelMeaning } from "@/lib/countryModelPresentation";
+import { englishText } from "@/i18n/reviewedText";
 import { modelCards } from "@/lib/modelFramework";
 import { useLocale } from "@/i18n/LocaleProvider";
 
@@ -51,11 +53,12 @@ function downloadJson(value: unknown, fileName: string) {
   URL.revokeObjectURL(url);
 }
 
-function compareOutputs(a: ModelOutput, b: ModelOutput, sort: SortOption) {
-  if (sort === "name") return a.country.localeCompare(b.country, "zh-CN");
-  if (sort === "completeness_desc") return b.data_completeness - a.data_completeness || a.country.localeCompare(b.country, "zh-CN");
+function compareOutputs(a: ModelOutput, b: ModelOutput, sort: SortOption, locale: "en" | "zh-CN") {
+  const byName = locale === "en" ? englishText(a.country).localeCompare(englishText(b.country), locale) : a.country.localeCompare(b.country, locale);
+  if (sort === "name") return byName;
+  if (sort === "completeness_desc") return b.data_completeness - a.data_completeness || byName;
   const base = sort === "score_asc" ? (a.score ?? 0) - (b.score ?? 0) : (b.score ?? 0) - (a.score ?? 0);
-  return base || a.country.localeCompare(b.country, "zh-CN");
+  return base || byName;
 }
 
 export function ModelComparisonBoard({ comparisons }: { comparisons: ModelComparisonResult[] }) {
@@ -67,7 +70,7 @@ export function ModelComparisonBoard({ comparisons }: { comparisons: ModelCompar
   const { gate } = comparison;
   const card = modelCards.find(card => card.model_id === gate.model_id);
 
-  const rows = useMemo(() => [...comparison.eligible].sort((a, b) => compareOutputs(a, b, sort)), [comparison.eligible, sort]);
+  const rows = useMemo(() => [...comparison.eligible].sort((a, b) => compareOutputs(a, b, sort, locale)), [comparison.eligible, sort, locale]);
 
   const exportPayload = {
     comparison_metadata: {
@@ -178,7 +181,7 @@ export function ModelComparisonBoard({ comparisons }: { comparisons: ModelCompar
           </li>
         ))}
       </ol>
-      {card ? <section className="mt-5 text-sm leading-7"><h3 className="font-semibold">{locale === "en" ? "Model overview" : "模型概览"}</h3><p>{card.purpose}</p><p>{card.output_meaning}</p><p>{locale === "en" ? "Scale: 0–100 index points, not a probability. Reference input year:" : "尺度：0–100 指数分，不是概率。参考输入年份："} {gate.comparison_year ?? "—"}</p><p>{card.completeness_rule}</p><p>{card.limitations[0]}</p><details className="advanced-disclosure mt-3"><summary>{locale === "en" ? "Advanced research details" : "高级研究细节"}</summary><div className="mt-4"><p>{card.calculation_logic}</p><p>{card.weight_note}</p><ul className="list-disc pl-5">{card.inputs.map(input => <li key={input.indicator_id}>{input.label} · {locale === "en" ? "Weight" : "权重"} {input.weight} · {locale === "en" ? "Normalization range" : "归一化范围"} {input.normalization.lower}–{input.normalization.upper} · {input.rationale}</li>)}</ul><ul className="mt-3 list-disc pl-5">{card.limitations.map(item => <li key={item}>{item}</li>)}</ul><a className="underline" href={`${locale === "en" ? "/en" : ""}/methodology#models`}>{locale === "en" ? "Methodology" : "方法详情"}</a></div></details></section> : null}
+      {card ? <section className="mt-5 text-sm leading-7"><h3 className="font-semibold">{locale === "en" ? "Model overview" : "模型概览"}</h3><p>{countryModelPurpose(card, locale)}</p><p>{countryModelMeaning(card, locale)}</p><p>{locale === "en" ? "Scale: 0–100 index points, not a probability. Reference input year:" : "尺度：0–100 指数分，不是概率。参考输入年份："} {gate.comparison_year ?? "—"}</p><p>{card.completeness_rule}</p><p>{card.limitations[0]}</p><details className="advanced-disclosure mt-3"><summary>{locale === "en" ? "Advanced research details" : "高级研究细节"}</summary><div className="mt-4"><p>{card.calculation_logic}</p><p>{card.weight_note}</p><ul className="list-disc pl-5">{card.inputs.map(input => <li key={input.indicator_id}>{input.label} · {locale === "en" ? "Weight" : "权重"} {input.weight} · {locale === "en" ? "Normalization range" : "归一化范围"} {input.normalization.lower}–{input.normalization.upper} · {input.rationale}</li>)}</ul><ul className="mt-3 list-disc pl-5">{card.limitations.map(item => <li key={item}>{item}</li>)}</ul><a className="underline" href={`${locale === "en" ? "/en" : ""}/methodology#models`}>{locale === "en" ? "Methodology" : "方法详情"}</a></div></details></section> : null}
 
       {comparison.excluded.length > 0 ? (
         <div className="mt-6 border-t border-[var(--line)] pt-5">

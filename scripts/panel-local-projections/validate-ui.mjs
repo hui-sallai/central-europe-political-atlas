@@ -8,9 +8,14 @@ const root = path.resolve(import.meta.dirname, "../..");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const resolve = Module._resolveFilename, load = Module._load;
-let state = [], cursor = 0, publicationReady = false;
+let params = new URLSearchParams(), state = [], cursor = 0, publicationReady = false;
+const published = {
+  data: require("../../public/research-data/panel-local-projections/panel_lp_results.json"),
+  modelComparison: require("../../public/research-data/panel-local-projections/panel_lp_model_comparison.json"),
+};
 Module._resolveFilename = function (request, ...args) { return resolve.call(this, request.startsWith("@/") ? path.join(root,"src",request.slice(2)) : request, ...args); };
 Module._load = function (request, ...args) {
+  if (request === "next/navigation") return { useSearchParams: () => params };
   if (request === "react") return { ...React, useState: initial => [cursor < state.length ? state[cursor++] : initial, () => {}] };
   const result = load.call(this, request, ...args);
   // Exercise the released branch only in memory: never change canonical readiness.
@@ -22,20 +27,22 @@ require.extensions[".tsx"] = (module,filename) => module._compile(ts.transpileMo
 // Register the same loader for those modules; all structural assertions remain unchanged.
 require.extensions[".ts"] = require.extensions[".tsx"];
 const componentPath = path.join(root,"src/components/PanelLocalProjectionWorkbench.tsx");
-function render() {
+function render(outcome = "hicp_price_level", component = "MP", confidence = 95, difference = false, overlay = false, diagnostic) {
+  // Published selectors now persist in the URL. Only the diagnostic disclosure and tab use local state.
+  params = new URLSearchParams({outcome, component, confidence: String(confidence),
+    view: difference ? "difference" : "groups", overlay: overlay ? "1" : "0"});
+  state = diagnostic ? [true, diagnostic] : [false];
   cursor = 0;
   delete require.cache[componentPath];
-  const { PanelLocalProjectionWorkbench } = require(componentPath);
-  return renderToStaticMarkup(React.createElement(PanelLocalProjectionWorkbench));
+  const { PanelLocalProjectionResults } = require(componentPath);
+  return renderToStaticMarkup(React.createElement(PanelLocalProjectionResults, published));
 }
-state = ["hicp_price_level","MP",95,false];
 assert.match(render(),/尚未发布/);
 assert.doesNotMatch(render(),/<svg/);
 publicationReady = true;
 let combinations = 0;
 for (const outcome of ["hicp_price_level","industrial_production","unemployment","long_term_yield"]) for (const shock of ["MP","CBI"]) for (const confidence of [90,95]) for (const difference of [false,true]) {
-  state = [outcome,shock,confidence,difference];
-  const html = render();
+  const html = render(outcome, shock, confidence, difference);
   assert.equal((html.match(/<polyline/g) ?? []).length,difference ? 1 : 2);
   assert.equal((html.match(/<polygon/g) ?? []).length,difference ? 1 : 2);
   assert.equal((html.match(/<tr>/g) ?? []).length,26);
@@ -59,8 +66,7 @@ for (const outcome of ["hicp_price_level","industrial_production","unemployment"
 }
 let modelCombinations = 0;
 for (const outcome of ["hicp_price_level","industrial_production","unemployment","long_term_yield"]) for (const shock of ["MP","CBI"]) for (const difference of [false,true]) {
-  state = [outcome,shock,95,difference,false,true];
-  const html = render();
+  const html = render(outcome, shock, 95, difference, true);
   assert.equal((html.match(/<polyline/g) ?? []).length,difference ? 2 : 4);
   assert.equal((html.match(/<polygon/g) ?? []).length,difference ? 1 : 2);
   assert.equal((html.match(/stroke-dasharray="2 4"/g) ?? []).length,difference ? 1 : 2);
@@ -76,8 +82,7 @@ for (const outcome of ["hicp_price_level","industrial_production","unemployment"
 }
 console.log(`Panel LP UI structural validation passed: ${combinations} selector/view combinations, ${modelCombinations} model-overlay combinations and publication gate. Browser visual QA remains separate.`);
 for (const outcome of ["hicp_price_level","industrial_production","unemployment","long_term_yield"]) for (const shock of ["MP","CBI"]) for (const view of ["composition","time_fe"]) {
-  state = [outcome,shock,95,false,true,false,view];
-  const html = render();
+  const html = render(outcome, shock, 95, false, false, view);
   assert.doesNotMatch(html,/NaN|Infinity|undefined/);
   assert.match(html,/组成与规格敏感性/);
   assert.match(html,view === "composition" ? /不是置信区间/ : /time-FE 次要规格差异/);

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { researchMethodName } from "@/content/researchMethods";
 import { useState } from "react";
 import { localizedRoute, type Locale } from "@/i18n/config";
 import { getCountry } from "@/lib/data";
@@ -54,6 +55,9 @@ function Selection({group, locale, countries, view, prices, search}: Props) {
   const requested = new URLSearchParams(search).get("geo");
   const country = view === "explorer" ? options.find(c => c.geo === requested) :
     options.find(c => c.geo === chosen) ?? (options.length === 1 ? options[0] : undefined);
+  const aidQuestion = view === "explorer" && group === "eu_funding" && country?.geo === "RS" &&
+    new URLSearchParams(search).get("question") === "aid" &&
+    (new URLSearchParams(search).get("series") ?? "ipa2_serbia_indicative") === "ipa2_serbia_indicative";
   function change(geo: string) {
     if (view !== "explorer") { setChosen(geo); return; }
     const url = new URL(location.href);
@@ -66,13 +70,13 @@ function Selection({group, locale, countries, view, prices, search}: Props) {
   }
   const workspace = group === "energy" ? "energy_dependency_transition" : "eu_funding_development";
   return <div className="min-w-0 space-y-4" data-research-group={group}>
-    {options.length > 1 ? <label className="block max-w-sm text-sm">
+    {!aidQuestion && (options.length > 1 ? <label className="block max-w-sm text-sm">
       {en ? "Reporting country" : "报告国"}
       <select className="field-control mt-1 block w-full" value={country?.geo ?? ""} onChange={e => change(e.currentTarget.value)}>
         <option value="" disabled>{en ? "Choose a country" : "选择国家"}</option>
         {options.map(c => <option key={c.geo} value={c.geo}>{c.name}</option>)}
       </select>
-    </label> : <p className="font-semibold">{country?.name}</p>}
+    </label> : <p className="font-semibold">{country?.name}</p>)}
     {requested && !country && <p role="alert">{en ? "Unknown reporting country" : "无法识别报告国"} · {requested}</p>}
     {country && <>
       {group === "energy" && view !== "case" ?
@@ -85,7 +89,7 @@ function Selection({group, locale, countries, view, prices, search}: Props) {
         {group === "energy" ? (en ? "Industrial energy use and prices" : "工业用能与价格") :
           (en ? "Funding stages and documented cases" : "资金阶段与政策案例")}
       </a>}
-      <Sources group={group} geo={country.geo} locale={locale}/>
+      {!aidQuestion && <Sources group={group} geo={country.geo} locale={locale}/>}
     </>}
   </div>;
 }
@@ -93,7 +97,7 @@ function Selection({group, locale, countries, view, prices, search}: Props) {
 export function EnergyFundingExplorer({countries,group,locale,search}: Pick<Props,"group"|"locale"|"search"> & {countries:Country[]}) {
   const en = locale === "en";
   const title = group === "energy" ? (en ? "Energy (Eurostat)" : "能源（欧盟统计局）") :
-    (en ? "EU funding (Commission / Eurostat)" : "欧盟资金（欧盟委员会 / 欧盟统计局）");
+    researchMethodName("/data/?tab=eu_funding", locale);
   return <section className="mt-6 space-y-4" aria-label={title}>
     <h2 className="text-2xl font-semibold">{title}</h2>
     <Selection group={group} locale={locale} view="explorer" search={search}

@@ -52,6 +52,10 @@ for (const language of ["en", "zh"] as const) {
     await expect(sectors).toContainText("FDI");
     await expect(sectors).toContainText("Comext");
 
+    await industry.getByRole("link", { name: "24.59%", exact: true }).click();
+    await expect(page.locator("[data-figaro-value]")).toContainText("24.59");
+    await expect(page.locator("[data-figaro-source]")).toContainText("Eurostat");
+
     await page.goto(prefix + "/models/?tab=run&skill=network_dependency&country=hungary&trade_year=2023#figaro-origins");
     const network = page.locator("[data-figaro-origin-network]");
     await network.getByRole("combobox", {name:en ? "Exporting industry" : "出口行业"}).selectOption("C29");
