@@ -1,0 +1,218 @@
+{
+  "purpose": "Keep comparison eligibility consistent on screen and in CSV and snapshots. Improve chart interaction, displayed precision, country navigation and scenario round trips in both languages.",
+  "previous_path_count": 368,
+  "proposed_path_count": 368,
+  "presentation": {
+    "amendment_id": "research-usability-comparison-2026-12-12",
+    "baseline": "f69103e89ad9c5dd5dcd5f12c811347629e6add6",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/globals.css",
+        "sha256": "0a5f5ce8f3232ee27df8f1bfb064e25ad36f58de4b111bd772fc3c3cc4aa994f",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisSkillCard.tsx",
+        "sha256": "6338c8b66051370b82e95044f7f689a9c0cd25310fb0c8b40c9a5eb8908fc14d",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "fbd9e9c5a332f8125d83253155c22383ec0cc2b54f152b033ac532f6450c934d",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AtlasElectricityForm.tsx",
+        "sha256": "2a0deef07bc02c5e6c105ea43d5e9111a9d0a42e13f2ac462f21c7e85bb36464",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/AtlasGrowthForm.tsx",
+        "sha256": "7dde690e01be01ace067e907238c58f8c7b9fa4ec34bdf1c78e2ae7c834dea2a",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/ConvergencePanel.tsx",
+        "sha256": "23fb49d9b99dbb5b03c8d8a3c7093c64e28b9b661e008e82a5dfc36ea25988d4",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "8a026b4b318d5dbb503d3204893c15fabf8a09d2feaa51911f85ca7658fd23c6",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchMap.tsx",
+        "sha256": "9dd59d4f9764dc4ec5ad8145adf56318744571d1250a5b68ccda50f01e42fbf1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HouseholdPressureWorkbench.tsx",
+        "sha256": "c5d8957df40d057c4c430e19b22e6b8b1b759b8605fc0f8a156c3d64ee7e7a42",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelsPageContent.tsx",
+        "sha256": "b4791234c1e2b8f4c2d11fcd49d6419bb5f81e606da2a0f8366bc707bd209852",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "d713011508c5fda3e5ec138c917d271be41d63087b70b69197a23b3ac9f785bc",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalExplorerAlpha.tsx",
+        "sha256": "9a28942e7726bf79ab6d17a8a420dfa95f30fbc5e890206ab4f6e437b5e0e283",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchDirectory.module.css",
+        "sha256": "3c8803d7bb997aa354e8e72fd94b34afb05d651254d6c3445f21bca3782d1366",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchTimeSeriesChart.tsx",
+        "sha256": "aeafbd2d54738add6b10d8f5c8199b407783f1df9cd3d8377199eb5f14d7ef58",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ScenarioPresetWorkbench.tsx",
+        "sha256": "bcfb62a26caddf438bd20d032640f0e37e4cfb4b9d1ccca33531ea70ce830375",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/TransparentModelResearchWorkbench.tsx",
+        "sha256": "7acec44a79ad1cba5abf1e8b2530678086c7d70d37667b3a85362b2fa78f74f2",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/lib/nationalComparison.ts",
+        "sha256": "5c5f69f63e454918c7061c210720c8fb24fe5b475dc48955b5e73a27de182fbd",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "screenshots": {
+    "maxDiffPixelRatio": 0.01,
+    "darwin": [
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/data.png",
+        "previous_sha256": "a02b0e7f2b69eb0d01d82128835f6c3638b1c881458c4863560ef22435ddadb4",
+        "proposed_sha256": "b8b289b90c2d06e127ed3758374c9169a664c87d0229aedf1c9356229ae71e7c"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-dark.png",
+        "previous_sha256": "6f548b31c7d0eb5effdf6d29e26ce4a36b44ff55781bccacc09ea0e818970e23",
+        "proposed_sha256": "d25f492d1cc77a3bb3414d04c8579f8fd436e3b940387eb4da5249b9bac12635"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-light.png",
+        "previous_sha256": "2fcba6b57800ce902eb5d82116abf130db39a23e57f45d4faa8d441718531e43",
+        "proposed_sha256": "30090735f2662eaa1c98d61efbfc1782238c008d3f0edc472e7cfa45937ffabf"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-home-dark.png",
+        "previous_sha256": "21368d859f05652ce853c622eaeaa7f6326eac8f73a38e70027ed44650fc1df6",
+        "proposed_sha256": "6b4252191fbe2a1f0673f27c6fd3bd84d2af1ace0cb9f416943c51bd21792f0f"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-home-light.png",
+        "previous_sha256": "0a34762865f720da018da4aa18d2a1ada623b17e1e94848ec4ccb3bbff0bbc88",
+        "proposed_sha256": "8294eae3a3fd8a221b3871e568449e584760af29f82daf5ae6bc29eaf621489b"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-dark.png",
+        "previous_sha256": "f491c2c4f7e7f2bd62d7b79952e2cfdc48d3d96f272b7d18bdb85760562112be",
+        "proposed_sha256": "559571eb6a4bb735acd6502ae6604a4bce5630129bb43a5635fa79120b4c5bdb"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-light.png",
+        "previous_sha256": "19e1cee11f10ab35531794207220ee66b6fb57668c46bf100b66ba351ab8cfaf",
+        "proposed_sha256": "5733374cbae29c6cfa081a3ceb924c6ddaf51519645e26d09811534f96446ec6"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/home.png",
+        "previous_sha256": "ec6698698b17c8bad07b3e6a69c79fa00d7d9709900a66db55ab848755150703",
+        "proposed_sha256": "0854023946828e377d7785ef0589588f1fa0a74ab458efea97b830562ef6a6c4"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/models.png",
+        "previous_sha256": "8a5125ed2f0b953b2143477dfe2a0788f8c8088b65feb51db682d1c947b664e2",
+        "proposed_sha256": "8118d246499869e629dfa467474d37e793023b038eaac585b40a4099c5bc800e"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/data.png",
+        "previous_sha256": "a5fff27f97dcd25e7281107a0485c52c668a3c4e7bb67f2f151f1cdd8816c354",
+        "proposed_sha256": "29296b9610a115b7fb1433d4d23c3f422140778b3595c369d9d003a6e665b3b0"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-dark.png",
+        "previous_sha256": "701720eed77ff0e096e923115462b702d515ac0e2515b5fd2a0e8a923ef0940d",
+        "proposed_sha256": "f0a924b39269725efb7a93cd9c277771de6806c56a1bbd5f1b811812c31eef32"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-light.png",
+        "previous_sha256": "05f86109c2c0b7c2be14cdcf137d1f6002cbfca498c70e08c92be05138fbebd0",
+        "proposed_sha256": "6d91081ef068228ad6d1f3a2c9af55da9388aea32a1df0096d210c81e89fd686"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-home-dark.png",
+        "previous_sha256": "a23ae6470374cfd34c97f6782f9a1c10c78e684854ea04b6e639e4a0a4e81f30",
+        "proposed_sha256": "4e25153f1036dc50da3925464cfe9578e2661a08371db06caaca55f63b656adf"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-home-light.png",
+        "previous_sha256": "fa41b7b1546302d9a4203ffc937d5fc03fcf6af0a054680ec3a8f1bc84b73d90",
+        "proposed_sha256": "a245f9a6f73641fb003cd6989bde8397c792da4cbd51ace72cf30c30456e96d6"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-dark.png",
+        "previous_sha256": "f6689e2df98be8c2453cc03c4d6b4d5fc3e026f3d431c7e27dbb1ea18b18e439",
+        "proposed_sha256": "12d3655597eee8810bdc0a9586f8fb5b25eb63122d9e9acf44f960d7d8944c97"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-light.png",
+        "previous_sha256": "5325ccfbe21a814a5b4b7d565403550d7691dcd763d4dac5133241f4604e06c8",
+        "proposed_sha256": "cb5d6efb62cdf9249005d3813b96baf390721ea7ac6eefdfcc7ecb0cc1a5abfd"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/home.png",
+        "previous_sha256": "9237f3e0e98f6e87eb0450519b80c4554fed3a689c320a75f714616dda364bab",
+        "proposed_sha256": "b9d2334cb88b23663b675b3e78330e4de916c1a2924d9bafa9c413707626dd6a"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/models.png",
+        "previous_sha256": "9605b80c1cbd6ccd12460d58929ba60020250e554ef483968cf338f183135ab2",
+        "proposed_sha256": "862ec50ae0eef3ba297570f1ddbefb7928fb5c770c7db13e4e615a519e591c7e"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-dark.png",
+        "previous_sha256": "eaa52ceaa041dd475e330524ad7a9b83788398fcedb1cef01fa3c6d13e42c74a",
+        "proposed_sha256": "8d643641b6a011f9e83d5b671b4e974c40daeb8a8fdb6d87c68c292be07c6158"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-light.png",
+        "previous_sha256": "72b273ede8c1d884b8117069dde85c62bb77829753333d89864dca7da84ebd35",
+        "proposed_sha256": "6f83486a277c3f6a836dda41a5c5441061a4299105b86a940793a38a2153fec9"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-dark.png",
+        "previous_sha256": "0c2e798382336a53972a1e6409964608c1ec94055251bca69258607fe2f8e5c6",
+        "proposed_sha256": "c4fc22b528284ee822f13aa9116a75191cf0390f3511a592b1ab2c5755390709"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-light.png",
+        "previous_sha256": "b0741b5b935c5dfd2868e7001d1cbd0728b042f21c1578feb6586bc85d9bbfae",
+        "proposed_sha256": "5cea433957dec1adf2fb908ec16310295819ceafa1759fc3f13acd4b45bf86ae"
+      }
+    ],
+    "linux_scope": "Only independently recorded and reviewed Linux counterparts of the same viewports and filenames that exceed the existing 1% threshold or differ in size. No cross-platform copies."
+  },
+  "scope": "Proposal only. No estimator, data, licence, publication-gate, deployment or merge authorisation."
+}

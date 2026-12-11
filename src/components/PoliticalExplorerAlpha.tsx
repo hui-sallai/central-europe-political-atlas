@@ -243,7 +243,7 @@ export default function PoliticalExplorerAlpha({ elections, institutions, econom
 
   return <section aria-labelledby="political-explorer-title" className="space-y-6" data-politics-explorer>
     <header>
-      <h2 id="political-explorer-title" className="text-2xl font-semibold">{en ? `${countryName}: national elections` : `${countryName}：国家议会选举`}</h2>
+      <h2 id="political-explorer-title" className="sr-only">{en ? `${countryName}: national elections` : `${countryName}：国家议会选举`}</h2>
       <p>{en ? "Descriptive results, not forecasts or causal estimates. Election-specific ballot records remain distinct; only verified official series links permit party-level comparisons." : "描述性选举结果，不是预测或因果估计。当届选票记录保持独立；仅通过已核实官方序列关联进行政党层面的比较。"}</p>
     </header>
     <nav aria-label={en ? "Sections of the election explorer" : "选举浏览器的各部分"} className="flex flex-wrap gap-2 text-sm" data-politics-jump-nav>
@@ -251,7 +251,7 @@ export default function PoliticalExplorerAlpha({ elections, institutions, econom
         <a key={id} href={`#${id}`} className="rounded border border-[var(--line)] px-3 py-1 underline-offset-2 hover:underline" data-jump={id} onClick={() => { if (id === "politics-context-disclosure") setContextOpen(true); }}>{label}</a>
       ))}
     </nav>
-    <div className="card overflow-x-auto p-4" role="region" tabIndex={0} aria-label={en ? "Election history (scrollable)" : "选举历史（可横向滚动）"}>
+    <div className="data-table-viewport election-history" role="region" tabIndex={0} aria-label={en ? "Election history (scrollable)" : "选举历史（可横向滚动）"}>
       <table className="w-full min-w-[560px] text-left text-sm"><caption className="mb-3 text-left font-semibold">{en ? `Election history · ${period}` : `选举历史 · ${period}`}</caption>
         <thead><tr><th scope="col">{en ? "Date" : "日期"}</th><th scope="col">{en ? "Turnout" : "投票率"}</th><th scope="col">{en ? "Contestants" : "参选名单数"}</th><th scope="col">{en ? "Election seats" : "选举席位"}</th><th scope="col">{en ? "Rules / source" : "规则／来源"}</th></tr></thead>
         <tbody>{elections.map(item => <tr key={item.electionId} className="border-t border-[var(--line)]"><th scope="row" className="py-3"><button type="button" className="text-[var(--accent)] underline" aria-pressed={election?.electionId === item.electionId} onClick={() => select(item.electionId, measure)}>{localeDate(item.date, locale)}</button></th><td>{percent(turnoutForDisplay(item).value, 2)}{turnoutForDisplay(item).value !== null && <small className="block">{item.national?.rounds?.[0]&&roundElectorateLabel(item.national.rounds[0],locale)+" · "}{turnoutForDisplay(item).computed ? (en ? "Computed from official counts" : "按官方人数计算") : (en ? "Published" : "公布值")}</small>}</td><td>{item.results.length}{item.national?.rounds?.length&&<small className="block">{item.national.activeVote.label[locale]}</small>}</td><td>{item.totalSeats}{countrySlug==="germany" && item.year === 2021 ? <span className="block text-xs">{en ? "Corrected after repeat" : "重选后更正"}</span> : null}</td><td><button type="button" className="underline" onClick={() => { select(item.electionId, measure); document.getElementById("politics-system")?.scrollIntoView(); }}>{en ? "System notes" : "选制说明"}</button></td></tr>)}</tbody>

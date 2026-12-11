@@ -27,7 +27,13 @@
   text-decoration: none;
   text-wrap: pretty;
 }
-.directory li a:hover { color: var(--accent); }
+.directory li a { color: var(--accent); }
+.directory li a:hover, .headlines a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
 .directory a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .headlines {
   display: grid;
@@ -45,7 +51,6 @@
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.headlines a:hover { color: var(--foreground); }
 .functions, .further {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
@@ -75,7 +80,8 @@
   .headlines { grid-template-columns: 1fr; gap: .85rem; }
   .headlines a { text-wrap: pretty; }
   .directory h2 { margin-bottom: .6rem; }
-  .directory li a { padding-block: .45rem; }
+  .directory li a { padding-block: .45rem; min-height: 2.75rem; }
+  .tools li a, .topics li a { font-size: 1rem; line-height: 1.4; }
   .countries ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) {

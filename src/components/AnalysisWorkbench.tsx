@@ -120,14 +120,32 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
 
+  const en = locale === "en";
+  // A label describes what can be done here. Admission still comes from the registry.
+  const groups = [
+    { label: en ? "Estimate from observations" : "用观测数据估计", ids: ["growth-unemployment", "panel_econometrics", "reduced_form_var"] },
+    { label: en ? "Adjust assumptions" : "调整假设与规则测算", ids: ["electricity-cost", "serbia-hicp-index", "german-export-exposure", "composite_indicators"] },
+    { label: en ? "Compare observations" : "描述性比较", ids: ["network_dependency", "event_window_analysis", "macro_driver_explorer"] },
+    { label: en ? "Inspect published results" : "查阅已发布结果", ids: ["local_projections", "panel_local_projections", "monetary_policy_identification"] },
+  ];
+  const methods = [
+    ...Object.entries(atlasModels).map(([id, model]) => ({
+      id, title: id === "german-export-exposure"
+        ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale)
+        : researchMethodName(id, locale) ?? model.question[locale],
+    })),
+    ...runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill => ({
+      id: skill.skill_id, title: methodName(skill) + (skill.state === "active" ? "" : en ? " · Not available for calculation" : " · 当前不提供计算"),
+    })),
+  ];
+  const option = ({ id, title }: { id: string; title: string }) => <option key={id} value={id}>{title}</option>;
   const picker = (
-    <label className="block max-w-xl font-semibold">{locale === "en" ? "Research method" : "研究方法"}
+    <label className="block max-w-xl font-semibold">{en ? "Research method" : "研究方法"}
       <select className="field-control mt-2" value={selectedSkillId} onChange={e => selectSkill(e.target.value)}>
-        {Object.entries(atlasModels).map(([id, model]) => <option key={id} value={id}>{id === "german-export-exposure" ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale) : researchMethodName(id, locale) ?? model.question[locale]}</option>)}
-        {runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill =>
-          <option key={skill.skill_id} value={skill.skill_id}>
-            {methodName(skill)}{skill.state === "active" ? "" : locale === "en" ? " · Not available for calculation" : " · 当前不提供计算"}
-          </option>)}
+        {groups.map(({label, ids}) => <optgroup key={label} label={label}>
+          {methods.filter(method => ids.includes(method.id)).map(option)}
+        </optgroup>)}
+        {methods.filter(method => !groups.some(group => group.ids.includes(method.id))).map(option)}
       </select>
     </label>
   );
@@ -146,9 +164,21 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
       {picker}
       {category !== "network_analysis" && <AnalysisSkillCard skill={selectedSkill} />}
-      {category==='composite_indicators'?<section className="mt-4 rounded border border-[var(--line)] p-4"><h3 className="font-semibold">{locale==='en'?cards.find(c=>c.model_id===modelId)?.name:cards.find(c=>c.model_id===modelId)?.name_zh}</h3><p className="mt-2 text-sm">{selectedCard?countryModelPurpose(selectedCard,locale):""}</p><p className="mt-2 text-sm">{locale==='en'?'Inputs':'输入'}: {cards.find(c=>c.model_id===modelId)?.inputs.map(i=>i.label).join(' · ')}</p><p className="mt-2 text-sm">{selectedCard?countryModelMeaning(selectedCard,locale):""}</p></section>:null}
       {selectedSkill.state !== "active" ? null : category === "composite_indicators" ? (
-        <div className="mt-6"><label>{locale === "en" ? "Analysis model" : "分析模型"}<select className="field-control mt-2" value={modelId} onChange={e=>selectModel(e.target.value as ModelId)}>{cards.map(c=><option key={c.model_id} value={c.model_id}>{locale === "en" ? c.name : c.name_zh}</option>)}</select></label>{modelId === "household_economic_pressure" ? <HouseholdPressureWorkbench countries={countries}/> : <TransparentModelResearchWorkbench key={modelId} model={modelId} countries={countries}/>}</div>
+        <div className="mt-4">
+          <label className="block max-w-xl">{en ? "Analysis model" : "分析模型"}
+            <select className="field-control mt-2" value={modelId} onChange={e => selectModel(e.target.value as ModelId)}>
+              {cards.map(c => <option key={c.model_id} value={c.model_id}>{en ? c.name : c.name_zh}</option>)}
+            </select>
+          </label>
+          {selectedCard && <details className="mt-3 max-w-3xl text-sm leading-6">
+            <summary className="cursor-pointer font-semibold text-[var(--accent)]">{en ? "What the score measures and its inputs" : "分数含义与计算输入"}</summary>
+            <p className="mt-2">{countryModelPurpose(selectedCard, locale)}</p>
+            <p className="mt-2">{selectedCard.inputs.map(i => i.label).join(" · ")}</p>
+            <p className="mt-2">{countryModelMeaning(selectedCard, locale)}</p>
+          </details>}
+          {modelId === "household_economic_pressure" ? <HouseholdPressureWorkbench countries={countries}/> : <TransparentModelResearchWorkbench key={modelId} model={modelId} countries={countries}/>}
+        </div>
       ) : category === "panel_econometrics" ? (
         selectedSkillId === "panel_local_projections" ? <PanelLocalProjectionWorkbench /> : <PanelEconometricsWorkbench countries={countries} />
       ) : category === "network_analysis" ? (

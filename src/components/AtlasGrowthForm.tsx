@@ -74,7 +74,9 @@ export function AtlasGrowthForm({ records, countries }: Props) {
   }, [records, selection, startYear, endYear, options, run, en]);
 
   const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3, signDisplay: "exceptZero" });
-  const signed = (value: number) => number.format(value).replace("-", "−");
+  const smallNumber = new Intl.NumberFormat(locale, { maximumSignificantDigits: 3, signDisplay: "exceptZero" });
+  const signed = (value: number) => (value !== 0 && Math.abs(value) < 0.001 ? smallNumber : number)
+    .format(value).replace("-", "−");
 
   return (
     <section id="growth-question" tabIndex={-1} ref={anchor} className="mt-6 max-w-3xl scroll-mt-4">
@@ -134,20 +136,21 @@ export function AtlasGrowthForm({ records, countries }: Props) {
             <p className="mt-1 text-3xl font-semibold tabular-nums">
               {signed(estimate.coefficient)} <span className="text-base">{en ? "percentage points" : "个百分点"}</span>
             </p>
-            <p className="mt-2 text-sm tabular-nums">
+            <p className="mt-2 font-medium tabular-nums">
               {en ? "Approximate 95% confidence interval" : "近似 95% 置信区间"} [{signed(estimate.confidenceInterval95.lower)}, {signed(estimate.confidenceInterval95.upper)}]
               {en ? " percentage points" : " 个百分点"}
             </p>
+            <p className="mt-2" data-model-answer>{interpretation(estimate, en, signed(estimate.coefficient))}</p>
+            <p className="mt-1 text-sm">{en ? "With few country clusters, the interval is approximate." : "国家聚类数较少，区间为近似估计。"}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
               {en ? `${estimate.diagnostics.countries} countries · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} country-years`
                 : `${estimate.diagnostics.countries} 国 · ${estimate.diagnostics.year_coverage} · ${estimate.sample.included} 个国家年度观测`}
             </p>
-            <p className="my-3" data-model-answer>{interpretation(estimate, en, signed(estimate.coefficient))}</p>
             <GrowthInterval estimate={estimate} en={en} />
             <p className="text-sm" data-sample-countries>{en ? "Estimation sample: " : "估计样本："}{options
               .filter(country => estimate.points.some(point => point.country === country.slug))
               .map(country => en ? country.name : country.name_zh).join(en ? ", " : "、")}</p>
-            <p className="text-sm">{en ? "With few country clusters, the interval is approximate." : "国家聚类数较少，区间为近似估计。"}{" "}
+            <p className="text-sm">
               <a href={worldBankTerms} className="underline">{en ? "Source: World Bank WDI, including ILO estimates" : "来源为世界银行 WDI，含国际劳工组织估计"}</a> · <a href={growthCredit.licence_url} className="underline">{growthCredit.licence}</a></p>
             <MethodResultDownload filename="growth-unemployment.json" result={{ model: "growth-unemployment", version: atlasModels["growth-unemployment"].version, attribution: growthCredit, result: { parameters: { countries: selection, startYear, endYear }, ...estimate } }} />
           </section>
@@ -177,7 +180,7 @@ function interpretation(estimate: Estimate, en: boolean, slope: string) {
   const { lower, upper } = estimate.confidenceInterval95;
   const includesZero = lower <= 0 && upper >= 0;
   if (en) {
-    const uncertainty = includesZero ? ", and the interval leaves the direction uncertain" : "";
+    const uncertainty = includesZero ? ". The interval includes zero, leaving the direction uncertain" : "";
     return `In this sample, GDP growth that was 1 percentage point faster was associated with a ${slope} percentage-point difference in the annual change in the unemployment rate${uncertainty}.`;
   }
   const uncertainty = includesZero ? "，区间包含零，关联方向尚不确定" : "";

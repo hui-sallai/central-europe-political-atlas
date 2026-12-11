@@ -40,7 +40,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   const en = locale === "en";
   const t = (zh: string, english: string) => en ? english : zh;
   const number = (value: number | null) => localeNumber(value, en ? "en" : "zh-CN", {maximumFractionDigits: 5});
-  const { query, update: updateParameters } = useScenarioParameters();
+  const { query, ready, update: updateParameters } = useScenarioParameters();
   const countrySlug = query.get("country") ?? "poland";
   const country = countries.find(item => item.slug === countrySlug);
   const scenarioId = query.get("scenario") ?? query.get("preset") ?? query.get("model_scenario") ?? definitions[0]?.scenario_id;
@@ -50,6 +50,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   const valid = !!country && !!definition && Number.isFinite(shock) && shock >= definition.shock_min && shock <= definition.shock_max;
   const focused = query.get("question") === "industry" && scenarioId === "energy_price_shock";
   const anchor = useQuestionAnchor("industry-question");
+  const controlsAnchor = useQuestionAnchor("scenario-controls");
   const ran = focused || query.get("run") === "1" || (!query.has("run") && (query.has("shock") || query.has("model_shock")));
   function evaluateSelection() {
     if (!valid || !ran || !definition) return null;
@@ -73,6 +74,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
 
   const card = cards.find(item => item.model_id === definition?.reference_model_id);
   const params = new URLSearchParams({tab: "run", skill: "composite_indicators", model: card?.model_id ?? "", country: countrySlug});
+  params.set("scenario_view", focused ? "industry" : "preset");
   if (definition?.scenario_id === "inflation_resurgence") {
     params.set("pressure_shock", shockText);
     if (result?.baseline_date) params.set("pressure_year", result.baseline_date);
@@ -110,7 +112,8 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     germany_demand_slowdown: t(`假设德国购买额下降 ${size}%`, `With a ${size}% decline in German purchases assumed`),
   })[definition.scenario_id];
 
-  return <section id="scenario-controls" className="mt-4 grid min-w-0 grid-cols-1 gap-4" data-scenario-workbench>
+  return <section id="scenario-controls" tabIndex={-1} ref={ready ? controlsAnchor : undefined}
+    className="mt-4 grid min-w-0 grid-cols-1 gap-4 scroll-mt-4" data-scenario-workbench>
     <div id="industry-question" ref={anchor} tabIndex={-1} className="min-w-0 scroll-mt-4">
     {focused && <h2 className="mb-3 text-xl font-semibold">{t("工业电价上涨时，产业依赖评分怎样变化？", "How do higher industrial electricity prices change the industrial dependency score?")}</h2>}
     <form className={`grid min-w-0 grid-cols-1 items-end gap-3 sm:grid-cols-2 ${focused ? "max-w-xl" : "lg:grid-cols-[minmax(7rem,.8fr)_minmax(15rem,2fr)_minmax(9rem,1fr)_auto]"}`} noValidate onSubmit={event => {
@@ -136,14 +139,19 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     {result?.status === "unavailable" && definition && <ScenarioGapAction country={countrySlug} scenario={definition.scenario_id} shock={shock} locale={locale}/>}
     {result?.status === "available" && definition && card && <>
       <article aria-live="polite" data-scenario-result className="border-l-2 border-[var(--accent)] py-1 pl-4">
-        {country && result.score_change != null && <p className="max-w-3xl text-lg leading-relaxed" data-answer-sentence>
-          {t(`${assumption}，${country.name_zh}的${card.name_zh}`, `${assumption}, ${country.name}’s ${card.name} `)}
-          {result.score_change === 0
-            ? t(`与${result.baseline_date} 年基线相同`, `matches the ${result.baseline_date} baseline`)
-            : t(`比 ${result.baseline_date} 年基线${result.score_change > 0 ? "高" : "低"} ${number(Math.abs(result.score_change))} 个指数点`,
-                `would be ${number(Math.abs(result.score_change))} index points ${result.score_change > 0 ? "above" : "below"} its ${result.baseline_date} baseline`)}
-          {t("（", " (")}<strong className="metric-number whitespace-nowrap">{number(result.baseline_score)} → {number(result.scenario_score)} / 100</strong>{t("）。", ").")}
-        </p>}
+        {country && result.score_change != null && <div className="max-w-3xl" data-answer-sentence>
+          <p className="text-sm text-[var(--muted)]">{t("基线得分 → 情景得分", "Baseline score → scenario score")}</p>
+          <p className="metric-number my-1 text-2xl sm:text-3xl">
+            {number(result.baseline_score)} → <strong className="text-[var(--accent)]">{number(result.scenario_score)}</strong> <span className="text-base">/ 100</span>
+          </p>
+          <p className="leading-relaxed">
+            {t(`${assumption}，${country.name_zh}的${card.name_zh}`, `${assumption}, ${country.name}’s ${card.name} `)}
+            <strong>{result.score_change === 0
+              ? t(`与${result.baseline_date} 年基线相同`, `matches the ${result.baseline_date} baseline`)
+              : t(`比 ${result.baseline_date} 年基线${result.score_change > 0 ? "高" : "低"} ${number(Math.abs(result.score_change))} 个指数点`,
+                  `would be ${number(Math.abs(result.score_change))} index points ${result.score_change > 0 ? "above" : "below"} its ${result.baseline_date} baseline`)}</strong>{en ? "." : "。"}
+          </p>
+        </div>}
         {adjusted && result.saturation_status === "normalization_boundary_reached" && normalization && <p className="mt-2 text-sm" data-normalization-bound>
           {t("该输入的标准化范围", "Normalization range for the adjusted input")} {normalization.lower}–{normalization.upper} {en ? englishUnit(adjusted.unit) : adjusted.unit}.
           {" "}{t("调整后标准化分数已达边界", "The adjusted normalized score reaches the boundary at")} {number(adjusted.normalized_adjusted)} / 100.
@@ -154,7 +162,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
       </article>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <ScenarioResultCsv rows={scoreRows} name={`atlas-${countrySlug}-${scenarioId}-${result.baseline_date}`}/>
-        <Link className="text-sm font-semibold text-[var(--accent)] underline" href={`${en ? "/en" : ""}/models/?${params}`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
+        <Link className="text-sm font-semibold text-[var(--accent)] underline" href={`${en ? "/en" : ""}/models/?${params}#scenario-model-result`}>{t("在分析工作台打开此模型", "Open this model in the analysis workbench")}</Link>
       </div>
       <ResearchTimeSeriesChart className="max-w-4xl max-sm:[&_svg[data-chart]]:min-w-0 max-sm:[&_svg[data-chart]_text]:text-[22px]" title={t("不同假设下的得分", "Scores across assumptions")} xKind="number" xLabel={shockLabels[definition.scenario_id][en ? 1 : 0]} yLabel={t("模型得分（0–100）", "Model score (0–100)")} series={[
         {id:"scenario",label:t("情景得分","Scenario score"),color:"#1f4d8a",points:sensitivity},

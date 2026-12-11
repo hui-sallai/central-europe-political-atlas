@@ -559,7 +559,7 @@ export function DataExplorerV11(props: Omit<Parameters<typeof LegacyDataExplorer
    ? { ...item, name: liabilityLabel.en, name_zh: liabilityLabel["zh-CN"] }
    : item), [props.indicators]);
  const exportProvenance=()=>{if(!manifest)return;const u=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="atlas-source-provenance.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
- return <><nav className="mt-6 flex flex-wrap gap-2" aria-label={en ? "Data groups" : "数据组"}>
+ return <><nav className="data-groups mt-4 flex flex-wrap" aria-label={en ? "Data groups" : "数据组"}>
    <a className="research-tab" aria-current={fdiOpen || fatsOpen || tradeOpen || figaroOpen || resourceGroup ? undefined : "page"} href={en ? "/en/data/" : "/data/"}>{en ? "Economic observations" : "经济观测"}</a>
    <a className="research-tab" aria-current={fdiOpen ? "page" : undefined} href="?tab=fdi">{en ? "Foreign direct investment (FDI)" : "外国直接投资（FDI）"}</a>
    <a className="research-tab" aria-current={fatsOpen ? "page" : undefined} href="?tab=fats">{en ? "Foreign-controlled enterprises (FATS)" : "外资控制企业（FATS）"}</a>
