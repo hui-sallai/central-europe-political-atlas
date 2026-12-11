@@ -8073,6 +8073,106 @@
       "created_at": "2026-12-10",
       "approved_by": "Owner, 2026-12-10: “批准统一提案，推送并验证” (PR #44, proposal SHA-256 6b503129cc1f6a487371043bde595c53bbbd78cfffd35841b94d5bf4fc800666).",
       "purpose": "Bilingual research navigation, question selection, presentation and attributed downloads. Independent research specifications and input routes require docs/research-unified-workspace/approval.json. No release authorization."
+    },
+    {
+      "amendment_id": "research-usability-comparison-2026-12-12",
+      "baseline": "f69103e89ad9c5dd5dcd5f12c811347629e6add6",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "sha256": "0a5f5ce8f3232ee27df8f1bfb064e25ad36f58de4b111bd772fc3c3cc4aa994f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisSkillCard.tsx",
+          "sha256": "6338c8b66051370b82e95044f7f689a9c0cd25310fb0c8b40c9a5eb8908fc14d",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "fbd9e9c5a332f8125d83253155c22383ec0cc2b54f152b033ac532f6450c934d",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AtlasElectricityForm.tsx",
+          "sha256": "2a0deef07bc02c5e6c105ea43d5e9111a9d0a42e13f2ac462f21c7e85bb36464",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/AtlasGrowthForm.tsx",
+          "sha256": "7dde690e01be01ace067e907238c58f8c7b9fa4ec34bdf1c78e2ae7c834dea2a",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ConvergencePanel.tsx",
+          "sha256": "23fb49d9b99dbb5b03c8d8a3c7093c64e28b9b661e008e82a5dfc36ea25988d4",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "8a026b4b318d5dbb503d3204893c15fabf8a09d2feaa51911f85ca7658fd23c6",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HomeResearchMap.tsx",
+          "sha256": "9dd59d4f9764dc4ec5ad8145adf56318744571d1250a5b68ccda50f01e42fbf1",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HouseholdPressureWorkbench.tsx",
+          "sha256": "c5d8957df40d057c4c430e19b22e6b8b1b759b8605fc0f8a156c3d64ee7e7a42",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "b4791234c1e2b8f4c2d11fcd49d6419bb5f81e606da2a0f8366bc707bd209852",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "d713011508c5fda3e5ec138c917d271be41d63087b70b69197a23b3ac9f785bc",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalExplorerAlpha.tsx",
+          "sha256": "9a28942e7726bf79ab6d17a8a420dfa95f30fbc5e890206ab4f6e437b5e0e283",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchDirectory.module.css",
+          "sha256": "3c8803d7bb997aa354e8e72fd94b34afb05d651254d6c3445f21bca3782d1366",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchTimeSeriesChart.tsx",
+          "sha256": "aeafbd2d54738add6b10d8f5c8199b407783f1df9cd3d8377199eb5f14d7ef58",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ScenarioPresetWorkbench.tsx",
+          "sha256": "bcfb62a26caddf438bd20d032640f0e37e4cfb4b9d1ccca33531ea70ce830375",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/TransparentModelResearchWorkbench.tsx",
+          "sha256": "7acec44a79ad1cba5abf1e8b2530678086c7d70d37667b3a85362b2fa78f74f2",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/lib/nationalComparison.ts",
+          "sha256": "5c5f69f63e454918c7061c210720c8fb24fe5b475dc48955b5e73a27de182fbd",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-12",
+      "approved_by": "Owner, 2026-12-12: “批准上述精确提案，仅提交推送 PR” (PR #45, proposal SHA-256 ade46d2220fa379616c0c70a4feff7ce8baaf2966cc2c4047e86167bf84034b6).",
+      "purpose": "Keep comparison eligibility consistent on screen and in CSV and snapshots. Improve chart interaction, displayed precision, country navigation and scenario round trips in both languages."
     }
   ]
 }
