@@ -58,7 +58,7 @@ export function AnalysisWorkbench(props: WorkbenchProps) {
   // These workbenches read their own URL inputs. Rebuilding the form for each
   // keystroke discards the focused control while the user is still editing.
   const method = routeKey.get("skill") ?? "composite_indicators";
-  if (["composite_indicators", "local_projections", "panel_local_projections", "monetary_policy_identification"].includes(method) || isAtlasModelId(method)) {
+  if (["composite_indicators", "local_projections", "panel_econometrics", "panel_local_projections", "monetary_policy_identification"].includes(method) || isAtlasModelId(method)) {
     const model = routeKey.get("model") ?? "household_economic_pressure";
     const tab = routeKey.get("tab") ?? "run";
     const key = method === "composite_indicators" ? [method, model, tab] : [method, tab];
@@ -149,10 +149,23 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
       </select>
     </label>
   );
+  const modelPicker = category === "composite_indicators" && selectedSkill?.state === "active" ? (
+          <label className="block max-w-xl">{en ? "Analysis model" : "分析模型"}
+            <select className="field-control mt-2" value={modelId} onChange={e => selectModel(e.target.value as ModelId)}>
+              {cards.map(c => <option key={c.model_id} value={c.model_id}>{en ? c.name : c.name_zh}</option>)}
+            </select>
+          </label>
+  ) : null;
+  const controls = searchParams.get("question") ? (
+    <details className="my-2 max-w-xl" data-method-switch>
+      <summary className="cursor-pointer py-2 text-sm font-semibold text-[var(--accent)]">{en ? "Switch research method" : "切换研究方法"}</summary>
+      <div className="grid gap-3">{picker}{modelPicker}</div>
+    </details>
+  ) : picker;
   if (isAtlasModelId(selectedSkillId)) {
     const country = searchParams.get("country");
     return <section className="mt-8">
-      {!searchParams.has("question") && picker}
+      {controls}
       <AtlasModelWorkbench key={selectedSkillId} id={selectedSkillId} countries={countries}
         initialCountry={countries.find(row => row.slug === country)?.slug} />
     </section>;
@@ -162,15 +175,11 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   return <LocalizedContent>{(
     <section className="mt-4">
       {route.notices.map((notice) => <p key={notice} role="status" className="my-4 text-sm">{notice}</p>)}
-      {picker}
+      {controls}
       {category !== "network_analysis" && <AnalysisSkillCard skill={selectedSkill} />}
       {selectedSkill.state !== "active" ? null : category === "composite_indicators" ? (
         <div className="mt-4">
-          <label className="block max-w-xl">{en ? "Analysis model" : "分析模型"}
-            <select className="field-control mt-2" value={modelId} onChange={e => selectModel(e.target.value as ModelId)}>
-              {cards.map(c => <option key={c.model_id} value={c.model_id}>{en ? c.name : c.name_zh}</option>)}
-            </select>
-          </label>
+          {!searchParams.get("question") && modelPicker}
           {selectedCard && <details className="mt-3 max-w-3xl text-sm leading-6">
             <summary className="cursor-pointer font-semibold text-[var(--accent)]">{en ? "What the score measures and its inputs" : "分数含义与计算输入"}</summary>
             <p className="mt-2">{countryModelPurpose(selectedCard, locale)}</p>

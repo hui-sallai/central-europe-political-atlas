@@ -9,6 +9,7 @@ import { eventActors, eventAnalysisLevels, getEventAnalysis } from "@/lib/eventA
 import { caseStudyEventIds } from "@/lib/eventCaseStudies";
 import type { Event, EventType } from "@/types/researchData";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
+import type { Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { NotebookCollect } from "./NotebookCollect";
 import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
@@ -47,6 +48,12 @@ const confidenceLabels: Record<Event["confidence"], string> = {
   pending: "待编码",
 };
 
+function newsTopicLabel(topic: string, locale: Locale) {
+  return locale === "en" && topic === "对华经贸"
+    ? "Economic ties with China"
+    : eventTopicLabel(topic, reviewedText, locale);
+}
+
 function EventCard({ item, thematic }: { item: Event; thematic?: EventThemeNavigation[string] }) {
   const locale = useLocale();
   const { title, summary } = eventPresentation(item, locale);
@@ -81,7 +88,7 @@ function EventCard({ item, thematic }: { item: Event; thematic?: EventThemeNavig
           {summary.text.split("\n\n").map((paragraph, index) => <p key={index} className="mt-3 text-sm leading-7 text-[var(--muted)]">{paragraph}</p>)}</div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {item.data_status === "verified" && item.source_url ? <NotebookCollect create={() => ({ type: "event", title: title.text, labels: {"zh-CN":item.title,en:newsTranslations[item.id]?.title??item.title}, url: `${PLATFORM_BASE_URL.replace(/\/$/, "")}${locale === "en" ? "/en" : ""}/news/?country=${item.country_slug}&type=${item.event_type}&from=${item.date}&to=${item.date}#${item.id}`, canonical_ids: [item.id], countries: [item.country_slug], periods: [item.date], sources: [{ institution: item.source_name, dataset: item.source_name, url: item.source_url!, layer: "verified_event" }], layer: "verified_event", comparability: "event_context_not_a_comparable_numeric_observation", warnings: [item.model_note, "Verified event context, not an inferred causal effect."].filter(Boolean), metadata: { event_type: item.event_type, topic: item.topic, original_language: "zh-CN", status: item.data_status, entersModel: item.enters_model } })} /> : null}
-            {topics.filter(Boolean).map((topic) => { const label = eventTopicLabel(topic,reviewedText,locale), original = /[\u3400-\u9fff]/.test(label); return <span key={topic} lang={original ? "zh-CN" : "en"} data-original-language={original ? "zh-CN" : undefined} className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">{label}</span>; })}
+            {topics.filter(Boolean).map((topic) => { const label = newsTopicLabel(topic, locale), original = /[\u3400-\u9fff]/.test(label); return <span key={topic} lang={original ? "zh-CN" : "en"} data-original-language={original ? "zh-CN" : undefined} className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">{label}</span>; })}
             {entries.map((entry, index) => (
               <Link key={entry.level} href={`${analysisHref}&section=${entry.level}`} data-event-entry={entry.level} className={index === 0 ? "rounded-full cta-dark px-3 py-1 text-xs font-semibold" : "rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"}>
                 {entry.label}
@@ -214,20 +221,36 @@ export function NewsExplorer({ thematic }: { thematic: EventThemeNavigation }) {
   }
 
   return (
-    <LocalizedContent><section className="mt-7 grid gap-8 lg:grid-cols-[230px_1fr]"><div className="lg:col-span-2"><p className="mb-4 text-sm text-[var(--muted)]" data-home-news-check>{locale==='en'?'Dated archive, not a live feed. Latest batch source check: ':'有日期的事件档案，并非实时新闻流。最近批次来源核查：'}<time dateTime={newsLibraryMetadata.latestBatchSourceCheckedAt}>{newsLibraryMetadata.latestBatchSourceCheckedAt}</time></p><p className="mb-4 text-xs text-[var(--muted)]" data-latest-signals-meta>{locale==='en'?'Latest event: ':'最近事件：'}{newsLibraryMetadata.latestEventDate} · {locale==='en'?'News batch through: ':'新闻批次截至：'}{newsLibraryMetadata.latestNewsBatch}<span className="block">{locale==='en'?'Historical store record updated: ':'历史库记录更新：'}{newsLibraryMetadata.historicalStoreUpdatedAt}</span></p></div>
+    <LocalizedContent><section className="mt-7 grid gap-8 lg:grid-cols-[230px_1fr]">
+      <div className="text-sm text-[var(--muted)] lg:col-span-2">
+        <p data-home-news-check>
+          {locale === "en" ? "Dated archive, not a live feed. Latest batch source check: " : "事件档案不实时更新。最近批次来源核查："}
+          <time dateTime={newsLibraryMetadata.latestBatchSourceCheckedAt}>{newsLibraryMetadata.latestBatchSourceCheckedAt}</time>
+        </p>
+        <details data-latest-signals-meta className="mt-2">
+          <summary className="w-fit cursor-pointer font-semibold text-[var(--accent)]">
+            {locale === "en" ? "Event and archive dates" : "事件与归档日期"}
+          </summary>
+          <p className="mt-2">
+            {locale === "en" ? "Latest event: " : "最近事件："}<time dateTime={newsLibraryMetadata.latestEventDate}>{newsLibraryMetadata.latestEventDate}</time>
+          </p>
+          <p>{locale === "en" ? "News batch through: " : "新闻批次截至："}<time dateTime={newsLibraryMetadata.latestNewsBatch}>{newsLibraryMetadata.latestNewsBatch}</time></p>
+          <p>{locale === "en" ? "Historical store record updated: " : "历史库记录更新："}<time dateTime={newsLibraryMetadata.historicalStoreUpdatedAt}>{newsLibraryMetadata.historicalStoreUpdatedAt}</time></p>
+        </details>
+      </div>
       <aside className="h-fit border-t border-[var(--line)] pt-5 lg:sticky lg:top-20">
-        <p className="editorial-kicker">Filters</p>
+        <p className="editorial-kicker">{locale === "en" ? "Filters" : "筛选条件"}</p>
         <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">关键词
           <input className="field-control mt-2" type="search" value={query} onChange={(event) => reset(() => setQuery(event.target.value))} placeholder="标题、摘要、主体或来源" />
         </label>
-        <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">Country
+        <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">{locale === "en" ? "Country" : "国家"}
           <select className="field-control mt-2" value={countryFilter} onChange={(event) => reset(() => setCountryFilter(event.target.value))}><option value="all">全部国家</option>{researchCountries.map((country) => <option key={country.slug} value={country.slug}>{country.name_zh}</option>)}</select>
         </label>
-        <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">Event type
+        <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">{locale === "en" ? "Event type" : "事件类型"}
           <select className="field-control mt-2" value={eventTypeFilter} onChange={(event) => reset(() => setEventTypeFilter(event.target.value as EventTypeFilter))}><option value="all">全部类型</option>{eventTypes.map((type) => <option key={type} value={type}>{eventTypeLabels[type]}</option>)}</select>
         </label>
         <label className="mt-4 block text-xs font-semibold text-[var(--muted)]">主题
-          <select className="field-control mt-2" value={topicFilter} onChange={(event) => reset(() => setTopicFilter(event.target.value))}><option value="all">全部主题</option>{topics.map((topic) => { const label = eventTopicLabel(topic,reviewedText,locale), original = /[\u3400-\u9fff]/.test(label); return <option key={topic} value={topic} lang={original ? "zh-CN" : "en"} data-original-language={original ? "zh-CN" : undefined}>{label}</option>; })}</select>
+          <select className="field-control mt-2" value={topicFilter} onChange={(event) => reset(() => setTopicFilter(event.target.value))}><option value="all">全部主题</option>{topics.map((topic) => { const label = newsTopicLabel(topic, locale), original = /[\u3400-\u9fff]/.test(label); return <option key={topic} value={topic} lang={original ? "zh-CN" : "en"} data-original-language={original ? "zh-CN" : undefined}>{label}</option>; })}</select>
         </label>
         <label className="mt-3 block text-sm"><input type="checkbox" checked={linkedOnly} onChange={e=>reset(()=>setLinkedOnly(e.target.checked))}/> {locale==="en"?"Reviewed indicator connections":"已审阅的指标关联"}</label>
         <div className="mt-4 grid grid-cols-2 gap-2">
@@ -248,7 +271,7 @@ export function NewsExplorer({ thematic }: { thematic: EventThemeNavigation }) {
       </aside>
 
       <div>
-        <div className="flex items-end justify-between gap-4 border-b border-[var(--line)] pb-4"><div><p className="editorial-kicker">Event Records</p><h2 className="mt-2 text-2xl font-semibold">正式事件</h2></div><p className="text-xs text-[var(--muted)]">按日期倒序</p></div>
+        <div className="flex items-end justify-between gap-4 border-b border-[var(--line)] pb-4"><div><h2 className="text-2xl font-semibold">正式事件</h2></div><p className="text-xs text-[var(--muted)]">按日期倒序</p></div>
         <div>{verifiedItems.slice(0, visibleCount).map((item) => <EventCard key={item.id} item={item} thematic={thematic[item.event_id]} />)}</div>
         {visibleCount < verifiedItems.length ? <button type="button" className="mt-5 w-full border-y border-[var(--line)] py-3 text-sm font-semibold text-[var(--accent)]" onClick={() => setVisibleCount((count) => count + 30)}>加载更多事件</button> : null}
         {urlReady && !verifiedItems.length ? <p className="py-10 text-center text-sm text-[var(--muted)]" role="status" data-event-archive-empty>当前发布档案中没有匹配的已核验事件。</p> : null}

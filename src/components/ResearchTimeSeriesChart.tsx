@@ -138,11 +138,33 @@ function InteractiveResearchTimeSeriesChart(props: Props) {
   const ordinal = (x: number | string) => props.xKind === "month" ? monthIndex(String(x)) : props.xKind === "quarter" ? Number(String(x).slice(0,4))*4+Number(String(x).slice(-1))-1 : Number(x);
   const within = (x: number | string) => (!from || ordinal(x) >= ordinal(from)) && (!to || ordinal(x) <= ordinal(to));
   const series = props.series.map(s => ({ ...s, markers: true, points: s.points.filter(p => within(p.x)), band: s.band?.filter(p => within(p.x)) }));
-  const selection = series.some(s => s.points.some(p => `${s.id}:${p.x}` === activePoint && p.y !== null)) ? activePoint : null;
+  // Visibility belongs to the figure only. Keep the full set for scales, export and sample selection.
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [split, setSplit] = useState(false);
+  const visible = series.filter(s => !hidden.includes(s.id));
+  const separate = split && visible.length > 1;
+  const columns = separate ? Math.min(visible.length, width >= 980 ? 3 : width >= 620 ? 2 : 1) : 1;
+  const panelWidth = Math.floor((width - (columns - 1) * 16) / columns);
+  const selection = visible.some(s => s.points.some(p => `${s.id}:${p.x}` === activePoint && p.y !== null)) ? activePoint : null;
   return <LocalizedContent>{<div ref={container} data-interactive-series className="min-w-0 max-w-full">
     {props.periodControls!==false && periods.length > 12 ? <fieldset className="mb-3 flex flex-wrap gap-3 text-xs"><legend className="font-semibold">{en ? "Chart period" : "图表时期"}</legend>{[[from,setFrom,en ? "From" : "起始"],[to,setTo,en ? "To" : "结束"]].map(([value,set,label]) => <label key={label as string}>{label as string}<select className="field-control ml-2" value={value as string} onChange={e => (set as (v:string)=>void)(e.target.value)}><option value="">{en ? "All" : "全部"}</option>{periods.map(p => <option key={p} value={p}>{p}</option>)}</select></label>)}</fieldset> : null}
     {!props.pointSelection && !props.compareCountries && <label className="mb-3 block text-xs font-semibold">{en ? "Inspect a value" : "查看数值点"}<select className="field-control mt-2 min-w-0 max-w-full" value={selection ?? ""} onChange={e => setActivePoint(e.target.value)}><option value="">{en ? "Choose a period and series" : "选择时期与序列"}</option>{series.map(s => <optgroup key={s.id} label={s.label}>{s.points.filter(p=>p.y !== null).map(p=><option key={p.x} value={`${s.id}:${p.x}`}>{s.label} · {p.x}</option>)}</optgroup>)}</select></label>}
-    <RenderedResearchTimeSeriesChart {...props} series={series} width={props.compareCountries ? width : WIDTH} containerRole="group" activePoint={selection} setActivePoint={setActivePoint} />
+    {props.compareCountries && series.length > 1 && <div className="mb-3 flex flex-wrap items-start gap-x-5 text-sm" data-chart-options>
+      <button type="button" className="min-h-10 font-semibold text-[var(--accent)]" aria-pressed={split}
+        onClick={() => setSplit(!split)}>{split ? (en ? "Overlay countries" : "合并曲线") : (en ? "Separate charts · same scale" : "分国小图 · 统一刻度")}</button>
+      <details className="min-w-0 flex-1 basis-44">
+        <summary className="cursor-pointer py-2">{en ? "Visible countries" : "显示国家"} · {visible.length}/{series.length}</summary>
+        <p className="text-[var(--muted)]">{en ? "Keep at least one visible. The sample and downloads stay unchanged." : "至少显示一国。隐藏曲线不改变计算样本和下载。"}</p>
+        <div className="flex flex-wrap gap-x-4">{series.map(s => <label key={s.id} className="inline-flex min-h-10 items-center gap-2">
+          <input type="checkbox" aria-label={(en ? "Show on chart · " : "图上显示 · ") + s.label} checked={!hidden.includes(s.id)} disabled={visible.length === 1 && visible[0].id === s.id}
+            onChange={event => setHidden(event.target.checked ? hidden.filter(id => id !== s.id) : [...hidden, s.id])} />
+          {s.label}
+        </label>)}</div>
+        {!!hidden.length && <button className="min-h-10 underline" type="button" onClick={() => setHidden([])}>{en ? "Show all" : "全部显示"}</button>}
+      </details>
+    </div>}
+    <RenderedResearchTimeSeriesChart {...props} series={visible} domainSeries={series} separate={separate} columns={columns}
+      width={props.compareCountries ? panelWidth : WIDTH} containerRole="group" activePoint={selection} setActivePoint={setActivePoint} />
     <p className="sr-only">{en ? "Tab and arrow keys move between points; gaps and breaks are not joined." : "可用 Tab 与方向键逐点查看；缺失与断点不连线。"}</p>
     {props.detailTable!==false?<details className="mt-3 min-w-0 max-w-full text-xs" data-chart-table><summary className="cursor-pointer font-semibold">{en ? "Exact values and sources" : "精确数值与来源"}</summary><div className="data-table-viewport mt-2" tabIndex={0} role="region" aria-label={en ? "Chart values (scrollable)" : "图表数值（可滚动）"}><table data-chart-observations className="research-data-table w-full min-w-[480px] text-left"><caption className="text-left">{props.title}</caption><thead><tr>{(en ? ["Series","Period","Value","Unit","Status / definition","Source"] : ["序列","时期","数值","单位","状态／定义","来源"]).map(h => <th scope="col" className="p-2" key={h}>{h}</th>)}</tr></thead><tbody>{series.flatMap(s => s.points.map((p,i) => <tr key={`${s.id}:${i}`}><th scope="row" className="p-2 font-normal">{s.label}</th><td className="p-2">{p.x}</td><td className="p-2 metric-number">{p.y === null ? "—" : p.y.toLocaleString(locale,{maximumFractionDigits:20})}</td><td className="p-2">{en ? englishUnit(p.unit ?? props.yLabel) : p.unit ?? props.yLabel}</td><td className="p-2">{en ? englishText(p.status ?? p.detail ?? (p.y === null ? "Missing value" : "Status not recorded")) : p.status ?? p.detail ?? (p.y === null ? "缺失值" : "未记录状态")}</td><td className="p-2">{p.sourceUrl ? <a className="underline text-[var(--accent)]" href={p.sourceUrl}><span lang={en && /[㐀-鿿]/u.test(p.source ?? "") ? "zh-CN" : undefined} data-original-language={en && /[㐀-鿿]/u.test(p.source ?? "") ? "zh-CN" : undefined}>{p.source ?? p.sourceUrl}</span></a> : <span lang={en && /[㐀-鿿]/u.test(p.source ?? "") ? "zh-CN" : undefined} data-original-language={en && /[㐀-鿿]/u.test(p.source ?? "") ? "zh-CN" : undefined}>{p.source ?? "—"}</span>}</td></tr>))}</tbody></table></div></details>:null}
   </div>}</LocalizedContent>;
@@ -168,6 +190,8 @@ function comparisonTicks(first: number, last: number, plotWidth: number, kind: P
 }
 
 interface ComparisonPlotProps {
+  separate: boolean;
+  columns: number;
   series: ChartSeries[];
   axes: ReactNode;
   lines: ReactNode[];
@@ -191,13 +215,30 @@ interface ComparisonPlotProps {
 
 // Reuse the static SVG layers while the user moves across the plot. A single
 // calendar coordinate drives every readout, including explicit gaps.
-function ComparisonPlot({ series, axes, lines, markers, width, height, margin, titleId,
+function ComparisonPlot({ series, separate, columns, axes, lines, markers, width, height, margin, titleId,
   yLabel, xKind, xMin, xMax, sx, sy, toX, selected, reference, fmtValue, showZero }: ComparisonPlotProps) {
   const en = useLocale() === "en";
-  const [pinned, pin] = useState<string | null>(null);
+  const [pinned, pin] = useState<string[]>([]);
   const [preview, highlight] = useState<string | null>(null);
   const [cursor, inspect] = useState<number | null>(null);
-  const active = preview ?? pinned;
+  const focused = pinned.filter(id => series.some(s => s.id === id));
+  const active = (id: string) => focused.includes(id) || preview === id;
+  const dimmed = (id: string) => !separate && (focused.length > 0 || !!preview) && !active(id);
+  // Only label observed endpoints. Stack close labels and use a dotted guide, never a data segment.
+  const ends = series.flatMap(s => {
+    if (separate || !focused.includes(s.id)) return [];
+    const last = [...s.points].reverse().find(p => p.y !== null && Number.isFinite(p.y));
+    return last?.y == null ? [] : [{ s, x: sx(toX(last.x)), y: sy(last.y) }];
+  }).sort((a,b) => a.y - b.y);
+  const labels = ends.map(({s,x,y}, i) => {
+    const minY = Math.max(margin.top + i * 19, ...ends.slice(0, i).map((prior, j) => prior.y + (i - j) * 19));
+    const top = Math.min(Math.max(y, minY), height - margin.bottom - (ends.length - 1 - i) * 19);
+    const left = width - margin.right + 7;
+    return <g key={s.id} aria-hidden="true" pointerEvents="none" data-end-label={s.id}>
+      <line x1={x} y1={y} x2={left - 2} y2={top} stroke={s.color} strokeDasharray="1 3" />
+      <text x={left} y={top + 4} fontSize={12} fontWeight={600} fill="var(--foreground)">{s.label}</text>
+    </g>;
+  });
   const [selectedId, selectedDate] = selected?.split(":") ?? [];
   const initial = reference ? toX(reference) : NaN;
   const date = cursor ?? (selectedDate ? toX(selectedDate) : initial >= xMin && initial <= xMax ? initial : xMax);
@@ -219,25 +260,31 @@ function ComparisonPlot({ series, axes, lines, markers, width, height, margin, t
         {en ? "Zero line" : "零值参考线"}
       </span>}
     </div>
-    <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full cursor-crosshair touch-pan-y"
-      role="group" aria-labelledby={`${titleId}-title`} data-chart="research-time-series"
-      onPointerMove={readPointer} onPointerDown={readPointer} onFocusCapture={() => inspect(null)}
-      onClickCapture={e => { if (e.target instanceof SVGCircleElement) inspect(null); }}>
-      {axes}
-      {series.map((s, index) => (
-        <g key={s.id} data-chart-series={s.id} opacity={!active || active === s.id ? 1 : 0.18}
-          strokeWidth={active === s.id ? 3.5 : s.width ?? 2}>
-          {lines[index]}
-          {markers[index]}
-        </g>
-      ))}
-      <g data-chart-cursor={period} pointerEvents="none" aria-hidden="true">
-        <line x1={sx(date)} x2={sx(date)} y1={margin.top} y2={height - margin.bottom} stroke="var(--muted)" strokeDasharray="3 3" />
-        {rows.map(({ series: s, point }) => point && point.y !== null && Number.isFinite(point.y) &&
-          <circle key={s.id} cx={sx(date)} cy={sy(point.y)} r={active === s.id ? 5 : 4} fill={s.color}
-            stroke="var(--paper)" strokeWidth="1.5" opacity={!active || active === s.id ? 1 : 0.25} />)}
-      </g>
-    </svg>
+    <div className="grid gap-4" style={{gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`}}>
+      {(separate ? series : [null]).map(country => <div key={country?.id ?? "overlay"} className="min-w-0">
+        {country && <p id={`${titleId}-${country.id}`} className="text-sm font-semibold">{country.label} · {period}</p>}
+        <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full cursor-crosshair touch-pan-y"
+          role="group" aria-labelledby={country ? `${titleId}-${country.id}` : `${titleId}-title`} data-chart="research-time-series"
+          onPointerMove={readPointer} onPointerDown={readPointer} onFocusCapture={() => inspect(null)}
+          onClickCapture={e => { if (e.target instanceof SVGCircleElement) inspect(null); }}>
+          {axes}
+          {series.map((s, index) => (!country || s === country) && (
+            <g key={s.id} data-chart-series={s.id} opacity={dimmed(s.id) ? 0.18 : 1}
+              strokeWidth={active(s.id) ? 3.5 : s.width ?? 2}>
+              {lines[index]}
+              {markers[index]}
+            </g>
+          ))}
+          <g data-chart-cursor={period} pointerEvents="none" aria-hidden="true">
+            <line x1={sx(date)} x2={sx(date)} y1={margin.top} y2={height - margin.bottom} stroke="var(--muted)" strokeDasharray="3 3" />
+            {rows.map(({ series: s, point }) => (!country || country === s) && point && point.y !== null && Number.isFinite(point.y) &&
+              <circle key={s.id} cx={sx(date)} cy={sy(point.y)} r={active(s.id) ? 5 : 4} fill={s.color}
+                stroke="var(--paper)" strokeWidth="1.5" opacity={dimmed(s.id) ? 0.25 : 1} />)}
+          </g>
+          {labels}
+        </svg>
+      </div>)}
+    </div>
     <figcaption className="mt-1 min-w-0 text-xs">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <label className="inline-flex items-center gap-2 font-semibold">{en ? "Inspect date" : "查看时期"}
@@ -248,7 +295,7 @@ function ComparisonPlot({ series, axes, lines, markers, width, height, margin, t
         </label>
         <span className="text-[var(--muted)]">
           {en ? "Hover or tap the chart for values." : "悬停或轻触图表查看数值。"}
-          {series.length > 1 && (en ? " Select a country to highlight it. Select again to reset." : "选择国家可突出显示，再次选择可取消。")}
+          {series.length > 1 && !separate && (en ? " Highlight up to three countries. Select again to clear." : "最多突出显示三国，再次选择可取消。")}
         </span>
       </div>
       <div aria-live="polite" aria-atomic="true">
@@ -269,13 +316,13 @@ function ComparisonPlot({ series, axes, lines, markers, width, height, margin, t
                 {missing ? <>{'—'}<span className="sr-only">{en ? "Missing" : "缺失"}</span></> : fmtValue(value)}
               </span>
             </>;
-            if (series.length === 1) return <div key={s.id} className="flex items-center gap-3">{content}</div>;
-            return <button key={s.id} type="button" aria-label={s.label} aria-describedby={`${titleId}-value-${s.id}`} aria-pressed={pinned === s.id}
-              className={`flex min-h-11 min-w-0 cursor-pointer flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded border px-2 py-1 text-left ${active === s.id ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--line)]"}`}
-              onPointerEnter={e => { if (e.pointerType === "mouse") highlight(s.id); }}
+            if (series.length === 1 || separate) return <div key={s.id} className="flex items-center gap-3">{content}</div>;
+            return <button key={s.id} type="button" aria-label={s.label} aria-describedby={`${titleId}-value-${s.id}`} aria-pressed={focused.includes(s.id)} disabled={focused.length >= 3 && !focused.includes(s.id)}
+              className={`flex min-h-11 min-w-0 cursor-pointer flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded border px-2 py-1 text-left ${active(s.id) ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--line)]"}`}
+              onPointerEnter={e => { if (e.pointerType === "mouse" && !e.currentTarget.disabled) highlight(s.id); }}
               onPointerLeave={() => highlight(null)} onFocus={() => highlight(s.id)} onBlur={() => highlight(null)}
-              onClick={() => { highlight(null); pin(pinned === s.id ? null : s.id); }}
-              onKeyDown={e => { if (e.key === "Escape") { pin(null); highlight(null); } }}>
+              onClick={() => { highlight(null); pin(focused.includes(s.id) ? focused.filter(id => id !== s.id) : [...focused, s.id]); }}
+              onKeyDown={e => { if (e.key === "Escape") { pin([]); highlight(null); } }}>
               {content}
             </button>;
           })}
@@ -292,11 +339,11 @@ function ComparisonPlot({ series, axes, lines, markers, width, height, margin, t
 }
 
 // Non-interactive research charts remain stateless, including frozen-output SSR validation.
-function RenderedResearchTimeSeriesChart({ title, description, series, xKind, xLabel, yLabel, zeroLine = "auto", zeroDash = "5 4", includeZero = false, xTickValues, latestMarker = false, height = 300, legend = true, formatX, formatY, className, containerRole = "img", interactive = false, pointSelection, activePoint = null, setActivePoint = () => {}, compareCountries = false, comparisonPeriod, width = WIDTH }: Props & { width?: number; activePoint?: string | null; setActivePoint?: (value: string) => void }) {
+function RenderedResearchTimeSeriesChart({ title, description, series, domainSeries = series, separate = false, columns = 1, xKind, xLabel, yLabel, zeroLine = "auto", zeroDash = "5 4", includeZero = false, xTickValues, latestMarker = false, height = 300, legend = true, formatX, formatY, className, containerRole = "img", interactive = false, pointSelection, activePoint = null, setActivePoint = () => {}, compareCountries = false, comparisonPeriod, width = WIDTH }: Props & { domainSeries?: ChartSeries[]; separate?: boolean; columns?: number; width?: number; activePoint?: string | null; setActivePoint?: (value: string) => void }) {
   const locale = useLocale();
   const toX = (value: number | string) => xKind === "month" ? monthIndex(String(value)) : xKind === "quarter" ? Number(String(value).slice(0,4))*4+Number(String(value).slice(-1))-1 : Number(value);
-  const allX = series.flatMap((s) => s.points.map((p) => toX(p.x)));
-  const allY = series.flatMap((s) => [...s.points.flatMap((p) => (p.y === null || !Number.isFinite(p.y) ? [] : [p.y])), ...(s.band ?? []).flatMap((b) => [b.lower, b.upper])]);
+  const allX = domainSeries.flatMap((s) => s.points.map((p) => toX(p.x)));
+  const allY = domainSeries.flatMap((s) => [...s.points.flatMap((p) => (p.y === null || !Number.isFinite(p.y) ? [] : [p.y])), ...(s.band ?? []).flatMap((b) => [b.lower, b.upper])]);
   if (!allX.length || !allY.length) return <LocalizedContent>{<p className="text-sm text-[var(--muted)]">没有可绘制的观测值（缺失值不会显示为 0）。</p>}</LocalizedContent>;
   const xMin = Math.min(...allX), xMax = Math.max(...allX);
   const yMinRaw = Math.min(...allY, ...(includeZero ? [0] : [])), yMaxRaw = Math.max(...allY, ...(includeZero ? [0] : []));
@@ -311,7 +358,7 @@ function RenderedResearchTimeSeriesChart({ title, description, series, xKind, xL
   const margin = compareCountries ? {
     top: 12, bottom: xLabel ? 44 : 28,
     left: Math.max(dateMargin, ...yTicks.map(tick => fmtY(tick).length * 8 + 14)),
-    right: dateMargin,
+    right: separate || domainSeries.length === 1 ? dateMargin : Math.max(dateMargin, locale === "en" ? 74 : 62),
   } : MARGIN;
   const plotW = width - margin.left - margin.right, plotH = height - margin.top - margin.bottom;
   const sx = (value: number) => margin.left + (xMax === xMin ? plotW / 2 : ((value - xMin) / (xMax - xMin)) * plotW);
@@ -320,7 +367,7 @@ function RenderedResearchTimeSeriesChart({ title, description, series, xKind, xL
     ? monthTicks(xMin, xMax, 8)
     : (xTickValues ?? niceTicks(xMin, xMax, 6).ticks.filter((v) => v >= xMin && v <= xMax)).map((value) => ({ value, label: formatX ? formatX(value) : String(value) }));
   const showZero = zeroLine === true || (zeroLine === "auto" && yLow < 0 && yHigh > 0);
-  const titleId = `chart-${series.map((s) => s.id).join("-")}-${title.length}`.replace(/[^A-Za-z0-9-]/g, "");
+  const titleId = `chart-${domainSeries.map((s) => s.id).join("-")}-${title.length}`.replace(/[^A-Za-z0-9-]/g, "");
   const segments = (points: ChartPoint[]) => {
     let previous: number | null = null;
     const out: ChartPoint[][] = [];
@@ -336,7 +383,7 @@ function RenderedResearchTimeSeriesChart({ title, description, series, xKind, xL
   };
   const latest = latestMarker && series[0] ? [...series[0].points].reverse().find((p) => p.y !== null) : undefined;
   const axes = <>
-    <title id={`${titleId}-title`}>{title}</title>
+    {!compareCountries && <title id={`${titleId}-title`}>{title}</title>}
     {description ? <desc>{description}</desc> : null}
     {!compareCountries && <text x={margin.left} y={16} fontSize="12" fontWeight="600" fill="var(--muted)" data-axis-title="y">{yLabel}</text>}
     {yTicks.map((tick) => (
@@ -365,15 +412,15 @@ function RenderedResearchTimeSeriesChart({ title, description, series, xKind, xL
       <polyline key={`line-${s.id}-${index}`} fill="none" stroke={s.color} strokeWidth={compareCountries ? undefined : s.width ?? 2.2} strokeDasharray={s.dash} strokeLinejoin="round" points={segment.map((p) => `${sx(toX(p.x))},${sy(p.y as number)}`).join(" ")} />
   )));
   const markers = series.map(s => !s.markers && !interactive ? null : s.points.filter(p => p.y !== null && Number.isFinite(p.y)).map(p => (
-      <circle key={`m-${s.id}-${p.x}`} cx={sx(toX(p.x))} cy={sy(p.y as number)} r={pointSelection?.id === `${s.id}:${p.x}` ? 7 : compareCountries ? markerRadius : interactive ? 5 : 2.6} fill={s.color} stroke={pointSelection?.id === `${s.id}:${p.x}` ? "var(--foreground)" : undefined} strokeWidth={pointSelection?.id === `${s.id}:${p.x}` ? 2 : undefined} tabIndex={interactive ? (activePoint === `${s.id}:${p.x}` || (!activePoint && s === series.find(s => s.points.some(p => p.y !== null)) && p === s.points.find(p => p.y !== null)) ? 0 : -1) : undefined} role={interactive ? "button" : undefined} aria-label={`${s.label} · ${p.x}: ${fmtValue(p.y as number)} ${p.unit ?? yLabel} · ${p.status ?? ""} · ${p.detail ?? ""} · ${p.source ?? ""}`} onMouseEnter={interactive && !compareCountries && !pointSelection ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onFocus={interactive ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onClick={interactive ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onKeyDown={interactive ? e => { if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) { e.preventDefault(); const points = [...e.currentTarget.ownerSVGElement!.querySelectorAll<SVGCircleElement>('circle[role="button"]')]; const index = points.indexOf(e.currentTarget); points[(index + (["ArrowLeft","ArrowUp"].includes(e.key) ? -1 : 1) + points.length) % points.length]?.focus(); } if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePoint(`${s.id}:${p.x}`); } } : undefined}><title>{`${s.label} · ${typeof p.x === "string" ? p.x : formatX ? formatX(p.x) : p.x}：${fmtValue(p.y as number)} ${p.detail ?? ""}`}</title></circle>
+      <circle key={`m-${s.id}-${p.x}`} cx={sx(toX(p.x))} cy={sy(p.y as number)} r={pointSelection?.id === `${s.id}:${p.x}` ? 7 : compareCountries ? markerRadius : interactive ? 5 : 2.6} fill={s.color} stroke={pointSelection?.id === `${s.id}:${p.x}` ? "var(--foreground)" : undefined} strokeWidth={pointSelection?.id === `${s.id}:${p.x}` ? 2 : undefined} tabIndex={interactive ? (activePoint === `${s.id}:${p.x}` || ((separate ? !activePoint?.startsWith(s.id + ":") : !activePoint && s === series.find(s => s.points.some(p => p.y !== null))) && p === s.points.find(p => p.y !== null)) ? 0 : -1) : undefined} role={interactive ? "button" : undefined} aria-label={`${s.label} · ${p.x}: ${fmtValue(p.y as number)} ${p.unit ?? yLabel} · ${p.status ?? ""} · ${p.detail ?? ""} · ${p.source ?? ""}`} onMouseEnter={interactive && !compareCountries && !pointSelection ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onFocus={interactive ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onClick={interactive ? () => setActivePoint(`${s.id}:${p.x}`) : undefined} onKeyDown={interactive ? e => { if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) { e.preventDefault(); const points = [...e.currentTarget.ownerSVGElement!.querySelectorAll<SVGCircleElement>('circle[role="button"]')]; const index = points.indexOf(e.currentTarget); points[(index + (["ArrowLeft","ArrowUp"].includes(e.key) ? -1 : 1) + points.length) % points.length]?.focus(); } if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePoint(`${s.id}:${p.x}`); } } : undefined}><title>{`${s.label} · ${typeof p.x === "string" ? p.x : formatX ? formatX(p.x) : p.x}：${fmtValue(p.y as number)} ${p.detail ?? ""}`}</title></circle>
   )));
   return (
     <LocalizedContent>{<figure className={`research-chart min-w-0 ${className ?? ""}`}>
-      <p className="mb-2 text-sm font-semibold">{title}</p>
+      <p id={compareCountries ? `${titleId}-title` : undefined} className="mb-2 text-sm font-semibold">{title}</p>
       {description ? <p className="mb-3 text-xs leading-6 text-[var(--muted)]">{description}</p> : null}
       {compareCountries ? <ComparisonPlot
         key={`${titleId}:${comparisonPeriod}:${xMin}:${xMax}`}
-        series={series} axes={axes} lines={lines} markers={markers}
+        series={series} separate={separate} columns={columns} axes={axes} lines={lines} markers={markers}
         width={width} height={height} margin={margin} titleId={titleId}
         yLabel={yLabel} xKind={xKind} xMin={xMin} xMax={xMax} sx={sx} sy={sy} toX={toX}
         selected={activePoint} reference={comparisonPeriod} fmtValue={fmtValue} showZero={showZero}

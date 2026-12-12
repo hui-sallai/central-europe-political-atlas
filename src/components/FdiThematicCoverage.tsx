@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { localizedRoute, type Locale } from "@/i18n/config";
+import { localeNumber, localizedRoute, type Locale } from "@/i18n/config";
 import {
   fdiAttribution,
   fdiBreakdown, fdiCommonYears, fdiExplorerHref, fdiHistory, fdiSeries, fdiStatusLabel,
-  loadFdiStore, type FdiRow, type FdiStore,
+  fdiUnitLabel, loadFdiStore, type FdiRow, type FdiStore,
 } from "@/lib/fdiResearch";
 
 type Country = { id: string; name: string };
@@ -36,9 +36,30 @@ export function FdiThematicCoverage({locale, countries}: {locale: Locale; countr
   // Retain an explicitly chosen year when the country filter removes every observation for it.
   const options = year && !periods.includes(year) ? [...periods, year].sort() : periods;
   const period = year ? Number(year) : undefined;
+  const headlineIds = ["fdi_inward_position", "fdi_outward_position", "fdi_inward_flow"];
 
   return <section className="editorial-panel space-y-3 p-4" data-fdi-theme-coverage>
     <h2 className="text-2xl font-semibold">{t("Published direct investment series", "已公布的直接投资序列")}</h2>
+    {store && countries.length === 1 && <div>
+      <dl className="grid gap-3 text-sm sm:grid-cols-3" data-theme-highlights aria-live="polite">
+        {headlineIds.map(id => {
+          const label = fdiSeries.find(s => s.id === id)!.label[en ? "en" : "zh"];
+          const rows = fdiHistory(store, id, ids[0]);
+          const row = year ? rows.find(r => r.period === year) : rows.findLast(r => r.value !== null);
+          const date = row?.period ?? year;
+          const status = fdiStatusLabel(row?.status ?? "missing", locale);
+          return <div key={id} data-theme-metric={id}>
+            <dt><Link className="underline" href={fdiExplorerHref(locale, ids, id, date ? Number(date) : undefined, date ? Number(date) : undefined)}>{label}</Link></dt>
+            <dd>{row?.value == null ? status : <>
+              <strong className="text-lg tabular-nums">{localeNumber(row.value, locale)}</strong> {fdiUnitLabel(row.unit, locale)}
+              {row.status !== "official" && " · " + status}
+            </>}{date && " · " + date}</dd>
+          </div>;
+        })}
+      </dl>
+      <p className="mt-1 text-xs text-[var(--muted)]">{t("Eurostat · directional basis, all entities", "欧盟统计局 · 方向口径，全部实体")} · BPM6/BD4
+        {!year && t(" · latest published year by series", " · 各序列最新公布年份")}</p>
+    </div>}
     <p>{t("Inspect inward and outward positions, flows, instruments and published ratios, including available SPE breakdowns. Check which years each country actually published before comparing values.", "查看内向与外向头寸、流量、投资工具和已公布的比率，包括可得的特殊目的实体（SPE）明细。比较数值前，可先核对各国实际公布的年份。")}</p>
     <div className="flex flex-wrap gap-3">
       <label>{t("FDI series", "FDI 序列")} <select className="field-control max-w-full" value={series} onChange={e => setSeries(e.target.value)}>
@@ -49,7 +70,7 @@ export function FdiThematicCoverage({locale, countries}: {locale: Locale; countr
         {options.map(p => <option key={p}>{p}</option>)}
       </select></label>
     </div>
-    {!store && <p role="status">{failed ? t("The published FDI file could not be opened.", "未能打开已公布的 FDI 文件。") : t("Loading published observations…", "正在加载已公布的观测值…")}
+    {!store && <p role="status" aria-busy={!failed} className={failed ? undefined : "min-h-56"}>{failed ? t("The published FDI file could not be opened.", "未能打开已公布的 FDI 文件。") : t("Loading published observations…", "正在加载已公布的观测值…")}
       {failed && <button className="ml-2 underline" onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>{t("Try again", "重试")}</button>}</p>}
     {store && <>
       <p data-fdi-theme-common aria-live="polite">{t("Years published by every selected country", "所有所选国家均已公布的年份")} · {common.filter(y => !year || String(y) === year).join(", ") || t("No common published year for this selection. Individual histories are available below.", "此选择没有共同公布年份。各国历史覆盖见下方。")}</p>

@@ -8173,6 +8173,156 @@
       "created_at": "2026-12-12",
       "approved_by": "Owner, 2026-12-12: “批准上述精确提案，仅提交推送 PR” (PR #45, proposal SHA-256 ade46d2220fa379616c0c70a4feff7ce8baaf2966cc2c4047e86167bf84034b6).",
       "purpose": "Keep comparison eligibility consistent on screen and in CSV and snapshots. Improve chart interaction, displayed precision, country navigation and scenario round trips in both languages."
+    },
+    {
+      "amendment_id": "research-reproducibility-and-ux-2026-12-12",
+      "baseline": "9979c6814977af159e3e92e10b7aafaecb9763c6",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/app/(english)/en/page.tsx",
+          "sha256": "3d792acdad025ecf175cabea6a40075efadcd43c3b10aa0a117d1aa74dace8bf",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/methodology/page.tsx",
+          "sha256": "d1d6657be68ff1fee4969bdf5b277493b188f692c86dc9109fc94c9a3d9752b0",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/page.tsx",
+          "sha256": "2b6e69b0dde95938ab19ab1485f1293dd507dab3fae56b51519b55b9bf12809b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/globals.css",
+          "sha256": "f1f6cb72b2803cbf183d7780e90f9f10eb46af39f4c70d380788ee14c91bd4ca",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisSkillCard.tsx",
+          "sha256": "74b2727f343a2ece63a47adc9f4565ee5ae1d5e090a4b4e9e842c54aea74a23a",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "76c6114d150c8cd8a7267561fdc0cee05d371bbb99fba62493bb9d1431590628",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/AtlasElectricityForm.tsx",
+          "sha256": "9b5b723a77cedaa0d7d9bb1227b1978c41b9638adf0689629e72639aecd23738",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/DataExplorerV11.tsx",
+          "sha256": "b6b9fe4e17e34d2074c0c02b2d82b04e00d061ae052d4269050ca3e9b57f8abd",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/EventCaseStudy.tsx",
+          "sha256": "29f63cee966a8ec54343afc65c0ebd8a2e81d5fd79f97d0012fe9b3d131bb18a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ExploratoryAnnualPanel.tsx",
+          "sha256": "84e0acb4ebd301960473482598ec83a4c9db0e4e0d5a00f20145cc915fd85437",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/FdiThematicCoverage.tsx",
+          "sha256": "e0793b8f1b7db5bfd141afb8af99ab7af354385d3cd09883e7521fac34adc8ab",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HomeResearchMap.tsx",
+          "sha256": "3c3ba71d3c6d9f0c1186b8700287ffcc61465bc71cd445c4c80fd65653d8fe6e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/HouseholdPressureWorkbench.tsx",
+          "sha256": "8b0a415232f19801d22a04617d368899a2cd6409ecb09f6da3490e7b50901997",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NationalComparisonWorkspace.tsx",
+          "sha256": "a040c01ba06e4a2a4f6827ff0e885db00cc851c5a211c85a059b74cad576ec1a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/NewsExplorer.tsx",
+          "sha256": "2710c34adf0291b8dc37551164125dd5867a93043f1eee21568b8e6170db4a1a",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEconometricsWorkbench.tsx",
+          "sha256": "78800b6e2d7fca7eb74ae7c0bc5fed872e33aa14cd157e95596e8df8664ab68f",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/PanelEstimateSummary.tsx",
+          "sha256": "01af99e8188c2982691abec0a74ad440394dd08e4e8ec15326ea84ce8ef96bba",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/PolicyObservationWindow.tsx",
+          "sha256": "2b9735587eada4edb67a2bd0283fe4d96b18896cd8a94ce9757f5cd4587cd6ed",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalComparativeResearch.tsx",
+          "sha256": "1f436376d36eb6493124589cdb1051cb45d6bdfd60b301b37ab6a6d09beadbff",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalResearchCase.tsx",
+          "sha256": "2e272c6ee1ea726bf17684650914d8d565b4f62d5a67edd6c3a0b982b13b6c2e",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchNotebookPage.tsx",
+          "sha256": "54cc343fee43b7d08268bf38db7362bfce214fc56e42b54d5f87da627e2e051b",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchTimeSeriesChart.tsx",
+          "sha256": "a65458e522b471e004f2b5c276589c58790ccd427e6a823b025301f5217d5c42",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ScenarioPresetWorkbench.tsx",
+          "sha256": "f36eb0c5d009d1fdd8eaba9d45b8dd51ce6b83eb6d9a0abfc79e90bbdd254be7",
+          "classification": "SOURCE_ATTRIBUTION_UI"
+        },
+        {
+          "path": "src/components/ThematicExplorer.tsx",
+          "sha256": "f88caa605f137a71a932c9870038f408f006ddbf5e4b3186a4bc8df324549e77",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ThematicWorkspace.tsx",
+          "sha256": "a3791bcb1bf3c1e899f8a6eab9d6b34eb513e15333d69fcd245220501081d026",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/TransparentModelResearchWorkbench.tsx",
+          "sha256": "a3531bd102f31f7019190bdc5c69ed27e4d3740b5046eee1213e24470c1505c7",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/lib/homeMapCountries.server.ts",
+          "sha256": "d6088aa43a0f3df46ba578d236a9c385b1418f00597daef03eef7e6c39cd9cdc",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-12",
+      "approved_by": "Owner, 2026-12-12: “好的，完成之后推送上线” in response to consolidated approval request (proposal SHA-256 1dc77caeac0f163c59ac5c59c08b7fa2591a369c6da67fe335215d38f5c88a82).",
+      "purpose": "Restore exact research selections and policy windows. Clarify annual FDI definitions, sample and download scope, comparison charts, scenario assumptions, panel uncertainty, country facts, thematic summaries, case navigation and bilingual labels."
     }
   ]
 }

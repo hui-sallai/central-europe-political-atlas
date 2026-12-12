@@ -18,6 +18,7 @@ import {workspaceToolLink} from "./workspaceLinks";
 import {ThematicInvestments,type ProjectCitation} from "./ThematicInvestments";
 
 type Props={
+  highlights:Record<string,{id:string;label:string;period:string;figure:string|null;href:string}[]>;
   citations:ProjectCitation[];
   prices?:ElectricityPrice[];
   theme:Theme;locale:Locale;cases:ThematicCaseData[];countries:{id:string;name:string}[];coverage:CoverageRow[];
@@ -58,7 +59,7 @@ function PolicyWindowEntry({data, selection, name, locale}: {
   </div>;
 }
 
-export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,mappings,catalogue,limitations,investments,citations,funding,applicability,programmes,themeNav,stages}:Props) {
+export function ThematicWorkspace({highlights,prices,theme,locale,cases,countries,coverage,mappings,catalogue,limitations,investments,citations,funding,applicability,programmes,themeNav,stages}:Props) {
   const en=locale==="en", lang=en?"en":"zh", t=(a:string,b:string)=>en?a:b;
   const [selection,setSelection]=useState<string[]>([]),[caseId,setCaseId]=useState(""),[eventId,setEventId]=useState(""),[warning,setWarning]=useState(false);
   useEffect(()=>{
@@ -97,6 +98,7 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
   const activeCaseCountries = caseCountries.filter(c=>active.includes(c.id));
   const filteredFunding=funding.filter(f=>active.includes(f.country));
   const filteredProjects=investments.filter(i=>active.includes(i.country));
+  const figures=selection.length===1 ? highlights[selection[0]] : [];
   return <main className="page-shell space-y-5" data-thematic-workspace={theme.theme_id}>
     <header className="max-w-4xl"><Link className="text-sm underline" href={localizedRoute("/workspaces/",locale)}>{t("Research Workspaces","研究工作区")}</Link>
     <h1 className="text-3xl sm:text-4xl my-4 font-semibold">{theme.title[lang]}</h1><p>{theme.description[lang]}</p>
@@ -104,9 +106,21 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     <fieldset className="min-w-0 border-y border-[var(--line)] py-3"><legend className="font-semibold">{t("Filter by country","按国家筛选")}</legend>
     <div className="flex flex-wrap gap-x-4 gap-y-2">{countries.map(c=><label key={c.id}><input type="checkbox" checked={selection.includes(c.id)} onChange={()=>change(selection.includes(c.id)?selection.filter(id=>id!==c.id):[...selection,c.id],"")}/> {c.name}</label>)}</div>
     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-      <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · {t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
+      <p aria-live="polite" data-thematic-scope-summary>{selection.length?selection.map(name).join(" · "):t("Showing all countries.","显示全部国家。")} · <a href="#theme-cases" className="font-semibold underline" data-theme-case-count>{t(`${visibleCases.length} ${visibleCases.length===1?"published case":"published cases"}`,`${visibleCases.length} 个已发布案例`)}</a>{investments.length>0?` · ${t(`${filteredProjects.length} ${filteredProjects.length===1?"project record":"project records"}`,`${filteredProjects.length} 条项目记录`)}`:""}{theme.theme_id==="eu_funding_development"?` · ${t(`${filteredFunding.length} ${filteredFunding.length===1?"financing record":"financing records"}`,`${filteredFunding.length} 条融资记录`)}`:""}</p>
       {selection.length>0?<button type="button" data-clear-thematic-countries className="text-xs font-semibold underline" onClick={()=>change([],caseId,eventId)}>{t("Clear country filter","清除国家筛选")}</button>:null}
     </div></fieldset>
+    {figures.length>0 && <div>
+      <dl className="grid gap-3 text-sm sm:grid-cols-2 md:grid-cols-3" data-theme-highlights>
+        {figures.map(row=><div key={row.id} data-theme-metric={row.id}>
+          <dt>{row.figure===null?row.label:<a className="underline" href={row.href}>{row.label}</a>}</dt>
+          <dd><strong className="text-lg tabular-nums">{row.figure??t("No published value","无已公布值")}</strong> · {row.period}</dd>
+        </div>)}
+      </dl>
+      <p className="mt-1 text-xs text-[var(--muted)]">{group==="energy" ? t("Eurostat · latest year of total energy dependency", "欧盟统计局 · 以能源进口依赖度最新年份为准") :
+        group==="eu_funding" ? t("European Commission / Eurostat · figures have different scopes and cannot be added.", "欧盟委员会 / 欧盟统计局 · 口径不同，不能相加。") :
+        t("Latest available year for each indicator.", "各指标分别采用最新可用年份。")}</p>
+    </div>}
+    {theme.theme_id==="fdi_production_networks" && <FdiThematicCoverage locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
     {group === "energy" && <Link className="inline-block font-semibold text-[var(--accent)]" data-theme-electricity-model
       href={workspaceToolLink("/models/", locale, {tab: "run", skill: "electricity-cost", country: selection[0], question: "electricity", run: "1"}) + "#electricity-question"}>
       {selection.length ? t(`Calculate the change in electricity spending in ${name(selection[0])}`, `计算${name(selection[0])}电费变化`) : t("Calculate the change in electricity spending", "计算电费变化")}
@@ -126,7 +140,6 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     </div>}
     {visibleCases.filter(c => c.record.extends && (!caseId || caseId === c.record.case_id)).map(c =>
       <PolicyWindowEntry key={c.record.case_id} data={c} selection={selection} name={name} locale={locale}/>)}
-    {theme.theme_id==="fdi_production_networks" && <FdiThematicCoverage locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
     {(theme.theme_id==="fdi_production_networks" || theme.theme_id==="industrial_policy_strategic_investment") && <FatsActivityContext countries={countries.filter(c=>active.includes(c.id))} context={theme.theme_id==="fdi_production_networks"?"investment":"industry"} locale={locale}/>}
     {theme.theme_id==="industrial_policy_strategic_investment" && <TradeProductContext kind="industry"
       locale={locale} countries={countries.filter(c=>active.includes(c.id))}/>}
@@ -135,7 +148,7 @@ export function ThematicWorkspace({prices,theme,locale,cases,countries,coverage,
     {group && <EnergyFundingContext group={group} view="workspace" locale={locale} prices={prices}
       countries={countries.filter(c=>active.includes(c.id))}/>}
     {warning&&<p role="alert">{t("Unrecognised country selection. Showing all countries.","无法识别国家选择，现显示全部国家。")}</p>}
-    <section><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
+    <section id="theme-cases" tabIndex={-1}><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-2xl font-semibold">{t("Research cases","研究案例")}</h2>{caseId?<button type="button" data-clear-thematic-case className="text-xs font-semibold underline" onClick={()=>change(selection,"",eventId)}>{t("Clear selected case","关闭当前案例")}</button>:null}</div>
     <div className="my-3 grid gap-3 sm:grid-cols-2">{visibleCases.map(c=><button className="min-w-0 border-b border-[var(--line)] py-3 text-left hover:underline aria-pressed:font-semibold aria-pressed:text-[var(--accent)]" aria-pressed={caseId===c.record.case_id} key={c.record.case_id} onClick={()=>change(selection,c.record.case_id,eventId)}>
     <strong>{c.record.title[lang]}</strong><span className="mt-1 block text-sm text-[var(--muted)]">{c.record.research_question[lang]}</span></button>)}</div>
     {!visibleCases.length&&<p>{t("No published case for this selection.","所选范围暂无已发布案例。")}</p>}

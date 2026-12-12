@@ -4,8 +4,11 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ResearchTimeSeriesChart, type ChartSeries } from "@/components/ResearchTimeSeriesChart";
+import { NotebookCollect } from "@/components/NotebookCollect";
+import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
 import { policyIndicator, policyStages, policyWindow } from "@/lib/policyObservationWindow";
 import { researchCountries } from "@/lib/researchData";
+import type { EvidenceDraft } from "@/lib/researchNotebook";
 import type { Event } from "@/types/Event";
 import type { HighFrequencyPoint } from "@/lib/eventWindowEngine";
 
@@ -48,6 +51,47 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
   const link = new URLSearchParams({ tab: "run", skill: "event_window_analysis", country: event.country_slug,
     event: event.event_id, section: "case", policy_anchor: stageId, policy_pre: pre, policy_post: post });
   if (peer) link.set("policy_peer", peer);
+  const href = `${en ? "/en" : ""}/models/?${link}#policy-observations`;
+  const milestoneDate = milestone?.event_date;
+  const documentUrl = milestone?.url;
+  const createWindow = window && milestone && milestoneDate && documentUrl ? (): EvidenceDraft => {
+    const reference = new URL(href, PLATFORM_BASE_URL).href;
+    const countries = peer ? [event.country_slug, peer] : [event.country_slug];
+    const labels = {
+      "zh-CN": `政策窗口 · ${indicator.label.zh} · ${milestoneDate}`,
+      en: `Policy window · ${indicator.label.en} · ${milestoneDate}`,
+    };
+    const warnings = {
+      "zh-CN": ["保存的是可重开的窗口设置，观测可能修订。前后变化不能证明政策效果。"],
+      en: ["This configuration opens live observations subject to revision. Before-and-after changes do not identify a policy effect."],
+    };
+    if (window.limitation) {
+      warnings["zh-CN"].push(window.limitation.zh);
+      warnings.en.push(window.limitation.en);
+    }
+    if (!window.comparable) {
+      warnings["zh-CN"].push("可用观测不足，无法报告窗口均值。");
+      warnings.en.push("Insufficient eligible observations to report window means.");
+    }
+    // A view retains its parameters in the Notebook identity. The original event keeps its existing identity.
+    return {
+      type: peer ? "country_comparison" : "series_view", title: labels[en ? "en" : "zh-CN"], labels, url: reference,
+      canonical_ids: [event.event_id, milestone.id, indicator.id], countries,
+      periods: window.rows.map(row => row.period), unit: indicator.unit,
+      sources: [
+        { institution: milestone.institution.en, dataset: milestone.document_ref, url: documentUrl,
+          layer: "policy_milestone", retrieved_at: milestone.retrieved },
+        { institution: "Eurostat", dataset: indicator.label.en, url: indicator.url,
+          layer: "monthly_observation", original_unit: indicator.unit, code: indicator.id },
+      ],
+      layer: "policy_observation_window", comparability: "descriptive_window_not_an_identified_effect",
+      warnings: warnings.en, warning_labels: warnings,
+      metadata: { reference, status: window.reference.gate, entersModel: false,
+        filters: { event: event.event_id, outcome: indicator.id, policy_anchor: milestone.id,
+          milestone_date: milestoneDate, policy_peer: peer, policy_pre: Number(pre), policy_post: Number(post),
+          pre_observations: window.reference.pre_observations, post_observations: window.reference.post_observations } },
+    };
+  } : null;
   const options = horizons.map(n => <option key={n}>{n}</option>);
   const label = indicator.label[language];
   const chartSeries: ChartSeries[] = [];
@@ -62,7 +106,7 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
         })) });
     }
   }
-  return <details id="policy-observations" className="advanced-disclosure mt-4 min-w-0" open={open}
+  return <details id="policy-observations" className="advanced-disclosure mt-4 min-w-0 max-md:scroll-mt-28" open={open}
     onToggle={e => setOpen(e.currentTarget.open)} data-policy-window>
     <summary className="cursor-pointer font-semibold">{en ? "Compare monthly observations around a policy milestone" : "比较政策节点前后的月度观测"}</summary>
     {open && <div className="mt-3 grid min-w-0 gap-3 text-sm">
@@ -84,7 +128,11 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
         <label>{en ? "Months after the milestone" : "节点后月数"}<select data-policy-post className="field-control mt-1 w-full" value={post} onChange={e => setPost(e.target.value)}>{options}</select></label>
       </div>
       {!valid ? <p role="status">{en ? "The link contains an unavailable milestone, country or window. Select a documented date, a different country or the case country alone, and 1–24 months on each side." : "链接中的节点、国家或窗口不可用。请选择有文件依据的日期，选择其他比较国家或仅查看案例国家，并在节点前后各选 1 至 24 个月。"}</p> :
-        <a className="underline" href={`${en ? "/en" : ""}/models/?${link}#policy-observations`}>{en ? "Link to this policy window" : "此政策窗口的研究链接"}</a>}
+        <div className="flex flex-wrap items-center gap-3">
+          <a className="underline" href={href}>{en ? "Link to this policy window" : "此政策窗口的研究链接"}</a>
+          {createWindow && <NotebookCollect create={createWindow}
+            label={en ? "Save current policy window to Notebook" : "保存当前政策窗口到研究笔记"} />}
+        </div>}
       {valid && loadState !== "ready" && <p role="status">{loadState === "loading" ? (en ? "Loading published monthly observations…" : "正在加载已发布的月度观测…") : (en ? "The monthly observations could not be loaded." : "月度观测加载失败。")}</p>}
       {window && <>
         {window.limitation && <p data-policy-limitation>{window.limitation[language]}</p>}

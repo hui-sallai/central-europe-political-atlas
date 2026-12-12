@@ -85,11 +85,28 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   }
 
   const adjusted = result?.adjusted_input;
+  const exposure = definition?.scenario_id === "germany_demand_slowdown";
+  const assumptionBasis = definition && ({
+    inflation_resurgence: "hicp_increase_percentage_points",
+    eu_funds_delay: "budget_balance_deterioration_percentage_points_of_gdp",
+    energy_price_shock: "industrial_electricity_price_increase_percent",
+    germany_demand_slowdown: "german_demand_change_percent",
+  })[definition.scenario_id];
+  const inputLabel = definition && ({
+    inflation_resurgence: t("HICP 年度通胀率", "Annual HICP inflation"),
+    eu_funds_delay: t("财政余额占 GDP 比重", "Budget balance as a share of GDP"),
+    energy_price_shock: t("工业电价", "Industrial electricity price"),
+    germany_demand_slowdown: t("对德货物出口占比", "Germany’s share of goods exports"),
+  })[definition.scenario_id];
+  const inputUnit = adjusted && (definition?.scenario_id === "energy_price_shock"
+    ? " " + (en ? englishUnit(adjusted.unit) : adjusted.unit) : "%");
   const normalization = card?.inputs.find(input => input.indicator_id === adjusted?.indicator_id)?.normalization;
   const baseline = outputs.find(item => item.country_slug === countrySlug && item.model_id === card?.model_id);
   const scoreRows = (result?.baseline_input_values ?? []).map(input => {
     const trace = baseline?.inputs.find(row => row.observation_id === input.observation_id);
     const fromEurostat = trace?.source_name.includes("Eurostat");
+    const targeted = input.indicator_id === adjusted?.indicator_id;
+    const pressured = targeted && exposure;
     return {
       country: countrySlug, scenario: scenarioId, model: card?.model_id, model_version: result?.model_version,
       formula_version: result?.formula_version, weight_version: result?.weight_version,
@@ -101,6 +118,16 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
       source: trace?.source_name === "UN Comtrade" ? "Source: UN Comtrade (United Nations Statistics Division)" : trace?.source_name,
       terms_url: fromEurostat ? eurostatTerms : undefined,
       calculation: fromEurostat ? atlasCalculation[locale] : t("Atlas 情景计算", "Atlas scenario calculation"),
+      assumption_basis: assumptionBasis,
+      baseline_input_role: "recorded_observation",
+      adjusted_input_role: !targeted ? "held_at_baseline" : pressured ? "exposure_pressure_input" : "assumed_input",
+      adjusted_input_unit: pressured ? "baseline_share_scale" : input.unit,
+      baseline_score_role: "rule_score_from_baseline",
+      scenario_score_role: "conditional_rule_score",
+      interpretation: pressured
+        ? t("压力输入按基线占比乘以 1 加需求降幅的绝对值计算，不是实际或预测出口份额。",
+          "Exposure pressure uses the baseline share times one plus the absolute demand decline. It is not an observed or forecast export share.")
+        : t("得分按固定规则计算，不代表预测或因果效应。", "Fixed-rule scores do not estimate forecasts or causal effects."),
     };
   });
 
@@ -140,7 +167,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     {result?.status === "available" && definition && card && <>
       <article aria-live="polite" data-scenario-result className="border-l-2 border-[var(--accent)] py-1 pl-4">
         {country && result.score_change != null && <div className="max-w-3xl" data-answer-sentence>
-          <p className="text-sm text-[var(--muted)]">{t("基线得分 → 情景得分", "Baseline score → scenario score")}</p>
+          <p className="text-sm text-[var(--muted)]">{t("按固定规则计算的得分 · 基线 → 情景", "Rule-based score · baseline → scenario")}</p>
           <p className="metric-number my-1 text-2xl sm:text-3xl">
             {number(result.baseline_score)} → <strong className="text-[var(--accent)]">{number(result.scenario_score)}</strong> <span className="text-base">/ 100</span>
           </p>
@@ -152,6 +179,13 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
                   `would be ${number(Math.abs(result.score_change))} index points ${result.score_change > 0 ? "above" : "below"} its ${result.baseline_date} baseline`)}</strong>{en ? "." : "。"}
           </p>
         </div>}
+        {adjusted && <p className="mt-2 max-w-3xl text-sm leading-6" data-scenario-input>
+          {inputLabel} · {adjusted.year} {t("年观测值", "observed")} {number(adjusted.baseline_value)}{inputUnit}
+          {" → "}{exposure ? t("假设压力输入", "assumed exposure pressure") : t("假设输入", "assumed input")}{" "}
+          <strong>{number(adjusted.adjusted_value)}{!exposure && inputUnit}</strong>
+          {exposure && t("。需求降幅放大了模型中的暴露压力，并不表示预计对德出口占比会上升。",
+            ". Lower demand raises the model’s pressure input. This is not a forecast of the export share.")}
+        </p>}
         {adjusted && result.saturation_status === "normalization_boundary_reached" && normalization && <p className="mt-2 text-sm" data-normalization-bound>
           {t("该输入的标准化范围", "Normalization range for the adjusted input")} {normalization.lower}–{normalization.upper} {en ? englishUnit(adjusted.unit) : adjusted.unit}.
           {" "}{t("调整后标准化分数已达边界", "The adjusted normalized score reaches the boundary at")} {number(adjusted.normalized_adjusted)} / 100.
@@ -177,10 +211,18 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
           energy_price_shock: t("工业电价乘以 1 加指定涨幅，其他产业输入固定。", "Multiply the industrial electricity price by one plus the assumed proportional increase. Hold other industrial inputs fixed."),
           germany_demand_slowdown: t("将对德货物出口占比乘以 1 加指定降幅的绝对值，作为暴露压力输入，其余输入固定。", "Multiply the share of goods exports to Germany by one plus the magnitude of the assumed decline. This gives an exposure-pressure input with the other inputs held fixed."),
         }[definition.scenario_id]}</p>
-        <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t("情景输入对照", "Scenario input comparison")}><table className="research-data-table w-full text-sm"><thead><tr>{[t("指标","Indicator"),t("年份","Year"),t("基线","Baseline"),t("调整后","Adjusted"),t("单位","Unit")].map(label=><th key={label} scope="col" className="p-2 text-left">{label}</th>)}</tr></thead><tbody>
+        <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t("情景输入对照", "Scenario input comparison")}><table className="research-data-table w-full text-sm"><thead><tr>{[t("指标","Indicator"),t("年份","Year"),t("观测基线","Observed baseline"),t("情景输入","Scenario input"),t("观测单位","Observation unit")].map(label=><th key={label} scope="col" className="p-2 text-left">{label}</th>)}</tr></thead><tbody>
           {result.baseline_input_values.map(input => {
             const indicator=indicatorStore.records.find(i=>i.id===input.indicator_id);
-            return <tr key={input.observation_id}><th scope="row" className="p-2 text-left">{input.indicator_id === "hicp_inflation" ? t("HICP 年度通胀率", "Annual HICP inflation rate") : input.indicator_id === "fiscal_balance_gdp" ? t("财政余额占 GDP 比重", "Budget balance as a share of GDP") : indicator?.[en?"name":"name_zh"] ?? input.indicator_id}</th><td>{input.year}</td><td>{number(input.value)}</td><td>{number(result.adjusted_input?.indicator_id===input.indicator_id ? result.adjusted_input.adjusted_value : input.value)}</td><td>{en ? englishUnit(input.unit) : input.unit}</td></tr>;
+            const target = adjusted?.indicator_id === input.indicator_id;
+            return <tr key={input.observation_id}>
+              <th scope="row" className="p-2 text-left">{target ? inputLabel : indicator?.[en?"name":"name_zh"] ?? input.indicator_id}{" "}
+                <small className="font-normal text-[var(--muted)]">{!target ? t("固定", "fixed") : exposure ? t("压力输入", "pressure input") : t("假设", "assumed")}</small>
+              </th>
+              <td>{input.year}</td><td>{number(input.value)}</td>
+              <td>{number(target ? adjusted.adjusted_value : input.value)}</td>
+              <td>{target && exposure ? t("观测值为 %，压力值沿用其刻度", "Observed %, pressure on the same scale") : en ? englishUnit(input.unit) : input.unit}</td>
+            </tr>;
           })}
         </tbody></table></div>
       </details>

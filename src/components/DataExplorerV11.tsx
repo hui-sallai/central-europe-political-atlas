@@ -1,7 +1,7 @@
 "use client";
 import { ObservationProvenance } from "./DataRefreshTransparency";
 import dynamic from "next/dynamic";
-import { NationalComparisonWorkspace } from "./NationalComparisonWorkspace";
+import { NationalComparisonWorkspace, liabilityDefinition, liabilityLabel } from "./NationalComparisonWorkspace";
 import { SourceAttributionNote } from "@/components/SourceAttributionNote";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -32,12 +32,6 @@ const FigaroExplorer = dynamic(() => import("./FigaroExplorer").then(module => m
 const TradeProductExplorer = dynamic(() => import("./TradeProductExplorer").then(module => module.TradeProductExplorer));
 const FatsExplorer = dynamic(() => import("./FatsExplorer").then(module => module.FatsExplorer));
 const FdiExplorer = dynamic(() => import("./FdiExplorer").then(module => module.FdiExplorer));
-
-const liabilityLabel = { en: "FDI inflow (liabilities basis)", "zh-CN": "FDI 流入（负债口径）" };
-const liabilityDefinition = {
-  en: "Eurostat bop_fdi6_flow measures net incurrence of liabilities by resident direct-investment enterprises on the asset/liability basis. Directional net inward FDI is a separate series.",
-  "zh-CN": "Eurostat bop_fdi6_flow 中居民直接投资企业的负债净发生额，采用资产／负债原则。方向原则下的净流入另列为独立序列。",
-};
 
 function subscribeToNavigation(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -555,9 +549,6 @@ export function DataExplorerV11(props: Omit<Parameters<typeof LegacyDataExplorer
  const tab = new URLSearchParams(search).get("tab");
  const resourceGroup = tab === "energy" || tab === "eu_funding" ? tab : null;
  const fdiOpen = tab === "fdi", fatsOpen = tab === "fats", tradeOpen = tab === "trade", figaroOpen = tab === "figaro";
- const presentationIndicators = useMemo(() => props.indicators.map(item => item.id === "fdi_inflow"
-   ? { ...item, name: liabilityLabel.en, name_zh: liabilityLabel["zh-CN"] }
-   : item), [props.indicators]);
  const exportProvenance=()=>{if(!manifest)return;const u=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:"application/json;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="atlas-source-provenance.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  return <><nav className="data-groups mt-4 flex flex-wrap" aria-label={en ? "Data groups" : "数据组"}>
    <a className="research-tab" aria-current={fdiOpen || fatsOpen || tradeOpen || figaroOpen || resourceGroup ? undefined : "page"} href={en ? "/en/data/" : "/data/"}>{en ? "Economic observations" : "经济观测"}</a>
@@ -567,5 +558,5 @@ export function DataExplorerV11(props: Omit<Parameters<typeof LegacyDataExplorer
    <a className="research-tab" aria-current={figaroOpen ? "page" : undefined} href="?tab=figaro">{en ? "Value added (FIGARO)" : "增加值（FIGARO）"}</a>
    <a className="research-tab" aria-current={tab === "energy" ? "page" : undefined} href="?tab=energy">{en ? "Energy" : "能源"}</a>
    <a className="research-tab" aria-current={tab === "eu_funding" ? "page" : undefined} href="?tab=eu_funding">{en ? "EU funding" : "欧盟资金"}</a>
- </nav>{resourceGroup ? <EnergyFundingExplorer group={resourceGroup} locale={en?"en":"zh-CN"} countries={props.countries} search={search}/> : figaroOpen ? <FigaroExplorer countries={props.countries} search={search}/> : tradeOpen ? <TradeProductExplorer countries={props.countries} search={search}/> : fatsOpen ? <FatsExplorer countries={props.countries} search={search}/> : fdiOpen ? <FdiExplorer countries={props.countries}/> : <><NationalComparisonWorkspace countries={props.countries} indicators={presentationIndicators} observations={props.observations} discovery/><details className="mt-8" onToggle={e=>{const open=e.currentTarget.open;setAdvanced(open);if(open)setManifestFailed(false);}}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!manifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div>{manifestFailed&&!manifest?<p className="mt-3 text-sm" role="status" data-provenance-load-failed>{en?"Source provenance could not be loaded; observations remain viewable. This is not evidence that the records are missing.":"来源证据读取失败；观测值仍可查看，这不表示来源记录不存在。"}</p>:!manifest?<p className="mt-3 text-sm text-[var(--muted)]" role="status" data-provenance-loading>{en?"Loading source provenance…":"正在读取来源证据…"}</p>:null}<LegacyDataExplorer {...props} refreshManifest={manifest??undefined}/></>:null}</details></>}</>;
+ </nav>{resourceGroup ? <EnergyFundingExplorer group={resourceGroup} locale={en?"en":"zh-CN"} countries={props.countries} search={search}/> : figaroOpen ? <FigaroExplorer countries={props.countries} search={search}/> : tradeOpen ? <TradeProductExplorer countries={props.countries} search={search}/> : fatsOpen ? <FatsExplorer countries={props.countries} search={search}/> : fdiOpen ? <FdiExplorer countries={props.countries}/> : <><NationalComparisonWorkspace countries={props.countries} indicators={props.indicators} observations={props.observations} discovery/><details className="mt-8" onToggle={e=>{const open=e.currentTarget.open;setAdvanced(open);if(open)setManifestFailed(false);}}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!manifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div>{manifestFailed&&!manifest?<p className="mt-3 text-sm" role="status" data-provenance-load-failed>{en?"Source provenance could not be loaded; observations remain viewable. This is not evidence that the records are missing.":"来源证据读取失败；观测值仍可查看，这不表示来源记录不存在。"}</p>:!manifest?<p className="mt-3 text-sm text-[var(--muted)]" role="status" data-provenance-loading>{en?"Loading source provenance…":"正在读取来源证据…"}</p>:null}<LegacyDataExplorer {...props} refreshManifest={manifest??undefined}/></>:null}</details></>}</>;
 }

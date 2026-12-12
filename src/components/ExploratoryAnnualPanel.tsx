@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useScenarioParameters } from "./useScenarioParameters";
+import { NotebookCollect } from "./NotebookCollect";
+import { PLATFORM_BASE_URL } from "@/lib/releaseMetadata";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizedRoute, localeNumber } from "@/i18n/config";
 import { loadAnnualExploration, EXPLORATORY_PANEL_APPROVED, type AnnualExploration } from "@/lib/exploratoryAnnualData";
@@ -11,6 +13,7 @@ import { DYNAMIC_PANEL_APPROVED } from "@/lib/dynamicPanelApproval";
 import type { Country } from "@/types/Country";
 import type { PanelSpecification } from "@/types/PanelAnalysis";
 import { ScrollableTableRegion } from "./ScrollableTableRegion";
+import { PanelEstimateSummary } from "./PanelEstimateSummary";
 
 type Preset = keyof AnnualExploration["presets"];
 type Language = "en" | "zh";
@@ -91,7 +94,7 @@ function selectionFromLink(query: URLSearchParams, data: AnnualExploration, coun
     start_year: Number(from), end_year: Number(to), fixed_effects: fe, standard_errors: se } };
 }
 
-function linkFor(selection: Selection) {
+function parametersFor(selection: Selection, requested: boolean) {
   const { preset, spec, lags } = selection;
   const query = new URLSearchParams({
     tab: "run", skill: "panel_econometrics", panel_layer: "exploratory", panel_preset: preset,
@@ -100,7 +103,8 @@ function linkFor(selection: Selection) {
   });
   const shifted = spec.explanatory_variables.filter(id => lags[id]).map(id => id + ":" + lags[id]);
   if (shifted.length) query.set("panel_lags", shifted.join(","));
-  return "?" + query;
+  if (requested) query.set("panel_run", "1");
+  return query;
 }
 
 function toggle(ids: string[], id: string) {
@@ -109,7 +113,8 @@ function toggle(ids: string[], id: string) {
 
 export default function ExploratoryAnnualPanel({ countries }: { countries: Country[] }) {
   const en = useLocale() === "en";
-  const query = useSearchParams();
+  const { query, update } = useScenarioParameters();
+  const search = query.toString();
   const [data,setData] = useState<AnnualExploration | null>(null);
   const [failed,setFailed] = useState(false);
   useEffect(() => {
@@ -117,22 +122,28 @@ export default function ExploratoryAnnualPanel({ countries }: { countries: Count
     loadAnnualExploration().then(value => { if (current) setData(value); }).catch(() => { if (current) setFailed(true); });
     return () => { current = false; };
   }, []);
-  if (!data) return <p role="status" className="my-5">{failed
+  const selection = useMemo(() => data && selectionFromLink(new URLSearchParams(search), data, countries), [search, data, countries]);
+  if (!data) return <p role="status" aria-busy={!failed} className="my-5">{failed
     ? (en ? "The annual research observations could not be loaded." : "年度研究观测加载失败。")
     : (en ? "Loading annual research observations…" : "正在加载年度研究观测…")}</p>;
-  const initial = selectionFromLink(new URLSearchParams(query.toString()), data, countries);
-  if (!initial) return <p role="alert" className="my-5">{en ? "This link contains an unsupported selection. " : "链接包含不支持的参数。"}
+  if (!selection) return <p role="alert" className="my-5">{en ? "This link contains an unsupported selection. " : "链接包含不支持的参数。"}
     <a className="underline" href="?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=production">{en ? "Open the research presets" : "打开研究预设"}</a></p>;
-  return <PanelControls key={query.toString()} data={data} countries={countries} initial={initial} />;
+  function change(next: Selection, run = false) {
+    // An edit starts a new specification. Estimating it updates that same history entry.
+    const params = parametersFor(next, run);
+    update({panel_lags: null, panel_run: null, ...Object.fromEntries(params)}, run ? "replace" : "push");
+  }
+  return <PanelControls data={data} countries={countries} selection={selection} requested={query.get("panel_run") === "1"} change={change} />;
 }
 
-function PanelControls({ data, countries, initial }: { data: AnnualExploration; countries: Country[]; initial: Selection }) {
+function PanelControls({ data, countries, selection, requested, change }: {
+  data: AnnualExploration; countries: Country[]; selection: Selection; requested: boolean;
+  change: (selection: Selection, run?: boolean) => void;
+}) {
   const locale = useLocale();
   const lang: Language = locale === "en" ? "en" : "zh";
   const en = lang === "en";
   const t = (english: string, chinese: string) => en ? english : chinese;
-  const [selection,setSelection] = useState(initial);
-  const [requested,setRequested] = useState(false);
   const [detailCountry,setDetailCountry] = useState("");
   const { spec, preset, lags } = selection;
   const dynamic = spec.explanatory_variables.some(id => (lags[id] ?? 0) > 0);
@@ -151,21 +162,35 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
   const diagnostics = (analyses.current.result ?? analyses.lagged?.result)?.diagnostics;
   const years = [...new Set(data.rows.map(row => row.year))].sort((a,b) => a-b);
   const selectedVars = [spec.outcome,...spec.explanatory_variables].map(id => data.variables.find(v => v.id === id)!);
+  const fmt = (n: number) => localeNumber(n, locale, {maximumSignificantDigits:5});
+  const estimates = fits.flatMap(({label, fit, shifted}) => (fit.result?.coefficients ?? []).map(estimate => {
+    const v = selectedVars.find(variable => variable.id === estimate.variable)!;
+    const horizon = shifted ? lags[v.id] ?? 0 : 0;
+    const when = horizon === 2 ? t("Two years earlier (t − 2)", "前两年（t − 2）")
+      : horizon === 1 ? t("One year earlier (t − 1)", "前一年（t − 1）") : t("Same year (t)", "同期（t）");
+    const term = v.label[lang] + " (" + v.unit + ")" + (dynamic ? " · " + when : "");
+    // In a mixed-lag specification a control can be contemporaneous in both fits.
+    return {estimate, horizon, term, specification:label, label:dynamic && !lags[v.id] ? label + " · " + term : term};
+  }));
+  const params = parametersFor(selection, requested);
+  const setupTitle = (language: Language) => [
+    language === "en" ? "Exploratory annual panel" : "探索性年度面板",
+    selectedVars[0].label[language],
+    selectedVars.slice(1).map(v => v.label[language] + (lags[v.id] ? ` (t−${lags[v.id]})` : " (t)")).join(language === "en" ? ", " : "、"),
+  ].join(" · ");
   const disclosures = data.disclosures.filter(entry => selectedVars.some(v => entry.variables.includes(v.id)));
   const countryName = (slug: string) => {
     const c = countries.find(item => item.slug === slug);
     return c ? (en ? c.name : c.name_zh) : slug;
   };
   function edit(changes: Partial<PanelSpecification>) {
-    setRequested(false);
     const next = {...spec,...changes};
     const remaining = Object.fromEntries(Object.entries(lags).filter(([id]) => next.explanatory_variables.includes(id)));
-    setSelection({ preset, spec: next, lags: remaining });
+    change({ preset, spec: next, lags: remaining });
   }
   function changeLag(id: string, value: string) {
     if (!(value === "0" || value === "1" || value === "2")) return;
-    setRequested(false);
-    setSelection({...selection, lags: {...lags,[id]: Number(value) as Lag}});
+    change({...selection, lags: {...lags,[id]: Number(value) as Lag}});
   }
   const visibleCountry = spec.countries.includes(detailCountry) ? detailCountry : spec.countries[0];
   const detailRows = new Map(data.rows.filter(row => row.country === visibleCountry).map(row => [row.year, row]));
@@ -187,8 +212,7 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
     <label className="mt-4 block text-sm font-semibold">{t("Research starting point","研究起点")}
       <select className={control} value={preset} onChange={event => {
         const key = event.currentTarget.value === "energy" ? "energy" : "production";
-        setRequested(false);
-        setSelection(presetSelection(key, data, countries));
+        change(presetSelection(key, data, countries));
       }}>{Object.entries(questions).map(([id,label]) => <option key={id} value={id}>{label[lang]}</option>)}</select>
     </label>
     {(spec.outcome !== data.presets[preset].outcome || spec.explanatory_variables.join() !== data.presets[preset].predictors.join()) && <p className="mt-2 text-sm">{t("Custom specification with the variables selected below.", "当前使用下方自行选择的变量设定。")}</p>}
@@ -270,10 +294,28 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
         <a className="underline" href={entry.url}>{t("Source and reuse details","来源与使用说明")}</a></p>)}
     </details>
     <div className="mt-5 flex flex-wrap items-center gap-4">
-      <button type="button" className="cta-dark rounded px-4 py-2 disabled:opacity-50" onClick={() => setRequested(true)} disabled={!approved || !spec.explanatory_variables.length || !spec.countries.length}>{dynamic
+      <button type="button" className="cta-dark rounded px-4 py-2 disabled:opacity-50" onClick={() => change(selection, true)} disabled={!approved || !spec.explanatory_variables.length || !spec.countries.length}>{dynamic
         ? t("Compare associations on the common sample", "比较共同样本上的估计关联")
         : t("Estimate exploratory association","估计探索性关联")}</button>
-      <a className="text-sm underline" href={linkFor(selection)}>{t("Link to this selection","当前设定的研究链接")}</a>
+      <a className="text-sm underline" href={"?" + params}>{t("Link to this selection","当前设定的研究链接")}</a>
+      <NotebookCollect label={t("Save panel settings to notebook", "保存面板设定到研究笔记")}
+        disabled={!spec.explanatory_variables.length || !spec.countries.length}
+        create={() => {
+          const warnings = {
+            "zh-CN": ["保存的是设定。重新打开时使用当时可用的数据，估计结果可能因修订而变化。关联不代表因果。"],
+            en: ["Saved settings use the data available when reopened. Revisions may change estimates. Associations do not establish causality."],
+          };
+          return {
+            type: "workspace", title: setupTitle(lang), labels: { "zh-CN": setupTitle("zh"), en: setupTitle("en") },
+            url: new URL(localizedRoute("/models/?" + params, locale), PLATFORM_BASE_URL).href,
+            canonical_ids: ["panel_econometrics", ...selectedVars.map(v => v.id)], countries: spec.countries,
+            periods: [String(spec.start_year), String(spec.end_year)], layer: "workspace_setup",
+            comparability: "setup_only_no_combined_dataset", warnings: warnings["zh-CN"], warning_labels: warnings,
+            sources: selectedVars.map(v => ({ institution: v.source.split(" · ")[0], dataset: v.source, code: v.id, url: v.url,
+              normalized_unit: v.unit, layer: "exploratory_annual_panel" })),
+            metadata: {filters: Object.fromEntries(params)},
+          };
+        }} />
     </div>
     {!approved && <p role="status" className="mt-2 text-sm">{dynamic && EXPLORATORY_PANEL_APPROVED
       ? t("Estimating lagged associations awaits approval.", "滞后关联估计权限待批准。") : reasons.approval[lang]}</p>}
@@ -281,19 +323,21 @@ function PanelControls({ data, countries, initial }: { data: AnnualExploration; 
       <p role="alert" key={label} className="mt-2 text-sm">{label && label + " · "}{reasons[fit.reason][lang]}</p>)}
     {diagnostics && <section data-exploratory-result data-panel-lag-result={dynamic || undefined} className="mt-5 border-t border-[var(--line)] pt-4">
       <h3 className="text-lg font-semibold">{dynamic ? t("Same-sample timing comparison", "共同样本上的同期与滞后比较") : t("Estimated associations","估计关联")}</h3>
-      <p className="mt-2 text-sm">{methods[spec.fixed_effects][lang]} · {errors[spec.standard_errors][lang]} · N = {diagnostics.observations} · {diagnostics.year_coverage}</p>
+      <p className="mt-2 text-sm">{methods[spec.fixed_effects][lang]} · {errors[spec.standard_errors][lang]}</p>
+      <PanelEstimateSummary outcome={selectedVars[0].label[lang] + " (" + selectedVars[0].unit + ")"}
+        diagnostics={diagnostics} rows={estimates} format={fmt} />
       <p className="mt-2 text-sm">{t("Each coefficient is the change in the outcome associated with one unit of the explanatory variable, holding the other regressors and selected fixed effects constant. These estimates do not identify causal effects.",
         "系数表示其他解释变量和选定固定效应保持不变时，解释变量每增加一个单位对应的结果变量变动。这些关联估计无法识别因果效应。")}</p>
-      <ScrollableTableRegion label={t("Coefficient estimates and uncertainty","系数估计与不确定性")}><table className="research-data-table w-full min-w-[36rem] text-left text-sm">
-        <caption className="text-left">{t("Outcome","结果变量")} · {selectedVars[0].label[lang]} ({selectedVars[0].unit})</caption>
-        <thead><tr>{dynamic && <th scope="col">{t("Specification", "模型设定")}</th>}{[t("Explanatory variable","解释变量"),t("Coefficient","系数"),t("Standard error","标准误"),t("95% confidence interval","95% 置信区间")].map(s => <th key={s} scope="col">{s}</th>)}</tr></thead>
-        <tbody>{fits.flatMap(({label,fit,shifted}) => (fit.result?.coefficients ?? []).map(item => {
-          const v = selectedVars.find(variable => variable.id === item.variable)!;
-          const fmt = (n: number) => localeNumber(n, locale, {maximumSignificantDigits:5});
-          const horizon = shifted ? lags[v.id] ?? 0 : 0;
-          return <tr key={label + v.id} data-term={v.id} data-lag={horizon}>
-            {dynamic && <td>{label}</td>}<th scope="row">{v.label[lang]} ({v.unit}){dynamic && (horizon ? " · t − " + horizon : " · t")}</th><td>{fmt(item.coefficient)}</td><td>{fmt(item.standard_error)}</td><td>[{fmt(item.ci_95_low)}, {fmt(item.ci_95_high)}]</td></tr>;
-        }))}</tbody></table></ScrollableTableRegion>
+      <details className="advanced-disclosure mt-3" data-coefficient-details>
+        <summary>{t("Full coefficient table and standard errors", "完整系数表与标准误")}</summary>
+        <ScrollableTableRegion label={t("Coefficient estimates and uncertainty","系数估计与不确定性")}><table className="research-data-table w-full min-w-[36rem] text-left text-sm [&_th]:px-2 [&_td]:px-2 [&_th]:py-1 [&_td]:py-1">
+          <caption className="text-left">{t("Outcome","结果变量")} · {selectedVars[0].label[lang]} ({selectedVars[0].unit})</caption>
+          <thead><tr>{dynamic && <th scope="col">{t("Specification", "模型设定")}</th>}{[t("Explanatory variable","解释变量"),t("Coefficient","系数"),t("Standard error","标准误"),t("95% confidence interval","95% 置信区间")].map(s => <th key={s} scope="col">{s}</th>)}</tr></thead>
+          <tbody>{estimates.map(({label,specification,term,horizon,estimate:item}) =>
+            <tr key={label} data-term={item.variable} data-lag={horizon}>
+              {dynamic && <td>{specification}</td>}<th scope="row">{term}</th><td>{fmt(item.coefficient)}</td><td>{fmt(item.standard_error)}</td><td>[{fmt(item.ci_95_low)}, {fmt(item.ci_95_high)}]</td></tr>
+          )}</tbody></table></ScrollableTableRegion>
+      </details>
       <p className="mt-3 text-sm">{spec.standard_errors === "cluster_country"
         ? t(`With ${diagnostics.clusters} country clusters, clustered intervals use Student’s t with ${diagnostics.degrees_of_freedom} degrees of freedom. Inference is imprecise with few clusters.`,`按 ${diagnostics.clusters} 个国家聚类，区间使用自由度为 ${diagnostics.degrees_of_freedom} 的 t 分布。聚类数量较少，推断精度有限。`)
         : t("HC1 intervals use a normal approximation and do not account for within-country correlation.","HC1 区间使用正态近似，未对同一国家内的相关性进行聚类调整。")}</p>

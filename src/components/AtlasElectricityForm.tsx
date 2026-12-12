@@ -53,24 +53,23 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
   }
   let result: Result | null = null;
   let error = "";
+  const quantity = volume.trim() === "" ? undefined : Number(volume);
+  const min = household ? 2500 : 500;
+  const max = household ? 5000 : 2000;
+  const band = `${min.toLocaleString(locale)} ≤ ${unit} < ${max.toLocaleString(locale)}`;
+  const invalidUse = quantity !== undefined && (!Number.isFinite(quantity) || quantity < min || quantity >= max);
+  const invalidShock = !shock.trim() || !Number.isFinite(Number(shock)) || Number(shock) < -100;
+  const invalidShare = !halfShare.trim() || !Number.isFinite(Number(halfShare)) || Number(halfShare) < 0 || Number(halfShare) > 100;
   if (!validCountry || !validSector || !validYear) {
     error = en ? "No published tariff matches the selected country, customer type and year. Choose an available combination."
       : "所选国家、用户类型和年份没有匹配的已公布电价，请选择可用组合。";
-  } else if (run === "1") {
-    const quantity = volume.trim() === "" ? undefined : Number(volume);
-    const min = household ? 2500 : 500;
-    const max = household ? 5000 : 2000;
-    if (quantity !== undefined && (!Number.isFinite(quantity) || quantity < min || quantity >= max)) {
-      error = en ? `Enter annual use from ${min.toLocaleString(locale)} to below ${max.toLocaleString(locale)} ${unit}, or leave it blank for a unit price.`
-        : `年用电量须达到 ${min.toLocaleString(locale)} 且低于 ${max.toLocaleString(locale)} ${unit}；留空可计算单价。`;
-    } else {
-      try {
-        result = runElectricity(records, { country, year, sector, shockPercent: shock.trim() ? Number(shock) : NaN,
+  } else if (run === "1" && !invalidUse && !invalidShock && !invalidShare) {
+    try {
+      result = runElectricity(records, { country, year, sector, shockPercent: shock.trim() ? Number(shock) : NaN,
           firstHalfShare: halfShare.trim() ? Number(halfShare) / 100 : NaN,
           annualKwh: quantity === undefined ? undefined : quantity * (household ? 1 : 1000) });
-      } catch {
-        error = en ? "Check the price change and first-half consumption share." : "请检查调价幅度与上半年用电占比。";
-      }
+    } catch {
+      error = en ? "Could not calculate this tariff. Check the period and amounts." : "无法按此电价计算，请检查时期和数值。";
     }
   }
 
@@ -98,11 +97,14 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
         : "电价按两半年的用电比例加权。年用电量留空时显示单价。"}</p>
       <div aria-live="polite" aria-atomic="true">
         {error && <p className="mt-4" role="alert">{error}</p>}
+        {!error && run === "1" && !result && <p className="mt-4 text-sm">
+          {en ? "Calculation paused. Correct the highlighted input to update the result." : "计算已暂停，修正标出的输入后会自动更新结果。"}
+        </p>}
         {amounts && result && <div className="mt-6 border-t border-[var(--line)] pt-5">
           <h3 className="font-semibold">{annual
             ? en ? "Change in annual spending, including tax" : "全年含税电费变化"
             : en ? "Change in price, including tax" : "含税单价变化"}</h3>
-          <p className="mt-1 break-words text-3xl font-semibold tabular-nums" data-cost-change>{formatAmount(amounts.change, true)}</p>
+          <p className="mt-1 break-words text-3xl font-semibold tabular-nums" data-cost-change key={amounts.change}>{formatAmount(amounts.change, true)}</p>
           <p className="mt-2" data-model-answer>{annual
             ? en
               ? `For a ${customer} customer in ${countryName} using ${Number(volume).toLocaleString(locale)} ${unit} per year, the assumed ${result.shockPercent}% change to ${result.year} prices would take the annual bill from ${formatAmount(amounts.baseline)} to ${formatAmount(amounts.scenario)}.`
@@ -136,16 +138,30 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
               <option value="non_household">{en ? "Non-household" : "非居民"}</option>
             </select>
           </label>
-          <label>{en ? "Price change (%)" : "电价变动（%）"}
-            <input className="field-control mt-1" type="number" min="-100" step="any" required value={shock} onChange={e => edit({ shock: e.target.value })}/>
-          </label>
-          <label>{en ? `Annual use (${unit}, optional)` : `年用电量（${unit}，选填）`}
-            <input className="field-control mt-1" type="number" step="any" min="0" value={volume}
-              onChange={e => edit({ annual_use: e.target.value })}/>
-          </label>
-          <label>{en ? "Used in first half of year (%)" : "上半年用电占比（%）"}
-            <input className="field-control mt-1" type="number" min="0" max="100" step="any" required value={halfShare} onChange={e => edit({ first_half_share: e.target.value })}/>
-          </label>
+          <div>
+            <label>{en ? "Price change (%)" : "电价变动（%）"}
+              <input className="field-control mt-1" type="number" min="-100" step="any" required value={shock}
+                aria-invalid={invalidShock} aria-describedby={invalidShock ? "tariff-change" : undefined} onChange={e => edit({ shock: e.target.value })}/>
+            </label>
+            {invalidShock && <p id="tariff-change" role="alert">{en ? "Enter a change of −100% or more." : "请输入不低于 −100% 的变动幅度。"}</p>}
+          </div>
+          <div>
+            <label>{en ? `Annual use (${unit}, optional)` : `年用电量（${unit}，选填）`}
+              <input className="field-control mt-1" type="number" step="any" min={min} value={volume}
+                aria-invalid={invalidUse} aria-describedby="tariff-range" onChange={e => edit({ annual_use: e.target.value })}/>
+            </label>
+            <p id="tariff-range" className="mt-1 text-sm text-[var(--muted)]" role={invalidUse ? "alert" : undefined}>
+              {invalidUse ? (en ? "Outside this tariff band. " : "超出电价适用范围。") : (en ? "Tariff band · " : "用量范围 · ")}
+              {band}{invalidUse && (en ? ". Leave blank for the unit price." : "，留空可查看单价。")}
+            </p>
+          </div>
+          <div>
+            <label>{en ? "Used in first half of year (%)" : "上半年用电占比（%）"}
+              <input className="field-control mt-1" type="number" min="0" max="100" step="any" required value={halfShare}
+                aria-invalid={invalidShare} aria-describedby={invalidShare ? "tariff-share" : undefined} onChange={e => edit({ first_half_share: e.target.value })}/>
+            </label>
+            {invalidShare && <p id="tariff-share" role="alert">{en ? "Enter a share from 0% to 100%." : "请输入 0% 至 100% 之间的占比。"}</p>}
+          </div>
         </div>
         {run === "0" && <button className="cta-dark mt-5 rounded px-4 py-2 font-semibold" type="submit" disabled={!validCountry || !validSector || !validYear}>
           {en ? "Calculate" : "计算"}

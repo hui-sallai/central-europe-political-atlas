@@ -269,6 +269,67 @@ html { scroll-padding-top: 4.25rem; }
   padding: 0.7rem 0.8rem;
 }
 
+/* Keep comparison and calculation controls legible across both writing systems. */
+:where(.analysis-page, [data-national-comparison], [data-atlas-electricity], [data-scenario-result]) {
+  font-variant-numeric: tabular-nums;
+}
+:is(.analysis-page, [data-national-comparison]) :is(input.field-control, select.field-control, button.cta-dark) {
+  min-height: 2.75rem;
+  padding-block: .55rem;
+  line-height: 1.4;
+  font-size: 1rem;
+}
+:is([data-comparison-shortcuts], [data-chart-options], [data-chart-legend], [data-method-switch]) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+[data-chart-legend] button:disabled { cursor: default; }
+[data-chart-options] button, [data-chart-legend] button, [data-chart-options] summary { min-height: 2.75rem; }
+[data-chart-options] input { accent-color: var(--accent); }
+[data-atlas-electricity] [aria-invalid="true"] { border-color: var(--warning); }
+[data-atlas-electricity] [role="alert"] { margin-top: .25rem; color: var(--warning); font-size: .875rem; font-weight: 600; }
+[data-atlas-electricity] form { align-items: start; }
+[data-panel-estimate-summary] dl { border-block: 0; }
+[data-panel-estimate-summary] dd strong { font-size: 1.125rem; }
+:is([data-panel-estimate-summary], [data-scenario-result], [data-national-comparison]) a {
+  text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.analysis-page :is([data-event-data-loading], [role="status"][aria-busy="true"]) {
+  min-height: min(45vh, 20rem);
+}
+@media (min-width: 64rem) {
+  [data-panel-estimate-summary] dd strong { min-width: 7ch; text-align: right; }
+}
+@media (max-width: 40rem) {
+  :is([data-national-comparison], [data-panel-estimate-summary], [data-notebook-page], [data-scenario-result], [data-atlas-electricity]) .text-xs {
+    font-size: .8125rem;
+    line-height: 1.5;
+  }
+  [data-comparison-shortcuts] {
+    position: sticky;
+    top: 7rem;
+    z-index: 4;
+    row-gap: 0;
+    padding-block: .25rem 0;
+    background: var(--paper);
+    box-shadow: 0 1px var(--line);
+  }
+  [data-national-comparison] :is(#comparison-result, #comparison-download, #comparison-records, input, select, button) { scroll-margin-top: 5rem; }
+  [data-comparison-shortcuts] > :is(a, button) { min-height: 2.5rem; }
+}
+@media (max-width: 22rem), (max-height: 32rem) {
+  [data-comparison-shortcuts] { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-cost-change], [data-panel-estimate-summary], [data-scenario-result] { animation: research-update .5s ease-out; }
+  [data-chart-series] { transition: opacity .12s ease; }
+}
+@keyframes research-update {
+  from { background-color: var(--accent-soft); }
+  to { background-color: transparent; }
+}
+
 .status-line {
   border-left: 3px solid var(--accent);
   padding-left: 0.85rem;
