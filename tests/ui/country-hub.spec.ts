@@ -13,7 +13,11 @@ for (const prefix of ['', '/en']) test('Country research journeys '+(prefix||'zh
  await page.reload();
  await page.getByRole('link',{name:en?'Compare selected indicator':'比较所选指标'}).click();
  const comparison=page.locator('[data-national-comparison]');
- await expect(comparison.locator('input:checked')).toHaveCount(2);
+ const sample = comparison.locator('#comparison-filters fieldset');
+ await expect(sample.locator('input[type=checkbox]:checked')).toHaveCount(2);
+ for (const name of en ? ['Hungary', 'Poland'] : ['匈牙利', '波兰']) {
+   await expect(sample.getByRole('checkbox', {name, exact:true})).toBeChecked();
+ }
  await expect(comparison.getByLabel(en?'Indicator':'指标',{exact:true})).toHaveValue('annual:real_gdp_growth');
  await fromMap('RS');
  await page.getByText(en?'Election dates and original sources':'历届选举日期与原始来源',{exact:true}).click();

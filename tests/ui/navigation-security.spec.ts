@@ -81,7 +81,11 @@ test("profile handoff excludes hostile country identities and allows an explicit
   const link = page.getByRole("link", { name: "经济数据与国家比较", exact: true });
   await expect(link).toHaveAttribute("href", "/data/?compare_countries=hungary%2Cslovakia");
   await link.click();
-  await expect(page.locator("[data-national-comparison] input[type=checkbox]:checked")).toHaveCount(2);
+  const sample = page.locator("[data-national-comparison] #comparison-filters fieldset");
+  await expect(sample.locator("input[type=checkbox]:checked")).toHaveCount(2);
+  for (const name of ["匈牙利", "斯洛伐克"]) {
+    await expect(sample.getByRole("checkbox", { name, exact: true })).toBeChecked();
+  }
 });
 
 test("thematic workspace: country query text never reaches evidence link hrefs", async ({ page }) => {
