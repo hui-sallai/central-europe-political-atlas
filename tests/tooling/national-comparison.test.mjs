@@ -82,3 +82,100 @@ test('instrument yields, productivity and consumer prices have explicit research
  assert.equal(metric('sors:industrial_producer_prices_yoy').topic,'prices');
  assert.equal(metric('annual:real_gdp_growth').key===metric('annual:gdp_current_eur').key,false);
 });
+
+function selection(rows, selected, mode = 'harmonized', period = '') {
+  const subset = rows.filter(r => selected.includes(r.country));
+  const common = h.sharedNationalPeriods(subset, selected, data.inventory);
+  return h.nationalSelection(subset, selected, common, mode, period, data.inventory);
+}
+
+test('the automatic reference remains the latest common period after manual selection, even outside the range', () => {
+  const rows = h.nationalPoints(metric('annual:real_gdp_growth'), data).filter(r => r.period <= '2023');
+  for (const period of ['2021','2030','']) {
+    const view = selection(rows, ['germany','poland'], 'harmonized', period);
+    assert.equal(view.latest, '2023');
+    assert.equal(view.reference, period || '2023');
+    assert.equal(view.referenceMode, period ? 'explicit' : 'auto');
+    assert.deepEqual(view.options, ['2021','2022','2023']);
+    const chart = h.nationalChartData(view, view.countries, view.usable[0].unit, 'annual');
+    assert.deepEqual(chart.periods, view.options);
+    assert.equal(view.periods[0], '1996');
+    assert.ok(view.reasons.some(r => r.countries.includes('germany') && r.periods.includes('2000')));
+  }
+});
+
+test('two individually eligible policy rates with distinct instruments stay non-comparable in CSV and v1 snapshots', async () => {
+  const rows = h.nationalPoints(metric('macro:policy_rate'), data).filter(r => r.period === '2025-01');
+  const selected = ['hungary','poland'];
+  const view = selection(rows, selected, 'side_by_side');
+  assert.equal(view.usable.length, 2);
+  assert.ok(view.usable.every(r => r.eligible));
+  assert.deepEqual(view.common, []);
+  assert.equal(view.latest, '2025-01');
+  assert.equal(selection(rows, selected).usable.length, 0);
+  const [headers, ...records] = h.nationalCsv(view.usable, view).split('\r\n')
+    .map(line => [...line.matchAll(/"((?:[^"]|"")*)"/g)].map(m => m[1].replaceAll('""','"')));
+  for (const [i, record] of records.entries()) {
+    const row = Object.fromEntries(headers.map((key,j) => [key,record[j]]));
+    assert.equal(row.row_eligible, 'true');
+    assert.equal(row.comparison_eligible, 'false');
+    assert.equal(row.comparison_reason, 'different_instruments');
+    assert.equal(row.comparison_frame, view.usable[i].frame);
+    assert.equal(row.comparison_mode, 'side_by_side');
+    assert.equal(row.selected_countries, selected.join('|'));
+    assert.equal(row.reference_mode, 'auto');
+  }
+  const {buildSnapshot} = require('../../src/lib/researchSnapshot.ts');
+  const {buildZip} = require('../../src/lib/clientZip.ts');
+  const {inspectSnapshot} = require('../../src/lib/researchPackageSnapshot.ts');
+  const pack = buildSnapshot({
+    title:'Policy rates', locale:'en', view_type:'macro_drivers', page_path:'/models/',
+    shareable_view_url:'https://hy-central-europe-analysis.org/models/?tab=compare',
+    countries:selected, indicators:['policy_rate'], filters:{countries:selected,indicator:'macro:policy_rate',frequency:'monthly',mode:view.comparisonMode},
+    comparison:{mode:view.comparisonMode, reference_period:view.reference, reference_mode:view.referenceMode, actual_common_periods:view.common, ranking:false},
+    comparability_status:'side_by_side_no_harmonization',
+    rows:view.usable.map(r => h.nationalSnapshotRow(r, 'policy_rate', view)),
+  });
+  const inspected = await inspectSnapshot(buildZip(pack.files, pack.generatedAt));
+  assert.equal(inspected.rows.length, 2);
+  for (const row of inspected.rows) {
+    assert.equal(row.cross_country_comparable, false);
+    assert.equal(row.extras.row_eligible, 'true');
+    assert.equal(row.extras.comparison_eligible, 'false');
+    assert.equal(row.extras.comparison_reason, 'different_instruments');
+  }
+});
+
+test('selection eligibility depends on the selected countries and period, independent of display mode', () => {
+  const rows = h.nationalPoints(metric('monthly:unemployment_rate_monthly'), data).filter(r => r.period === '2025-01');
+  const de = rows.find(r => r.country === 'germany');
+  for (const [selected, expected] of [[['germany'],false],[['germany','poland'],true],[['germany','poland','serbia'],false]]) {
+    for (const mode of ['harmonized','side_by_side']) {
+      const view = selection(rows, selected, mode);
+      const row = h.nationalSnapshotRow(de, 'unemployment_rate_monthly', view);
+      assert.equal(row.row_eligible, true);
+      assert.equal(row.comparison_eligible, expected);
+      assert.equal(row.cross_country_comparable, expected);
+      if (selected.length === 3) assert.deepEqual(view.reasons[0].countries, ['serbia']);
+    }
+  }
+});
+
+test('chart domains trim edges only and retain frame changes, interior exclusions and skipped periods', () => {
+  const ids = ['poland','hungary'];
+  const rows = ['01','02','03','04','05','07','08'].flatMap(month => ids.map(country => ({
+    country, period:'2025-'+month, value:0, eligible:country === 'poland' || !['01','03','08'].includes(month),
+    frame:month < '05' ? 'first' : 'second', unit:'%',
+  })));
+  const chart = h.nationalChartData(selection(rows, ids), ids, '%', 'monthly');
+  assert.deepEqual(chart.periods, ['2025-02','2025-03','2025-04','2025-05','2025-07']);
+  for (const {points} of chart.series) {
+    assert.deepEqual(points.map(p => p.row?.value), [0,undefined,0,0,0]);
+    assert.deepEqual(points.map(p => p.breakBefore), [false,false,true,true,true]);
+  }
+  const separate = selection(rows, ids, 'side_by_side');
+  assert.equal(h.nationalChartData(separate, ['poland'], '%', 'monthly').periods[0], '2025-01');
+  const colors = ids => ids.map(id => h.nationalCountryColor(researchCountries, id));
+  assert.equal(new Set(colors(countries)).size, countries.length);
+  assert.deepEqual(colors(ids), colors([...ids].reverse()).reverse());
+});

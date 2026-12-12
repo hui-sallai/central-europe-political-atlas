@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Leave the sticky navigation clear of question titles, fragments and keyboard focus. */
+html { scroll-padding-top: 4.25rem; }
+@media (max-width: 48rem) {
+  html { scroll-padding-top: 7rem; }
+}
+@media (max-width: 22rem) {
+  html { scroll-padding-top: 9.5rem; }
+}
+
 :root {
   --bg: #ffffff;
   --surface: #f7f7f6;
@@ -212,9 +221,35 @@
   white-space: nowrap;
 }
 
-.research-tab[aria-selected="true"] {
+.research-tab[aria-selected="true"],
+.research-tab[aria-current="page"],
+.research-tab[aria-pressed="true"] {
   border-bottom-color: var(--accent);
-  color: var(--ink);
+  color: var(--accent);
+}
+.research-tab:hover { background: var(--accent-soft); }
+.research-tab:focus-visible { outline-offset: -3px; }
+.data-groups, [data-national-comparison] nav { gap: .125rem .375rem; }
+.data-groups .research-tab, [data-national-comparison] nav .research-tab {
+  padding: .5rem .55rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.analysis-page > header [data-question-entry] { margin-top: 0; }
+.analysis-page [data-national-comparison] {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1rem;
+}
+.analysis-page [data-national-comparison] > h2 { font-size: 1.125rem; }
+@media (max-width: 40rem) {
+  .analysis-page.page-shell { padding-top: 1rem; }
+  .analysis-page h1 { font-size: 1.55rem; }
+  .data-groups .research-tab { font-size: .8125rem; min-height: 2.5rem; }
+  .analysis-page [data-active-research-summary] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analysis-page [data-active-research-summary] > div { overflow-wrap: anywhere; }
+  .analysis-page [data-active-research-summary] > div:has([data-reference-values]) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 40rem) {
@@ -338,11 +373,12 @@
 
 .home-map-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
   min-height: 510px;
   border: 1px solid var(--line);
   background: var(--surface);
 }
+.home-map-selection { display: none; }
 
 .home-map-canvas {
   position: relative;
@@ -416,8 +452,9 @@
 }
 
 .home-country-panel h3 {
-  margin-top: 0.8rem;
-  font-size: 2rem;
+  margin-top: 0.35rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.3;
   font-weight: 600;
 }
 
@@ -482,19 +519,24 @@
 }
 
 .home-map-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  display: grid;
+  gap: 0.2rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
 .home-map-actions a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: .4rem;
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 750;
+  font-size: .9375rem;
+  font-weight: 550;
 }
+.home-map-actions a::after { content: "→" / ""; }
+.home-map-actions a:hover, .home-map-selection:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 .latest-signals-grid {
   display: grid;
@@ -626,8 +668,8 @@
 
 @media (max-width: 900px) {
   .home-map-heading {
-    align-items: start;
-    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
   }
 
   .home-map-heading > p {
@@ -637,6 +679,15 @@
   .home-map-grid {
     grid-template-columns: 1fr;
   }
+  .home-map-selection {
+    display: inline-flex;
+    color: var(--accent);
+    gap: .375rem;
+    font-weight: 600;
+    padding-block: .375rem;
+  }
+  .home-country-panel { padding: 1rem; }
+  .home-map-actions a { min-height: 2.625rem; }
 
   .home-map-canvas {
     border-right: 0;
@@ -808,6 +859,17 @@
   top: 0;
   z-index: 1;
 }
+
+.election-history { border-radius: .4rem; max-height: min(28rem, 60vh); }
+.election-history caption { padding: .8rem .75rem 0; }
+.election-history :is(th, td) { padding: .625rem .75rem; font-variant-numeric: tabular-nums; }
+.election-history :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { text-align: right; }
+.election-history tbody th { position: sticky; left: 0; background: var(--paper); }
+.election-history thead th:first-child { left: 0; z-index: 2; }
+.election-history small { color: var(--muted); }
+.election-history tbody tr:has([aria-pressed="true"]) > *,
+.election-history tbody tr:focus-within > * { background: var(--accent-soft); }
+.election-history button[aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 2px; }
 
 .wide-table-scroll::-webkit-scrollbar,
 .data-table-viewport::-webkit-scrollbar {

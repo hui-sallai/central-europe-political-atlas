@@ -15,6 +15,10 @@ type Props = { records: ElectricityObservation[]; countries: Country[]; initialC
 type Sector = ElectricityInput["sector"];
 type Result = ReturnType<typeof runElectricity>;
 
+// Compare the displayed cents with the same decimal rounding used for EUR amounts.
+const centFormat = new Intl.NumberFormat("en", { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const displayedCents = (value: number) => Number(centFormat.format(value).replace(".", ""));
+
 export function AtlasElectricityForm({ records, countries, initialCountry }: Props) {
   const anchor = useQuestionAnchor("electricity-question");
   const locale = useLocale();
@@ -71,6 +75,7 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
   }
 
   const annual = result?.annualCostEur;
+  const roundingGap = annual && displayedCents(annual.baseline) + displayedCents(annual.change) !== displayedCents(annual.scenario);
   const amounts = annual ?? (household ? result?.unitPriceEurPerKwh : result?.unitPriceEurPerMwh);
   function formatAmount(value: number, signed = false) {
     const currency = new Intl.NumberFormat(locale, {
@@ -105,6 +110,9 @@ export function AtlasElectricityForm({ records, countries, initialCountry }: Pro
             : en
               ? `At ${countryName}’s ${result.year} ${customer} tariff, the assumed ${result.shockPercent}% price change would take the unit price from ${formatAmount(amounts.baseline)} to ${formatAmount(amounts.scenario)}.`
               : `按${countryName} ${result.year} 年${customer}电价计算，若调价幅度为 ${result.shockPercent}%，单价将从 ${formatAmount(amounts.baseline)} 变为 ${formatAmount(amounts.scenario)}。`}</p>
+          {roundingGap && <p className="mt-2 text-sm text-[var(--muted)]" data-bill-rounding>{en
+            ? "The change uses unrounded amounts. Subtracting the two bills shown can give a difference of €0.01."
+            : "电费变化按未取整的金额计算。两笔电费分别四舍五入到分后再相减，结果可能相差 0.01 欧元。"}</p>}
         </div>}
       </div>
       <form className="mt-4" onSubmit={calculate}>

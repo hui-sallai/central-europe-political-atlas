@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localeNumber } from "@/i18n/config";
 import { balancedCountries, betaConvergence, sigmaSeries } from "@/lib/convergence";
+import { compactPeriods } from "@/lib/historicalCoverage";
 import type { WorkspaceSelection } from "./workspaceLinks";
 import type { ConvergenceInputs } from "@/components/workspaceAnalyses";
 import { ResearchTimeSeriesChart, type ChartSeries } from "./ResearchTimeSeriesChart";
@@ -42,8 +43,12 @@ export function ConvergencePanel({ inputs, countries, selection, locale }: { inp
   const selected = selection.countries.map(country => {
     const entry = inputs.regional.find(series => series.country === country);
     const points = entry?.points.filter(point => point.year >= selection.from && point.year <= selection.to) ?? [];
-    return {country, regions:entry?.regions, points};
+    return {country, regions:entry?.regions, points, years:entry?.points.map(p => String(p.year)) ?? []};
   });
+  // Show the actual intersection, including internal gaps. Never trim a country's own series.
+  const overlapping = selected.length > 1
+    ? selected[0].years.filter(year => selected.every(row => row.years.includes(year))) : [];
+  const inRange = overlapping.filter(year => +year >= selection.from && +year <= selection.to);
   const selectedSeries: ChartSeries[] = selected.filter(row => row.points.length > 0).map((row, i) => ({
     id: row.country, label: name(row.country), color: lineColors[i], dash: lineDashes[i], markers: true,
     points: row.points.map((point, index) => ({
@@ -59,6 +64,17 @@ export function ConvergencePanel({ inputs, countries, selection, locale }: { inp
   return (
     <section className="editorial-section mt-8" aria-labelledby="convergence-title" data-workspace-convergence>
       <h2 id="convergence-title" className="text-xl font-semibold">{en ? "Regional differences in GDP per capita" : "区域人均 GDP 差距"}</h2>
+      {(selected.length > 1 || selected.some(row => row.points.length !== row.years.length || !row.points.length)) &&
+        <div className="mt-2 text-sm leading-6 text-[var(--muted)]" data-regional-coverage role="status">
+          <p>{en ? "Available index years" : "指数可用年份"} · {selected.map(row =>
+            name(row.country) + " " + (row.years.length ? compactPeriods(row.years) : en ? "not covered" : "暂无覆盖")
+          ).join(" / ")}</p>
+          {selected.length > 1 && <p className="font-medium text-[var(--ink)]">
+            {inRange.length ? (en ? "Shared years in this period" : "所选期间共同年份") + " · " + compactPeriods(inRange)
+              : overlapping.length ? (en ? "No overlap in this period. Shared years outside it" : "所选期间无重叠，其他共同年份") + " · " + compactPeriods(overlapping)
+              : en ? "No shared years. Available country histories are shown separately." : "没有共同年份，仅展示各国已有记录。"}
+          </p>}
+        </div>}
       <div className="mt-3 space-y-2" aria-live="polite">
         {selected.map(row => {
           const first = row.points[0], last = row.points.at(-1);

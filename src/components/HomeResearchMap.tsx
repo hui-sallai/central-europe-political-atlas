@@ -139,6 +139,9 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
     <section className="home-map-section" aria-labelledby="home-map-title">
       <div className="home-map-heading">
         <div><h2 id="home-map-title" className="text-2xl font-semibold">{en ? "Countries" : "国家"}</h2></div>
+        <a className="home-map-selection" href="#selected-country">
+          {en ? selected.nameEn : selected.nameZh} <span aria-hidden="true">↓</span>
+        </a>
       </div>
       <div className="home-map-grid">
         <div className="home-map-canvas">
@@ -162,7 +165,7 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
           </div>
           <p className="mt-2 text-[11px] leading-5 text-[var(--muted)]" data-source-attribution="geoboundaries">{m.boundaryAttribution} <a className="underline" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/geo/BOUNDARY-LICENSES.txt`}>{m.boundaryLicences}</a></p>
         </div>
-        <aside className="home-country-panel">
+        <aside id="selected-country" tabIndex={-1} className="home-country-panel">
           <p className="editorial-kicker">{en?"Selected country":"所选国家"}</p>
           {unavailableCountry && <p role="status">{en ? "The linked country is outside the map coverage. Showing Poland; choose a country on the map." : "链接中的国家超出地图覆盖范围，当前显示波兰。可在地图中选择其他国家。"}</p>}
           <h3 aria-live="polite">{en ? selected.nameEn : selected.nameZh}</h3>

@@ -34,9 +34,9 @@ export function AnalysisSkillCard({ skill: canonicalSkill }: { skill: AnalysisSk
   const en = locale === "en";
   // The method selector already names the method; an active method needs no state label. Boundaries, data needs,
   // diagnostics and technical records share one disclosure so the workbench below starts sooner.
-  return <LocalizedContent><article className="editorial-panel mt-6 p-5" id={skill.skill_id}>
+  return <LocalizedContent><article className="mt-3 min-w-0" id={skill.skill_id}>
     {skill.state!=="active" ? <p className="editorial-kicker">{en?'Research method':'研究方法'} · {methodStateLabels[skill.state]}</p> : null}
-    <h2 className={skill.state!=="active" ? "mt-3 text-2xl font-semibold" : "text-2xl font-semibold"}>{skill.name}</h2>
+    <h2 className={skill.state!=="active" ? "mt-3 text-2xl font-semibold" : "sr-only"}>{skill.name}</h2>
     <p className="mt-3 text-sm leading-7">{workbenchActions[skill.skill_id]?.[en ? 1 : 0] ?? skill.description}</p>
     <div className="mt-3"><NotebookCollect create={() => ({ type: "method", title: canonicalSkill.name, labels: { "zh-CN": canonicalSkill.name, en: englishAnalysisSkill(canonicalSkill).name }, url: `${PLATFORM_BASE_URL.replace(/\/$/, "")}${en ? "/en" : ""}/models/?tab=run&skill=${canonicalSkill.skill_id}`, canonical_ids: [canonicalSkill.skill_id], countries: [], periods: [], sources: [], layer: "method_registry", comparability: "methodological_reference_not_a_result", warnings: notebookWarnings["zh-CN"], warning_labels: notebookWarnings, metadata: { state: canonicalSkill.state, purpose: skill.description, supported_data: skill.required_data, readiness: canonicalSkill.gate ?? canonicalSkill.readiness_reference ?? "", reference: canonicalSkill.citation } })} /></div>
     {skill.state!=="active" ? <p role="status" className="mt-3 text-sm">{en?"This method is not available for calculation. Registration does not constitute publication approval.":"此方法当前不提供计算；登记不代表通过发布准入。"}</p> : null}
