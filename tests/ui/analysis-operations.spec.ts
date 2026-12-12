@@ -213,8 +213,11 @@ for (const en of [false, true]) {
     await expect(field).toHaveValue("-12");
     await page.getByRole("combobox",{name:en?"Analysis model":"分析模型",exact:true}).selectOption("household_economic_pressure");
     const pressure=page.locator("[data-household-research] input[type=number]");
+    await expect(page.locator("[data-pressure-scenario]")).toBeVisible();
     await pressure.fill("9");
+    await expect(pressure).toHaveValue("9");
     await expect(page.locator("[data-pressure-scenario]")).toHaveCount(0);
+    await expect(page).toHaveURL(url => url.searchParams.get("pressure_shock") === "9");
     await pressure.fill("1.5");
     await expect(page.locator("[data-pressure-scenario]")).toContainText("Δ");
     expect(new URL(page.url()).searchParams.has("model_shock")).toBe(false);

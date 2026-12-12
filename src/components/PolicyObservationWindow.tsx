@@ -123,7 +123,7 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
           <option value="" disabled>{en ? "Choose a documented date" : "请选择有文件依据的日期"}</option>
           {stages.map(s => <option key={s.id} value={s.id}>{s.event_date} · {stageLabels[s.stage][en ? 0 : 1]} · {s.document_ref}</option>)}
         </select></label>
-      {milestone && <p data-policy-record>{milestone.event_date} · {milestone.claim[language]}{" "}
+      {milestone && <p data-policy-record className="break-words"><strong>{milestone.event_date} · {stageLabels[milestone.stage][en ? 0 : 1]}</strong> · {milestone.claim[language]}{" "}
         {milestone.url && <a className="underline" href={milestone.url}>{milestone.institution[language]} · {milestone.document_ref}</a>}</p>}
       <div className="grid gap-3 sm:grid-cols-3">
         <label>{en ? "Comparison country" : "比较国家"}<select data-policy-peer className="field-control mt-1 w-full"

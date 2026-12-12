@@ -1,0 +1,197 @@
+{
+  "status": "pending_owner_review",
+  "baseline": "7466150426b76d0a9821b3ca2f2e5d45313ed065",
+  "date": "2026-12-13",
+  "purpose": "Keep downloads tied to ready observations, restore formal panel specifications, isolate on-demand loads and prevent stale analysis inputs. Preserve publication limits, source scopes and frozen evidence.",
+  "previous_approved_path_count": 370,
+  "proposed_approved_path_count": 371,
+  "presentation": {
+    "amendment_id": "atlas-architecture-2026-12-13",
+    "baseline": "7466150426b76d0a9821b3ca2f2e5d45313ed065",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/(english)/en/data/page.tsx",
+        "sha256": "1169b5dc1c4e4c2521c14ef2122d0f069de4df9923443b5bdd09ea7967162d48",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(english)/en/page.tsx",
+        "sha256": "cdb7436829c2dbf3d65adad228e799c4e7c5870772ce7b3a43bfb413c8bd284f",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/data/page.tsx",
+        "sha256": "ca18f9eca3ac00d4297df914ac758cd6b3415129590a1c6f51523827568237bf",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/page.tsx",
+        "sha256": "1602ab6d493bf6761252828d1235decb02984657f2be5edd587b89d224592ff1",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "934708e4d558fcddb74fc29d71113e595eef9778ede05d31102adec636d079d5",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "b3f499d5f0bcdaa28eabb6b3ceb8ffcea6071b4ba691fca7390569b379dc4d39",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EventCaseStudy.tsx",
+        "sha256": "96e06ec51da371a323ca4fcce97497fd43d9eccfa2aadc84396a0aff6f28ae4c",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchMap.tsx",
+        "sha256": "705d156b3cefce3cc17df7c35d8681fa3ead22a0a4fc9625302df7b8b81a1162",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/LocaleDocument.tsx",
+        "sha256": "32aa6d518773e60c6641b45c1339b94a3fb6cbd234a480bc0301d78afb42af0d",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelsPageContent.tsx",
+        "sha256": "a3ba667e4337f2f85cbafa878a03683f0e83efa7339ea8562c7eee62a2a94be3",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "6758c3153d2fd849323e77d2e0b8d787c1c5c3054f755f0da1b1a749a449d9e0",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelEconometricsWorkbench.tsx",
+        "sha256": "20876fb6538e75c6c979d6158696ecf44d00fd75073498b987cfeeca37d3c17f",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PolicyObservationWindow.tsx",
+        "sha256": "6d4809c46e896082d5d6f1c421e063bf4f27593c085c27793ad286c87f9463fc",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ScenarioPresetWorkbench.tsx",
+        "sha256": "fa0649a36ea7186dc37bb6b26219bdf58561d4607ada5726cde29871bf5c3b60",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/TransparentModelResearchWorkbench.tsx",
+        "sha256": "4cf950e046b46f833ce26670abc4098ba93d2ad0f57acf96724f4bf66c120cc3",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/useSerbiaSors.ts",
+        "sha256": "7260d9da359f18adc040f69e2ec2c40cc097966a18b1fc05e8753a57b694d6a2",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/monthlyComparisonData.server.ts",
+        "sha256": "79769f3afd6adf77df61b3ff67d68bdcf217b0475147b30d2a58b1509f53f18b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/lib/nationalComparison.ts",
+        "sha256": "58d64760a79e00bf557b33c1cd140ffbb1acb73fa4b0c65b09879a4d0feef4d3",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "retired_components": [
+    {
+      "path": "src/components/AnnualComparisonWorkbench.tsx",
+      "previous_git_blob": "07c527537a2ec808d2efbfa2a52f786e9aa9e657",
+      "replacement": "src/components/NationalComparisonWorkspace.tsx"
+    },
+    {
+      "path": "src/components/HomeResearchDiscovery.tsx",
+      "previous_git_blob": "328a583e97fa94109f134c08b549f17d39c1ae93",
+      "replacement": "src/components/ResearchDirectory.tsx"
+    },
+    {
+      "path": "src/components/MonthlyComparisonWorkbench.tsx",
+      "previous_git_blob": "f616315f73c9c7911cc0881ab4ceb92f5c24b0f9",
+      "replacement": "src/components/NationalComparisonWorkspace.tsx"
+    },
+    {
+      "path": "src/components/ResearchComparisonWorkbench.tsx",
+      "previous_git_blob": "5ef0d74f9b3aaac6731c8d0c4a1cad6a53a765be",
+      "replacement": "src/components/NationalComparisonWorkspace.tsx"
+    }
+  ],
+  "retirement_policy": "Retain previous approvals in the historical registry. Check that the retired components and earlier ResearchQuestionEntry remain absent.",
+  "model_amendment": {
+    "scope": "unified_workspace_models_v1",
+    "registry": "docs/research-unified-workspace/approval.json",
+    "preregistration": {
+      "path": "docs/research-architecture/scenario-precision.md",
+      "sha256": "646aa3a60836d7127bf8b0893238d78fe8657ef180f03df628223c076cf55f40"
+    },
+    "previous": {
+      "path": "src/lib/liveScenario.ts",
+      "sha256": "65a542de870cb6dae64b8c262510fd797badecb324b6c571204576f54c62cc3c"
+    },
+    "proposed": {
+      "path": "src/lib/liveScenario.ts",
+      "sha256": "a9e749877d0cefde91f3bae7b7769b32e5ded9e7c13e2df471150ab96e5cff99"
+    },
+    "live_formula_version": "scenario_transmission_v090_live_energy_v1",
+    "change": "Only live energy_price_shock runs use the recorded price at full precision before normalization and registered contribution rounding. Preserve zero-shock identity. No change to source records, bounds, weights, formal inputs, old releases or publication rights.",
+    "example": {
+      "country": "serbia",
+      "year": 2024,
+      "shock_pct": 0.01,
+      "baseline_eur_kwh": 0.1714,
+      "adjusted_eur_kwh": 0.17141714,
+      "score": 22.5
+    },
+    "default_shock_pct": 20,
+    "default_score_deltas": [
+      {
+        "country": "romania",
+        "old": 33.6,
+        "new": 33.7
+      },
+      {
+        "country": "austria",
+        "old": 38.5,
+        "new": 38.6
+      },
+      {
+        "country": "croatia",
+        "old": 18.8,
+        "new": 18.7
+      }
+    ]
+  },
+  "release_rules": {
+    "workflow": {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha256": "59280ed6e5f7d9ed30bc44797dd16c446942d13aad3d1d4ace0e6e1ecf91d33a"
+    },
+    "behavior": [
+      "Keep the eight routine browser specs, add affected specs and changed test files. Preserve full verification and fallback. Exempt only presentation proposal records within research verification folders from triggering historical revalidation by themselves.",
+      "Limit manual screenshot recording to visual specs. Keep write protection, existing diff thresholds and approved baselines.",
+      "After a normal main deployment verify the public commit, run, package digest format and both research entries. No manual deployment."
+    ],
+    "ui_regression_validator": {
+      "path": "scripts/validation/validate-ui-regressions.mjs",
+      "sha256": "3fe16323a1a14c6dd66d900285596adfa5a8aa86d96491768c82c19ac5e84703"
+    },
+    "registration_test_after_approval": {
+      "path": "tests/tooling/ui-amendment.test.mjs",
+      "sha256": "08068cc939d7895d2b4b1335e083f0b20c01c687c10d3d509b9bf6646145c3dc"
+    }
+  },
+  "screenshot_changes": [],
+  "release_authorized": false
+}

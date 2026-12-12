@@ -1,0 +1,36 @@
+{
+  "status": "owner_approved",
+  "approved_by": "Owner, 2026-12-13: “好的，直接推送上线。” in response to consolidated proposal SHA-256 20cc4ee6f191586552dd3f2b06234d90438a48785c775664f3c06fc90478b367.",
+  "proposal": "docs/research-architecture/acceptance-proposal.json",
+  "proposal_sha256": "20cc4ee6f191586552dd3f2b06234d90438a48785c775664f3c06fc90478b367",
+  "baseline": "7466150426b76d0a9821b3ca2f2e5d45313ed065",
+  "presentation_id": "atlas-architecture-2026-12-13",
+  "model_scope": "scenario_transmission_v090_live_energy_v1",
+  "retired_components": [
+    "src/components/AnnualComparisonWorkbench.tsx",
+    "src/components/HomeResearchDiscovery.tsx",
+    "src/components/MonthlyComparisonWorkbench.tsx",
+    "src/components/ResearchComparisonWorkbench.tsx"
+  ],
+  "release_rules": {
+    "workflow": {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha256": "59280ed6e5f7d9ed30bc44797dd16c446942d13aad3d1d4ace0e6e1ecf91d33a"
+    },
+    "behavior": [
+      "Keep the eight routine browser specs, add affected specs and changed test files. Preserve full verification and fallback. Exempt only presentation proposal records within research verification folders from triggering historical revalidation by themselves.",
+      "Limit manual screenshot recording to visual specs. Keep write protection, existing diff thresholds and approved baselines.",
+      "After a normal main deployment verify the public commit, run, package digest format and both research entries. No manual deployment."
+    ],
+    "ui_regression_validator": {
+      "path": "scripts/validation/validate-ui-regressions.mjs",
+      "sha256": "3fe16323a1a14c6dd66d900285596adfa5a8aa86d96491768c82c19ac5e84703"
+    },
+    "registration_test_after_approval": {
+      "path": "tests/tooling/ui-amendment.test.mjs",
+      "sha256": "08068cc939d7895d2b4b1335e083f0b20c01c687c10d3d509b9bf6646145c3dc"
+    }
+  },
+  "release_authorized": true,
+  "scope": "This proposal only. The original proposal and preregistration are preserved as submitted. Use the normal main release workflow with existing research and screenshot boundaries."
+}

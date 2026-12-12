@@ -1,11 +1,12 @@
 "use client";
 import { ObservationProvenance } from "./DataRefreshTransparency";
 import dynamic from "next/dynamic";
-import { NationalComparisonWorkspace, liabilityDefinition, liabilityLabel } from "./NationalComparisonWorkspace";
+import { NationalComparisonWorkspace, liabilityDefinition, liabilityLabel, useAnnualHistory } from "./NationalComparisonWorkspace";
 import { SourceAttributionNote } from "@/components/SourceAttributionNote";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { englishText } from "@/i18n/reviewedText";
+import { englishUnit } from "@/i18n/presentation";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Country, Indicator, Observation } from "@/types/researchData";
@@ -21,9 +22,10 @@ import { CopyCitationButton } from "@/components/CopyCitationButton";
 import { PLATFORM_NAME, PLATFORM_VERSION } from "@/lib/releaseMetadata";
 import { formatNumber } from "@/lib/format";
 import { ResearchSnapshotExport } from "@/components/ResearchSnapshotExport";
-import { currentSnapshotUrl, sourceInstitution } from "@/lib/researchSnapshot";
+import { currentSnapshotUrl, sourceInstitution, csvCell } from "@/lib/researchSnapshot";
 import { NotebookCollect } from "./NotebookCollect";
 import type { RefreshManifest } from "@/lib/refreshProvenance";
+import type { ComparisonCatalog } from "@/lib/nationalComparison";
 import type { MonthlyComparisonCoverage } from "@/lib/monthlyComparisonHandoff";
 import { MonthlyComparisonHandoff } from "./MonthlyComparisonHandoff";
 
@@ -43,9 +45,17 @@ const MOBILE_CARD_LIMIT = 120;
 // download still uses all filtered rows. Keeps the default page light after the historical recovery.
 const DESKTOP_ROW_LIMIT = 150;
 
-function csvCell(value: unknown) {
-  const text = value === null || value === undefined ? "" : String(value);
-  return `"${text.replaceAll('"', '""')}"`;
+// A single-country source view may differ from the multi-country comparison above it.
+// Preserve the main selection and old standalone links while keeping these controls independent.
+function writeSourceFilters(prefix: "raw" | "hf", fields: Record<string, string>) {
+  const url = new URL(window.location.href);
+  if (!["", "annual", "compare", "high_frequency", "macro_drivers"].includes(url.searchParams.get("tab") ?? "")) return;
+  for (const [k,v] of Object.entries(fields)) {
+    const key = `${prefix}_${k}`;
+    if (v !== "") url.searchParams.set(key, v);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) window.history.replaceState(null, "", url);
 }
 
 function formatValue(value: number | null) {
@@ -93,12 +103,13 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
     const restore = () => {
       const params = new URLSearchParams(window.location.search);
       if (params.get("tab") !== "high_frequency") return;
-      setCountrySlug(params.get("country") ?? params.get("compare_countries")?.split(",")[0] ?? "hungary");
-      setIndicator(params.get("indicator") ?? params.get("comparison_indicator")?.replace(/^monthly:/, "") ?? "hicp_annual_rate");
-      setYearFrom(params.get("from") ?? "all");
-      setYearTo(params.get("to") ?? "all");
-      setSortDirection(params.get("sort") === "asc" ? "asc" : "desc");
-      setIncludeHistory(params.get("history") !== "0");
+      const sourceMetric = params.get("comparison_indicator");
+      setCountrySlug(params.get("hf_country") ?? params.get("country") ?? params.get("compare_countries")?.split(",")[0] ?? "hungary");
+      setIndicator(params.get("hf_indicator") ?? params.get("indicator") ?? (sourceMetric?.startsWith("monthly:") ? sourceMetric.slice(8) : "hicp_annual_rate"));
+      setYearFrom(params.get("hf_from") ?? params.get("from") ?? "all");
+      setYearTo(params.get("hf_to") ?? params.get("to") ?? "all");
+      setSortDirection((params.get("hf_sort") ?? params.get("sort")) === "asc" ? "asc" : "desc");
+      setIncludeHistory((params.get("hf_history") ?? params.get("history")) !== "0");
       setUrlReady(true);
     };
     const timer = window.setTimeout(restore, 0);
@@ -106,13 +117,8 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
     return () => { window.clearTimeout(timer); window.removeEventListener("popstate", restore); };
   }, [countries]);
   useLayoutEffect(() => {
-    if (!urlReady || new URLSearchParams(location.search).has("compare_countries")) return;
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("tab") !== "high_frequency") return;
-    const sorsSeries = url.searchParams.get("sors_series");
-    url.search = new URLSearchParams({ tab: "high_frequency", country: countrySlug, indicator, from: yearFrom, to: yearTo, sort: sortDirection, history: includeHistory ? "1" : "0" }).toString();
-    if (sorsSeries && countrySlug === "serbia") url.searchParams.set("sors_series", sorsSeries);
-    window.history.replaceState(null, "", url);
+    if (!urlReady || new URLSearchParams(location.search).get("tab") !== "high_frequency") return;
+    writeSourceFilters("hf", {country: countrySlug, indicator, from: yearFrom, to: yearTo, sort: sortDirection, history: includeHistory ? "1" : "0"});
   }, [urlReady, countrySlug, indicator, yearFrom, yearTo, sortDirection, includeHistory]);
 
   useEffect(() => {
@@ -124,6 +130,7 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
     return () => controller.abort();
   }, [basePath]);
 
+  const sourceReady = urlReady && loadState === "ready" && (!includeHistory || monthlyHistory.state === "ready");
   const countryMap = useMemo(() => new Map(countries.map((item) => [item.slug, item])), [countries]);
   const formalSeries = useMemo(() => records.filter((row) => row[1] === countrySlug && row[3] === indicator), [records, countrySlug, indicator]);
   // Phase H descriptive history (ids start with "hist:"); shaped like runtime rows so filters, sort and CSV apply alike.
@@ -188,11 +195,12 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
           {loadState === "loading" ? "正在加载高频数据…" : loadState === "error" ? "高频数据不可用" : <>当前视图 <strong className="text-[var(--foreground)]">{rows.length}</strong> 条月度观测</>}
         </p>
         <div className="flex flex-wrap gap-2">
-          <ResearchSnapshotExport disabled={loadState !== "ready" || (includeHistory && monthlyHistory.state === "loading")} chart create={() => ({
+          {includeHistory && monthlyHistory.state === "error" && <button className="underline" type="button" onClick={()=>location.reload()}>{locale === "en" ? "Monthly history failed to load. Retry" : "月度历史数据读取失败，重新加载"}</button>}
+          <ResearchSnapshotExport disabled={!sourceReady} chart create={() => ({
             title: `${countryMap.get(countrySlug)?.name_zh ?? countrySlug} · ${hfIndicatorLabels[indicator]}`, view_type: "high_frequency", page_path: "/data/",
-            shareable_view_url: currentSnapshotUrl("/data/",{tab:"high_frequency",country:countrySlug,indicator,from:yearFrom,to:yearTo,history:includeHistory?"1":"0",sort:sortDirection}), countries: [countrySlug], indicators: [indicator],
+            shareable_view_url: currentSnapshotUrl("/data/",{records:"1",tab:"high_frequency",country:countrySlug,indicator,from:yearFrom,to:yearTo,history:includeHistory?"1":"0",sort:sortDirection}), countries: [countrySlug], indicators: [indicator],
             filters: { country: countrySlug, indicator, from: yearFrom, to: yearTo, sort: sortDirection, history: includeHistory, eligible_rows: "non_null_visible_rows" },
-            limitations: monthlyHistory.state === "error" ? ["历史数据加载失败；本快照只含当前已显示的正式观测。"] : [],
+            limitations: [],
             rows: rows.map((row) => {
               const point = isHistory(row) ? monthlyHistoryFor(monthlyHistory.data, indicator, countrySlug).find((item) => item.period === row[2]) : undefined;
               const dataset = row[10].replace(/^Eurostat\s+/, "");
@@ -201,7 +209,7 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
                 source: { institution: sourceInstitution(row[10], url), dataset, source_url: url, source_code: row[9], unit: row[6], definition: point?.source.definition ?? row[7], status: row[11], source_layer: isHistory(row) ? "historical_descriptive" : "formal_observation" } };
             }),
           })} />
-          <button type="button" disabled={loadState !== "ready"} onClick={() => downloadCsv(
+          <button type="button" disabled={!sourceReady} onClick={() => downloadCsv(
             `high-frequency-${countrySlug}-${indicator}.csv`,
             ["country", "indicator", "period", "value", "unit", "value_semantics", "seasonal_adjustment", "source", "status", "layer"],
             rows.map((row) => [row[1], row[3], row[2], row[4], row[6], row[7], row[8], row[10], row[11], isHistory(row) ? "historical_descriptive" : "formal_observation"]),
@@ -246,7 +254,7 @@ function HighFrequencyDataView({ countries,refreshManifest,monthlyCoverage }: { 
 
 // Published annual observations and descriptive history; model membership is governed by frozen registries.
 type AnnualRow = { restriction?: string; id: string; country_slug: string; indicator: string; year: number; value: number | null; unit: string; status: string; source_name: string; source_url: string; reliability: string; updated_at: string; layer: "formal" | "history" | "sors"; cross_country_comparable?: boolean; source_code?: string; original_unit?: string | null; original_value?: number; comparable_within_segment?: boolean };
-type HistoryRuntime = { sources: { dataset: string; url: string }[]; records: [string, string, number, number, string, string, number][] };
+const sourceLayers = { formal: "formal_observation", history: "historical_descriptive", sors: "serbia_sors_descriptive" } as const;
 
 const historyOnlyIndicatorLabels: Record<string, string> = {
   gdp_per_capita_pps: "人均 GDP（购买力标准 PPS）",
@@ -281,10 +289,10 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
   const [includeHistory, setIncludeHistory] = useState(true);
   const [search, setSearch] = useState("");
   const [expandedView, setExpandedView] = useState<string | null>(null);
-  const [history, setHistory] = useState<HistoryRuntime | null>(null);
+  const {history, historyState} = useAnnualHistory(dataset === "annual");
   const [includeSors, setIncludeSors] = useState(true);
-  const sors = useSerbiaSors(basePath, countrySlug === "serbia");
-  const [historyState, setHistoryState] = useState<"loading" | "ready" | "error">("loading");
+  const needsSors = countrySlug === "serbia" && includeSors && dataset === "annual";
+  const sors = useSerbiaSors(basePath, needsSors);
   const [urlReady, setUrlReady] = useState(false);
 
   useEffect(() => {
@@ -292,18 +300,19 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab");
       setDataset(tab === "high_frequency" || tab === "macro_drivers" ? tab : "annual");
-      setSortDirection(params.get("sort") === "asc" ? "asc" : "desc");
-      setLatestOnly(params.get("latest") === "1");
-      setIncludeHistory(params.get("history") !== "0");
-      setIncludeSors(params.get("sors") !== "0");
-      setSearch(params.get("q") ?? "");
-      const country = params.get("country") ?? params.get("compare_countries")?.split(",")[0];
-      const indicator = params.get("indicator") ?? params.get("comparison_indicator")?.replace(/^annual:/, "");
-      const selectedYear = params.get("year");
-      const from = params.get("from");
-      const to = params.get("to");
+      const get = (field: string) => params.get(`raw_${field}`) ?? params.get(field);
+      setSortDirection(get("sort") === "asc" ? "asc" : "desc");
+      setLatestOnly(get("latest") === "1");
+      setIncludeHistory(get("history") !== "0");
+      setIncludeSors(get("sors") !== "0");
+      setSearch(params.has("raw_country") ? params.get("raw_q") ?? "" : params.get("q") ?? "");
+      const country = get("country") ?? params.get("compare_countries")?.split(",")[0];
+      const indicator = get("indicator") ?? params.get("comparison_indicator")?.replace(/^annual:/, "");
+      const selectedYear = params.has("raw_country") ? null : params.get("year");
+      const from = get("from");
+      const to = get("to");
       setCountrySlug(country && countries.some((item) => item.slug === country) ? country : "poland");
-      setIndicatorId(indicator && (indicators.some((item) => item.id === indicator) || indicator in historyOnlyIndicatorLabels || indicator in sorsSeriesLabels) ? indicator : "all");
+      setIndicatorId(indicator && (indicators.some((item) => item.id === indicator) || Object.hasOwn(historyOnlyIndicatorLabels, indicator) || Object.hasOwn(sorsSeriesLabels, indicator)) ? indicator : "all");
       setYearFrom("all");
       setYearTo("all");
       if (selectedYear && /^\d{4}$/.test(selectedYear)) { setYearFrom(selectedYear); setYearTo(selectedYear); }
@@ -316,37 +325,20 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
     return () => { window.clearTimeout(timeoutId); window.removeEventListener("popstate", restore); };
   }, [countries, indicators]);
 
-  // Keep the URL in sync with the filters (after the initial read), so a view can be shared or bookmarked.
-  useEffect(() => {
-    if (!urlReady || dataset !== "annual" || new URLSearchParams(location.search).has("compare_countries")) return;
-    const currentTab = new URLSearchParams(window.location.search).get("tab");
-    if (currentTab && currentTab !== "annual") return;
-    const params = new URLSearchParams();
-    if (dataset !== "annual") params.set("tab", dataset);
-    params.set("country", countrySlug);
-    if (indicatorId !== "all") params.set("indicator", indicatorId);
-    if (yearFrom !== "all") params.set("from", yearFrom);
-    if (yearTo !== "all") params.set("to", yearTo);
-    if (sortDirection === "asc") params.set("sort", "asc");
-    if (latestOnly) params.set("latest", "1");
-    if (!includeHistory) params.set("history", "0");
-    if (!includeSors) params.set("sors", "0");
-    if (search.trim()) params.set("q", search.trim());
-    const next = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, "", next);
+  useLayoutEffect(() => {
+    if (!urlReady || dataset !== "annual") return;
+    writeSourceFilters("raw", {country:countrySlug, indicator:indicatorId, from:yearFrom, to:yearTo,
+      sort:sortDirection, latest:latestOnly ? "1" : "0", history:includeHistory ? "1" : "0", sors:includeSors ? "1" : "0", q:search.trim()});
   }, [urlReady, dataset, countrySlug, indicatorId, yearFrom, yearTo, sortDirection, latestOnly, includeHistory, includeSors, search]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${basePath}/research-data/annual_history_runtime.json`, { signal: controller.signal })
-      .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); })
-      .then((payload: HistoryRuntime) => { setHistory(payload); setHistoryState("ready"); })
-      .catch((loadError) => { if (!(loadError instanceof DOMException && loadError.name === "AbortError")) setHistoryState("error"); });
-    return () => controller.abort();
-  }, [basePath]);
-
   const indicatorMap = useMemo(() => new Map(indicators.map((item) => [item.id, item])), [indicators]);
-  const indicatorName = useCallback((id: string) => id === "fdi_inflow" ? liabilityLabel[locale] : indicatorMap.get(id)?.name_zh ?? historyOnlyIndicatorLabels[id] ?? sorsSeriesLabels[id] ?? id, [indicatorMap, locale]);
+  const indicatorName = useCallback((id: string, language = locale) => {
+    if (id === "fdi_inflow") return liabilityLabel[language];
+    const indicator = indicatorMap.get(id);
+    const zh = indicator?.name_zh ?? historyOnlyIndicatorLabels[id] ?? sorsSeriesLabels[id] ?? id;
+    if (language === "zh-CN") return zh;
+    return indicator?.name ?? sors.series?.find(s => s.display_indicator === id)?.label ?? englishText(zh);
+  }, [indicatorMap, locale, sors.series]);
   const countryRows = useMemo<AnnualRow[]>(() => {
     const formal = observations.filter((item) => item.country_slug === countrySlug).map((item): AnnualRow => ({ id: item.id, country_slug: item.country_slug, indicator: item.indicator, year: item.year, value: item.value, unit: item.unit, status: item.status, restriction: item.applicability_status === "not_applicable" || item.comparability_status === "not_applicable" ? "not_applicable" : item.comparability_status === "definition_mismatch" ? "definition_mismatch" : undefined, source_name: item.source_name, source_url: item.source_url, reliability: item.source_reliability, updated_at: item.updated_at, layer: "formal" }));
     const past = includeHistory && history ? history.records.filter((row) => row[0] === countrySlug).map((row): AnnualRow => ({ id: `hist:annual:${row[0]}:${row[1]}:${row[2]}`, country_slug: row[0], indicator: row[1], year: row[2], value: row[3], unit: row[4], status: valueStatusLabels[row[5]] ?? row[5], source_name: history.sources[row[6]].dataset, source_url: history.sources[row[6]].url, reliability: "A", updated_at: "", layer: "history" })) : [];
@@ -354,52 +346,67 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
     const official = countrySlug === "serbia" && includeSors && sors.series ? sors.series.filter((item) => item.store === "annual").flatMap((item) => item.points.map((point): AnnualRow => ({ id: `serbia:${item.key}:${point[0]}`, country_slug: "serbia", indicator: item.display_indicator, year: Number(point[0]), value: point[1], unit: item.unit ?? "", status: point[1] === null ? "欧元换算暂缓（汇率断点）" : `${item.status_legend[point[3]] ?? point[3]}${point[4] ? "" : " · 序列断点前"}`, source_name: `SORS ${item.dataset}`, source_url: item.source_url, reliability: "A", updated_at: "", layer: "sors", cross_country_comparable: point[5] === 1, source_code: item.key, original_unit: item.original_unit, original_value: point[2], comparable_within_segment: point[4] === 1 }))) : [];
     return [...formal, ...past, ...official];
   }, [countrySlug, history, includeHistory, includeSors, observations, sors.series]);
-  const availableIndicatorIds = useMemo(() => [...new Set(countryRows.map((item) => item.indicator))].sort((a, b) => indicatorName(a).localeCompare(indicatorName(b), "zh-CN")), [countryRows, indicatorName]);
+  const availableIndicatorIds = useMemo(() => [...new Set(countryRows.map((item) => item.indicator))].sort((a, b) => indicatorName(a).localeCompare(indicatorName(b), locale)), [countryRows, indicatorName, locale]);
   const availableYears = useMemo(() => [...new Set(countryRows.filter(item => (indicatorId === "all" || item.indicator === indicatorId) && item.value !== null).map((item) => item.year))].sort((a, b) => a - b), [countryRows, indicatorId]);
   const rows = useMemo(() => {
     const query = search.trim().toLowerCase();
     const filtered = countryRows
       .filter((item) => indicatorId === "all" || item.indicator === indicatorId)
       .filter((item) => (yearFrom === "all" || item.year >= Number(yearFrom)) && (yearTo === "all" || item.year <= Number(yearTo)))
-      .filter((item) => !query || [indicatorMap.get(item.indicator)?.name_zh, indicatorMap.get(item.indicator)?.name, historyOnlyIndicatorLabels[item.indicator], item.indicator, item.source_name].some((value) => value?.toLowerCase().includes(query)));
+      .filter((item) => !query || [indicatorName(item.indicator, "zh-CN"), indicatorName(item.indicator, "en"), item.indicator, item.source_name].some((value) => value?.toLowerCase().includes(query)));
     const latest = latestOnly ? new Map<string, number>() : null;
     if (latest) for (const item of filtered) if (item.value !== null) latest.set(item.indicator, Math.max(latest.get(item.indicator) ?? -Infinity, item.year));
     return filtered
       .filter((item) => !latest || latest.get(item.indicator) === item.year)
       .sort((a, b) => (sortDirection === "desc" ? b.year - a.year : a.year - b.year) || a.indicator.localeCompare(b.indicator));
-  }, [countryRows, indicatorId, indicatorMap, latestOnly, search, sortDirection, yearFrom, yearTo]);
+  }, [countryRows, indicatorId, indicatorName, latestOnly, search, sortDirection, yearFrom, yearTo]);
   const coverage = useMemo(() => {
     const byIndicator = new Map<string, AnnualRow[]>();
     for (const item of countryRows) { if (!byIndicator.has(item.indicator)) byIndicator.set(item.indicator, []); byIndicator.get(item.indicator)!.push(item); }
     return [...byIndicator.entries()].map(([id, items]) => ({ id, unit: items.find((item) => item.value !== null)?.unit ?? items[0].unit, ...coverageOf(items.map((item) => ({ period: item.year, value: item.value }))), pending: items.filter((item) => item.value === null && !item.restriction && /pending|待发布|待接入/.test(item.status)).map((item) => item.year).sort((a, b) => a - b), historyYears: items.filter((item) => item.layer === "history").length, sorsYears: items.filter((item) => item.layer === "sors" && item.value !== null).length, formalYears: items.filter((item) => item.layer === "formal" && item.value !== null).length }))
-      .sort((a, b) => indicatorName(a.id).localeCompare(indicatorName(b.id), "zh-CN"));
-  }, [countryRows, indicatorName]);
+      .sort((a, b) => indicatorName(a.id).localeCompare(indicatorName(b.id), locale));
+  }, [countryRows, indicatorName, locale]);
   const selectedCoverage = indicatorId === "all" ? null : coverage.find((item) => item.id === indicatorId) ?? null;
   const chartRows = indicatorId === "all" ? [] : [...rows].sort((a, b) => a.year - b.year);
   const viewKey = [countrySlug, indicatorId, yearFrom, yearTo, sortDirection, latestOnly, includeHistory, includeSors, search].join("|");
   const showAllRows = expandedView === viewKey;
   const tableRows = showAllRows ? rows : rows.slice(0, DESKTOP_ROW_LIMIT);
 
+  const sourceReady = urlReady && (!includeHistory || historyState === "ready") && (!needsSors || sors.state === "ready");
+  const failed = (includeHistory && historyState === "error") || (needsSors && sors.state === "error");
+  const sourceCountry = countries.find(c=>c.slug === countrySlug);
+  const countryLabel = (locale === "en" ? sourceCountry?.name : sourceCountry?.name_zh) ?? countrySlug;
+  const scopeYears = rows.length ? [...new Set([rows[0].year, rows[rows.length-1].year])].sort().join("–") : "—";
+
   function downloadCurrentView() {
+    if (!sourceReady) return;
     downloadCsv(
       `observations-${countrySlug}-${indicatorId}-${yearFrom}-${yearTo}.csv`,
       ["country", "indicator", "year", "value", "unit", "status", "layer", "source", "source_url", "updated_at"],
-      rows.map((item) => [item.country_slug, item.indicator, item.year, item.value, item.unit, item.status, item.layer === "formal" ? "formal_observation" : "historical_descriptive", item.source_name, item.source_url, item.updated_at]),
+      rows.map((item) => [item.country_slug, item.indicator, item.year, item.value, item.unit, item.status, sourceLayers[item.layer], item.source_name, item.source_url, item.updated_at]),
     );
   }
 
   // Citation for one observation: source, value with unit and status, source URL, platform version, access date, view URL.
   const collectObservation = async (item: AnnualRow) => {
     const { notebookObservation } = await import("./notebookEvidence");
-    const layer = item.layer === "sors" ? "serbia_sors_descriptive" : item.layer === "history" ? "historical_descriptive" : "formal_observation";
-    const params = new URLSearchParams({ tab: "annual", country: item.country_slug, indicator: item.indicator, from: String(item.year), to: String(item.year), history: item.layer === "history" ? "1" : "0", sors: item.layer === "sors" ? "1" : "0" });
-    const title = `${indicatorName(item.indicator)} · ${item.country_slug} · ${item.year}`;
-    return { ...notebookObservation({ id: item.id, country: item.country_slug, indicator: item.indicator, period: String(item.year), value: item.value, unit: item.unit, layer, status: item.status, cross_country_comparable: item.cross_country_comparable, source: { institution: sourceInstitution(item.source_name,item.source_url), dataset: item.source_name, source_url: item.source_url, source_layer: layer, unit: item.unit, original_unit: item.original_unit ?? undefined, updated_at: item.updated_at, source_code: item.layer === "sors" ? sors.series?.find(s => s.key === item.source_code)?.original_code : item.source_code } }, currentSnapshotUrl(`${locale === "en" ? "/en" : ""}/data/`) .split("?")[0] + `?${params}`, title), labels: { "zh-CN": title, en: englishText(title) } };
+    const layer = sourceLayers[item.layer];
+    const params = new URLSearchParams({ records: "1", tab: "annual", country: item.country_slug, indicator: item.indicator, from: String(item.year), to: String(item.year), history: item.layer === "history" ? "1" : "0", sors: item.layer === "sors" ? "1" : "0" });
+    const labels = {
+      "zh-CN": `${indicatorName(item.indicator, "zh-CN")} · ${item.country_slug} · ${item.year}`,
+      en: `${indicatorName(item.indicator, "en")} · ${item.country_slug} · ${item.year}`,
+    };
+    return { ...notebookObservation({ id: item.id, country: item.country_slug, indicator: item.indicator, period: String(item.year), value: item.value, unit: item.unit, layer, status: item.status, cross_country_comparable: item.cross_country_comparable, source: { institution: sourceInstitution(item.source_name,item.source_url), dataset: item.source_name, source_url: item.source_url, source_layer: layer, unit: item.unit, original_unit: item.original_unit ?? undefined, updated_at: item.updated_at, source_code: item.layer === "sors" ? sors.series?.find(s => s.key === item.source_code)?.original_code : item.source_code } }, currentSnapshotUrl(`${locale === "en" ? "/en" : ""}/data/`) .split("?")[0] + `?${params}`, labels[locale]), labels };
   };
   const citationFor = (item: AnnualRow) => {
     const country = countries.find((c) => c.slug === item.country_slug)?.name_zh ?? item.country_slug;
     const accessed = new Date().toLocaleDateString("sv-SE"); // local calendar date, YYYY-MM-DD
-    const view = typeof window === "undefined" ? "" : window.location.href;
+    const view = currentSnapshotUrl(`${locale === "en" ? "/en" : ""}/data/`, {records:"1",tab:"annual",country:item.country_slug,indicator:item.indicator,from:item.year,to:item.year,history:item.layer==="history"?"1":"0",sors:item.layer==="sors"?"1":"0"});
+    if (locale === "en") {
+      const unit = item.unit ? " " + englishUnit(item.unit) : "";
+      const value = item.value === null ? "—" : String(item.value);
+      return `${item.source_name}. ${countryLabel}, ${indicatorName(item.indicator)} (${item.indicator}), ${item.year}. ${value}${unit}. ${englishText(item.status)} · ${englishText(layerLabels[item.layer])}. ${item.source_url} · ${PLATFORM_NAME} ${PLATFORM_VERSION.split(" ")[0]}, accessed ${accessed}. ${view}`;
+    }
     return `${item.source_name}. ${country}，${indicatorName(item.indicator)}（${item.indicator}），${item.year}：${displayValue(item)}${item.unit ? ` ${item.unit}` : ""}；状态：${item.status}；数据层：${layerLabels[item.layer]}。来源：${item.source_url}。经 ${PLATFORM_NAME}（${PLATFORM_VERSION.split(" ")[0]}）检索，访问日期 ${accessed}${view ? `，${view}` : ""}。`;
   };
   const displayValue = (item: AnnualRow) => item.value === null && item.layer === "sors" ? "—" : formatValue(item.value);
@@ -425,12 +432,12 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
 
       {dataset === "high_frequency" ? <HighFrequencyDataView countries={countries} refreshManifest={refreshManifest} monthlyCoverage={monthlyCoverage} /> : dataset === "macro_drivers" ? <MacroDriverWorkbench countries={countries} compact /> : (
         <>
-      <div className="grid gap-4 border-y border-[var(--line)] py-5 md:grid-cols-2 xl:grid-cols-4">
+      <fieldset disabled={!urlReady} className="grid gap-4 border-y border-[var(--line)] py-5 md:grid-cols-2 xl:grid-cols-4">
         <label className="text-xs font-semibold text-[var(--muted)]">国家
           <select className="field-control mt-2" value={countrySlug} onChange={(event) => setCountrySlug(event.target.value)}>{countries.map((country) => <option key={country.slug} value={country.slug}>{locale === "en" ? country.name : `${country.name_zh} / ${country.name}`}</option>)}</select>
         </label>
         <label className="text-xs font-semibold text-[var(--muted)]">指标
-          <select className="field-control mt-2" value={indicatorId} onChange={(event) => setIndicatorId(event.target.value)}><option value="all">全部指标</option>{availableIndicatorIds.map((id) => <option key={id} value={id} title={id === "fdi_inflow" ? liabilityDefinition[locale] : undefined}>{indicatorName(id)}</option>)}</select>
+          <select className="field-control mt-2" value={indicatorId} onChange={(event) => setIndicatorId(event.target.value)}><option value="all">全部指标</option>{indicatorId !== "all" && !availableIndicatorIds.includes(indicatorId) && <option value={indicatorId} disabled>{indicatorName(indicatorId)}</option>}{availableIndicatorIds.map((id) => <option key={id} value={id} title={id === "fdi_inflow" ? liabilityDefinition[locale] : undefined}>{indicatorName(id)}</option>)}</select>
         </label>
         <div className="grid grid-cols-2 gap-2">
           <label className="text-xs font-semibold text-[var(--muted)]">起始年份
@@ -443,7 +450,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
         <label className="text-xs font-semibold text-[var(--muted)]">搜索
           <input className="field-control mt-2" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="指标或来源" />
         </label>
-      </div>
+      </fieldset>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-[var(--line)] py-4 text-sm">
         <label className="flex items-center gap-2 font-semibold">排序
           <select className="field-control" value={sortDirection} onChange={(event) => setSortDirection(event.target.value as "desc" | "asc")}><option value="desc">年份：新 → 旧</option><option value="asc">年份：旧 → 新</option></select>
@@ -451,7 +458,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={latestOnly} onChange={(event) => setLatestOnly(event.target.checked)} /> 仅显示每个指标的最新值</label>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={includeHistory} onChange={(event) => setIncludeHistory(event.target.checked)} /> 包含历史描述性数据（自最早可比官方时期起）</label>
         {countrySlug === "serbia" ? <label className="flex items-center gap-2 font-semibold" data-sors-layer="annual"><input type="checkbox" checked={includeSors} onChange={(event) => setIncludeSors(event.target.checked)} /> 包含塞尔维亚官方统计（SORS）</label> : null}
-        <span className="text-xs text-[var(--muted)]">{historyState === "loading" ? "正在加载历史数据…" : historyState === "error" ? "历史数据不可用，仅显示正式观测" : "历史描述性数据仅供描述研究，不进入任何模型、指数或情景计算。"}</span>
+        <span className="text-xs text-[var(--muted)]">{includeHistory && historyState === "loading" ? "正在加载历史数据…" : includeHistory && historyState === "error" ? "历史数据不可用，仅显示正式观测" : "历史描述性数据仅供描述研究，不进入任何模型、指数或情景计算。"}</span>
       </div>
 
       {indicatorId === "fdi_inflow" && <p className="my-3 text-sm">{liabilityDefinition[locale]}</p>}
@@ -463,7 +470,7 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       {selectedCoverage ? (
         <div className="mt-5 grid gap-4" data-coverage-summary="indicator">
           <ResearchTimeSeriesChart interactive
-            title={`${countries.find((c) => c.slug === countrySlug)?.name_zh ?? countrySlug} · ${indicatorName(indicatorId)}`}
+            title={`${countryLabel} · ${indicatorName(indicatorId)}`}
             description="年度时间序列；虚线为历史描述性数据，实线为正式观测；缺失年份不连线。"
             series={[
               { id: "history", label: `${layerLabels.history}`, color: "var(--chart-muted)", dash: "6 4", points: chartRows.filter((item) => item.layer === "history").map((item) => ({ x: item.year, y: item.value, unit: item.unit, source: item.source_name, sourceUrl: item.source_url, status: item.status, breakBefore: /断点|不可比/.test(item.status) })) },
@@ -495,17 +502,21 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--muted)]">当前视图 <strong className="text-[var(--foreground)]">{rows.length}</strong> 条观测值</p>
+        <p className="text-sm text-[var(--muted)]" data-source-scope role="status">
+          {locale === "en" ? "Single-country source records" : "单国原始记录"} · {countryLabel} · {scopeYears} · <strong className="text-[var(--foreground)]">{rows.length}</strong> {locale === "en" ? "rows" : "条记录"}
+          {!sourceReady && (failed ? <> · <button type="button" className="underline" onClick={()=>location.reload()}>{locale === "en" ? "Incomplete source load. Retry before exporting" : "来源读取不完整，重新加载后导出"}</button></> : locale === "en" ? " · Waiting for all selected sources…" : " · 正在读取所选来源…")}
+          {needsSors && sors.state === "ready" && !sors.snapshotReady && (locale === "en" ? " · Archived source codes unavailable. Snapshot disabled." : " · 原始来源代码暂不可用，暂不提供快照。")}
+        </p>
         <div className="flex flex-wrap gap-2">
-          <ResearchSnapshotExport chart={indicatorId !== "all"} disabled={(includeHistory && historyState === "loading") || (countrySlug === "serbia" && includeSors && !sors.snapshotReady)} create={() => ({
-            title: `${countries.find((country) => country.slug === countrySlug)?.name_zh ?? countrySlug} · 年度描述性视图`, view_type: "annual", page_path: "/data/", shareable_view_url: currentSnapshotUrl("/data/",{tab:"annual",country:countrySlug,indicator:indicatorId,from:yearFrom,to:yearTo,latest:latestOnly?"1":"0",history:includeHistory?"1":"0",sors:includeSors?"1":"0",q:search,sort:sortDirection}),
+          <ResearchSnapshotExport chart={indicatorId !== "all"} disabled={!sourceReady || (needsSors && !sors.snapshotReady)} create={() => ({
+            title: `${countryLabel} · ${locale === "en" ? "Annual descriptive view" : "年度描述性视图"}`, view_type: "annual", page_path: "/data/", shareable_view_url: currentSnapshotUrl("/data/",{records:"1",tab:"annual",country:countrySlug,indicator:indicatorId,from:yearFrom,to:yearTo,latest:latestOnly?"1":"0",history:includeHistory?"1":"0",sors:includeSors?"1":"0",q:search,sort:sortDirection}),
             countries: [countrySlug], indicators: [...new Set(rows.map((item) => item.indicator))], filters: { country: countrySlug, indicator: indicatorId, from: yearFrom, to: yearTo, latest: latestOnly, history: includeHistory, sors: includeSors, q: search, sort: sortDirection },
-            limitations: ["历史段与正式观测并列保留各自数据层；不同定义或单位不合并。", ...(historyState === "error" ? ["历史数据加载失败，仅导出当前显示的记录。"] : [])],
-            rows: rows.map((item) => ({ id: item.id, country: item.country_slug, indicator: item.indicator, period: String(item.year), value: item.value, unit: item.unit, status: item.status, layer: item.layer === "sors" ? "serbia_sors_descriptive" : item.layer === "history" ? "historical_descriptive" : "formal_observation", cross_country_comparable: item.cross_country_comparable,
+            limitations: [locale === "en" ? "Historical and formal observations retain separate layers. Different definitions and units remain separate." : "历史段与正式观测并列保留各自数据层；不同定义或单位不合并。"],
+            rows: rows.map((item) => ({ id: item.id, country: item.country_slug, indicator: item.indicator, period: String(item.year), value: item.value, unit: item.unit, status: item.status, layer: sourceLayers[item.layer], cross_country_comparable: item.cross_country_comparable,
               original_value: item.original_value, original_unit: item.original_unit, comparable_within_segment: item.comparable_within_segment,
-              source: { institution: sourceInstitution(item.source_name, item.source_url), dataset: item.source_name, source_url: item.source_url, source_code: item.layer === "sors" ? sors.series?.find((series) => series.key === item.source_code)?.original_code ?? item.source_code : item.source_code, updated_at: item.updated_at, unit: item.unit, original_unit: item.original_unit ?? undefined, reliability: item.reliability, status: item.status, source_layer: item.layer } })),
+              source: { institution: sourceInstitution(item.source_name, item.source_url), dataset: item.source_name, source_url: item.source_url, source_code: item.layer === "sors" ? sors.series?.find((series) => series.key === item.source_code)?.original_code ?? item.source_code : item.source_code, updated_at: item.updated_at, unit: item.unit, original_unit: item.original_unit ?? undefined, reliability: item.reliability, status: item.status, source_layer: sourceLayers[item.layer] } })),
           })} />
-          <button type="button" onClick={downloadCurrentView} className="rounded border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">下载当前筛选结果（CSV）</button>
+          <button type="button" disabled={!sourceReady} onClick={downloadCurrentView} className="rounded disabled:opacity-50 disabled:cursor-not-allowed border border-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent)]">下载当前筛选结果（CSV）</button>
           <a href={`${basePath}/research-data/observations.csv`} className="rounded border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold">下载全部观测数据（CSV）</a>
           <a href={`${basePath}/research-data/${getResearchPackageFilename()}`} className="rounded-full cta-dark px-4 py-2 text-sm font-semibold">下载完整研究数据包（ZIP）</a>
         </div>
@@ -537,9 +548,22 @@ function LegacyDataExplorer({ countries, indicators, observations,refreshManifes
   );
 }
 
-export function DataExplorerV11(props: Omit<Parameters<typeof LegacyDataExplorer>[0], "refreshManifest">) {
+export function DataExplorerV11({catalog,...props}: Omit<Parameters<typeof LegacyDataExplorer>[0], "refreshManifest"> & {catalog:ComparisonCatalog}) {
  const en=useLocale()==='en';
  const [advanced,setAdvanced]=useState(false);
+ useEffect(()=>{
+  const restore=()=>setAdvanced(new URLSearchParams(location.search).get("records")==="1");
+  restore();
+  window.addEventListener("popstate",restore);
+  return()=>window.removeEventListener("popstate",restore);
+ },[]);
+ function showRecords(open:boolean) {
+  setAdvanced(open);
+  if(open)setManifestFailed(false);
+  const url=new URL(location.href);
+  if(open)url.searchParams.set("records","1");else url.searchParams.delete("records");
+  if(url.href!==location.href)window.history.replaceState(null,"",url);
+ }
  // Source provenance is large and only needed in the collapsed source-records section, so it is fetched when that section first opens.
  const [manifest,setManifest]=useState<RefreshManifest|null>(null),[manifestFailed,setManifestFailed]=useState(false);
  useEffect(()=>{if(!advanced||manifest)return;const controller=new AbortController();
@@ -558,5 +582,5 @@ export function DataExplorerV11(props: Omit<Parameters<typeof LegacyDataExplorer
    <a className="research-tab" aria-current={figaroOpen ? "page" : undefined} href="?tab=figaro">{en ? "Value added (FIGARO)" : "增加值（FIGARO）"}</a>
    <a className="research-tab" aria-current={tab === "energy" ? "page" : undefined} href="?tab=energy">{en ? "Energy" : "能源"}</a>
    <a className="research-tab" aria-current={tab === "eu_funding" ? "page" : undefined} href="?tab=eu_funding">{en ? "EU funding" : "欧盟资金"}</a>
- </nav>{resourceGroup ? <EnergyFundingExplorer group={resourceGroup} locale={en?"en":"zh-CN"} countries={props.countries} search={search}/> : figaroOpen ? <FigaroExplorer countries={props.countries} search={search}/> : tradeOpen ? <TradeProductExplorer countries={props.countries} search={search}/> : fatsOpen ? <FatsExplorer countries={props.countries} search={search}/> : fdiOpen ? <FdiExplorer countries={props.countries}/> : <><NationalComparisonWorkspace countries={props.countries} indicators={props.indicators} observations={props.observations} discovery/><details className="mt-8" onToggle={e=>{const open=e.currentTarget.open;setAdvanced(open);if(open)setManifestFailed(false);}}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!manifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div>{manifestFailed&&!manifest?<p className="mt-3 text-sm" role="status" data-provenance-load-failed>{en?"Source provenance could not be loaded; observations remain viewable. This is not evidence that the records are missing.":"来源证据读取失败；观测值仍可查看，这不表示来源记录不存在。"}</p>:!manifest?<p className="mt-3 text-sm text-[var(--muted)]" role="status" data-provenance-loading>{en?"Loading source provenance…":"正在读取来源证据…"}</p>:null}<LegacyDataExplorer {...props} refreshManifest={manifest??undefined}/></>:null}</details></>}</>;
+ </nav>{resourceGroup ? <EnergyFundingExplorer group={resourceGroup} locale={en?"en":"zh-CN"} countries={props.countries} search={search}/> : figaroOpen ? <FigaroExplorer countries={props.countries} search={search}/> : tradeOpen ? <TradeProductExplorer countries={props.countries} search={search}/> : fatsOpen ? <FatsExplorer countries={props.countries} search={search}/> : fdiOpen ? <FdiExplorer countries={props.countries}/> : <><NationalComparisonWorkspace catalog={catalog} countries={props.countries} indicators={props.indicators} observations={props.observations} discovery/><details className="mt-8" open={advanced} onToggle={e=>showRecords(e.currentTarget.open)}><summary className="cursor-pointer font-semibold">{en?'Original source records and existing research exports':'原始来源记录与既有研究导出'}</summary>{advanced?<><div className="mt-4 flex flex-wrap gap-4 text-sm"><button type="button" className="research-tab" data-technical-provenance-export disabled={!manifest} onClick={exportProvenance}>{en?"Download source provenance and approved refresh records (JSON)":"下载来源证据与已批准更新记录（JSON）"}</button><a className="underline" href="https://github.com/hui-sallai/central-europe-political-atlas/blob/main/src/data/data-refresh/refresh_ledger.jsonl">{en?"Technical refresh ledger":"技术更新台账"}</a></div>{manifestFailed&&!manifest?<p className="mt-3 text-sm" role="status" data-provenance-load-failed>{en?"Source provenance could not be loaded; observations remain viewable. This is not evidence that the records are missing.":"来源证据读取失败；观测值仍可查看，这不表示来源记录不存在。"}</p>:!manifest?<p className="mt-3 text-sm text-[var(--muted)]" role="status" data-provenance-loading>{en?"Loading source provenance…":"正在读取来源证据…"}</p>:null}<LegacyDataExplorer {...props} refreshManifest={manifest??undefined}/></>:null}</details></>}</>;
 }

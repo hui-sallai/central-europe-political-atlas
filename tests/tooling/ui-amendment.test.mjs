@@ -49,8 +49,14 @@ test('wildcard paths, missing sha256, OTHER classification and data_change_allow
 test('the committed amendment lists exact hashes for presentation files only', () => {
   const { problems, approved } = approvedUiFiles(record.amendments);
   assert.deepEqual(problems, []);
-  assert.equal(approved.size, 370); // Exact paths in the committed presentation amendments.
-  assert.equal(approved.has('src/components/HomeResearchDiscovery.tsx'), true);
+  assert.equal(approved.size, 371); // Exact paths in the committed presentation amendments.
+  // Keep the historical approvals, but never silently bring retired components back.
+  for (const component of ["ResearchQuestionEntry", "HomeResearchDiscovery", "AnnualComparisonWorkbench",
+    "MonthlyComparisonWorkbench", "ResearchComparisonWorkbench"]) {
+    const file = `src/components/${component}.tsx`;
+    assert.equal(approved.has(file), true, file);
+    assert.equal(fs.existsSync(path.join(root, file)), false, file);
+  }
   for (const [p] of approved) assert.ok(p === "src/i18n/config.ts" || /^src\/(app|components|lib)\//.test(p));
 });
 

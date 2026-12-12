@@ -9,9 +9,11 @@ import {compactPeriods} from '@/lib/historicalCoverage';
 import {ResearchTimeSeriesChart} from './ResearchTimeSeriesChart';
 import {HistoricalCoverage,useHistoricalCoverage} from './HistoricalCoverage';
 import {indicatorTopics,matchesIndicator} from '@/lib/indicatorTaxonomy';
-import {nationalMetrics,nationalPoints,sharedNationalPeriods,selectedNationalCountries,nationalCsv,nationalSnapshotRow,nationalSelection,nationalCountryColor,nationalChartData,transferNationalPeriod,resolveNationalMetricKey,type NationalData,type Frequency} from '@/lib/nationalComparison';
+import {nationalMetrics,nationalPoints,sharedNationalPeriods,selectedNationalCountries,nationalCsv,nationalSnapshotRow,nationalSelection,nationalCountryColor,nationalChartData,transferNationalPeriod,resolveNationalMetricKey,type NationalData,type Frequency,type ComparisonCatalog} from '@/lib/nationalComparison';
 import {monthlyIndicators,type MonthlyPayload} from '@/lib/monthlyComparison';
 import type {Observation} from '@/types/Observation';
+import {readSorsSeries} from './useSerbiaSors';
+import type {AnnualHistory} from '@/lib/annualComparison';
 import {MonthlyEventContext} from './MonthlyEventContext';
 import {PLATFORM_BASE_URL} from '@/lib/releaseMetadata';
 import {ResearchSnapshotExport} from './ResearchSnapshotExport';
@@ -25,13 +27,37 @@ export const liabilityDefinition = {
   en: "Eurostat bop_fdi6_flow measures net incurrence of liabilities by resident direct-investment enterprises on the asset/liability basis. Directional net inward FDI is a separate series.",
   "zh-CN": "Eurostat bop_fdi6_flow 中居民直接投资企业的负债净发生额，采用资产／负债原则。方向原则下的净流入另列为独立序列。",
 };
-type Props={countries:{slug:string;name:string;name_zh:string}[];indicators:{id:string;name:string;name_zh:string;frequency?:string}[];observations:Observation[];payload?:MonthlyPayload;discovery?:boolean};
-export function NationalComparisonWorkspace({countries,indicators,observations,payload,discovery=false}:Props){
+// The filtered source table and the comparison must wait for the same annual rows.
+let annualRequest: Promise<AnnualHistory> | undefined;
+export function useAnnualHistory(enabled = true) {
+  const [history, setHistory] = useState<AnnualHistory | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!enabled || history) return;
+    let active = true;
+    annualRequest ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/research-data/annual_history_runtime.json`)
+      .then(async response => {
+        if (!response.ok) throw Error(String(response.status));
+        const rows: AnnualHistory = await response.json();
+        if (!Array.isArray(rows.records) || !Array.isArray(rows.sources)) throw Error('Missing annual history');
+        return rows;
+      }).catch(error => { annualRequest = undefined; throw error; });
+    annualRequest.then(data => {
+      if (active) { setFailed(false); setHistory(data); }
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [enabled, history]);
+  return {history, historyState: failed ? 'error' : history ? 'ready' : 'loading'} as const;
+}
+
+type Props={catalog:ComparisonCatalog;countries:{slug:string;name:string;name_zh:string}[];indicators:{id:string;name:string;name_zh:string;frequency?:string}[];observations:Observation[];payload?:MonthlyPayload;discovery?:boolean};
+export function NationalComparisonWorkspace({catalog,countries,indicators,observations,payload,discovery=false}:Props){
  const locale=useLocale(),en=locale==='en',t=(zh:string,enText:string)=>en?enText:zh;
  const {inventory,error:coverageError}=useHistoricalCoverage();
  const [fetchedMonthly,setFetchedMonthly]=useState<MonthlyPayload|null>(null);
- const [loaded,setLoaded]=useState<Pick<NationalData,'annual'|'macro'|'macroDefinitions'|'sors'|'history'>>({annual:null,macro:[],macroDefinitions:[],sors:[],history:null});
- const [loadFailures,setLoadFailures]=useState<string[]>([]),[loadedReady,setLoadedReady]=useState(false),[macroStatus,setMacroStatus]=useState<'idle'|'loading'|'loaded'|'partial'|'failed'>('idle'),[macroRetry,setMacroRetry]=useState(0),[ready,setReady]=useState(false);
+ const {history:annual,historyState}=useAnnualHistory();
+ const [loaded,setLoaded]=useState<Pick<NationalData,'macro'|'macroDefinitions'|'sors'|'history'>>({macro:[],macroDefinitions:[],sors:[],history:null});
+ const [failures,setLoadFailures]=useState<string[]>([]),[definitionsReady,setDefinitionsReady]=useState(false),[macroStatus,setMacroStatus]=useState<'idle'|'loading'|'loaded'|'partial'|'failed'>('idle'),[macroRetry,setMacroRetry]=useState(0),[ready,setReady]=useState(false);
  const macroLoadedRef=useRef({macro:false,history:false});
  const [filtersCollapsed,setFiltersCollapsed]=useState(false);
  const recordsRef=useRef<HTMLDetailsElement>(null);
@@ -39,12 +65,39 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
  const [originElection,setOriginElection]=useState('');
  const [topic,setTopic]=useState('all'),[search,setSearch]=useState(''),[from,setFrom]=useState(''),[to,setTo]=useState(''),[period,setPeriod]=useState('');
  const [mode,setMode]=useState('harmonized'),[view,setView]=useState('line'),[recordSearch,setRecordSearch]=useState(''),[page,setPage]=useState(0),[invalid,setInvalid]=useState(false),[message,setMessage]=useState(''),[yearTransfer,setYearTransfer]=useState(false);
- useEffect(()=>{const controller=new AbortController();const base=process.env.NEXT_PUBLIC_BASE_PATH??'';const files=['annual_history_runtime.json','macro_driver_dictionary.json','serbia_sors_runtime.json'];
-  const fetchJson=async(url:string,file:string)=>{try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error(file);return await response.json();}catch{ return null;}};
-  // Pages that do not pass the monthly payload load the same static file on demand, together with the other runtime sources.
-  Promise.all([...files.map(file=>fetchJson(`${base}/research-data/${file}`,file)),payload?Promise.resolve(null):fetchJson(`${base}/monthly-comparison.json`,'monthly-comparison.json')]).then(([annual,definitions,sors,monthly])=>{if(controller.signal.aborted)return;setLoaded(prev=>({...prev,annual,macroDefinitions:definitions?.records??[],sors:sors?.series??[]}));if(monthly)setFetchedMonthly(monthly);setLoadFailures([...files.filter((_,i)=>![annual,definitions,sors][i]),...(!payload&&!monthly?['monthly-comparison.json']:[])]);setLoadedReady(true);});return()=>controller.abort();
- },[payload]);
+ const base=process.env.NEXT_PUBLIC_BASE_PATH??'';
+ const loadedReady=historyState!=='loading'&&definitionsReady;
+ useEffect(()=>{
+  const controller=new AbortController();
+  fetch(`${base}/research-data/macro_driver_dictionary.json`,{signal:controller.signal})
+   .then(response=>{if(!response.ok)throw Error(String(response.status));return response.json();})
+   .then(definitions=>{if(!controller.signal.aborted)setLoaded(prev=>({...prev,macroDefinitions:definitions.records}));})
+   .catch(()=>{if(!controller.signal.aborted)setLoadFailures(prev=>[...prev,'macro_driver_dictionary.json']);})
+   .finally(()=>{if(!controller.signal.aborted)setDefinitionsReady(true);});
+  return()=>controller.abort();
+ },[base]);
  const needsMacro=metricKey.startsWith('macro:');
+ const needsMonthly=metricKey.startsWith('monthly:')&&!payload;
+ const needsSors=metricKey.startsWith('sors:');
+ const loadFailures=failures.filter(file=>file==='monthly-comparison.json'?needsMonthly:file==='serbia_sors_runtime.json'?needsSors:needsMacro);
+ if(historyState==='error'&&metricKey.startsWith('annual:'))loadFailures.push('annual_history_runtime.json');
+ const needMonthlyRows=needsMonthly&&!fetchedMonthly&&!loadFailures.includes('monthly-comparison.json');
+ const needSorsRows=needsSors&&!loaded.sors.length&&!loadFailures.includes('serbia_sors_runtime.json');
+ useEffect(()=>{
+  if(!needMonthlyRows&&!needSorsRows)return;
+  const controller=new AbortController();
+  const fail=(file:string)=>{if(!controller.signal.aborted)setLoadFailures(previous=>[...previous,file]);};
+  if(needMonthlyRows) {
+   fetch(`${base}/monthly-comparison.json`,{signal:controller.signal})
+    .then(response=>{if(!response.ok)throw Error(String(response.status));return response.json();})
+    .then(monthly=>{if(!controller.signal.aborted)setFetchedMonthly(monthly);})
+    .catch(()=>fail('monthly-comparison.json'));
+  } else {
+   readSorsSeries(base).then(series=>{if(!controller.signal.aborted)setLoaded(prev=>({...prev,sors:series}));})
+    .catch(()=>fail('serbia_sors_runtime.json'));
+  }
+  return()=>controller.abort();
+ },[base,needMonthlyRows,needSorsRows]);
  useEffect(()=>{
   if(!needsMacro)return;
   const loadedState=macroLoadedRef.current;
@@ -75,21 +128,22 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
   };
  },[needsMacro,macroRetry]);
  useEffect(()=>{if(!loadedReady)return;const restore=()=>{const p=new URLSearchParams(location.search),selection=selectedNationalCountries(p,countries.map(c=>c.slug));setSelected(selection.countries);setInvalid(selection.invalid);setOriginElection(p.get('context_election')??'');
-  const sourceSeries=loaded.sors.find(s=>s.key===p.get('sors_series'));
-  const f=p.get('compare_frequency')??(sourceSeries?(sourceSeries.store==='annual'?'annual':sourceSeries.points.some(point=>/^\d{4}-Q[1-4]$/.test(point[0]))?'quarterly':'monthly'):p.get('tab')==='high_frequency'||p.get('tab')==='macro_drivers'?'monthly':'annual');setFrequency(['annual','monthly','quarterly'].includes(f)?f as Frequency:'annual');
+  const sourceSeries=catalog.sors.find(s=>s.key===p.get('sors_series'));
+  const f=p.get('compare_frequency')??(sourceSeries?sourceSeries.frequency:p.get('tab')==='high_frequency'||p.get('tab')==='macro_drivers'?'monthly':'annual');setFrequency(['annual','monthly','quarterly'].includes(f)?f as Frequency:'annual');
   setMetricKey(p.get('comparison_indicator')??(p.get('sors_series')?`sors:${p.get('sors_series')}`:p.get('monthly_indicator')?`monthly:${p.get('monthly_indicator')}`:p.get('tab')==='macro_drivers'?`macro:${p.get('driver')??'policy_rate'}${p.get('transformation')?`:${p.get('transformation')}`:''}`:p.get('tab')==='high_frequency'?`monthly:${p.get('indicator')??'hicp_annual_rate'}`:f==='monthly'?'monthly:hicp_annual_rate':f==='quarterly'?'sors:lfs_unemployment_quarterly':`annual:${p.get('macro_indicator')??p.get('indicator')??'real_gdp_growth'}`));
   setFrom(p.get('compare_from')??p.get('monthly_from')??p.get('macro_from')??transferNationalPeriod(p.get('from'),f as Frequency));setTo(p.get('compare_to')??p.get('monthly_to')??p.get('macro_to')??transferNationalPeriod(p.get('to'),f as Frequency,true));
   setYearTransfer(f!=='annual'&&[p.get('from'),p.get('to')].some(v=>!!v&&/^\d{4}$/.test(v)));
   setPeriod(p.get('comparison_period')??p.get('macro_year')?.replace('auto','')??p.get('monthly_month')??p.get('year')??'');setView(p.get('comparison_view')??'line');setMode((p.get('comparison_mode')==='side_by_side'||p.get('macro_mode')==='latest_available'||p.get('monthly_mode')==='partial')?'side_by_side':'harmonized');setReady(true);};restore();window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);
- },[countries,loadedReady,loaded.sors]);
- const data=useMemo(()=>({observations,monthly:payload??fetchedMonthly??EMPTY_MONTHLY,inventory,...loaded}),[observations,payload,fetchedMonthly,inventory,loaded]);
+ },[countries,loadedReady,catalog]);
+ const data=useMemo(()=>({observations,annual,monthly:payload??fetchedMonthly??EMPTY_MONTHLY,inventory,...loaded}),[observations,annual,payload,fetchedMonthly,inventory,loaded]);
  const macroPending=needsMacro&&(macroStatus==='idle'||macroStatus==='loading');
- const exportReady=loadedReady&&!macroPending&&(!!inventory||coverageError);
- const metrics=useMemo(()=>nationalMetrics(indicators,data).map(metric =>
+ const sourcesPending=!loadedReady||macroPending||needMonthlyRows||needSorsRows||(!inventory&&!coverageError);
+ const exportReady=!sourcesPending&&!loadFailures.length&&!coverageError;
+ const metrics=useMemo(()=>nationalMetrics(indicators,data,catalog).map(metric =>
    metric.key === 'annual:fdi_inflow'
      ? {...metric, zh: liabilityLabel["zh-CN"], en: liabilityLabel.en}
      : metric
- ),[indicators,data]);
+ ),[indicators,data,catalog]);
  const resolvedMetricKey=resolveNationalMetricKey(metricKey,metrics);
  const metric=metrics.find(m=>m.key===resolvedMetricKey);
  const options=metrics.filter(m=>((discovery&&!!metricKey)||m.frequency===frequency)&&(topic==='all'||m.topic===topic)&&matchesIndicator(m,search));
@@ -130,6 +184,14 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
     if (!/\/data\/?$/.test(location.pathname) || !['', 'annual', 'high_frequency', 'macro_drivers', 'compare'].includes(tab)) return;
   } else if (!/\/models\/?$/.test(location.pathname) || tab !== 'compare') return;
   const u=currentUrl();
+  // Preserve the independently scoped source table on this page, not in comparison links or exports.
+  if(discovery) {
+    const active=new URLSearchParams(location.search);
+    for(const key of ['records','raw_country','raw_indicator','raw_from','raw_to','raw_sort','raw_latest','raw_history','raw_sors','raw_q','hf_country','hf_indicator','hf_from','hf_to','hf_sort','hf_history']){
+      const value=active.get(key);
+      if(value!==null)u.searchParams.set(key,value);
+    }
+  }
   if(!discovery) {
     const question=modelQuestionParams(new URLSearchParams(location.search));
     question.forEach((value,key)=>u.searchParams.set(key,value));
@@ -219,7 +281,7 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
    <div className={discovery?undefined:"col-span-2 sm:col-span-1"}><dt className="text-[var(--muted)]">{t('当前指标','Active indicator')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{title}{metric?.id ? <span className="ml-1 font-mono text-[11px] text-[var(--muted)]">({metric.id})</span> : null}{!definitionValid ? <span className="ml-1 text-[var(--accent)]">· {t('未登记或频率不匹配','Unsupported')}</span> : null}</dd></div>
    <div><dt className="text-[var(--muted)]">{t('频率与有效口径','Frequency & effective frame')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{frequencyLabel(frequency)} · {comparisonMode==='harmonized'?t('同口径共同实际时期','Harmonized common periods'):selected.length<2?t('描述性视图（未满两国）','Descriptive (<2 countries)'):t('描述性并列（不推定可比）','Descriptive side-by-side')}</dd></div>
    <div data-summary-requested-range><dt className="text-[var(--muted)]">{t('请求时期范围','Requested date range')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{from||to ? `${from||'…'} – ${to||'…'}${!rangeValid ? ` · ${t('时期无效','Invalid range')}` : ''}` : t('未限定（自动全部可用）','Unrestricted (all available)')}</dd></div>
-   <div data-summary-available-span><dt className="text-[var(--muted)]">{t('可用观测跨度（并集）','Available span (union)')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{!loadedReady||macroPending ? t('正在读取观测…','Loading observations…') : availablePeriods.length ? `${availablePeriods[0]} – ${availablePeriods.at(-1)}${needsMacro&&macroStatus==='partial' ? ` · ${t('部分来源读取失败','Partial source load failure')}` : ''}` : needsMacro&&(macroStatus==='failed'||macroStatus==='partial') ? t('来源读取失败（非官方无数据）','Source load failed (not official absence)') : t('无已加载观测','No loaded observations')}{loadedReady&&!macroPending&&selected.length>=2&&comparisonMode==='harmonized' ? ` · ${common.length ? `${t('共同合格','Common eligible')}: ${common.length}` : t('无共同合格时期','No common eligible')}` : ''}</dd></div>
+   <div data-summary-available-span><dt className="text-[var(--muted)]">{t('可用观测跨度（并集）','Available span (union)')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{sourcesPending ? t('正在读取观测…','Loading observations…') : availablePeriods.length ? `${availablePeriods[0]} – ${availablePeriods.at(-1)}${needsMacro&&macroStatus==='partial' ? ` · ${t('部分来源读取失败','Partial source load failure')}` : ''}` : needsMacro&&(macroStatus==='failed'||macroStatus==='partial') ? t('来源读取失败（非官方无数据）','Source load failed (not official absence)') : t('无已加载观测','No loaded observations')}{exportReady&&selected.length>=2&&comparisonMode==='harmonized' ? ` · ${common.length ? `${t('共同合格','Common eligible')}: ${common.length}` : t('无共同合格时期','No common eligible')}` : ''}</dd></div>
    <div data-summary-reference-period><dt className="text-[var(--muted)]">{t('实际参照时期','Reference period')}</dt><dd className="mt-0.5 font-medium text-[var(--ink)]">{period ? `${period} · ${referenceInScope ? t('指定','Explicit') : t('无合格观测','Unavailable')}` : reference ? `${reference} · ${t('自动最新合格','Auto latest')}` : `— · ${t('无可用时期','None available')}`}</dd></div>
    <div className={!discovery?'col-span-full border-t border-[var(--border)] pt-2':undefined}>
     <dt className="text-[var(--muted)]">{!discovery&&referenceInScope
@@ -289,8 +351,8 @@ export function NationalComparisonWorkspace({countries,indicators,observations,p
   {yearTransfer?<p className="mt-2 text-xs">{t('旧年度筛选已明确转换为该年的首月／末月边界（季度则为第一／第四季）；仅显示实际已发布观测。','Legacy year filters are converted to first/last calendar-month boundaries (first/fourth quarter for quarterly data); only actual published observations are shown.')}</p>:null}
   {!definitionValid?<p role="alert">{t('指标或频率不受支持，请明确选择已登记指标。','Unsupported indicator or frequency; explicitly select a registered metric.')}</p>:null}
   {!rangeValid?<p role="alert">{t('请输入与所选频率一致且顺序有效的时期。','Enter valid ordered periods matching the selected frequency.')}</p>:null}
-  {!exportReady?<p className="mt-2 text-sm" role="status" data-comparison-loading>{t('正在读取历史和来源；读取完成前暂不导出或收藏，以免只保存临时部分记录。','Loading history and sources. Exports and collection wait for loading to finish to avoid saving a temporary partial view.')}</p>:null}
-  {loadFailures.length?<p className="mt-2 text-sm" role="status" data-load-failures={loadFailures.join(',')}>{t('部分来源读取失败，已加载观测仍可查看；不据此判断官方无数据。','Some sources could not be loaded; loaded observations remain viewable. This is not evidence of official absence.')}{needsMacro&&(macroStatus==='failed'||macroStatus==='partial') ? <> <button type="button" data-retry-macro-load className="underline text-[var(--ink)]" onClick={()=>setMacroRetry(n=>n+1)}>{t('重试读取','Retry loading')}</button></> : null}</p>:null}
+  {sourcesPending?<p className="mt-2 text-sm" role="status" data-comparison-loading>{t('正在读取历史和来源；读取完成前暂不导出或收藏，以免只保存临时部分记录。','Loading history and sources. Exports and collection wait for loading to finish to avoid saving a temporary partial view.')}</p>:null}
+  {loadFailures.length?<p className="mt-2 text-sm" role="status" data-load-failures={loadFailures.join(',')}>{t('部分来源读取失败，已加载观测仍可查看；不据此判断官方无数据。','Some sources could not be loaded; loaded observations remain viewable. This is not evidence of official absence.')}{needsMacro&&(macroStatus==='failed'||macroStatus==='partial') ? <> <button type="button" data-retry-macro-load className="underline text-[var(--ink)]" onClick={()=>setMacroRetry(n=>n+1)}>{t('重试读取','Retry loading')}</button></> : <> <button type="button" className="underline" onClick={()=>location.reload()}>{t('重新读取','Reload sources')}</button></>}</p>:null}
   {!inventory?<p className="mt-2 text-sm">{t('覆盖证据未就绪；不放开历史比较资格。','Coverage evidence is not ready; historical eligibility is not inferred.')}</p>:null}
   <div className="mt-4 grid gap-3 sm:grid-cols-2"><label>{t('比较展示','Visualization')}<select disabled={!ready} aria-label={t('比较展示','Visualization')} className="field-control mt-2" value={view} onChange={e=>setView(e.target.value)}><option value="line">{t('历史折线','Historical lines')}</option><option value="bar">{t('单期条形','Single-period bars')}</option><option value="table">{t('精确数值表','Exact-value table')}</option></select></label><label>{t('参照时期','Reference period')}<select disabled={!ready} aria-label={t('参照时期','Reference period')} className="field-control mt-2" value={period} onChange={e=>setPeriod(e.target.value)}><option value="">{t('最新合格时期','Latest eligible period')} · {latest||'—'}</option>{period&&!referenceInScope?<option value={period}>{period} · {t('无合格观测','No eligible observation')}</option>:null}{[...referenceOptions].reverse().map(p=><option key={p} value={p}>{p}</option>)}</select></label></div>
   {selected.length>=2&&<div className="mt-3 space-y-1 text-sm">

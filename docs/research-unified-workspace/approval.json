@@ -77,11 +77,26 @@
     },
     {
       "path": "src/lib/liveScenario.ts",
-      "sha256": "65a542de870cb6dae64b8c262510fd797badecb324b6c571204576f54c62cc3c"
+      "sha256": "a9e749877d0cefde91f3bae7b7769b32e5ded9e7c13e2df471150ab96e5cff99"
     },
     {
       "path": "src/lib/transparentModelResearch.ts",
       "sha256": "dec3debab321316106850a9dcc9349a8584b08bcfe20aaa6e39303710ff5b7e9"
+    }
+  ],
+  "amendments": [
+    {
+      "approved_by": "Owner, 2026-12-13: “好的，直接推送上线。” in response to consolidated proposal SHA-256 20cc4ee6f191586552dd3f2b06234d90438a48785c775664f3c06fc90478b367.",
+      "scope": "scenario_transmission_v090_live_energy_v1",
+      "previous": {
+        "path": "src/lib/liveScenario.ts",
+        "sha256": "65a542de870cb6dae64b8c262510fd797badecb324b6c571204576f54c62cc3c"
+      },
+      "approved": {
+        "path": "src/lib/liveScenario.ts",
+        "sha256": "a9e749877d0cefde91f3bae7b7769b32e5ded9e7c13e2df471150ab96e5cff99"
+      },
+      "purpose": "Only live energy_price_shock runs use the recorded price at full precision before normalization and registered contribution rounding. Preserve zero-shock identity. No change to source records, bounds, weights, formal inputs, old releases or publication rights."
     }
   ]
 }

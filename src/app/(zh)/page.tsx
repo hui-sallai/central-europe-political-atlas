@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import {IntentLink as Link} from '@/components/SiteNav';
 import {pageMetadata} from '@/lib/seo';
 import {HomeResearchMap} from '@/components/HomeResearchMap';
 import {homeMapCountries} from '@/lib/homeMapCountries.server';

@@ -9,6 +9,25 @@ const routePrefetches = (page: Page) => {
 const sections = ["/", "/countries/", "/data/", "/politics/", "/workspaces/", "/news/", "/map/", "/methodology/"];
 
 for (const prefix of ["", "/en"]) {
+  test(`map and home links wait for intent · ${prefix || "zh"}`, async ({ page }, info) => {
+    const seen = routePrefetches(page);
+    await page.goto(prefix + "/", { waitUntil: "networkidle" });
+    const germany = page.locator(".home-country-selector").getByRole("button", { name: "DE", exact: true });
+    await germany.focus();
+    await germany.press("Enter");
+    const profile = page.locator(".home-map-actions a").first();
+    await expect(profile).toHaveAttribute("href", prefix + "/countries/germany/");
+    expect(seen.filter(path => /^(\/en)?\/(data|models|map|countries|workspaces|politics|legal|privacy|methodology)\//.test(path))).toEqual([]);
+    if (info.project.name.includes("mobile")) {
+      await profile.tap();
+    } else {
+      await profile.focus();
+      await expect.poll(() => seen.some(path => path.startsWith(prefix + "/countries/germany/"))).toBe(true);
+      await profile.press("Enter");
+    }
+    await expect(page).toHaveURL(url => url.pathname === prefix + "/countries/germany/");
+  });
+
   test(`header prefetch waits for intent and keeps the locale ${prefix || "zh"}`, async ({ page }, info) => {
     test.skip(info.project.name.includes("mobile"), "desktop header links");
     const seen = routePrefetches(page);

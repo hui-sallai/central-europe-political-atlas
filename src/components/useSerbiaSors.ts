@@ -27,15 +27,27 @@ export const sorsSeriesLabels: Record<string, string> = {
   goods_imports_eur_monthly: "货物进口（月度，百万欧元）",
 };
 
+// The comparison and source records use the same read-only response. A failed request can be retried.
+let seriesRequest: Promise<SorsSeries[]> | undefined;
+export function readSorsSeries(basePath: string) {
+  return seriesRequest ??= fetch(`${basePath}/research-data/serbia_sors_runtime.json`)
+    .then(async response => {
+      if (!response.ok) throw Error(String(response.status));
+      const data: {series: SorsSeries[]} = await response.json();
+      if (!Array.isArray(data.series)) throw Error("Missing SORS series");
+      return data.series;
+    }).catch(error => { seriesRequest = undefined; throw error; });
+}
+
 export function useSerbiaSors(basePath: string, enabled: boolean) {
   const [series, setSeries] = useState<SorsSeries[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!enabled || series) return;
     const controller = new AbortController();
-    fetch(`${basePath}/research-data/serbia_sors_runtime.json`, { signal: controller.signal })
-      .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); })
-      .then(async (payload: { series: SorsSeries[] }) => {
+    readSorsSeries(basePath)
+      .then(async series => {
+        if (controller.signal.aborted) return;
         // Preserve archived SORS query codes in exports without changing the compact runtime or canonical stores.
         const metadata = await Promise.all(["annual", "monthly"].map(async (store) => {
           const response = await fetch(`${basePath}/research-data/serbia/serbia_descriptive_history_${store}.json`, { signal: controller.signal });
@@ -45,13 +57,14 @@ export function useSerbiaSors(basePath: string, enabled: boolean) {
         if (controller.signal.aborted) return;
         // Optional export metadata must not make the existing descriptive display unavailable.
         // Bundle controls stay disabled if archived original codes could not be verified.
-        if (!metadata) { setSeries(payload.series); return; }
-        setSeries(payload.series.map((item) => {
+        setFailed(false);
+        if (!metadata) { setSeries(series); return; }
+        setSeries(series.map((item) => {
           const source = metadata[item.store === "annual" ? 0 : 1].series_sources.find((source) => source.series === item.key);
           return { ...item, original_code: source?.original_code === undefined ? undefined : JSON.stringify(source.original_code), retrieved_at: source?.retrieved_at };
         }));
       })
-      .catch((error) => { if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true); });
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [basePath, enabled, series]);
   return { series, snapshotReady: !!series && series.every((item) => !!item.original_code), state: failed ? "error" : series ? "ready" : enabled ? "loading" : "idle" } as const;

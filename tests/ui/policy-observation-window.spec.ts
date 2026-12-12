@@ -22,7 +22,15 @@ for (const en of [true, false]) for (const c of cases) {
       country: c.country, event: c.event, policy_anchor: c.stage, policy_peer: c.peer, policy_pre: "12", policy_post: "6" });
     await page.goto(models + "?" + q);
     const panel = page.locator("[data-policy-window]");
+    const chosen = await panel.locator("[data-policy-anchor] option:checked").innerText();
+    await expect(panel.locator("[data-policy-record]")).toContainText(chosen.split(" · ").slice(0, 2).join(" · "));
     await expect(panel.locator("[data-policy-record]")).toContainText(c.date);
+    const heading = panel.locator("summary").first();
+    await expect(heading).toBeInViewport();
+    await expect.poll(() => heading.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    })).toBe(true);
     await expect(panel.locator("[data-policy-record] a")).toHaveAttribute("href", /^https:/);
     await expect(panel.locator("[data-policy-peer]")).toHaveValue(c.peer);
     await expect(panel.locator("[data-policy-means]")).toHaveAttribute("data-gate", "full");

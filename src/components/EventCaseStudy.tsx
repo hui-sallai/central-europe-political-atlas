@@ -152,7 +152,9 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
       return;
     }
     if (new URLSearchParams(window.location.search).has("policy_anchor")) {
-      document.querySelector<HTMLElement>("#policy-observations > summary")?.focus();
+      const policy = document.getElementById("policy-observations");
+      policy?.scrollIntoView({ block: "start" });
+      policy?.querySelector("summary")?.focus({ preventScroll: true });
       return;
     }
     const target = document.getElementById("event-case-study");
