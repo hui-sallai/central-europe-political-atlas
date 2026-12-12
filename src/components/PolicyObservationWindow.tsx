@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useScenarioParameters } from "./useScenarioParameters";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { ResearchTimeSeriesChart, type ChartSeries } from "@/components/ResearchTimeSeriesChart";
 import { NotebookCollect } from "@/components/NotebookCollect";
@@ -27,15 +27,17 @@ const stageLabels = {
 export function PolicyObservationWindow({ event, series, loadState }: Props) {
   const en = useLocale() === "en";
   const language = en ? "en" : "zh";
-  const query = useSearchParams();
+  const { query, update } = useScenarioParameters();
   const restoring = query.get("event") === event.event_id;
-  const initial = (id: string, fallback: string) => restoring ? query.get(id) ?? fallback : fallback;
   const indicator = policyIndicator(event.event_id);
   const stages = policyStages(event.event_id);
-  const [stageId, setStage] = useState(initial("policy_anchor", indicator?.defaultStage ?? ""));
-  const [peer, setPeer] = useState(initial("policy_peer", ""));
-  const [pre, setPre] = useState(initial("policy_pre", "12"));
-  const [post, setPost] = useState(initial("policy_post", "6"));
+  const params = restoring ? query : null;
+  const { stageId, peer, pre, post } = useMemo(() => ({
+    stageId: params?.get("policy_anchor") ?? indicator?.defaultStage ?? "",
+    peer: params?.get("policy_peer") ?? "",
+    pre: params?.get("policy_pre") ?? "12",
+    post: params?.get("policy_post") ?? "6",
+  }), [params, indicator]);
   const [open, setOpen] = useState(restoring && query.has("policy_anchor"));
   const name = (slug: string) => {
     const item = researchCountries.find(c => c.slug === slug);
@@ -48,10 +50,15 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
     ? policyWindow(event, stageId, series, peer || null, Number(pre), Number(post))
     : null, [event, stageId, series, peer, pre, post, valid, loadState, open]);
   if (!indicator) return null;
-  const link = new URLSearchParams({ tab: "run", skill: "event_window_analysis", country: event.country_slug,
-    event: event.event_id, section: "case", policy_anchor: stageId, policy_pre: pre, policy_post: post });
+  const fields = { tab: "run", skill: "event_window_analysis", country: event.country_slug,
+    event: event.event_id, section: "case", policy_anchor: stageId, policy_pre: pre, policy_post: post };
+  const link = new URLSearchParams(fields);
   if (peer) link.set("policy_peer", peer);
   const href = `${en ? "/en" : ""}/models/?${link}#policy-observations`;
+  function change(key: "policy_anchor" | "policy_peer" | "policy_pre" | "policy_post", next: string) {
+    // Persist the shareable selection synchronously, including removal of a cleared peer.
+    update({ ...fields, policy_peer: peer || null, [key]: next || null }, "replace", "policy-observations");
+  }
   const milestoneDate = milestone?.event_date;
   const documentUrl = milestone?.url;
   const createWindow = window && milestone && milestoneDate && documentUrl ? (): EvidenceDraft => {
@@ -112,7 +119,7 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
     {open && <div className="mt-3 grid min-w-0 gap-3 text-sm">
       <p>{indicator.context[language]}</p>
       <label>{en ? "Documented milestone" : "有文件依据的政策节点"}
-        <select className="field-control mt-1 w-full" value={milestone ? stageId : ""} onChange={e => setStage(e.target.value)} data-policy-anchor>
+        <select className="field-control mt-1 w-full" value={milestone ? stageId : ""} onChange={e => change("policy_anchor", e.target.value)} data-policy-anchor>
           <option value="" disabled>{en ? "Choose a documented date" : "请选择有文件依据的日期"}</option>
           {stages.map(s => <option key={s.id} value={s.id}>{s.event_date} · {stageLabels[s.stage][en ? 0 : 1]} · {s.document_ref}</option>)}
         </select></label>
@@ -120,12 +127,12 @@ export function PolicyObservationWindow({ event, series, loadState }: Props) {
         {milestone.url && <a className="underline" href={milestone.url}>{milestone.institution[language]} · {milestone.document_ref}</a>}</p>}
       <div className="grid gap-3 sm:grid-cols-3">
         <label>{en ? "Comparison country" : "比较国家"}<select data-policy-peer className="field-control mt-1 w-full"
-          value={peer} onChange={e => setPeer(e.target.value)}>
+          value={peer} onChange={e => change("policy_peer", e.target.value)}>
           <option value="">{en ? "Case country only" : "仅案例国家"}</option>
           {researchCountries.filter(c => c.slug !== event.country_slug).map(c => <option key={c.slug} value={c.slug}>{name(c.slug)}</option>)}
         </select></label>
-        <label>{en ? "Months before the milestone" : "节点前月数"}<select data-policy-pre className="field-control mt-1 w-full" value={pre} onChange={e => setPre(e.target.value)}>{options}</select></label>
-        <label>{en ? "Months after the milestone" : "节点后月数"}<select data-policy-post className="field-control mt-1 w-full" value={post} onChange={e => setPost(e.target.value)}>{options}</select></label>
+        <label>{en ? "Months before the milestone" : "节点前月数"}<select data-policy-pre className="field-control mt-1 w-full" value={pre} onChange={e => change("policy_pre", e.target.value)}>{options}</select></label>
+        <label>{en ? "Months after the milestone" : "节点后月数"}<select data-policy-post className="field-control mt-1 w-full" value={post} onChange={e => change("policy_post", e.target.value)}>{options}</select></label>
       </div>
       {!valid ? <p role="status">{en ? "The link contains an unavailable milestone, country or window. Select a documented date, a different country or the case country alone, and 1–24 months on each side." : "链接中的节点、国家或窗口不可用。请选择有文件依据的日期，选择其他比较国家或仅查看案例国家，并在节点前后各选 1 至 24 个月。"}</p> :
         <div className="flex flex-wrap items-center gap-3">

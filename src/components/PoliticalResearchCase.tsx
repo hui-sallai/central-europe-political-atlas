@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { localeDate, localeNumber, type Locale } from "@/i18n/config";
+import { comparisonHref } from "@/lib/institutionalDevelopment";
 import { CASE_INDICATOR, RESEARCH_CASE, RESEARCH_CASE_LIMITS, RESEARCH_CASE_PROTOCOL, researchCaseCsv, researchCaseDigest, researchCaseEvidence, researchCaseFindings, runResearchCase } from "@/lib/comparativeResearchCase";
 import type { ContextPoint } from "@/lib/politicalEconomicContext";
 import type { PoliticalElectionView } from "@/lib/politicalExplorer";
@@ -90,6 +91,9 @@ export function PoliticalResearchCase({ elections, points, links, models, locale
     <ul className="mt-1 list-disc space-y-1 pl-5 text-sm" data-research-study-findings>{findings.map((f) => <li key={f.en}>{f[l]}</li>)}</ul>
 
     <h5 id="d4-pairs" tabIndex={-1} className="mt-4 font-semibold max-md:scroll-mt-28">{en ? "Pairs of successive elections" : "相邻选举组"}</h5>
+    <a className="text-sm underline" href={comparisonHref(locale, RESEARCH_CASE.countries.join(","))}>
+      {en ? "Compare historical institutions in the four case countries" : "比较案例四国的历史制度"}
+    </a>
     {scroll(en ? "Pairs of successive elections (scrollable)" : "相邻选举组（可横向滚动）", <table className="w-full min-w-[860px] text-left text-sm" data-research-study-pairs>
       {th(en ? ["Pair", "Months", "Turnout change (points)", "Turnout basis", "Verified list movement", "Seat rules"] : ["选举组", "间隔月数", "投票率变化（百分点）", "投票率口径", "已核实名单变动", "席位规则"])}
       <tbody>{result.pairs.map((p) => <tr key={p.fromElection} className="border-t border-[var(--line)]" data-study-pair={`${p.fromElection}|${p.toElection}`}>

@@ -6,6 +6,31 @@ import { activeNotebookRaw } from "./notebook-storage";
 const event = "cz-2023-10-16-repowereu-plan";
 for (const prefix of ["", "/en"]) {
   const en = !!prefix;
+  test(`policy edits survive immediate refresh without opening a share link · ${prefix || "zh"}`, async ({ page }) => {
+    await page.goto(`${prefix}/models/?tab=run&skill=event_window_analysis&country=czechia&event=${event}&section=case`);
+    const panel = page.locator("[data-policy-window]");
+    await panel.locator("summary").first().click();
+    const anchor = panel.locator("[data-policy-anchor]");
+    const peer = panel.locator("[data-policy-peer]");
+    const pre = panel.locator("[data-policy-pre]");
+    const post = panel.locator("[data-policy-post]");
+    await anchor.selectOption("cz-e2-03-council-adoption");
+    await peer.selectOption("germany");
+    await pre.selectOption("8");
+    await post.selectOption("4");
+    await page.reload();
+    await expect(anchor).toHaveValue("cz-e2-03-council-adoption");
+    await expect(peer).toHaveValue("germany");
+    await expect(pre).toHaveValue("8");
+    await expect(post).toHaveValue("4");
+    await expect(panel.locator("[data-policy-coverage]")).toContainText("8 / 4");
+    await peer.selectOption("");
+    await page.reload();
+    await expect(peer).toHaveValue("");
+    expect(new URL(page.url()).searchParams.has("policy_peer")).toBe(false);
+    await expect(pre).toHaveValue("8");
+  });
+
   test(`original case and custom policy windows survive Notebook export and reopen · ${prefix || "zh"}`, async ({ page }) => {
     const url = `${prefix}/models/?tab=run&skill=event_window_analysis&country=czechia&event=${event}&section=case`;
     await page.goto(url);

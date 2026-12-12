@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { name: "research", path: "/workspaces/", ready: "[data-question-entry] select" },
+  { name: "research", path: "/workspaces/", ready: "[data-research-headlines] a" },
   { name: "regional", path: "/workspaces/regional_development/?countries=hungary&from=2016&to=2025", ready: "[data-workspace-convergence]" },
   { name: "trade", path: "/models/?tab=run&skill=network_dependency&country=hungary&trade_flow=exports&trade_year=2022&trade_metric=partner_hhi", ready: "[data-trade-workbench]" },
   { name: "scenario", path: "/scenarios/?scenario=energy_price_shock&country=poland&shock=30&run=1", ready: "[data-scenario-result]" },
@@ -15,13 +15,15 @@ for (const prefix of ["", "/en"]) {
       await page.evaluate(() => document.fonts.ready);
       const main = page.getByRole("main");
       await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(main.locator("[data-question-entry]")).toHaveCount(0);
       if (route.name === "research") {
-        const selector = main.locator("[data-question-entry] select");
-        await expect(selector).toBeEnabled();
-        await expect(selector.locator('option:not([disabled])')).toHaveCount(7);
-        await selector.focus();
-        await expect(selector).toBeFocused();
-        expect(await selector.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe("none");
+        await expect(main.locator("[data-research-headlines] a")).toHaveCount(2);
+        const methods = main.locator('[data-research-group="tools"] a');
+        await expect(methods).toHaveCount(9);
+        const first = methods.first();
+        await first.focus();
+        await expect(first).toBeFocused();
+        expect(await first.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe("none");
       }
 
       const problems = await main.evaluate(root => {

@@ -2,10 +2,14 @@ import { expect, test } from "@playwright/test";
 
 for (const prefix of ["", "/en"]) {
   const en = prefix === "/en";
-  for (const question of ["growth", "electricity", "elections"]) {
+  for (const [question, route] of [
+    ["growth", "/models/?tab=run&skill=growth-unemployment&growth_from=2017&run=1"],
+    ["electricity", "/models/?tab=run&skill=electricity-cost&country=germany&shock=35&run=1"],
+    ["elections", "/politics/?election=el-de-bt-2002-09-22&compare=el-de-bt-2021-09-26&comparison_mode=verified"],
+  ]) {
     test(`sticky header clears the focused question · ${question} · ${prefix || "zh"}`, async ({ page }) => {
       await page.goto(prefix + "/models/");
-      await page.locator("[data-question-entry] select").selectOption(question);
+      await page.goto(`${prefix}${route}&question=${question}#${question}-question`);
       const target = page.locator("#" + question + "-question");
       await expect(target).toBeFocused();
       const heading = target.getByRole("heading").first();
@@ -14,7 +18,7 @@ for (const prefix of ["", "/en"]) {
         h.getBoundingClientRect().top >= document.querySelector(".site-header")!.getBoundingClientRect().bottom
       )).toBe(true);
       await page.goBack();
-      await expect(page.locator("[data-question-entry] select")).toBeEnabled();
+      await expect(page.locator(".analysis-mode-tabs [role=tab]").first()).toHaveAttribute("aria-selected", "true");
       await expect(page).toHaveURL(url => !url.searchParams.has("question"));
     });
   }

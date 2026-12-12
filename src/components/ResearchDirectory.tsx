@@ -3,7 +3,6 @@ import type { Locale } from "@/i18n/config";
 import type { ResearchHeadline } from "@/lib/researchHeadlineRotation";
 import { ResearchSectionNav } from "./ResearchSectionNav";
 import { ResearchHeadlines } from "./ResearchHeadlines";
-import { ResearchQuestionEntry } from "./ResearchQuestionEntry";
 import styles from "./ResearchDirectory.module.css";
 
 export interface ResearchLink {
@@ -18,7 +17,6 @@ interface ResearchDirectoryProps {
   tools: ResearchLink[];
   topics: ResearchLink[];
   cases: ResearchLink[];
-  related: ResearchLink[];
   countries: ResearchLink[];
 }
 
@@ -35,7 +33,7 @@ function DirectoryGroup({ title, links, group }: {
   </nav>;
 }
 
-export function ResearchDirectory({ locale, headlines, tools, countries, topics, cases, related }: ResearchDirectoryProps) {
+export function ResearchDirectory({ locale, headlines, tools, countries, topics, cases }: ResearchDirectoryProps) {
   const en = locale === "en";
   return <main className={`page-shell ${styles.directory}`}>
     <h1>{en ? "Research" : "研究"}</h1>
@@ -48,13 +46,6 @@ export function ResearchDirectory({ locale, headlines, tools, countries, topics,
     <div className={styles.further}>
       <DirectoryGroup title={en ? "Topics" : "专题"} links={topics} group="topics" />
       <DirectoryGroup title={en ? "Case studies" : "案例"} links={cases} group="cases" />
-    </div>
-    <div className={styles.further}>
-      <ResearchQuestionEntry surface="research" />
-      <details className="self-end" data-related-case-links>
-        <summary>{en ? "Related case evidence" : "案例关联资料"}</summary>
-        <ul>{related.map(link => <li key={link.href}><Link href={link.href} prefetch={false}>{link.title}</Link></li>)}</ul>
-      </details>
     </div>
   </main>;
 }
