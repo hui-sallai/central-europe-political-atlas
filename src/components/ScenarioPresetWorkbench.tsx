@@ -39,12 +39,15 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
   const locale = useLocale();
   const en = locale === "en";
   const t = (zh: string, english: string) => en ? english : zh;
-  const number = (value: number | null) => localeNumber(value, en ? "en" : "zh-CN", {maximumFractionDigits: 5});
+  const number = (value: number | null) => localeNumber(value, en ? "en" : "zh-CN", {maximumSignificantDigits: 15});
   const { query, ready, update: updateParameters } = useScenarioParameters();
   const countrySlug = query.get("country") ?? "poland";
   const country = countries.find(item => item.slug === countrySlug);
   const scenarioId = query.get("scenario") ?? query.get("preset") ?? query.get("model_scenario") ?? definitions[0]?.scenario_id;
   const definition = definitions.find(item => item.scenario_id === scenarioId);
+  const methodName = (item: ScenarioDefinition) => item.scenario_id === "energy_price_shock"
+    ? researchMethodName("/scenarios/?scenario=energy_price_shock", locale)
+    : presetLabels[item.scenario_id][en ? 1 : 0];
   const shockText = query.get("shock") ?? query.get("model_shock") ?? String(definition?.default_shock_value ?? "");
   const shock = shockText.trim() ? Number(shockText) : NaN;
   const valid = !!country && !!definition && Number.isFinite(shock) && shock >= definition.shock_min && shock <= definition.shock_max;
@@ -60,10 +63,12 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
     return calculateLiveScenario({ definition, countrySlug, shockValue: shock, cards, outputs, regionalContextCoverage: context?.status === "available" ? 100 : 0, evidenceQuality: links.length ? Math.round(total / links.length) : 0 });
   }
   const result = evaluateSelection();
-  const sensitivity = result?.status === "available" && definition ? Array.from({ length: 11 }, (_, i) => {
-    const x = definition.shock_min + (definition.shock_max - definition.shock_min) * i / 10;
-    return { x, y: calculateLiveScenario({ definition, countrySlug, shockValue: x, cards, outputs }).scenario_score };
-  }) : [];
+  const sensitivity = result?.status === "available" && definition ? [
+    ...new Set([shock, ...Array.from({ length: 11 }, (_, i) =>
+      definition.shock_min + (definition.shock_max - definition.shock_min) * i / 10)]),
+  ].sort((a, b) => a - b).map(x => ({
+    x, y: x === shock ? result.scenario_score : calculateLiveScenario({ definition, countrySlug, shockValue: x, cards, outputs }).scenario_score,
+  })) : [];
 
   function update(countryValue: string, scenarioValue: string, shockValue: string, run: boolean) {
     updateParameters({
@@ -151,13 +156,19 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
         {!country && <option value={countrySlug}>{t("选择国家", "Choose a country")}</option>}
         {countries.map(c => <option key={c.slug} value={c.slug}>{en ? c.name : c.name_zh}</option>)}
       </select></label>
-      {!focused && <label className="min-w-0">{t("情景", "Scenario")}<select className="field-control mt-2 min-w-0 max-w-full" value={scenarioId ?? ""} onChange={e => {
+      {!focused && <label className="min-w-0">{t("情景", "Scenario")}
+      <span className="relative mt-2 block rounded-lg max-lg:focus-within:outline-2 max-lg:focus-within:outline-offset-2 max-lg:focus-within:outline-[var(--accent)]">
+      <select className="field-control min-w-0 max-w-full max-lg:absolute max-lg:inset-0 max-lg:h-full max-lg:opacity-0" value={scenarioId ?? ""} onChange={e => {
         const next = definitions.find(item => item.scenario_id === e.target.value);
         if (next) update(countrySlug, next.scenario_id, String(next.default_shock_value), false);
       }}>
         {!definition && <option value={scenarioId ?? ""}>{t("选择情景", "Choose a scenario")}</option>}
-        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{d.scenario_id === "energy_price_shock" ? researchMethodName("/scenarios/?scenario=energy_price_shock", locale) : presetLabels[d.scenario_id][en ? 1 : 0]}</option>)}
-      </select></label>}
+        {definitions.map(d => <option key={d.scenario_id} value={d.scenario_id}>{methodName(d)}</option>)}
+      </select>
+      <span aria-hidden="true" data-scenario-method className="field-control pointer-events-none flex items-center justify-between gap-2 lg:hidden">
+        {definition ? methodName(definition) : t("选择情景", "Choose a scenario")}<span>⌄</span>
+      </span>
+      </span></label>}
       <label className="min-w-0">{definition ? shockLabels[definition.scenario_id][en ? 1 : 0] : t("假设值", "Assumption")}<input className="field-control mt-2 min-w-0 max-w-full" type="number" required min={definition?.shock_min} max={definition?.shock_max} step="any" value={shockText} onChange={e => update(countrySlug, scenarioId ?? "", e.target.value, false)} /></label>
       {!focused && <div className="flex items-end"><button disabled={!valid} className="w-full rounded-lg cta-dark px-4 py-3 text-sm font-semibold disabled:opacity-50">{t("运行情景分析", "Run scenario analysis")}</button></div>}
     </form>
@@ -208,7 +219,7 @@ export function ScenarioPresetWorkbench({ countries, definitions, cards, outputs
         <p className="mt-2 text-sm">{{
           inflation_resurgence: t("在年度 HICP 通胀率上加指定百分点，失业率固定。", "Add the specified percentage points to the annual HICP inflation rate. Hold unemployment fixed."),
           eu_funds_delay: t("按指定的 GDP 百分点下调预算余额，债务率固定。资金延迟与余额变化之间的关系由用户假设。", "Reduce the budget balance by the assumed percentage points of GDP and hold the debt ratio fixed. The user supplies the assumed fiscal deterioration."),
-          energy_price_shock: t("工业电价乘以 1 加指定涨幅，其他产业输入固定。", "Multiply the industrial electricity price by one plus the assumed proportional increase. Hold other industrial inputs fixed."),
+          energy_price_shock: t("工业电价乘以 1 加指定涨幅。用未舍入的电价标准化，加权贡献保留一位小数，其余输入固定。旧版存档先将电价舍入至三位小数，得分可能不同。", "Multiply the price by one plus the proportional increase. Normalize the unrounded price, round its weighted contribution to one decimal and hold other inputs fixed. Archived scores may differ because they rounded the price to three decimals first."),
           germany_demand_slowdown: t("将对德货物出口占比乘以 1 加指定降幅的绝对值，作为暴露压力输入，其余输入固定。", "Multiply the share of goods exports to Germany by one plus the magnitude of the assumed decline. This gives an exposure-pressure input with the other inputs held fixed."),
         }[definition.scenario_id]}</p>
         <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t("情景输入对照", "Scenario input comparison")}><table className="research-data-table w-full text-sm"><thead><tr>{[t("指标","Indicator"),t("年份","Year"),t("观测基线","Observed baseline"),t("情景输入","Scenario input"),t("观测单位","Observation unit")].map(label=><th key={label} scope="col" className="p-2 text-left">{label}</th>)}</tr></thead><tbody>

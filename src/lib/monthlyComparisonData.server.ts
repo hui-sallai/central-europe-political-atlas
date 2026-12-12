@@ -1,3 +1,4 @@
+import sors from "../../public/research-data/serbia_sors_runtime.json";
 import data from "@/data/high-frequency/high_frequency_observations.json";
 import registry from "@/data/high-frequency/high_frequency_definition_registry.json";
 import { monthlyEligible, monthlyIndicators, type MonthlyPayload, type MonthlySource } from "./monthlyComparison";
@@ -27,3 +28,12 @@ export function monthlyComparisonCoverage(): MonthlyComparisonCoverage {
   }
   return coverage;
 }
+
+// Static option labels only. Observations load when a researcher chooses the corresponding series.
+export const comparisonCatalog = {
+  monthly: [...new Set(data.records.filter(row => row.frequency === "monthly").map(row => row.indicator))],
+  sors: sors.series.map(({ key, display_indicator, label, store, points }) => ({
+    key, display_indicator, label,
+    frequency: store === "annual" ? "annual" as const : points.some(p => /^\d{4}-Q[1-4]$/.test(String(p[0]))) ? "quarterly" as const : "monthly" as const,
+  })),
+};

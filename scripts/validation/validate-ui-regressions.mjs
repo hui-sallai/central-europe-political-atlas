@@ -109,8 +109,13 @@ for (const [file, label] of [["src/components/DataExplorerV11.tsx", "高频月�
   }
   // Phase J: Data Explorer historical usability.
   const explorer = read("src/components/DataExplorerV11.tsx");
-  for (const [needle, message] of [["起始年份", "year-range start filter"], ["结束年份", "year-range end filter"], ["新 → 旧", "sort direction control"], ["仅显示每个指标的最新值", "latest-only toggle"], ['data-coverage-summary="indicator"', "single-indicator coverage summary"], ['data-coverage-summary="all"', "all-indicator coverage overview"], ['data-coverage-summary="high-frequency"', "high-frequency coverage summary"], ["data-layer={layer}", "formal vs historical layer badge"], ["annual_history_runtime.json", "history loaded at runtime, not inlined in page props"]]) check(explorer.includes(needle), `Data Explorer: ${message}`);
-  check(!/from "@\/data\/historical|annual_descriptive_history/.test(explorer), "Data Explorer does not import the full history store into the page bundle");
+  for (const [needle, message] of [["起始年份", "year-range start filter"], ["结束年份", "year-range end filter"], ["新 → 旧", "sort direction control"], ["仅显示每个指标的最新值", "latest-only toggle"], ['data-coverage-summary="indicator"', "single-indicator coverage summary"], ['data-coverage-summary="all"', "all-indicator coverage overview"], ['data-coverage-summary="high-frequency"', "high-frequency coverage summary"], ["data-layer={layer}", "formal vs historical layer badge"], ["useAnnualHistory(", "uses the shared annual history loader"]]) check(explorer.includes(needle), `Data Explorer: ${message}`);
+  const comparison = read("src/components/NationalComparisonWorkspace.tsx");
+  check(comparison.includes("export function useAnnualHistory(") && comparison.includes("annual_history_runtime.json") &&
+    comparison.includes("annualRequest ??= fetch("), "Data Explorer and comparison share the annual runtime request");
+  const entrypoints = read("src/app/(zh)/data/page.tsx") + read("src/app/(english)/en/data/page.tsx");
+  check(!/from ["']@\/data\/historical|annual_descriptive_history|from ["'][^"']*annual_history_runtime/.test(explorer + comparison + entrypoints),
+    "Data Explorer does not import full or runtime history into either page bundle");
   // Phase H: monthly history shown as a labelled, toggleable descriptive layer in both monthly views.
   const hook = read("src/components/useMonthlyHistory.ts");
   const macro = read("src/components/MacroDriverWorkbench.tsx");
@@ -139,7 +144,14 @@ for (const [file, label] of [["src/components/DataExplorerV11.tsx", "高频月�
   const sorsHook = read("src/components/useSerbiaSors.ts");
   const sorsPanel = read("src/components/SerbiaSorsMonthlyPanel.tsx");
   const exportScript = read("scripts/export-research-data.mjs");
-  check(explorer.includes('useSerbiaSors(basePath, countrySlug === "serbia")') && sorsHook.includes("if (!enabled || series) return;"), "SORS runtime is only fetched when Serbia is selected");
+  check(explorer.includes('const needsSors = countrySlug === "serbia" && includeSors && dataset === "annual"')
+    && explorer.includes("useSerbiaSors(basePath, needsSors)")
+    && explorer.includes('countrySlug === "serbia" ? <SerbiaSorsMonthlyPanel')
+    && sorsHook.includes("if (!enabled || series) return;")
+    && sorsHook.includes("readSorsSeries(basePath)") && sorsHook.includes("serbia_sors_runtime.json")
+    && comparison.includes("needsSors=metricKey.startsWith('sors:')")
+    && comparison.includes("needSorsRows=needsSors&&") && comparison.includes("if(!needMonthlyRows&&!needSorsRows)return;")
+    && comparison.includes("readSorsSeries(base)"), "SORS runtime requires a Serbian source view or explicit SORS comparison series");
   check(explorer.includes('data-sors-layer="annual"') && explorer.includes('data-cross-country="false"') && explorer.includes('layer: "sors"'), "Data Explorer shows SORS as a separate layer with a cross-country note");
   check(sorsPanel.includes("国家 CPI 不等同于 HICP") && sorsPanel.includes("不进入 VAR、LP 或面板模型") && sorsPanel.includes("data-cross-country"), "SORS monthly panel states CPI is not HICP, model exclusion and comparability");
   const displayAs = /const displayAs = (\{[^}]*\})/.exec(exportScript)?.[1] ?? "";
@@ -147,7 +159,10 @@ for (const [file, label] of [["src/components/DataExplorerV11.tsx", "高频月�
   // Phase 5 usability features stay wired.
   const news = read("src/components/NewsExplorer.tsx");
   check(["关键词", "主题", "起始日期", "结束日期", "导出当前结果（CSV）", 'params.set("q"', 'params.set("from"', "window.history.replaceState"].every((needle) => news.includes(needle)), "news: keyword, topic, date range, URL state and CSV export");
-  check(explorer.includes("<CopyCitationButton") && explorer.includes('params.set("sort", "asc")') && explorer.includes("window.history.replaceState"), "data: per-observation citation and URL-synced filters");
+  check(explorer.includes("<CopyCitationButton") && explorer.includes('writeSourceFilters("raw"')
+    && explorer.includes('writeSourceFilters("hf"') && explorer.includes('setSortDirection(get("sort") === "asc"')
+    && /sort:\s*sortDirection/.test(explorer) && explorer.includes("url.searchParams.set(key, v)")
+    && explorer.includes("window.history.replaceState"), "data: per-observation citation and URL-synced filters");
   check(read("src/app/(zh)/countries/[slug]/page.tsx").includes("<CountryResearchProfile") && read("src/components/CountryResearchProfile.tsx").includes("/data/?country=${country.slug}") && explorer.includes("<NationalComparisonWorkspace") && read("src/components/NationalComparisonWorkspace.tsx").includes("selectedNationalCountries") && read("src/components/NationalComparisonWorkspace.tsx").includes("sharedNationalPeriods(rows,selected,inventory)"), "country profile: selected-country handoff reaches the shared comparison with URL restoration and inventory-gated periods");
   check(spatial.includes('data-map-export={country.country_id}') && spatial.includes('exportCurrentMap("svg")') && spatial.includes('exportCurrentMap("png")') && read("src/lib/mapExport.ts").includes("EuroGeographics") === false && spatial.includes('selectedCountries.map((country) => country.attribution)') && spatial.includes('legend: legendItems') && spatial.includes('buildMapSvg(currentMapSpec())'), "map: SVG/PNG and bundle share current legend and selected-country boundary attribution");
   const siteNav = read("src/components/SiteNav.tsx");

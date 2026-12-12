@@ -36,10 +36,11 @@ jobs:
         run: |
           research=true
           browsers=full
+          base=''
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-pages.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty') || base=""
             if [[ -n "$base" ]] && git merge-base --is-ancestor "$base" HEAD; then
-              if git diff --quiet "$base" HEAD -- src/data src/lib public/data public/research-data scripts 'docs/data-*' docs/political-data 'docs/research-*' docs/serbia-integration package.json pnpm-lock.yaml; then
+              if git diff --quiet "$base" HEAD -- src/data src/lib public/data public/research-data scripts 'docs/data-*' docs/political-data 'docs/research-*' docs/serbia-integration package.json pnpm-lock.yaml ':(exclude,glob)docs/research-*/verification/presentation-proposal.json'; then
                 research=false
               fi
               if git diff --quiet "$base" HEAD -- tests/ui/__screenshots__ playwright.config.ts src/app/globals.css package.json pnpm-lock.yaml; then
@@ -50,6 +51,7 @@ jobs:
             research=false
             browsers=smoke
           fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "research=$research" >> "$GITHUB_OUTPUT"
           echo "browsers=$browsers" >> "$GITHUB_OUTPUT"
           echo "Historical research checks: $research. Browser suite: $browsers." >> "$GITHUB_STEP_SUMMARY"
@@ -184,10 +186,30 @@ jobs:
 
       - name: Representative bilingual research, downloads, accessibility and screenshots
         if: steps.checks.outputs.browsers == 'smoke'
-        run: >-
-          pnpm test:ui final-research-journeys.spec.ts connected-research.spec.ts
-          home-research-discovery.spec.ts figaro-research.spec.ts trade-product-context.spec.ts
-          energy-funding.spec.ts r1b-report-citations.spec.ts notebook-visual.spec.ts
+        env:
+          BASE: ${{ steps.checks.outputs.base }}
+        run: |
+          specs=(final-research-journeys connected-research home-research-discovery figaro-research
+                 trade-product-context energy-funding r1b-report-citations notebook-visual)
+          if [[ -n "$BASE" ]]; then
+            # Include changed tests and exercise affected paths even if their tests did not change.
+            git diff --name-only -z "$BASE" HEAD > "$RUNNER_TEMP/changed-paths"
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                tests/ui/*.spec.ts)
+                  [[ ! -f "$file" ]] || specs+=("${file%.spec.ts}") ;;
+                *DataExplorer*|*NationalComparison*|*nationalComparison*|*SerbiaSors*|*monthlyComparison*)
+                  specs+=(architecture-data data-page-weight comparison-export-scope data-selection-fidelity) ;;
+                *PanelEconometrics*|*panelEngine*|*panelData*) specs+=(architecture-panel method-results-integrity) ;;
+                *[Ss]cenario*|*TransparentModel*|*AnalysisWorkbench*|*HouseholdPressure*)
+                  specs+=(architecture-scenario panel-scenario-readability analysis-operations) ;;
+                *EventCaseStudy*|*PolicyObservationWindow*|*policyObservationWindow*) specs+=(policy-observation-window policy-window-notebook) ;;
+                *HomeResearchMap*|*SiteNav*|*LocaleDocument*|src/app/'(zh)'/page.tsx|src/app/'(english)'/en/page.tsx)
+                  specs+=(initial-load) ;;
+              esac
+            done < "$RUNNER_TEMP/changed-paths"
+          fi
+          pnpm test:ui "${specs[@]/%/.spec.ts}"
 
       - name: Full browser regression
         if: steps.checks.outputs.browsers == 'full' && inputs.ui_baselines != 'record'
@@ -205,7 +227,13 @@ jobs:
 
       - name: Record Linux screenshot baselines (deliberate mode)
         if: inputs.ui_baselines == 'record'
-        run: pnpm test:ui:update
+        run: |
+          # Record only visual specs. Normal verification still runs without snapshot writes.
+          git grep -lE 'toHaveScreenshot|toMatchSnapshot' -- 'tests/ui/*.spec.ts' > "$RUNNER_TEMP/visual-specs"
+          visual=()
+          while IFS= read -r spec; do visual+=("$spec"); done < "$RUNNER_TEMP/visual-specs"
+          (( ${#visual[@]} > 0 ))
+          pnpm test:ui:update "${visual[@]}"
 
       - name: Upload UI test diffs
         if: failure()
@@ -255,3 +283,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Confirm live release identity and both research entries
+        env:
+          SITE: https://hy-central-europe-analysis.org
+        run: |
+          # Allow the public domain to catch up with the completed Pages deployment.
+          for delay in 0 5 10 20 30; do
+            sleep "$delay"
+            if curl -fsSL --max-time 15 "$SITE/research-data/deployment_provenance.json?run=$GITHUB_RUN_ID&wait=$delay" |
+              jq -e --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '
+                .source_commit == $sha and (.workflow_run_id | tostring) == $run and
+                (.research_package.sha256 | test("^[0-9a-f]{64}$"))' >/dev/null; then
+              for prefix in "" /en; do
+                curl -fsSL --retry 2 --max-time 15 "$SITE$prefix/workspaces/?run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/research.html"
+                grep -Fq 'data-home-case=' "$RUNNER_TEMP/research.html"
+              done
+              exit 0
+            fi
+          done
+          echo "::error::Public release identity did not match the deployed commit and run."
+          exit 1

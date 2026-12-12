@@ -43,7 +43,7 @@ test('cross-country comparisons use one year, exact versions and matching active
  assert.equal(r.modelResearchComparable('industrial_dependency','poland','hungary',2024),true);
  assert.equal(r.modelResearchComparable('fiscal_pressure','poland','unknown',2025),false);
 });
-test('supported scenarios have exact zero identity and reproduce registered nonzero results at selected years; baseline remains byte-identical',()=>{
+test('supported scenarios reproduce live precision and zero identity at selected years; baseline remains byte-identical',()=>{
  assert.deepEqual(r.modelResearchScenarios('external_vulnerability'),[]);assert.equal(r.modelResearchScenario(session('external_vulnerability')),null);
  for(const id of ['fiscal_pressure','industrial_dependency'])for(const d of r.modelResearchScenarios(id)){
   const s={...session(id),year:2024,scenario:d.scenario_id,shock:d.default_shock_value},base=r.modelResearchOutput(id,s.country,s.year),frozen=JSON.stringify(base);
@@ -54,6 +54,11 @@ test('supported scenarios have exact zero identity and reproduce registered nonz
     assert.equal(point.result.score_change, 0);
     assert.equal(point.result.adjusted_input.adjusted_value, expected.adjusted_input.baseline_value);
     assert.equal(point.result.adjusted_input.normalized_adjusted, expected.adjusted_input.normalized_baseline);
+   } else if (d.scenario_id==='energy_price_shock' && expected.status === 'available') {
+    const price = expected.adjusted_input.baseline_value * (1 + point.shock/100);
+    assert.ok(Math.abs(point.result.adjusted_input.adjusted_value - price) < 1e-14);
+    assert.equal(point.result.formula_version, 'scenario_transmission_v090_live_energy_v1');
+    assert.equal(point.result.scenario_score, ({10:42.8,20:44,30:45.3,40:46.6,50:47.9})[point.shock]);
    } else {
     assert.deepEqual(point.result, expected);
    }

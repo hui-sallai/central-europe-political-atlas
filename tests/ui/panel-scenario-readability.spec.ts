@@ -51,7 +51,7 @@ for (const prefix of ["", "/en"]) {
       ["germany_demand_slowdown", "-20", "germany_export_dependence", "24.6", "29.52", "51.2"],
       ["inflation_resurgence", "2", "hicp_inflation", "4.4", "6.4", "44"],
       ["eu_funds_delay", "3", "fiscal_balance_gdp", "-4.7", "-7.7", "72.6"],
-      ["energy_price_shock", "20", "industrial_electricity_price", "0.28495", "0.342", "49.2"],
+      ["energy_price_shock", "20", "industrial_electricity_price", "0.28495", "0.34194", "49.2"],
     ]) {
       await page.goto(prefix + "/scenarios/?country=hungary&scenario=" + scenario + "&shock=" + shock + "&run=1");
       const panel = page.locator("[data-scenario-workbench]");

@@ -77,10 +77,12 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const searchParams = useSearchParams();
   const requestedSkill = searchParams.get("skill");
   const route = resolveAnalysisRoute(requestedSkill, searchParams.get("country"), countries.map((c) => c.slug));
-  const [selectedSkillId, setSelectedSkillId] = useState(isAtlasModelId(requestedSkill) ? requestedSkill : route.skill?.skill_id ?? "composite_indicators");
+  // Commit a method change only once, with its route. Rendering a new form under
+  // the previous route key can discard the first keystroke when Next rekeys it.
+  const selectedSkillId = isAtlasModelId(requestedSkill) ? requestedSkill : route.skill?.skill_id ?? "composite_indicators";
   const selectedSkill = runtimeAnalysisSkills.find((s) => s.skill_id === selectedSkillId);
   const category = selectedSkill?.category;
-  const [modelId, setModelId] = useState<ModelId>(cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure");
+  const modelId = cards.find(card => card.model_id === searchParams.get("model"))?.model_id ?? cards[0]?.model_id ?? "household_economic_pressure";
   const selectedCard=cards.find(c=>c.model_id===modelId);
   const skills = runtimeAnalysisSkills.filter((skill) => skill.category === category);
   const methodName = (skill: (typeof runtimeAnalysisSkills)[number]) => researchMethodName(skill.skill_id, locale) ?? (locale === "en" ? analysisNames[skill.skill_id] : skill.name);
@@ -100,7 +102,7 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   }, [needsEventData, eventData, eventRetry]);
   // A method switch keeps only the shared tab and country; parameters owned by the previous method are dropped.
   function selectSkill(id:string){
-    setSelectedSkillId(id);const u=new URL(location.href);const kept=new URLSearchParams();
+    const u=new URL(location.href);const kept=new URLSearchParams();
     for(const key of ["tab","country"]){const value=u.searchParams.get(key);if(value)kept.set(key,value);}
     if (id === "german-export-exposure") kept.set("country", "germany");
     if (id === "serbia-hicp-index") kept.set("country", "serbia");
@@ -108,7 +110,6 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
     window.history.replaceState(null,"",u.pathname+u.search+u.hash);
   }
   function selectModel(id:ModelId){
-    setModelId(id);
     const u = new URL(window.location.href);
     const params = new URLSearchParams({tab: "run", skill: "composite_indicators", model: id});
     const country = u.searchParams.get("country");

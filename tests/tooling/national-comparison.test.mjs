@@ -9,7 +9,7 @@ Module._resolveFilename=function(id,...args){return resolve.call(this,id.startsW
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
 const h=require('../../src/lib/nationalComparison.ts'),coverage=require('../../src/lib/historicalCoverage.ts');
 const json=n=>JSON.parse(fs.readFileSync(`public/research-data/${n}.json`,'utf8'));
-const {monthlyComparisonData}=require('../../src/lib/monthlyComparisonData.server.ts');
+const {monthlyComparisonData,comparisonCatalog}=require('../../src/lib/monthlyComparisonData.server.ts');
 const {researchCountries,researchIndicators,researchObservations}=require('../../src/lib/researchData.ts');
 const countries=researchCountries.map(c=>c.slug);
 const data={observations:researchObservations,annual:json('annual_history_runtime'),monthly:monthlyComparisonData(),macro:json('macro_driver_runtime').records,macroDefinitions:json('macro_driver_dictionary').records,sors:json('serbia_sors_runtime').series,history:json('monthly_history_runtime'),inventory:json('historical_recovery_inventory')};
@@ -24,6 +24,12 @@ test('global catalogue includes all existing annual, monthly, macro and SORS def
  for(const s of data.sors)assert.ok(metric(`sors:${s.key}`));for(const m of data.macroDefinitions)assert.ok(metric(`macro:${m.driver_id}`));
  assert.equal(metric('sors:lfs_unemployment_quarterly').frequency,'quarterly');assert.equal(metric('monthly:unemployment_rate_monthly').frequency,'monthly');assert.notEqual(metric('sors:cpi_index_2006').key,metric('monthly:hicp_monthly_index').key);
  assert.equal(new Set(metrics.map(m=>m.key)).size,metrics.length);
+});
+test("deferred monthly and SORS options match the full registered catalogue before any observations load",()=>{
+ const lazy={...data,monthly:{schema:"",rows:[],sources:[]},sors:[]};
+ const options=h.nationalMetrics(researchIndicators,lazy,comparisonCatalog);
+ assert.deepEqual(options,metrics);
+ for(const m of options.filter(m=>m.source==="sors"||m.source==="monthly"))assert.deepEqual(h.nationalPoints(m,lazy),[]);
 });
 test('annual actual intersections retain inventory pairwise gates, differing histories and exact values',()=>{
  for(const key of ['real_gdp_growth','industrial_electricity_price','population']){const rows=h.nationalPoints(metric(`annual:${key}`),data);

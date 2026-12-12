@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-head-element -- This shared component is the document root of both App Router root layouts, not a nested page head. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PLATFORM_BASE_URL, PLATFORM_NAME, PLATFORM_VERSION } from "@/lib/releaseMetadata";
 import { IntentLink, SiteNav } from "@/components/SiteNav";
 import { Geist_Mono, IBM_Plex_Sans } from "next/font/google";
@@ -73,10 +72,10 @@ export default function LocaleDocument({
               <p>{en ? "An independent, non-commercial research project. Not affiliated with or endorsed by the EU, governments, political parties, companies or data providers." : "独立非商业研究项目，与欧盟、各国政府、政党、企业及数据提供方无隶属或背书关系。"}</p>
             </div>
             <nav className="flex flex-wrap gap-x-4 gap-y-2 md:justify-end" aria-label={en ? "Footer navigation" : "页脚导航"}>
-              <Link href="/portfolio/" className="hover:text-[var(--foreground)]">{en ? "Portfolio" : "作品集"}</Link>
-              <Link href={localizedRoute("/legal/", locale)} className="hover:text-[var(--foreground)]">{en ? "Legal and copyright" : "法律与版权"}</Link>
-              <Link href={localizedRoute("/privacy/", locale)} className="hover:text-[var(--foreground)]">{en ? "Privacy" : "隐私说明"}</Link>
-              <Link href={localizedRoute("/methodology/", locale)} className="hover:text-[var(--foreground)]">{en ? "Methodology" : "方法论"}</Link>
+              <IntentLink href="/portfolio/" className="hover:text-[var(--foreground)]">{en ? "Portfolio" : "作品集"}</IntentLink>
+              <IntentLink href={localizedRoute("/legal/", locale)} className="hover:text-[var(--foreground)]">{en ? "Legal and copyright" : "法律与版权"}</IntentLink>
+              <IntentLink href={localizedRoute("/privacy/", locale)} className="hover:text-[var(--foreground)]">{en ? "Privacy" : "隐私说明"}</IntentLink>
+              <IntentLink href={localizedRoute("/methodology/", locale)} className="hover:text-[var(--foreground)]">{en ? "Methodology" : "方法论"}</IntentLink>
             </nav>
           </div>
         </footer>

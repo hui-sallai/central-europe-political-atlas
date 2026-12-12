@@ -116,3 +116,22 @@ for (const locale of ["zh-CN", "en"] as const) for (const colorScheme of ["light
 
   });
 }
+
+// Exercise the live comparison as well as the historical two-country renderer above.
+for (const prefix of ["", "/en"]) {
+  test(`unequal FDI vintages never substitute a stale observation · ${prefix || "zh"}`, async ({page}) => {
+    const query = "?compare_countries=hungary,romania&comparison_indicator=annual:fdi_inflow&compare_from=2023&compare_to=2024";
+    await page.goto(prefix + "/data/" + query);
+    const panel = page.locator("[data-national-comparison]");
+    const values = panel.locator("[data-comparison-value]");
+    await expect(panel.locator("[data-common-periods] strong")).toHaveText("1 · 2023");
+    await expect(values).toHaveText([/63,063\.9/, /8,085\.2/]);
+    await expect(panel.locator("[data-comparison-exclusions]")).toContainText("2024");
+    const mode = panel.getByLabel(prefix ? "Comparison frame" : "比较口径", {exact:true});
+    await mode.selectOption("side_by_side");
+    await expect(values).toHaveText([/57,492\.7/, "—"]);
+    await expect(panel.locator("table").first()).toContainText(prefix ? "Pending publication" : "待发布");
+    await mode.selectOption("harmonized");
+    await expect(values).toHaveText([/63,063\.9/, /8,085\.2/]);
+  });
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { admittedCountrySlugs } from "@/lib/politicalAdmission";
-import Link from "next/link";
+import { IntentLink as Link } from "./SiteNav";
 import { useEffect, useMemo, useState } from "react";
 import { localizedRoute, type Locale } from "@/i18n/config";
 import { homeMapMessages } from "@/i18n/homeMapMessages";
@@ -197,13 +197,13 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
                   ["fdi_production_networks", en ? "Foreign investment, trade and value chains" : "外商投资、贸易与价值链"],
                   ["energy_dependency_transition", en ? "Energy dependency and industrial energy use" : "能源依赖与工业用能"],
                   ["eu_funding_development", en ? "EU funding by programme and stage" : "欧盟资金的项目与拨付阶段"],
-                ].map(([theme, title]) => <li key={theme}><Link className="underline" prefetch={false}
+                ].map(([theme, title]) => <li key={theme}><Link className="underline"
                   href={localizedRoute(`/workspaces/${theme}/?country=${selected.slug}`, locale)}>{title}</Link></li>)}
               </ul>
             </nav>
             <nav className="mt-3" aria-label={en ? "Cross-country research and case studies" : "跨国研究与案例"}>
               <ul className="grid gap-2">
-                <li><Link className="underline" prefetch={false} href={localizedRoute("/models/?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=energy&panel_lags=energy_dependency:2", locale)}>{en ? "Compare same-year and two-year-lagged energy dependency across countries" : "在跨国年度面板中比较同期与两年前的能源依赖"}</Link></li>
+                <li><Link className="underline" href={localizedRoute("/models/?tab=run&skill=panel_econometrics&panel_layer=exploratory&panel_preset=energy&panel_lags=energy_dependency:2", locale)}>{en ? "Compare same-year and two-year-lagged energy dependency across countries" : "在跨国年度面板中比较同期与两年前的能源依赖"}</Link></li>
                 <li><Link className="underline" href={localizedRoute("/workspaces/#featured-research-title", locale)}>{en ? "Comparative elections and dated policy cases" : "比较选举研究与政策案例"}</Link></li>
               </ul>
             </nav>

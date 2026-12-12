@@ -12,6 +12,7 @@ import { buildIndicatorComparisonColumn } from "@/lib/indicatorComparison";
 import { buildModelComparison, type ModelComparisonResult } from "@/lib/modelComparisonGate";
 import { modelCards, modelOutputs } from "@/lib/modelFramework";
 import { researchCountries, researchIndicators, researchObservations } from "@/lib/researchData";
+import { comparisonCatalog } from "@/lib/monthlyComparisonData.server";
 import { NationalComparisonWorkspace } from "./NationalComparisonWorkspace";
 
 
@@ -85,7 +86,7 @@ export function ModelsPageContent({ locale }: { locale: Locale }) {
               <h2 id="cross-country-comparison-title">{researchMethodName("/models/?tab=compare", locale)}</h2>
               <p>选择指标、2–10 个国家与时期。</p>
             </header>
-            <NationalComparisonWorkspace countries={researchCountries} indicators={researchIndicators} observations={researchObservations}/>
+            <NationalComparisonWorkspace catalog={comparisonCatalog} countries={researchCountries} indicators={researchIndicators} observations={researchObservations}/>
             <details className="mt-6"><summary className="cursor-pointer font-semibold">已发布模型结果的比较与方法限制</summary><ModelComparisonBoard comparisons={comparisons}/><CountryComparisonMatrix data={matrixData}/></details>
           </section>
           }

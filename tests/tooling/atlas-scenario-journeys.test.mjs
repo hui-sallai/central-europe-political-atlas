@@ -4,7 +4,7 @@ import { loadAtlasModule as load } from "../../scripts/atlas-models/load.mjs";
 
 const { calculateScenario, scenarioDefinitions, getSensitivityShockValues } = load("src/lib/scenarioFramework.ts");
 const { calculateLiveScenario } = load("src/lib/liveScenario.ts");
-const { modelCards, modelOutputs } = load("src/lib/modelFramework.ts");
+const { modelCards, modelOutputs, normalizeModelInput, eligibleModelYears, calculateModelOutputForYear } = load("src/lib/modelFramework.ts");
 const countries = load("src/data/countries/countries.json").records;
 const gaps = {
   inflation_resurgence: "serbia", eu_funds_delay: "serbia",
@@ -12,7 +12,7 @@ const gaps = {
 };
 
 for (const definition of scenarioDefinitions) {
-  test(`${definition.scenario_id}: exact zero identity and unchanged registered nonzero scenarios for all ten countries`, () => {
+  test(`${definition.scenario_id}: exact zero identity and registered or precision-corrected live sensitivity for all ten countries`, () => {
     assert.equal(countries.length, 10);
     for (const country of countries) {
       const make = shockValue => ({definition, countrySlug:country.slug, shockValue, cards:modelCards, outputs:modelOutputs});
@@ -28,7 +28,16 @@ for (const definition of scenarioDefinitions) {
         assert.equal(zero.adjusted_input.normalized_adjusted, zero.adjusted_input.normalized_baseline);
       }
       for (const shock of getSensitivityShockValues(definition)) {
-        assert.deepEqual(calculateLiveScenario(make(shock)), calculateScenario(make(shock)));
+        const registered = calculateScenario(make(shock));
+        const live = calculateLiveScenario(make(shock));
+        if (definition.scenario_id === "energy_price_shock" && registered.status === "available") {
+          assert.deepEqual(live, {
+            ...registered, formula_version: "scenario_transmission_v090_live_energy_v1",
+            scenario_score: live.scenario_score, score_change: live.score_change,
+            adjusted_input: { ...registered.adjusted_input, adjusted_value: live.adjusted_input.adjusted_value,
+              normalized_adjusted: live.adjusted_input.normalized_adjusted },
+          });
+        } else assert.deepEqual(live, registered);
       }
     }
   });
@@ -48,7 +57,14 @@ test("every supported slider position and both clamped endpoints use the registe
         assert.equal(result.shock_boundary_status, "within_range");
         assert.equal(result.shock_value, shock);
         if (shock === definition.default_shock_value) {
-          for (const key of ["status", "baseline_score", "scenario_score", "score_change"]) assert.equal(result[key], published[key]);
+          const frozen = calculateScenario({ definition, countrySlug, shockValue: shock, cards: modelCards, outputs: modelOutputs });
+          for (const key of ["status", "baseline_score", "scenario_score", "score_change"]) assert.equal(frozen[key], published[key]);
+          const liveScore = definition.scenario_id === "energy_price_shock"
+            ? ({ romania: 33.7, austria: 38.6, croatia: 18.7 }[countrySlug] ?? published.scenario_score)
+            : published.scenario_score;
+          assert.equal(result.status, published.status);
+          assert.equal(result.baseline_score, published.baseline_score);
+          assert.equal(result.scenario_score, liveScore);
         }
         if (result.status === "unavailable") {
           assert.equal(countrySlug, gaps[definition.scenario_id]);
@@ -91,4 +107,41 @@ test("every supported slider position and both clamped endpoints use the registe
     }
   }
   assert.deepEqual(counts, { available: 504, unavailable: 56, clamped: 80, saturated: 16, repeated: 11 });
+});
+
+
+test("live power prices retain the full input, baseline contribution rounding and monotonicity at every eligible year", () => {
+  const definition = scenarioDefinitions.find(row => row.scenario_id === "energy_price_shock");
+  const card = modelCards.find(row => row.model_id === definition.reference_model_id);
+  const price = card.inputs.find(row => row.indicator_id === definition.adjusted_indicator_id);
+  const covered = new Set();
+  for (const country of countries) {
+    for (const year of eligibleModelYears(country.slug, card.inputs)) {
+      const baseline = calculateModelOutputForYear(country, card, year);
+      const input = baseline.inputs.find(row => row.indicator_id === price.indicator_id);
+      let previous = baseline.score;
+      for (const shockValue of [0, 0.00001, 0.01, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]) {
+        const run = calculateLiveScenario({ definition, countrySlug:country.slug, shockValue, cards:[card], outputs:[baseline] });
+        if (baseline.score === null || !input) {
+          assert.equal(run.status, "unavailable");
+          assert.equal(run.adjusted_input, null);
+          continue;
+        }
+        covered.add(country.slug);
+        const adjusted = input.raw_value * (1 + shockValue / 100);
+        const normalized = normalizeModelInput(adjusted, price);
+        const contributions = baseline.inputs.map(i => i === input
+          ? Number((normalized * price.weight).toFixed(1)) : i.weighted_contribution);
+        const totalWeight = baseline.inputs.reduce((sum, i) => sum + i.weight, 0);
+        const expected = Number((contributions.reduce((sum, value) => sum + value, 0) / totalWeight).toFixed(1));
+        assert.equal(run.scenario_score, expected);
+        assert.equal(run.adjusted_input.normalized_adjusted, Number(normalized.toFixed(1)));
+        assert.ok(Math.abs(run.adjusted_input.adjusted_value - adjusted) < 1e-14);
+        assert.ok(run.adjusted_input.adjusted_value >= input.raw_value);
+        assert.ok(run.scenario_score >= previous);
+        previous = run.scenario_score;
+      }
+    }
+  }
+  assert.equal(covered.size, 9);
 });

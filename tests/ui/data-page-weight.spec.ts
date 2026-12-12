@@ -36,8 +36,15 @@ for (const prefix of ["", "/en"]) {
     await page.route("**/monthly-comparison.json", route => route.abort("failed"));
     await page.goto(`${prefix}/data/?compare_countries=poland,hungary`, { waitUntil: "networkidle" });
     const ws = page.locator("[data-national-comparison]");
-    await expect(ws.locator("[data-load-failures]")).toHaveAttribute("data-load-failures", /monthly-comparison\.json/);
     await expect(ws.locator("[data-comparison-records]")).toBeVisible();
+    await expect(ws.locator("[data-load-failures]")).toHaveCount(0);
+    const indicator = ws.getByRole("combobox",{name: en ? "Indicator" : "指标", exact:true});
+    await indicator.selectOption("monthly:hicp_annual_rate");
+    await expect(ws.locator("[data-load-failures]")).toHaveAttribute("data-load-failures", /monthly-comparison\.json/);
+    await expect(ws.locator("#comparison-download .cta-dark")).toBeDisabled();
+    await indicator.selectOption("annual:real_gdp_growth");
+    await expect(ws.locator("[data-load-failures]")).toHaveCount(0);
+    await expect(ws.locator("#comparison-download .cta-dark")).toBeEnabled();
     await page.locator("details.mt-8 > summary").click();
     await expect(page.locator("[data-provenance-load-failed]")).toContainText(en ? "not evidence that the records are missing" : "不表示来源记录不存在");
     await expect(page.locator("[data-technical-provenance-export]")).toBeDisabled();
