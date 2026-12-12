@@ -8323,6 +8323,66 @@
       "created_at": "2026-12-12",
       "approved_by": "Owner, 2026-12-12: “好的，完成之后推送上线” in response to consolidated approval request (proposal SHA-256 1dc77caeac0f163c59ac5c59c08b7fa2591a369c6da67fe335215d38f5c88a82).",
       "purpose": "Restore exact research selections and policy windows. Clarify annual FDI definitions, sample and download scope, comparison charts, scenario assumptions, panel uncertainty, country facts, thematic summaries, case navigation and bilingual labels."
+    },
+    {
+      "amendment_id": "research-entry-cleanup-2026-12-12",
+      "baseline": "5a963357a75d2042dd1b13d97571252376c52cb8",
+      "canonical_data_change_allowed": false,
+      "public_research_data_change_allowed": false,
+      "political_data_change_allowed": false,
+      "model_change_allowed": false,
+      "release_change_allowed": false,
+      "files": [
+        {
+          "path": "src/app/(english)/en/scenarios/page.tsx",
+          "sha256": "1dc1f7e25dc634737c99684b1136b55cd09874ad6fd4a6629b9b1bfb1b8370a9",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/(zh)/scenarios/page.tsx",
+          "sha256": "3890795c68860f38541ba82e4958d1724d905f6fa4752009bbb259142edce01f",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/app/globals.css",
+          "sha256": "a6371510ccc9f9eb838040a9838974691cc8243e6f49388b205f32304bb0cb35",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/AnalysisWorkbench.tsx",
+          "sha256": "f810a1212ea9b4a193ce442427ee78d7040723aaecf10d588e054674025d7ad5",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/ModelsPageContent.tsx",
+          "sha256": "8866025627ca66805ea6a185310b5dbe85a1fecfe1d2fd0261bb88b0beb1f646",
+          "classification": "METHODOLOGY_PRESENTATION"
+        },
+        {
+          "path": "src/components/PolicyObservationWindow.tsx",
+          "sha256": "c920692c500a3c1f56173d50a43773006911a297e575854acbd80106f8378389",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/PoliticalResearchCase.tsx",
+          "sha256": "7aa2a766d7e89b72a6eafdfda08360d3b964bbf3da473fc2f0d360251ffaa8fa",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/ResearchDirectory.tsx",
+          "sha256": "dd10990cc6e18b18ffef5e3ff9173842ba5ad8ae8e4c92c255b8d3f473176036",
+          "classification": "DATA_PRESENTATION"
+        },
+        {
+          "path": "src/components/WorkspaceIndex.tsx",
+          "sha256": "dc136fce8d963b2290f2096a1c0453706759c58bc1cda5cb0c7281f014ef635e",
+          "classification": "DATA_PRESENTATION"
+        }
+      ],
+      "status": "owner_approved",
+      "created_at": "2026-12-12",
+      "approved_by": "Owner, 2026-12-12: “直接推送上线。” in response to the consolidated approval request (consolidated proposal SHA-256 97b75a88ab1763f7f0e18c48138cc00e157d31223a1bed78f79b3ce26994bc5f).",
+      "purpose": "Remove the redundant question picker and related-materials list. Keep the nine methods and specialist links. Use stable method names with the German and Serbian coverage limits. Place institutional comparison with the election pairs, retain monthly evidence in the policy cases and save policy window edits in the URL."
     }
   ]
 }

@@ -7,7 +7,6 @@ import { Suspense } from "react";
 import { AnalysisWorkbench } from "@/components/AnalysisWorkbench";
 import { CountryComparisonMatrix, type ComparisonMatrixData, type MatrixCell, type MatrixColumnMeta } from "@/components/CountryComparisonMatrix";
 import { ModelComparisonBoard } from "@/components/ModelComparisonBoard";
-import { ResearchQuestionEntry } from "./ResearchQuestionEntry";
 import { ModelsPageTabs } from "@/components/ModelsPageTabs";
 import { buildIndicatorComparisonColumn } from "@/lib/indicatorComparison";
 import { buildModelComparison, type ModelComparisonResult } from "@/lib/modelComparisonGate";
@@ -72,13 +71,10 @@ export function ModelsPageContent({ locale }: { locale: Locale }) {
   return <LocalizedContent labels={{"选择分析方法，或比较各国经济观测。":"Choose an analysis method or compare national economic observations.","选择指标、2–10 个国家与时期。":"Choose an indicator, 2–10 countries and a period."}}>{(
     <main className="page-shell analysis-page">
       <ResearchSectionNav active="analysis" locale={locale} />
-      <header className="grid items-center gap-x-8 gap-y-2 md:grid-cols-2">
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <h1 className="text-3xl sm:text-4xl font-semibold">分析工作台</h1>
-          <Link href="/methodology#models" className="text-sm text-[var(--accent)] hover:underline">查看方法说明</Link>
-          <p className="sr-only">选择分析方法，或比较各国经济观测。</p>
-        </div>
-        <div className="min-w-0"><ResearchQuestionEntry surface="analysis" /></div>
+      <header className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <h1 className="text-3xl sm:text-4xl font-semibold">分析工作台</h1>
+        <Link href="/methodology#models" className="text-sm text-[var(--accent)] hover:underline">查看方法说明</Link>
+        <p className="sr-only">选择分析方法，或比较各国经济观测。</p>
       </header>
       <Suspense fallback={<p className="mt-8 min-h-[75vh] border-y border-[var(--line)] py-10 text-center text-sm text-[var(--muted)]">正在加载分析工作台…</p>}>
         <ModelsPageTabs

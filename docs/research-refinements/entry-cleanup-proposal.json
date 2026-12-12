@@ -1,0 +1,144 @@
+{
+  "purpose": "Remove the redundant question picker and related-materials list. Keep the nine methods and specialist links. Use stable method names with the German and Serbian coverage limits. Place institutional comparison with the election pairs, retain monthly evidence in the policy cases and save policy window edits in the URL.",
+  "previous_path_count": 370,
+  "proposed_path_count": 370,
+  "presentation": {
+    "amendment_id": "research-entry-cleanup-2026-12-12",
+    "baseline": "5a963357a75d2042dd1b13d97571252376c52cb8",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/(english)/en/scenarios/page.tsx",
+        "sha256": "1dc1f7e25dc634737c99684b1136b55cd09874ad6fd4a6629b9b1bfb1b8370a9",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/scenarios/page.tsx",
+        "sha256": "3890795c68860f38541ba82e4958d1724d905f6fa4752009bbb259142edce01f",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/globals.css",
+        "sha256": "a6371510ccc9f9eb838040a9838974691cc8243e6f49388b205f32304bb0cb35",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "f810a1212ea9b4a193ce442427ee78d7040723aaecf10d588e054674025d7ad5",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/ModelsPageContent.tsx",
+        "sha256": "8866025627ca66805ea6a185310b5dbe85a1fecfe1d2fd0261bb88b0beb1f646",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PolicyObservationWindow.tsx",
+        "sha256": "c920692c500a3c1f56173d50a43773006911a297e575854acbd80106f8378389",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalResearchCase.tsx",
+        "sha256": "7aa2a766d7e89b72a6eafdfda08360d3b964bbf3da473fc2f0d360251ffaa8fa",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchDirectory.tsx",
+        "sha256": "dd10990cc6e18b18ffef5e3ff9173842ba5ad8ae8e4c92c255b8d3f473176036",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/WorkspaceIndex.tsx",
+        "sha256": "dc136fce8d963b2290f2096a1c0453706759c58bc1cda5cb0c7281f014ef635e",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "removed": [
+    {
+      "path": "src/components/ResearchQuestionEntry.tsx",
+      "previous_sha256": "2e96f383a1741f0b7475f273f1c6defd1d9f005322707c0011b958aea03f4128"
+    }
+  ],
+  "screenshots": {
+    "maxDiffPixelRatio": 0.01,
+    "darwin": [
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-dark.png",
+        "previous_sha256": "99fb75b18d745f41973f7acf2585709fa1015e6612d0b87586560bfe04014d39",
+        "proposed_sha256": "d763a9e8645f56134f658e59ecf6d9978fae35435d9d4759ac0efa5f126d22b4"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-light.png",
+        "previous_sha256": "bf2e1e0b71cb411639c594860efd11d9def6d6847d5ecbc6fc8a6fe01af360eb",
+        "proposed_sha256": "cdc016f587a7366a3aed3fe09b5db4727d701dde81dda16dae6be93eff5d0a15"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/models.png",
+        "previous_sha256": "dca02e46df08d63ed0450a3982747357b3ea79da59eedacd0308c96e96ad931a",
+        "proposed_sha256": "ad5abfd32969f8465519ff147c6cb6c3b9424e954318df8e26398a7c19cbde45"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-index-dark.png",
+        "previous_sha256": "a714a2eed641f493afd4cadb16f2c847c05eda80612b4a66016d19855f7092be",
+        "proposed_sha256": "ee8de65d7d3c13b782f204f6f2d7872311d431e774e460d274aee16dd78fb7fa"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-en-index-light.png",
+        "previous_sha256": "1dfac911ed0fc3cf34794d6644958c1b2fd82cb3f6f562a0b054abbb5823a5db",
+        "proposed_sha256": "3f40a176e950ef5805e255433910fe7530bd5bdd7f8d1298123c422e80f3bb13"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-index-dark.png",
+        "previous_sha256": "3167c89f32b1a8fff687745860b60c870f84a1c5347fcfd149df7ade10f450ef",
+        "proposed_sha256": "1a5f22350180ba20e38b705f2548874871ffce405e413d96d74b5364db9aa520"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/workspace-zh-CN-index-light.png",
+        "previous_sha256": "d2ef726ad960cf2e662e78f918d9f5f07b7f2dea97a3e92e92422e72dc740081",
+        "proposed_sha256": "5a4f149dc766f5f0d720bcc9bffebe126d6e0765d178c1a88b27d986d07407f4"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-dark.png",
+        "previous_sha256": "cadd84ec0d6977438589d05b48f9a5aa8a036cd15e76c2f9da6551b53cf29df6",
+        "proposed_sha256": "532d84b9d242350dec5e9a16f8279a8abb78ffd88ff2fc69b27d174b3466031b"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-light.png",
+        "previous_sha256": "aca07cdb124cbe3cc5a898f688248a5b307f600fcbd27155b801d177198eecb3",
+        "proposed_sha256": "4384357cb3cc26e08df8af6785abe27c1e64975b60aec8c4098af078e61c5409"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/models.png",
+        "previous_sha256": "99eeb1abf23fa833131d4c43162d79e073735e58aac8dc7797ec88954bbe4cb3",
+        "proposed_sha256": "a3a41d55c6b337f1cd445678c95799aab427d2358cd188331678215e3030c1b1"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-dark.png",
+        "previous_sha256": "8d643641b6a011f9e83d5b671b4e974c40daeb8a8fdb6d87c68c292be07c6158",
+        "proposed_sha256": "f23073b63189e6a81a254f44a71417581df2098b6b4648551557430a245be7af"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-en-index-light.png",
+        "previous_sha256": "6f83486a277c3f6a836dda41a5c5441061a4299105b86a940793a38a2153fec9",
+        "proposed_sha256": "0d4d9481af20431a912f2d94db1cabd34d26b393b5da9e528836d2f055d7ce32"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-dark.png",
+        "previous_sha256": "c4fc22b528284ee822f13aa9116a75191cf0390f3511a592b1ab2c5755390709",
+        "proposed_sha256": "7ef8f5921129145711640b51e1544b9c4ccc6af90113f251abd518968e934c7b"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/workspace-zh-CN-index-light.png",
+        "previous_sha256": "5cea433957dec1adf2fb908ec16310295819ceafa1759fc3f13acd4b45bf86ae",
+        "proposed_sha256": "ad79092aedf42cf996df4e92181c07f63f804fc84311c133357075d0842545f8"
+      }
+    ],
+    "linux_scope": "Only the same named views and viewports as these 14 captures, independently recorded on Linux and individually reviewed for the approved layout change. Replace only if size changes or differences exceed the original 1% threshold."
+  },
+  "scope": "Display changes and policy selection persistence only. Retain the historical registration of the deleted picker. No change to statistical definitions, model eligibility, canonical observations, case evidence, or release rules."
+}

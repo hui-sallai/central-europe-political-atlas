@@ -6,6 +6,16 @@ const cases = [
 ];
 
 for (const en of [true, false]) for (const c of cases) {
+  test(`research directory opens ${c.country} monthly evidence within its case · ${en ? "en" : "zh"}`, async ({ page }) => {
+    await page.goto(en ? "/en/workspaces/" : "/workspaces/");
+    await page.locator(`[data-home-case="${c.event}"] a`).click();
+    const window = page.locator(`[data-case-study="${c.event}"] [data-policy-window]`);
+    await window.locator("summary").first().click();
+    await expect(window.locator("[data-policy-anchor]")).toHaveValue(c.stage);
+    await expect(window.locator("[data-policy-record]")).toContainText(c.date);
+    await expect(window.locator("a[href*='policy_anchor']")).toHaveAttribute("href", new RegExp("policy_anchor=" + c.stage));
+  });
+
   test(`${en ? "English" : "Chinese"} ${c.country} policy dates, comparable months and source links`, async ({ page }) => {
     const models = en ? "/en/models/" : "/models/";
     const q = new URLSearchParams({ tab: "run", skill: "event_window_analysis", section: "case",

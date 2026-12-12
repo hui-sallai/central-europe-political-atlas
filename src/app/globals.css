@@ -236,7 +236,6 @@ html { scroll-padding-top: 4.25rem; }
   overflow-wrap: anywhere;
   text-align: left;
 }
-.analysis-page > header [data-question-entry] { margin-top: 0; }
 .analysis-page [data-national-comparison] {
   border-top: 0;
   padding-top: 0;

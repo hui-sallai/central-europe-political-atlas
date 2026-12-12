@@ -1,8 +1,6 @@
 "use client";
 import type { EventMechanismRecord } from "@/lib/eventMechanismResearch";
 import { LocalizedContent } from "@/i18n/LocalizedContent";
-import { germanExportQuestion } from "@/lib/germanExportPresentation";
-import { useScenarioParameters } from "./useScenarioParameters";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { researchMethodName } from "@/content/researchMethods";
 import { analysisNames } from "@/i18n/presentation";
@@ -78,7 +76,6 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
   const locale = useLocale();
   const searchParams = useSearchParams();
   const requestedSkill = searchParams.get("skill");
-  const { query: liveParams } = useScenarioParameters();
   const route = resolveAnalysisRoute(requestedSkill, searchParams.get("country"), countries.map((c) => c.slug));
   const [selectedSkillId, setSelectedSkillId] = useState(isAtlasModelId(requestedSkill) ? requestedSkill : route.skill?.skill_id ?? "composite_indicators");
   const selectedSkill = runtimeAnalysisSkills.find((s) => s.skill_id === selectedSkillId);
@@ -128,11 +125,13 @@ function AnalysisWorkbenchContent({ countries, cards }: WorkbenchProps) {
     { label: en ? "Compare observations" : "描述性比较", ids: ["network_dependency", "event_window_analysis", "macro_driver_explorer"] },
     { label: en ? "Inspect published results" : "查阅已发布结果", ids: ["local_projections", "panel_local_projections", "monetary_policy_identification"] },
   ];
+  const countryMethods: Record<string, string> = {
+    "german-export-exposure": en ? "German goods export sensitivity to foreign demand" : "德国货物出口对外部需求的敏感性",
+    "serbia-hicp-index": en ? "Serbia’s HICP index under alternative year-on-year inflation rates" : "塞尔维亚同比通胀率与调和消费者价格指数换算",
+  };
   const methods = [
     ...Object.entries(atlasModels).map(([id, model]) => ({
-      id, title: id === "german-export-exposure"
-        ? germanExportQuestion(selectedSkillId === id ? liveParams.get("partner") ?? "usa" : "usa", locale)
-        : researchMethodName(id, locale) ?? model.question[locale],
+      id, title: researchMethodName(id, locale) ?? countryMethods[id] ?? model.question[locale],
     })),
     ...runtimeAnalysisSkills.filter(skill => skill.state === "active" || skill.skill_id === selectedSkillId).map(skill => ({
       id: skill.skill_id, title: methodName(skill) + (skill.state === "active" ? "" : en ? " · Not available for calculation" : " · 当前不提供计算"),
