@@ -22,6 +22,11 @@ const REASON: Record<string, { en: string; zh: string }> = {
 };
 const RELATION: Record<string, { en: string; zh: string }> = { same_period_revision: { en: "same year: revision", zh: "同一年度：修订" }, different_period: { en: "different year", zh: "不同年度" }, different_frequency: { en: "different frequency", zh: "频率不同" }, different_definition: { en: "different definition", zh: "定义不同" }, no_observation: { en: "no observation", zh: "无观测" } };
 
+// Both political exports start each data row with a quoted record_type and an unquoted header.
+export function csvRecordCount(csv: string) {
+  return csv.match(/^"[a-z_]+",/gm)?.length ?? 0;
+}
+
 // The fixed research case, shown inside the comparative workflow. It runs the existing research functions under one
 // protocol and exports everything it shows. It has no selector of its own: the question and scope are the protocol.
 export function PoliticalResearchCase({ elections, points, links, models, locale }: { elections: PoliticalElectionView[]; points: ContextPoint[]; links: PoliticalIdentityLink[]; models: CaseModelObservation[]; locale: Locale }) {
@@ -29,10 +34,17 @@ export function PoliticalResearchCase({ elections, points, links, models, locale
   const result = useMemo(() => runResearchCase(elections, points, links, models), [elections, points, links, models]);
   const findings = useMemo(() => researchCaseFindings(result), [result]);
   const [digest, setDigest] = useState<string | null>(null);
-  const [open] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("research_study") === "d4");
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("research_study") === "d4");
+  const csv = useMemo(() => open ? researchCaseCsv(result) : "", [open, result]);
+  const years = result.pairs.flatMap(pair => [pair.fromDate.slice(0, 4), pair.toDate.slice(0, 4)]).sort();
   const ref = useRef<HTMLDetailsElement>(null);
   // A deep link to the case opens it and brings it into view; it sits at the end of the comparative workflow.
-  useEffect(() => { if (open) ref.current?.scrollIntoView({ block: "start" }); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const anchor = document.getElementById(location.hash.slice(1));
+    const target = anchor && ref.current?.contains(anchor) ? anchor : ref.current;
+    target?.scrollIntoView({ block: "start" });
+  }, [open]);
   const n = (v: number | null, digits = 1) => v === null ? "—" : localeNumber(v, locale, { maximumFractionDigits: digits, minimumFractionDigits: 0 });
   const signed = (v: number | null, digits = 2) => v === null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${localeNumber(Math.abs(v), locale, { maximumFractionDigits: digits })}`;
   const reason = (r: string | null) => r ? REASON[r]?.[l] ?? r.replaceAll("_", " ") : "";
@@ -51,16 +63,33 @@ export function PoliticalResearchCase({ elections, points, links, models, locale
   }
   const dir = (d: string | null) => d === "same" ? (en ? "with turnout" : "与投票率同向") : d === "opposite" ? (en ? "against turnout" : "与投票率反向") : d === "zero" ? (en ? "no change" : "无变化") : "—";
 
-  return <details ref={ref} className="mt-6 scroll-mt-20 rounded border border-[var(--line)] p-4" open={open} data-research-study={RESEARCH_CASE.id} data-research-study-method={RESEARCH_CASE.methodVersion}>
+  return <details ref={ref} className="mt-6 rounded border border-[var(--line)] p-4" open={open} onToggle={e => setOpen(e.currentTarget.open)} data-research-study={RESEARCH_CASE.id} data-research-study-method={RESEARCH_CASE.methodVersion}>
     <summary className="cursor-pointer font-semibold">{en ? "Research case: turnout and pre-election economic conditions in Czechia, Germany, Hungary and Poland" : "研究案例：捷克、德国、匈牙利和波兰的投票率与选举前经济状况"}</summary>
+    <nav data-d4-nav aria-label={en ? "In this case" : "本案例导航"}
+      className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 bg-[var(--paper)] py-2 text-xs text-[var(--accent)] max-md:sticky max-md:top-28 max-md:z-10 max-[22rem]:top-38 [&>a]:py-1 [&>a]:underline">
+      <strong className="w-full text-[var(--ink)] md:hidden">CZ · DE · HU · PL {years.length > 0 && ` · ${years[0]}–${years.at(-1)}`}</strong>
+      <a href="#d4-findings">{en ? "Findings" : "结果"}</a>
+      <a href="#d4-pairs">{en ? "Election pairs" : "选举组"}</a>
+      <a href="#d4-observations">{en ? "Observations" : "观测"}</a>
+      <a href="#d4-limits">{en ? "Limitations" : "限制"}</a>
+      <a href="#d4-downloads">{en ? "Downloads" : "下载"}</a>
+    </nav>
+    <div id="d4-downloads" tabIndex={-1} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm max-md:scroll-mt-28">
+      <button type="button" className="font-semibold underline" data-research-study-export-csv onClick={() => download(csv, `${RESEARCH_CASE.id}.csv`, "text/csv;charset=utf-8")}>{en ? "Download case CSV" : "下载本案例 CSV"}</button>
+      <button type="button" className="underline" data-research-study-export-json onClick={() => void exportJson()}>{en ? "Case evidence and methods (JSON)" : "本案例证据与方法（JSON）"}</button>
+      {digest ? <span className="break-all text-xs" data-research-study-digest>SHA-256: {digest}</span> : null}
+    </div>
+    <p className="mt-2 text-xs text-[var(--muted)]" data-case-csv-scope>{en
+      ? `Fixed case · ${result.pairs.length} election pairs · ${csvRecordCount(csv)} CSV records including sources. Filters above only affect the wider comparison.`
+      : `固定案例 · ${result.pairs.length} 组选举 · CSV 含来源共 ${csvRecordCount(csv)} 条记录。上方筛选仅影响外层比较。`}</p>
     <p className="mt-3 text-sm" data-research-study-question>{RESEARCH_CASE.question[l]}</p>
     <h5 className="mt-4 font-semibold">{en ? "Protocol" : "研究协议"}</h5>
     <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">{RESEARCH_CASE_PROTOCOL.map((p) => <li key={p.en}>{p[l]}</li>)}</ol>
 
-    <h5 className="mt-4 font-semibold">{en ? "Findings" : "结果"}</h5>
+    <h5 id="d4-findings" tabIndex={-1} className="mt-4 font-semibold max-md:scroll-mt-28">{en ? "Findings" : "结果"}</h5>
     <ul className="mt-1 list-disc space-y-1 pl-5 text-sm" data-research-study-findings>{findings.map((f) => <li key={f.en}>{f[l]}</li>)}</ul>
 
-    <h5 className="mt-4 font-semibold">{en ? "Pairs of successive elections" : "相邻选举组"}</h5>
+    <h5 id="d4-pairs" tabIndex={-1} className="mt-4 font-semibold max-md:scroll-mt-28">{en ? "Pairs of successive elections" : "相邻选举组"}</h5>
     {scroll(en ? "Pairs of successive elections (scrollable)" : "相邻选举组（可横向滚动）", <table className="w-full min-w-[860px] text-left text-sm" data-research-study-pairs>
       {th(en ? ["Pair", "Months", "Turnout change (points)", "Turnout basis", "Verified list movement", "Seat rules"] : ["选举组", "间隔月数", "投票率变化（百分点）", "投票率口径", "已核实名单变动", "席位规则"])}
       <tbody>{result.pairs.map((p) => <tr key={p.fromElection} className="border-t border-[var(--line)]" data-study-pair={`${p.fromElection}|${p.toElection}`}>
@@ -69,7 +98,7 @@ export function PoliticalResearchCase({ elections, points, links, models, locale
         <td className="p-2">{p.lists.verifiedShareMovement === null ? (en ? "no verified identity" : "无已核实身份") : `${n(p.lists.verifiedShareMovement, 2)} (${p.lists.units} ${en ? "units" : "个单位"})`}</td>
         <td className="p-2 text-xs">{p.rules.rulesChanged ? (en ? `changed (base seats ${p.rules.fromBaseSeats ?? "—"} → ${p.rules.toBaseSeats ?? "—"})` : `有变化（基础席位 ${p.rules.fromBaseSeats ?? "—"} → ${p.rules.toBaseSeats ?? "—"}）`) : (en ? "same method, thresholds and base seats" : "方法、门槛和基础席位相同")}</td></tr>)}</tbody></table>)}
 
-    <h5 className="mt-4 font-semibold">{en ? "Economic changes between the pairs, two views" : "各组之间的经济变化（两个视图）"}</h5>
+    <h5 id="d4-observations" tabIndex={-1} className="mt-4 font-semibold max-md:scroll-mt-28">{en ? "Economic changes between the pairs, two views" : "各组之间的经济变化（两个视图）"}</h5>
     <p className="text-xs">{en ? "Later minus earlier election. Last complete year: the year before polling day. Election year: includes months after polling day." : "后一届减前一届。最后完整年度：投票日前一年。选举年度：包含投票日后的月份。"}</p>
     {scroll(en ? "Economic changes (scrollable)" : "经济变化（可横向滚动）", <table className="w-full min-w-[920px] text-left text-sm" data-research-study-indicators>
       {th(en ? ["Pair", "Indicator", "Last complete year", "Election year", "Sign in both views", "Direction against turnout"] : ["选举组", "指标", "最后完整年度", "选举年度", "两个视图方向", "相对投票率的方向"])}
@@ -110,15 +139,11 @@ export function PoliticalResearchCase({ elections, points, links, models, locale
     <h5 className="mt-4 font-semibold">{en ? "Electoral-system comparability" : "选举制度可比性"}</h5>
     <ul className="mt-1 list-disc space-y-1 pl-5 text-sm" data-research-study-comparability>{result.comparability.map((c) => <li key={c.country}><strong>{COUNTRY[c.country][l]}</strong> ({c.elections} {en ? "elections" : "届"}; {en ? "turnout" : "投票率"} {c.turnoutBasis}; {en ? "seats" : "席位"} {c.seatScope.join(" | ")}): {c.note[l]}</li>)}</ul>
 
-    <h5 className="mt-4 font-semibold">{en ? "Missing and non-comparable data" : "缺失与不可比数据"}</h5>
+    <h5 id="d4-limits" tabIndex={-1} className="mt-4 font-semibold max-md:scroll-mt-28">{en ? "Missing and non-comparable data" : "缺失与不可比数据"}</h5>
     <p className="text-sm" data-research-study-missing>{en ? `${result.missing.withheld.length} indicator changes are withheld (${[...new Set(result.missing.withheld.map((w) => reason(w.reason)))].join("; ")}). ${result.missing.modelGaps.length} model changes are unavailable. Pairs without verified list identity: ${result.missing.noVerifiedIdentity.length}.` : `${result.missing.withheld.length} 个指标变化未计算（${[...new Set(result.missing.withheld.map((w) => reason(w.reason)))].join("；")}）。${result.missing.modelGaps.length} 个模型变化不可得。没有已核实名单身份的组：${result.missing.noVerifiedIdentity.length} 个。`}</p>
     <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{RESEARCH_CASE_LIMITS.map((x) => <li key={x.en}>{x[l]}</li>)}</ul>
 
-    <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-      <button type="button" className="underline" data-research-study-export-json onClick={() => void exportJson()}>{en ? "Export the case (JSON)" : "导出案例（JSON）"}</button>
-      <button type="button" className="underline" data-research-study-export-csv onClick={() => download(researchCaseCsv(result), `${RESEARCH_CASE.id}.csv`, "text/csv;charset=utf-8")}>{en ? "Export the case (CSV)" : "导出案例（CSV）"}</button>
-      {digest ? <span className="break-all text-xs" data-research-study-digest>SHA-256: {digest}</span> : null}
-    </div>
+    <a href="#d4-downloads" className="mt-4 inline-block text-sm underline">{en ? "Back to case downloads" : "返回本案例下载"}</a>
     <p className="mt-2 text-xs">{en ? "The export holds the protocol, every observation, calculation, sensitivity check, gap and source. The same data give the same digest." : "导出文件包含协议、每个观测、计算、敏感性核查、缺口和来源。相同的数据会得到相同的摘要。"}</p>
   </details>;
 }

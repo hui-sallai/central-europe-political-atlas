@@ -1,0 +1,253 @@
+{
+  "purpose": "Restore exact research selections and policy windows. Clarify annual FDI definitions, sample and download scope, comparison charts, scenario assumptions, panel uncertainty, country facts, thematic summaries, case navigation and bilingual labels.",
+  "previous_path_count": 368,
+  "proposed_path_count": 370,
+  "presentation": {
+    "amendment_id": "research-reproducibility-and-ux-2026-12-12",
+    "baseline": "9979c6814977af159e3e92e10b7aafaecb9763c6",
+    "canonical_data_change_allowed": false,
+    "public_research_data_change_allowed": false,
+    "political_data_change_allowed": false,
+    "model_change_allowed": false,
+    "release_change_allowed": false,
+    "files": [
+      {
+        "path": "src/app/(english)/en/page.tsx",
+        "sha256": "3d792acdad025ecf175cabea6a40075efadcd43c3b10aa0a117d1aa74dace8bf",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/methodology/page.tsx",
+        "sha256": "d1d6657be68ff1fee4969bdf5b277493b188f692c86dc9109fc94c9a3d9752b0",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/app/(zh)/page.tsx",
+        "sha256": "2b6e69b0dde95938ab19ab1485f1293dd507dab3fae56b51519b55b9bf12809b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/app/globals.css",
+        "sha256": "f1f6cb72b2803cbf183d7780e90f9f10eb46af39f4c70d380788ee14c91bd4ca",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisSkillCard.tsx",
+        "sha256": "74b2727f343a2ece63a47adc9f4565ee5ae1d5e090a4b4e9e842c54aea74a23a",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AnalysisWorkbench.tsx",
+        "sha256": "76c6114d150c8cd8a7267561fdc0cee05d371bbb99fba62493bb9d1431590628",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/AtlasElectricityForm.tsx",
+        "sha256": "9b5b723a77cedaa0d7d9bb1227b1978c41b9638adf0689629e72639aecd23738",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/DataExplorerV11.tsx",
+        "sha256": "b6b9fe4e17e34d2074c0c02b2d82b04e00d061ae052d4269050ca3e9b57f8abd",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/EventCaseStudy.tsx",
+        "sha256": "29f63cee966a8ec54343afc65c0ebd8a2e81d5fd79f97d0012fe9b3d131bb18a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ExploratoryAnnualPanel.tsx",
+        "sha256": "84e0acb4ebd301960473482598ec83a4c9db0e4e0d5a00f20145cc915fd85437",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/FdiThematicCoverage.tsx",
+        "sha256": "e0793b8f1b7db5bfd141afb8af99ab7af354385d3cd09883e7521fac34adc8ab",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HomeResearchMap.tsx",
+        "sha256": "3c3ba71d3c6d9f0c1186b8700287ffcc61465bc71cd445c4c80fd65653d8fe6e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/HouseholdPressureWorkbench.tsx",
+        "sha256": "8b0a415232f19801d22a04617d368899a2cd6409ecb09f6da3490e7b50901997",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/NationalComparisonWorkspace.tsx",
+        "sha256": "a040c01ba06e4a2a4f6827ff0e885db00cc851c5a211c85a059b74cad576ec1a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/NewsExplorer.tsx",
+        "sha256": "2710c34adf0291b8dc37551164125dd5867a93043f1eee21568b8e6170db4a1a",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelEconometricsWorkbench.tsx",
+        "sha256": "78800b6e2d7fca7eb74ae7c0bc5fed872e33aa14cd157e95596e8df8664ab68f",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PanelEstimateSummary.tsx",
+        "sha256": "01af99e8188c2982691abec0a74ad440394dd08e4e8ec15326ea84ce8ef96bba",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/components/PolicyObservationWindow.tsx",
+        "sha256": "2b9735587eada4edb67a2bd0283fe4d96b18896cd8a94ce9757f5cd4587cd6ed",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalComparativeResearch.tsx",
+        "sha256": "1f436376d36eb6493124589cdb1051cb45d6bdfd60b301b37ab6a6d09beadbff",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/PoliticalResearchCase.tsx",
+        "sha256": "2e272c6ee1ea726bf17684650914d8d565b4f62d5a67edd6c3a0b982b13b6c2e",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchNotebookPage.tsx",
+        "sha256": "54cc343fee43b7d08268bf38db7362bfce214fc56e42b54d5f87da627e2e051b",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ResearchTimeSeriesChart.tsx",
+        "sha256": "a65458e522b471e004f2b5c276589c58790ccd427e6a823b025301f5217d5c42",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ScenarioPresetWorkbench.tsx",
+        "sha256": "f36eb0c5d009d1fdd8eaba9d45b8dd51ce6b83eb6d9a0abfc79e90bbdd254be7",
+        "classification": "SOURCE_ATTRIBUTION_UI"
+      },
+      {
+        "path": "src/components/ThematicExplorer.tsx",
+        "sha256": "f88caa605f137a71a932c9870038f408f006ddbf5e4b3186a4bc8df324549e77",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/ThematicWorkspace.tsx",
+        "sha256": "a3791bcb1bf3c1e899f8a6eab9d6b34eb513e15333d69fcd245220501081d026",
+        "classification": "DATA_PRESENTATION"
+      },
+      {
+        "path": "src/components/TransparentModelResearchWorkbench.tsx",
+        "sha256": "a3531bd102f31f7019190bdc5c69ed27e4d3740b5046eee1213e24470c1505c7",
+        "classification": "METHODOLOGY_PRESENTATION"
+      },
+      {
+        "path": "src/lib/homeMapCountries.server.ts",
+        "sha256": "d6088aa43a0f3df46ba578d236a9c385b1418f00597daef03eef7e6c39cd9cdc",
+        "classification": "DATA_PRESENTATION"
+      }
+    ]
+  },
+  "screenshots": {
+    "maxDiffPixelRatio": 0.01,
+    "darwin": [
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/data.png",
+        "previous_sha256": "b8b289b90c2d06e127ed3758374c9169a664c87d0229aedf1c9356229ae71e7c",
+        "proposed_sha256": "aa01e450aa8986b67b2dcdbf2644376b0fff399fd912365d4152486b71d0a488"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-dark.png",
+        "previous_sha256": "d25f492d1cc77a3bb3414d04c8579f8fd436e3b940387eb4da5249b9bac12635",
+        "proposed_sha256": "07b5141730d3e5a93ebfbaabf44aac229f8456577b0a190476de036e1ae75da8"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-data-light.png",
+        "previous_sha256": "30090735f2662eaa1c98d61efbfc1782238c008d3f0edc472e7cfa45937ffabf",
+        "proposed_sha256": "b9410db2d45e3a64c59308be16451882759824997bd538d0aeefb27dd0aced13"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-dark.png",
+        "previous_sha256": "559571eb6a4bb735acd6502ae6604a4bce5630129bb43a5635fa79120b4c5bdb",
+        "proposed_sha256": "99fb75b18d745f41973f7acf2585709fa1015e6612d0b87586560bfe04014d39"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/en-models-light.png",
+        "previous_sha256": "5733374cbae29c6cfa081a3ceb924c6ddaf51519645e26d09811534f96446ec6",
+        "proposed_sha256": "bf2e1e0b71cb411639c594860efd11d9def6d6847d5ecbc6fc8a6fe01af360eb"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/models.png",
+        "previous_sha256": "8118d246499869e629dfa467474d37e793023b038eaac585b40a4099c5bc800e",
+        "proposed_sha256": "dca02e46df08d63ed0450a3982747357b3ea79da59eedacd0308c96e96ad931a"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/desktop-1440/news.png",
+        "previous_sha256": "c5eaf09f128d2d4b8198abce30b4e3dc97bcda7cee63bc2f8395c28267993602",
+        "proposed_sha256": "53841dd89ae9967dc14b2c28c25d5253e82311110176cf7d0dc8b2d297bd22a4"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/data.png",
+        "previous_sha256": "29296b9610a115b7fb1433d4d23c3f422140778b3595c369d9d003a6e665b3b0",
+        "proposed_sha256": "4e6b8ab0bf8165fb857322d532e783052ef3a2af1dd84f60a30246b75f03cd11"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-dark.png",
+        "previous_sha256": "f0a924b39269725efb7a93cd9c277771de6806c56a1bbd5f1b811812c31eef32",
+        "proposed_sha256": "f5693766ced7542151ed4c556274916836689b0ba660f03bd4a26d9194252355"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-data-light.png",
+        "previous_sha256": "6d91081ef068228ad6d1f3a2c9af55da9388aea32a1df0096d210c81e89fd686",
+        "proposed_sha256": "c91d3e0e94da9eadfdd7a542dc05cfbe7dccf774b3bee0f88714214e50e6f1b8"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-dark.png",
+        "previous_sha256": "12d3655597eee8810bdc0a9586f8fb5b25eb63122d9e9acf44f960d7d8944c97",
+        "proposed_sha256": "cadd84ec0d6977438589d05b48f9a5aa8a036cd15e76c2f9da6551b53cf29df6"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/en-models-light.png",
+        "previous_sha256": "cb5d6efb62cdf9249005d3813b96baf390721ea7ac6eefdfcc7ecb0cc1a5abfd",
+        "proposed_sha256": "aca07cdb124cbe3cc5a898f688248a5b307f600fcbd27155b801d177198eecb3"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/methodology.png",
+        "previous_sha256": "fc71ddefc399267fb0746482dce5ec71268f550dab92c8f27fe1c9c4349e27fb",
+        "proposed_sha256": "ae982244bf3e7138d15b2ecd221373c42b0929cb9c7f0f21ad50fbb277ff6498"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/models.png",
+        "previous_sha256": "862ec50ae0eef3ba297570f1ddbefb7928fb5c770c7db13e4e615a519e591c7e",
+        "proposed_sha256": "99eeb1abf23fa833131d4c43162d79e073735e58aac8dc7797ec88954bbe4cb3"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/news.png",
+        "previous_sha256": "5c163f84e6bc8ebbd20f7cc8d0d16a399032c2f5c433bb73ae24b159b7ded235",
+        "proposed_sha256": "4ddfa1a318d1ebf66eab8cff2d3d1f0f7575c0492f461612c4176bc38eb02c7a"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/notebook-en-dark.png",
+        "previous_sha256": "f6ceae6b02f733059514b470e5343ece653816da7c8f0f1a91cb436f3c776064",
+        "proposed_sha256": "110e26054b95cd525c5c839472332fc4c54fbc6c35a3cbc9bc6efb9ca39be3a4"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/notebook-en-light.png",
+        "previous_sha256": "86020c5d4b855eb757153655daad1815ce39c4fbd0a488c88276d2ed9fc23882",
+        "proposed_sha256": "ba96628bebbd3ebbe4d32f0f805ef1c23cbfa0f57a0a3fcb840f799dfb0f9f5e"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/notebook-zh-CN-dark.png",
+        "previous_sha256": "faecb3fd8b854b4fa0127007157f97ecf142eca6d1b37cd9204b046e25a5618c",
+        "proposed_sha256": "a4c258c1227a7c33194389bf08a11c767d9cc7b892ec701379de5491a99c791d"
+      },
+      {
+        "path": "tests/ui/__screenshots__/darwin/mobile-390/notebook-zh-CN-light.png",
+        "previous_sha256": "1b8cd57bddb8e840b4ad269bceed0e98cb96bd299d02597f514c2874451a0491",
+        "proposed_sha256": "7a0cb8ea78200eb8d32791f10547b87cd08bcb44d5b192996d8bd78007017928"
+      }
+    ],
+    "linux_scope": "Only independently recorded and reviewed Linux counterparts with the same viewports and filenames exceeding the original 1% threshold or changing size. No copies across platforms."
+  },
+  "scope": "Presentation and its approval count in tests/tooling/ui-amendment.test.mjs only. No estimator, source rights, canonical data, release, merge, or push authorization."
+}

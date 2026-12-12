@@ -45,7 +45,7 @@ const GATE: Record<EventWindowResult["gate"], Bi> = {
 
 function Section({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 border-t border-[var(--line)] pt-4" data-case-section={id}>
+    <section id={`event-case-${id}`} tabIndex={-1} className="min-w-0 border-t border-[var(--line)] pt-4 max-md:scroll-mt-28" data-case-section={id}>
       <h4 className="text-base font-semibold"><span className="metric-number mr-2 text-xs text-[var(--muted)]">{n}</span>{title}</h4>
       <div className="mt-3 grid min-w-0 gap-3 text-sm leading-7 [&>*]:min-w-0">{children}</div>
     </section>
@@ -127,6 +127,8 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
   const mechanism = mechanisms.find((m) => m.event_id === event.event_id) ?? null;
   const comparison = useMemo(() => (mechanisms.length > 1 ? compareEventMechanisms([...mechanisms].sort((a, b) => a.event_id.localeCompare(b.event_id))) : null), [mechanisms]);
   const windows = useMemo(() => (windowSummary ? { [event.event_id]: windowSummary } : {}), [windowSummary, event.event_id]);
+  const caseCsv = useMemo(() => mechanism ? eventMechanismCsv(mechanisms, windows) : "", [mechanism, mechanisms, windows]);
+  const csvRows = caseCsv.match(/^"[a-z_]+",/gm)?.length ?? 0;
   const [digest, setDigest] = useState<string | null>(null);
   function download(content: string, name: string, type: string) {
     const url = URL.createObjectURL(new Blob([content], { type }));
@@ -143,6 +145,12 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
   useEffect(() => {
     if (focused.current || new URLSearchParams(window.location.search).get("section") !== "case" || new URLSearchParams(window.location.search).get("event") !== event.event_id) return;
     focused.current = true;
+    const anchor = document.getElementById(location.hash.slice(1));
+    if (anchor && anchor.id.startsWith("event-case-") && anchor.closest("[data-case-study]")) {
+      anchor.scrollIntoView({ block: "start" });
+      anchor.focus({ preventScroll: true });
+      return;
+    }
     if (new URLSearchParams(window.location.search).has("policy_anchor")) {
       document.querySelector<HTMLElement>("#policy-observations > summary")?.focus();
       return;
@@ -164,9 +172,18 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
   const py = (value: number) => 140 - ((value - cMin) / cRange) * 120;
 
   return (
-    <article id="event-case-study" tabIndex={-1} className="editorial-panel min-w-0 scroll-mt-24 p-5 outline-none" data-case-study={event.event_id}>
+    <article id="event-case-study" tabIndex={-1} className="editorial-panel min-w-0 p-5 outline-none" data-case-study={event.event_id}>
       <p className="editorial-kicker">{en ? "Reviewed case study" : "经审阅的案例研究"} · {event.date} · {countryName(event.country_slug)}</p>
       <h3 className="mt-2 text-xl font-semibold">{t(study.title)}</h3>
+      <nav data-event-case-nav aria-label={en ? "Case shortcuts" : "案例快捷导航"}
+        className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 bg-[var(--paper)] py-2 text-xs text-[var(--accent)] max-md:sticky max-md:top-28 max-md:z-10 max-[22rem]:top-38 [&>a]:py-1 [&>a]:underline">
+        <strong className="w-full text-[var(--ink)] md:hidden">{countryName(event.country_slug)} · {event.date}</strong>
+        <a href="#event-case-evidence">{en ? "Observations" : "观测"}</a>
+        <a href="#event-case-documents">{en ? "Evidence" : "文件证据"}</a>
+        <a href="#event-case-limits">{en ? "Limitations" : "限制"}</a>
+        <a href="#event-case-sources">{en ? "Sources & save" : "来源与保存"}</a>
+        {mechanism && <a href="#event-case-downloads">{en ? "Download both cases" : "下载两份案例"}</a>}
+      </nav>
       <p className="mt-2 text-sm leading-7"><span className="font-semibold">{en ? "Research question: " : "研究问题："}</span>{t(study.research_question)}</p>
       <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{en ? "A descriptive case study: documents first, then the mechanism, then published data. It states what the evidence can and cannot establish and estimates no effect." : "描述性案例研究：先看文件，再看机制，最后看已发布数据；说明证据能证实什么、不能证实什么，不估计任何效应。"}</p>
 
@@ -316,8 +333,8 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
               warnings: ["Reviewed descriptive case study; live research link, not a frozen result.", "Descriptive window only; not an identified event effect."],
               warning_labels: { "zh-CN": ["经审阅的描述性案例研究；这是实时研究链接，不是冻结的结果。", "仅为描述性窗口，不是经过识别的事件效应。"], en: ["Reviewed descriptive case study; live research link, not a frozen result.", "Descriptive window only; not an identified event effect."] },
               metadata: { event_type: event.event_type, status: event.data_status, entersModel: false, original_language: "zh-CN", filters: (study.window ? { outcome: study.window.outcome, window_months: study.window.months, comparison: study.window.comparison?.country ?? "" } : { window: "none" }) as Record<string, string | number>, reference: caseUrl },
-            })} label={en ? "Save case configuration to Notebook" : "将案例配置保存到研究笔记"} />
-            <p className="text-xs text-[var(--muted)]">{en ? "Saves the case link, its configuration and source references. It is a live research link, not a frozen historical result." : "保存案例链接、配置与来源引用。这是实时研究链接，不是冻结的历史结果。"}</p>
+            })} label={en ? "Save original case to Notebook" : "保存原案例到研究笔记"} />
+            <p className="text-xs text-[var(--muted)]">{en ? "Saves the reviewed case and sources. Save custom settings in the policy window above. Both links open live data." : "保存原案例与来源。自选参数请在上方政策窗口单独保存。两种链接均打开实时数据。"}</p>
           </div>
         </Section>
         {mechanism ? <Section id="mechanism-research" n={10} title={en ? "Structured research chain and comparison (E1)" : "结构化研究链条与比较（E1）"}>
@@ -379,11 +396,18 @@ export function EventCaseStudy({ event, events, series, loadState, mechanisms = 
             </div>
             <ul className="mt-2 list-disc pl-5" data-e1-findings>{comparison.findings.map((f) => <li key={f.en}>{t(f)}</li>)}</ul>
           </div> : null}
-          <div className="flex flex-wrap items-center gap-4">
-            <button type="button" className="underline" data-e1-export-json onClick={() => void exportJson()}>{en ? "Export the research chains (JSON)" : "导出研究链条（JSON）"}</button>
-            <button type="button" className="underline" data-e1-export-csv onClick={() => download(eventMechanismCsv(mechanisms, windows), "event-mechanism-research.csv", "text/csv;charset=utf-8")}>{en ? "Export the research chains (CSV)" : "导出研究链条（CSV）"}</button>
+          <div id="event-case-downloads" tabIndex={-1} className="flex flex-wrap items-center gap-4 max-md:scroll-mt-28">
+            <p className="w-full font-semibold" data-e1-csv-scope>{en ? `CATL and REPowerEU · original cases only · ${csvRows} CSV records` : `CATL 和 REPowerEU · 仅含原案例 · CSV 共 ${csvRows} 条记录`}</p>
+            <p className="w-full">{windowSummary
+              ? (en ? "Monthly window included" : "含月度窗口") + " · " + countryName(event.country_slug) + " · " + windowSummary.eventPeriod
+              : loadState === "loading" && study.window ? (en ? "Monthly observations are loading." : "正在加载月度观测。")
+              : (en ? "No monthly window is included for this selection." : "当前选择的导出不含月度窗口。")}</p>
+            <button type="button" className="underline" data-e1-export-json onClick={() => void exportJson()}>{en ? "Both cases (JSON)" : "两份案例（JSON）"}</button>
+            <button type="button" className="underline" data-e1-export-csv onClick={() => download(caseCsv, "event-mechanism-research.csv", "text/csv;charset=utf-8")}>{en ? "Both cases (CSV)" : "两份案例（CSV）"}</button>
             {digest ? <span className="break-all text-xs" data-e1-digest>SHA-256: {digest}</span> : null}
           </div>
+          <p>{en ? "Custom policy windows are saved separately in Notebook." : "自选政策窗口需单独保存到研究笔记。"}{" "}
+            <a href="#policy-observations" className="underline">{en ? "Go to policy window" : "前往政策窗口"}</a></p>
           <p className="text-xs text-[var(--muted)]">{en ? "Both cases in one export, each record naming its sources in a shared index, including the implementation documents with their retrieval date and, for PDF documents, their SHA-256. The monthly window enters only for the case shown, from the engine result above. Nothing here estimates an event effect." : "两个案例在同一导出文件中，每条记录都在共享索引中注明来源，包括实施文件及其读取日期，PDF 文件另附 SHA-256。月度窗口只计入当前显示的案例，取自上方的引擎结果。这里不估计任何事件效应。"}</p>
         </Section> : null}
       </div>

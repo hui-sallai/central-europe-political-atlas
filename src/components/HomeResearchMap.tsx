@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { localizedRoute, type Locale } from "@/i18n/config";
 import { homeMapMessages } from "@/i18n/homeMapMessages";
+import type { HomeMapCountry } from "@/lib/homeMapCountries.server";
+import { RegistryDate } from "./ElectionDirectoryDetails";
 
 type Position = [number, number];
 type Polygon = Position[][];
@@ -12,17 +14,6 @@ type MultiPolygon = Polygon[];
 type MapFeature = {
   properties: { countrySlug: string };
   geometry: { type: "Polygon" | "MultiPolygon"; coordinates: Polygon | MultiPolygon };
-};
-
-export type HomeMapCountry = {
-  slug: string;
-  nameZh: string;
-  nameEn: string;
-  iso2: string;
-  capital?: string;
-  currency?: string;
-  indicators: Array<{ id: string; label: string; value: string; year: string }>;
-  latestEvent: { id: string; date: string; title: string; titleLanguage?: string; originalLanguageLabel?: string } | null;
 };
 
 const width = 900;
@@ -81,6 +72,8 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [selectedSlug, setSelectedSlug] = useState("poland");
   const selected = countries.find((country) => country.slug === selectedSlug) ?? countries[0];
+  const sources = [...new Set(selected.indicators.map(row => row.source).filter(Boolean))]
+    .map(source => source === "eurostat" ? (en ? "Eurostat" : "欧盟统计局") : source);
 
   const [unavailableCountry, setUnavailableCountry] = useState(false);
   useEffect(() => {
@@ -171,6 +164,27 @@ export function HomeResearchMap({ countries, locale = "zh-CN" }: { countries: Ho
           <h3 aria-live="polite">{en ? selected.nameEn : selected.nameZh}</h3>
           {!en && <p className="home-country-en">{selected.nameEn}</p>}
           {selected.capital && <p>{en?selected.capital.split(" / ").at(-1):selected.capital.split(" / ")[0]} · {selected.currency}</p>}
+          <dl className="mt-4 grid grid-cols-[1fr_auto_auto] items-baseline gap-x-3 gap-y-1.5 text-sm tabular-nums"
+            aria-label={en ? "Latest recorded figures" : "最新收录数据"} data-home-indicators>
+            {selected.indicators.map(({id, year, value, unit}) =>
+              <div key={id} className="contents" data-home-indicator={id}>
+                <dt>{id==="real_gdp_growth" ? (en ? "Real GDP growth" : "实际 GDP 增长")
+                  : (en ? "Annual average HICP inflation" : "年均通胀率（HICP）")}</dt>
+                {value != null && year != null ? <>
+                  <dd className="text-[var(--muted)]"><time dateTime={String(year)}>{year}</time></dd>
+                  <dd className="text-right font-semibold">{value.toLocaleString(locale,{minimumFractionDigits:1,maximumFractionDigits:20})}{unit}</dd>
+                </> : <dd className="col-span-2 text-right text-[var(--muted)]">{en ? "No annual data" : "暂无年度数据"}</dd>}
+              </div>
+            )}
+          </dl>
+          {!!sources.length && <p className="mt-1 text-xs text-[var(--muted)]">{en ? "Annual data" : "年度数据"} · {sources.join(" / ")}</p>}
+          <p className="mt-3 text-sm tabular-nums" data-home-election>
+            <span className="mr-2">{en ? "Latest recorded parliamentary election" : "最近收录的议会选举"}</span>
+            {selected.election ? <>
+              <RegistryDate date={selected.election.date} awaitingConfirmation={selected.election.awaitingConfirmation} en={en}/>
+              {selected.election.endDate && <> – <time dateTime={selected.election.endDate}>{selected.election.endDate}</time></>}
+            </> : (en ? "No date recorded" : "暂无收录日期")}
+          </p>
           <div className="home-map-actions"><Link href={localizedRoute(`/countries/${selected.slug}/`, locale)}>{m.profile}</Link><Link href={localizedRoute(`/data/?country=${selected.slug}`, locale)}>{en ? "National economic data" : "国家经济数据"}</Link><Link href={localizedRoute(`/politics/${admittedCountrySlugs.includes(selected.slug) ? `${selected.slug}/` : ""}`, locale)}>{en ? "Politics and elections" : "政治制度与选举"}</Link><Link href={localizedRoute(`/models/?country=${selected.slug}`, locale)}>{en ? "Research and models" : "研究与模型"}</Link><Link href={localizedRoute(`/map/?country=${selected.slug}`, locale)}>{m.fullMap}</Link></div>
           <details className="mt-4 text-sm" data-map-research>
             <summary className="cursor-pointer font-semibold">{en ? "Research by topic and policy case" : "按主题与政策案例研究"}</summary>
